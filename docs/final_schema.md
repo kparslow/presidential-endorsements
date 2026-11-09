@@ -25,7 +25,8 @@ be usable in the final dataset.
 | `year` | integer | Election year | Derive from `contest_id` if not given directly |
 | `party` | string | `"D"` or `"R"` | Derive from `contest_id` if not given directly. Rows for other parties (e.g. Ballotpedia's `2012L`, `2016L`) are dropped |
 | `endorsee` | string | Candidate being endorsed | Standardize name format (e.g., full name, consistent capitalization) across sources |
-| `endorser` | string | Name of the person or group making the endorsement | Standardize name format |
+| `endorser` | string | Name of the person or group making the endorsement | Standardize name format. Each standardized name (with `endorser_state`, to separate people who share a name) maps to one `endorser_id` |
+| `endorser_id` | string | Stable identifier for the endorser, the same across sources and contests | Bioguide ID (e.g. `S000148`) for anyone who has ever served in Congress, even when they endorsed as a governor or private citizen; a pipeline-generated ID (`E00001`, `E00002`, ...) for everyone else, including organizations and newspapers. Assigned through `data/lookups/endorser_ids.csv`. Never `NA` |
 | `endorser_description` | string | Free-text description of the endorser's role, title, or basis for influence (e.g., "Governor", "Radio host", "Former Senator") | Maps directly from `description`. Not every endorser holds elected office. Categorized in `endorser_type` |
 | `endorser_type` | string | Controlled category of endorser, derived from `endorser_description` and the source page | Allowed values: `"governor"`, `"us_senator"`, `"us_representative"`, `"other_official"`, `"organization"`, `"labor_union"`, `"newspaper"`, `"other"`. Allows comparison with Source 2's Governor/Senator/Representative scope |
 | `endorser_state` | string | State associated with the endorser | Standardize to uppercase 2-letter postal code |
@@ -36,7 +37,7 @@ be usable in the final dataset.
 | `weight` | numeric | Endorsement weight, 0.1–0.9, using the Party Decides weighting system (Cohen et al. codebook, Appendix B) | Taken directly from Source 1's `Weight` column (not `Adjusted weight`). Assigned to rows from all other sources by the same rules: the category weight for the endorser's description, the "Former" weight for former officeholders, and the named-individual exceptions. Source 2's `points` are not used |
 | `weight_category` | string | The Appendix B description used to assign `weight`, e.g. `"Governor"`, `"Senator (former)"`, `"Newspaper"` | Records how each weight was chosen, so assignments can be checked and corrected. Taken from Source 1's `Description` where it matches an Appendix B category |
 | `record_type` | string | `"endorsement"` or `"retraction"` | Retraction removes a previously-counted endorsement. Retractions most often occur when a candidate drops out and the endorser's support is removed from that candidate's count; they may or may not be followed by a new `"endorsement"` row for a different candidate ("switch"). See `previous_endorsee` below for linking these. |
-| `previous_endorsee` | string, nullable | For an `"endorsement"` row that follows a same-endorser retraction, the candidate this endorser previously supported | New, derived field populated during cleaning by matching an endorser's retraction to a subsequent endorsements (same endorser, same contest, nearby date). Left null for an endorser's first/only endorsement in a contest. Makes "switches" explicit and queryable without needing to infer them from paired rows at analysis time. |
+| `previous_endorsee` | string, nullable | For an `"endorsement"` row that follows a same-endorser retraction, the candidate this endorser previously supported | New, derived field populated during cleaning by matching an endorser's retraction to a subsequent endorsements (same `endorser_id`, same `contest`, nearby date). Left null for an endorser's first/only endorsement in a contest. Makes "switches" explicit and queryable without needing to infer them from paired rows at analysis time. |
 | `source_dataset` | string | Which raw source this row originated from (e.g., `"Cohen et al. 2008"`, `"FiveThirtyEight 2024"`) | Essential for provenance. When an endorsement appears in several sources, this is the source of the row kept (see Source Precedence) |
 | `also_in_sources` | string, nullable | Other sources that list the same endorsement, separated by `"; "` | Filled during de-duplication; `NA` if only one source lists it |
 | `endorsement_evidence` | string (URL or citation) | Citation or link to the original public evidence of the endorsement — e.g., a news article or press release announcing it | Distinct from `source_dataset` |
@@ -58,9 +59,35 @@ means the dataset doesn't force other sources to fabricate values they don't hav
 
 ---
 
+## Reference Tables (`data/lookups/`)
+
+Facts about contests, candidates, endorsers and officeholders that the
+endorsement sources do not provide. Each table is a CSV, so it can be edited
+in Excel and its changes reviewed in Git. These tables are released with the
+final dataset and documented in `docs/codebook.md`.
+
+| Table | One row per | Key | Fields | Built in |
+| --- | --- | --- | --- | --- |
+| `contests.csv` | contest | `contest_id` | `contest_id`, `first_contest_date`, `settlement_date`, `nominee` | Phase 7 |
+| `candidates.csv` | candidate × contest | `contest_id` + `candidate` | `contest_id`, `candidate`, `entry_date`, `exit_date`, `home_state` | Phase 5 |
+| `endorser_ids.csv` | endorser | `endorser_id` | `endorser_id`, `endorser` (standardized name), `endorser_state`, `id_source` (`"bioguide"` or `"generated"`) | Phase 5 |
+| `officeholders.csv` | officeholder × contest | `endorser_id` + `contest_id` | `endorser_id`, `contest_id`, `party`, `office`, `state`, `district` | Phase 10 (after v1.0) |
+
+Relationships to the final dataset:
+- Every `contest_id` in the final dataset exists in `contests.csv`.
+- Every `endorsee` + `contest_id` exists in `candidates.csv`.
+- Every `endorser_id` exists in `endorser_ids.csv`, and each ID has exactly one standardized name.
+- `post_primary` is derived from `contests.settlement_date`; `home_state_endorsement`
+  can be derived from `candidates.home_state`.
+
+The pipeline's working lookups (`candidate_names.csv`, `state_codes.csv`,
+`tpd_weights.csv`, `match_decisions.csv`) are also stored in `data/lookups/`.
+They translate source values into standard ones, and are not reference tables.
+---
+
 ## Source Precedence
 
-When the same endorsement (same endorser, `endorsee` and `contest_id`) appears in more than one
+When the same endorsement (same `endorser_id`, `endorsee` and `contest_id`) appears in more than one
 source, one row is kept, chosen in this order:
 
 1. The row with the most exact date (`date_precision`: `day` > `month` > `source` > `none`).
@@ -143,5 +170,12 @@ tracked here so they don't get lost:
         The README states that the raw file is available on request from
         FiveThirtyEight, so replicators know the cleaning step for Source 2
         cannot be re-run from the public repo alone.
+- [x] **Stable endorser identifier**: how to identify the same endorser
+      across sources and contests when name spellings differ?
+      - **Decision (2026-11-09):** Add `endorser_id` (see Core Fields):
+        Bioguide ID for anyone who has served in Congress, a generated
+        `E#####` ID for all others, assigned through
+        `data/lookups/endorser_ids.csv`. Matching in de-duplication and
+        `previous_endorsee` uses `endorser_id`, not the name.
 
 ---
