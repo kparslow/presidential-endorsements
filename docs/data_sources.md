@@ -254,7 +254,7 @@ endorser–candidate pair). The raw pages are curated lists, not datasets.
  
 | Raw file | Page title | Page dated | Extraction script | Extracted rows | First committed | Review status |
 | --- | --- | --- | --- | --- | --- | --- |
-| `dia_2004_labor.html` | Labor Endorsements in the Race for the 2004 Dem. Nomination | through Feb. 19, 2004 (AFL-CIO endorsement of Kerry) | `extract_dia_2004_labor.R` | 78 | 2026-10-14 | not started |
+| `dia_2004_labor.html` | Labor Endorsements in the Race for the 2004 Dem. Nomination | through Feb. 19, 2004 (AFL-CIO endorsement of Kerry) | `extract_dia_2004_labor.R` | 78 | 2026-10-14 | complete |
 | `dia_2008_labor.html` | Labor Endorsements in the 2008 Primary Campaigns | not stated (latest entry May 21, 2008) | `extract_dia_2008_labor.R` | 73 | 2026-10-12 | complete |
 | `dia_2008_newspapers.html` | Endorsements by Newspapers and Magazines in the 2008 Primary Campaign | updated May 5, 2008 | `extract_dia_2008_newspapers.R` | 350 | 2026-09-17 | not started |
 | `dia_2008_officials.html` | Endorsements by Congressmen Senators and Governors--Feb. 5 Edition | last revised Feb. 27, 2008 | `extract_dia_2008_officials.R` | 386 | 2026-09-10 | not started |
@@ -302,7 +302,10 @@ Extracted row counts include rows flagged for review (`parsed_ok = FALSE`, e.g.
 1. **Pages are snapshots, not complete records.** Each page stops at its own
    cut-off date (see table). Endorsements made after that date are missing, e.g.
    the 2016 officials page covers only endorsements through Jan. 13, 2016, and the
-   2020 page only through Jan. 31, 2020.
+   2020 page only through Jan. 31, 2020. The 2004 labor page states its cut-off
+   as a deliberate choice: "This list reflects endorsements during the period
+   when the nomination was being contested, up through to the AFL-CIO's
+   endorsement of Sen. Kerry on February 19, 2004."
 2. **Republican-only and Democratic-only officials pages.** 2012 and 2016 officials
    cover only the Republican primary; 2020 officials only the Democratic primary.
    There is no 2016D or 2020R officials page, and labor pages exist only for 2004
