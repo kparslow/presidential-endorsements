@@ -1,0 +1,212 @@
+contest_id,endorsee_raw,candidate,n_rows,sources
+1972D,Jackson,,2,Source 2
+1972D,McGovern,,1,Source 2
+1972D,Mills,,7,Source 2
+1972D,Muskie,,22,Source 2
+1976D,Bentsen,,9,Source 2
+1976D,Carter,,1,Source 2
+1976D,Church,,1,Source 2
+1976D,Harris,,2,Source 2
+1976D,Humphrey,,3,Source 2
+1976D,Jackson,,6,Source 2
+1976D,Udall,,14,Source 2
+1976R,Ford,,30,Source 2
+1976R,Reagan,,6,Source 2
+1980D,Brown,,7,Source 1
+1980D,Carter,,162,Source 1; Source 2
+1980D,Kennedy,,107,Source 1; Source 2
+1980R,Anderson,,8,Source 1; Source 2
+1980R,Baker,,25,Source 1; Source 2
+1980R,Bush,,115,Source 1; Source 2
+1980R,Connally,,43,Source 1; Source 2
+1980R,Crane,,4,Source 1
+1980R,Dole,,4,Source 1; Source 2
+1980R,Ford,,3,Source 1; Source 2
+1980R,Haig,,1,Source 1
+1980R,Pressler,,3,Source 1; Source 2
+1980R,Reagan,,236,Source 1; Source 2
+1984D,Askew,,17,Source 1; Source 2
+1984D,Bumpers,,1,Source 1
+1984D,Cranston,,66,Source 1; Source 2
+1984D,Glenn,,128,Source 1; Source 2
+1984D,Hart,,33,Source 1; Source 2
+1984D,Hollings,,12,Source 1; Source 2
+1984D,Jackson,,47,Source 1; Source 2
+1984D,McGovern,,1,Source 1
+1984D,Mondale,,355,Source 1; Source 2
+1988D,Babbitt,,15,Source 1; Source 2
+1988D,Biden,,27,Source 1; Source 2
+1988D,Bradley,,1,Source 1
+1988D,Cuomo,,2,Source 1; Source 2
+1988D,Dukakis,,297,Source 1; Source 2
+1988D,Foley,,6,Source 1; Source 2
+1988D,Gephardt,,160,Source 1; Source 2
+1988D,Gore,,103,Source 1; Source 2
+1988D,Hart,,50,Source 1; Source 2
+1988D,Jackson,,95,Source 1; Source 2
+1988D,Nunn,,1,Source 1
+1988D,Schroeder,,4,Source 1
+1988D,Simon,,94,Source 1; Source 2
+1988R,Armstrong,,3,Source 1; Source 2
+1988R,Baker,,4,Source 1; Source 2
+1988R,Bush,,307,Source 1; Source 2
+1988R,Dole,,130,Source 1; Source 2
+1988R,DuPont,,7,Source 1
+1988R,Haig,,9,Source 1
+1988R,Kemp,,144,Source 1; Source 2
+1988R,Kirkpatrick,,3,Source 1
+1988R,Laxalt,,53,Source 1; Source 2
+1988R,Robertson,,21,Source 1
+1988R,du Pont,,2,Source 2
+1992D,Clinton,,289,Source 1; Source 2
+1992D,Cuomo,,4,Source 1; Source 2
+1992D,Harkin,,58,Source 1; Source 2
+1992D,Kerrey,,46,Source 1; Source 2
+1992D,McCurdy,,10,Source 1; Source 2
+1992D,Tsongas,,20,Source 1; Source 2
+1992D,Wilder,,8,Source 1
+1996R,0 / Dole,,1,Source 2
+1996R,Alexander,,44,Source 1; Source 2
+1996R,Buchanan,,22,Source 1; Source 2
+1996R,Dole,,472,Source 1; Source 2
+1996R,Dole ??,,1,Source 2
+1996R,Forbes,,22,Source 1; Source 2
+1996R,Gingrich,,3,Source 1
+1996R,Gramm,,190,Source 1; Source 2
+1996R,Keyes,,2,Source 1
+1996R,Lugar,,6,Source 1; Source 2
+1996R,Powell,,22,Source 1; Source 2
+1996R,Specter,,16,Source 1; Source 2
+1996R,Taylor,,1,Source 1
+1996R,Wilson,,38,Source 1; Source 2
+2000D,Bradley,,421,Source 1; Source 2
+2000D,Gore,,1056,Source 1; Source 2
+2000R,Alexander,,39,Source 1; Source 2
+2000R,Ashcroft,,4,Source 1
+2000R,Bauer,,31,Source 1
+2000R,Buchanan,,4,Source 1
+2000R,Bush,,916,Source 1; Source 2
+2000R,Bush ??,,1,Source 2
+2000R,Dole,,88,Source 1; Source 2
+2000R,Forbes,,120,Source 1; Source 2
+2000R,Hatch,,15,Source 1; Source 2
+2000R,Kasich,,50,Source 1; Source 2
+2000R,Keyes,,4,Source 1; Source 2
+2000R,McCain,,109,Source 1; Source 2
+2000R,Quayle,,68,Source 1; Source 2
+2000R,Smith,,3,Source 1
+2004D,Braun,,28,Source 1; Source 2
+2004D,Clark,,250,Source 1; Source 2
+2004D,Dean,,564,Source 1; Source 2
+2004D,Dennis Kucinich,,1,dia_2004_labor
+2004D,Dick Gephardt,,34,dia_2004_labor
+2004D,Edwards,,229,Source 1; Source 2
+2004D,Gephardt,,329,Source 1; Source 2
+2004D,Graham,,81,Source 1; Source 2
+2004D,Howard Dean,,10,dia_2004_labor
+2004D,Joe Lieberman,,8,dia_2004_labor
+2004D,John Edwards,,4,dia_2004_labor
+2004D,John Kerry,,20,dia_2004_labor
+2004D,Kerry,,470,Source 1; Source 2
+2004D,Kucinich,,74,Source 1; Source 2
+2004D,LIeberman,,1,Source 1
+2004D,Lieberman,,224,Source 1; Source 2
+2004D,Sharpton,,52,Source 1; Source 2
+2004D,Wesley Clark,,1,dia_2004_labor
+2008D,BIDEN,,3,dia_2008_newspapers
+2008D,Barack Obama,,24,dia_2008_labor
+2008D,Biden,,63,dia_2008_officials; Source 2
+2008D,Bill Richardson,,1,dia_2008_labor
+2008D,CLINTON,,45,dia_2008_newspapers
+2008D,Chris Dodd,,1,dia_2008_labor
+2008D,Clinton,,316,dia_2008_officials; dia_2008_organizations; Source 2
+2008D,Dodd,,26,dia_2008_officials; Source 2
+2008D,EDWARDS,,4,dia_2008_newspapers
+2008D,Edwards,,49,dia_2008_officials; dia_2008_organizations; Source 2
+2008D,Hillary Clinton,,23,dia_2008_labor
+2008D,Joe Biden,,6,dia_2008_labor
+2008D,John Edwards,,18,dia_2008_labor
+2008D,Kucinich,,1,dia_2008_officials
+2008D,OBAMA,,147,dia_2008_newspapers
+2008D,Obama,,305,dia_2008_officials; dia_2008_organizations; Source 2
+2008D,RICHARDSON,,2,dia_2008_newspapers
+2008D,Richardson,,21,dia_2008_officials; Source 2
+2008D,obama,,1,Source 2
+2008R,Brownback,,5,dia_2008_officials; Source 2
+2008R,F.Thompson,,21,dia_2008_officials; dia_2008_organizations
+2008R,FTHOMPSON,,2,dia_2008_newspapers
+2008R,GIULIANI,,1,dia_2008_newspapers
+2008R,Giuliani,,46,dia_2008_organizations; Source 2
+2008R,HUCKABEE,,9,dia_2008_newspapers
+2008R,Huckabee,,16,dia_2008_officials; dia_2008_organizations; Source 2
+2008R,Hunter,,17,dia_2008_officials; Source 2
+2008R,McCAIN,,120,dia_2008_newspapers
+2008R,McCain,,278,dia_2008_officials; dia_2008_organizations; Source 2
+2008R,Mike Huckabee,,1,dia_2008_labor
+2008R,PAUL,,3,dia_2008_newspapers
+2008R,Paul,,32,dia_2008_officials
+2008R,ROMNEY,,14,dia_2008_newspapers
+2008R,Romney,,152,dia_2008_officials; Source 2
+2008R,Tancredo,,1,dia_2008_officials
+2008R,Thompson,,39,Source 2
+2012D,Barack Obama,,34,dia_2012_organizations
+2012R,Bachmann,,2,Source 2
+2012R,Gingrich,,14,Source 2
+2012R,Herman Cain,,6,bp_master_endorsements; dia_2012_officials
+2012R,Jon Huntsman,,17,bp_master_endorsements; dia_2012_newspapers
+2012R,Michele Bachmann,,7,bp_master_endorsements; dia_2012_officials
+2012R,Mitt Romney,,708,bp_master_endorsements; dia_2012_newspapers; dia_2012_officials; dia_2012_organizations
+2012R,Newt Gingrich,,153,bp_master_endorsements; dia_2012_newspapers; dia_2012_officials; dia_2012_organizations
+2012R,Paul,,5,Source 2
+2012R,Pawlenty,,4,Source 2
+2012R,Perry,,23,Source 2
+2012R,Rick Perry,,45,bp_master_endorsements; dia_2012_officials
+2012R,Rick Santorum,,75,bp_master_endorsements; dia_2012_officials; dia_2012_organizations
+2012R,Romney,,178,Source 2
+2012R,Ron Paul,,61,bp_master_endorsements; dia_2012_newspapers; dia_2012_officials
+2012R,Santorum,,7,Source 2
+2012R,Tim Pawlenty,,3,dia_2012_officials
+2016D,Bernie Sanders,,31,bp_master_endorsements; dia_2016_organizations
+2016D,Hillary Clinton,,366,bp_master_endorsements; dia_2016_organizations
+2016D,Martin O'Malley,,6,bp_master_endorsements
+2016R,Carly Fiorina,,13,bp_master_endorsements; dia_2016_officials
+2016R,Chris Christie,,22,bp_master_endorsements; dia_2016_officials
+2016R,Donald Trump,,80,bp_master_endorsements; dia_2016_organizations
+2016R,Jeb Bush,,76,bp_master_endorsements; dia_2016_officials
+2016R,John Kasich,,32,bp_master_endorsements; dia_2016_officials; dia_2016_organizations
+2016R,Lindsey Graham,,1,dia_2016_officials
+2016R,Marco Rubio,,142,bp_master_endorsements; dia_2016_officials
+2016R,Mike Huckabee,,20,bp_master_endorsements; dia_2016_officials
+2016R,Rand Paul,,17,bp_master_endorsements; dia_2016_officials; dia_2016_organizations
+2016R,Rick Perry,,1,dia_2016_officials
+2016R,Rick Santorum,,1,dia_2016_officials
+2016R,Scott Walker,,3,dia_2016_officials
+2016R,Ted Cruz,,70,bp_master_endorsements; dia_2016_officials; dia_2016_organizations
+2020D,Amy Klobuchar,,31,bp_2020_crossparty; bp_master_endorsements; dia_2020_officials
+2020D,Bernie Sanders,,58,bp_2020_crossparty; bp_master_endorsements; dia_2020_officials
+2020D,Beto O'Rourke,,18,bp_2020_crossparty; bp_master_endorsements; dia_2020_officials
+2020D,Cory Booker,,52,bp_2020_crossparty; bp_master_endorsements; dia_2020_officials
+2020D,Elizabeth Warren,,72,bp_2020_crossparty; bp_master_endorsements; dia_2020_officials
+2020D,Eric Swalwell,,3,bp_2020_crossparty; bp_master_endorsements; dia_2020_officials
+2020D,Jay Inslee,,9,bp_2020_crossparty; bp_master_endorsements; dia_2020_officials
+2020D,Joe Biden,,481,bp_2020_crossparty; bp_master_endorsements; dia_2020_officials
+2020D,John Delaney,,6,bp_2020_crossparty; bp_master_endorsements; dia_2020_officials
+2020D,John Hickenlooper,,1,bp_master_endorsements
+2020D,Julian Castro,,13,bp_2020_crossparty; bp_master_endorsements; dia_2020_officials
+2020D,Kamala Harris,,77,bp_2020_crossparty; bp_master_endorsements; dia_2020_officials
+2020D,Kirsten Gillibrand,,3,bp_2020_crossparty; bp_master_endorsements; dia_2020_officials
+2020D,Michael Bennet,,5,bp_2020_crossparty; bp_master_endorsements
+2020D,Michael Bloomberg,,56,bp_2020_crossparty; bp_master_endorsements; dia_2020_officials
+2020D,Pete Buttigieg,,33,bp_2020_crossparty; bp_master_endorsements; dia_2020_officials
+2020D,Steve Bullock,,6,bp_2020_crossparty; bp_master_endorsements; dia_2020_officials
+2020D,Tom Steyer,,2,bp_master_endorsements
+2020R,Donald Trump,,8,bp_2020_crossparty
+2024D,Joe Biden,,76,bp_2024_endorsements; bp_master_endorsements
+2024D,Kamala Harris,,684,bp_2024_endorsements; bp_master_endorsements
+2024R,Donald Trump,,898,bp_2024_endorsements; bp_master_endorsements
+2024R,Doug Burgum,,9,bp_2024_endorsements; bp_master_endorsements
+2024R,Mike Pence,,11,bp_2024_endorsements; bp_master_endorsements
+2024R,Nikki Haley,,31,bp_2024_endorsements; bp_master_endorsements
+2024R,Ron DeSantis,,43,bp_2024_endorsements; bp_master_endorsements
+2024R,Tim Scott,,6,bp_2024_endorsements; bp_master_endorsements
+2024R,Vivek Ramaswamy,,2,bp_2024_endorsements; bp_master_endorsements
