@@ -66,12 +66,12 @@ endorsement sources do not provide. Each table is a CSV, so it can be edited
 in Excel and its changes reviewed in Git. These tables are released with the
 final dataset and documented in `docs/codebook.md`.
 
-| Table | One row per | Key | Fields | Built in |
+| Table | One row per | Key | Fields | Status |
 | --- | --- | --- | --- | --- |
-| `contests.csv` | contest | `contest_id` | `contest_id`, `first_contest_date`, `settlement_date`, `nominee` | Phase 7 |
-| `candidates.csv` | candidate × contest | `contest_id` + `candidate` | `contest_id`, `candidate`, `entry_date`, `exit_date`, `home_state` | Phase 5 |
-| `endorser_ids.csv` | endorser | `endorser_id` | `endorser_id`, `endorser` (standardized name), `endorser_state`, `id_source` (`"bioguide"` or `"generated"`) | Phase 5 |
-| `officeholders.csv` | officeholder × contest | `endorser_id` + `contest_id` | `endorser_id`, `contest_id`, `party`, `office`, `state`, `district` | Phase 10 (after v1.0) |
+| `contests.csv` | contest | `contest_id` | `contest_id`, `first_contest_date`, `settlement_date`, `nominee` | not started |
+| `candidates.csv` | candidate × contest | `contest_id` + `candidate` | `contest_id`, `candidate`, `entry_date`, `exit_date`, `home_state`, `declared`, `date_source`, `notes` | not started |
+| `endorser_ids.csv` | endorser | `endorser_id` | `endorser_id`, `endorser` (standardized name), `endorser_state`, `id_source` (`"bioguide"` or `"generated"`) | not started |
+| `officeholders.csv` | officeholder × contest | `endorser_id` + `contest_id` | `endorser_id`, `contest_id`, `party`, `office`, `state`, `district` | not started |
 
 Relationships to the final dataset:
 - Every `contest_id` in the final dataset exists in `contests.csv`.
