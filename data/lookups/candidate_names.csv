@@ -3,7 +3,7 @@ contest_id,endorsee_raw,candidate,n_rows,sources
 1972D,McGovern,George McGovern,1,Source 2
 1972D,Mills,Wilbur Mills,7,Source 2
 1972D,Muskie,Edmund Muskie,22,Source 2
-1976D,Bentsen,Lloyd Bentson,9,Source 2
+1976D,Bentsen,Lloyd Bentsen,9,Source 2
 1976D,Carter,Jimmy Carter,1,Source 2
 1976D,Church,Frank Church,1,Source 2
 1976D,Harris,Fred Harris,2,Source 2
@@ -39,7 +39,7 @@ contest_id,endorsee_raw,candidate,n_rows,sources
 1988D,Bradley,Bill Bradley,1,Source 1
 1988D,Cuomo,Mario Cuomo,2,Source 1; Source 2
 1988D,Dukakis,Michael Dukakis,297,Source 1; Source 2
-1988D,Foley,,6,Source 1; Source 2
+1988D,Foley,Tom Foley,6,Source 1; Source 2
 1988D,Gephardt,Richard Gephardt,160,Source 1; Source 2
 1988D,Gore,Al Gore,103,Source 1; Source 2
 1988D,Hart,Gary Hart,50,Source 1; Source 2
@@ -76,7 +76,7 @@ contest_id,endorsee_raw,candidate,n_rows,sources
 1996R,Keyes,Alan Keyes,2,Source 1
 1996R,Lugar,Richard Lugar,6,Source 1; Source 2
 1996R,Powell,Colin Powell,22,Source 1; Source 2
-1996R,Specter,Arien Specter,16,Source 1; Source 2
+1996R,Specter,Arlen Specter,16,Source 1; Source 2
 1996R,Taylor,Morry Taylor,1,Source 1
 1996R,Wilson,Pete Wilson,38,Source 1; Source 2
 2000D,Bradley,Bill Bradley,421,Source 1; Source 2
@@ -89,13 +89,13 @@ contest_id,endorsee_raw,candidate,n_rows,sources
 2000R,Bush ??,George W. Bush,1,Source 2
 2000R,Dole,Elizabeth Dole,88,Source 1; Source 2
 2000R,Forbes,Steve Forbes,120,Source 1; Source 2
-2000R,Hatch,Orin Hatch,15,Source 1; Source 2
+2000R,Hatch,Orrin Hatch,15,Source 1; Source 2
 2000R,Kasich,John Kasich,50,Source 1; Source 2
 2000R,Keyes,Alan Keyes,4,Source 1; Source 2
 2000R,McCain,John McCain,109,Source 1; Source 2
 2000R,Quayle,Dan Quayle,68,Source 1; Source 2
 2000R,Smith,Bob Smith,3,Source 1
-2004D,Braun,Carol Braun,28,Source 1; Source 2
+2004D,Braun,Carol Moseley Braun,28,Source 1; Source 2
 2004D,Clark,Wesley Clark,250,Source 1; Source 2
 2004D,Dean,Howard Dean,564,Source 1; Source 2
 2004D,Dennis Kucinich,Dennis Kucinich,1,dia_2004_labor
@@ -152,7 +152,7 @@ contest_id,endorsee_raw,candidate,n_rows,sources
 2012D,Barack Obama,Barack Obama,34,dia_2012_organizations
 2012R,Bachmann,Michele Bachmann,2,Source 2
 2012R,Gingrich,Newt Gingrich,14,Source 2
-2012R,Herman Cain,Hermain Cain,6,bp_master_endorsements; dia_2012_officials
+2012R,Herman Cain,Herman Cain,6,bp_master_endorsements; dia_2012_officials
 2012R,Jon Huntsman,Jon Huntsman,17,bp_master_endorsements; dia_2012_newspapers
 2012R,Michele Bachmann,Michele Bachmann,7,bp_master_endorsements; dia_2012_officials
 2012R,Mitt Romney,Mitt Romney,708,bp_master_endorsements; dia_2012_newspapers; dia_2012_officials; dia_2012_organizations
@@ -168,7 +168,7 @@ contest_id,endorsee_raw,candidate,n_rows,sources
 2012R,Tim Pawlenty,Tim Pawlenty,3,dia_2012_officials
 2016D,Bernie Sanders,Bernie Sanders,31,bp_master_endorsements; dia_2016_organizations
 2016D,Hillary Clinton,Hillary Clinton,366,bp_master_endorsements; dia_2016_organizations
-2016D,Martin O'Malley,Martin O’Malley,6,bp_master_endorsements
+2016D,Martin O'Malley,Martin O'Malley,6,bp_master_endorsements
 2016R,Carly Fiorina,Carly Fiorina,13,bp_master_endorsements; dia_2016_officials
 2016R,Chris Christie,Chris Christie,22,bp_master_endorsements; dia_2016_officials
 2016R,Donald Trump,Donald Trump,80,bp_master_endorsements; dia_2016_organizations
@@ -184,7 +184,7 @@ contest_id,endorsee_raw,candidate,n_rows,sources
 2016R,Ted Cruz,Ted Cruz,70,bp_master_endorsements; dia_2016_officials; dia_2016_organizations
 2020D,Amy Klobuchar,Amy Klobuchar,31,bp_2020_crossparty; bp_master_endorsements; dia_2020_officials
 2020D,Bernie Sanders,Bernie Sanders,58,bp_2020_crossparty; bp_master_endorsements; dia_2020_officials
-2020D,Beto O'Rourke,Beto O’Rourke,18,bp_2020_crossparty; bp_master_endorsements; dia_2020_officials
+2020D,Beto O'Rourke,Beto O'Rourke,18,bp_2020_crossparty; bp_master_endorsements; dia_2020_officials
 2020D,Cory Booker,Cory Booker,52,bp_2020_crossparty; bp_master_endorsements; dia_2020_officials
 2020D,Elizabeth Warren,Elizabeth Warren,72,bp_2020_crossparty; bp_master_endorsements; dia_2020_officials
 2020D,Eric Swalwell,Eric Swalwell,3,bp_2020_crossparty; bp_master_endorsements; dia_2020_officials
