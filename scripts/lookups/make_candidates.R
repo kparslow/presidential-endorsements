@@ -67,7 +67,11 @@ for (f in fields) if (!f %in% names(cands)) cands[[f]] <- NA_character_
 # Excel shows 2007-01-20 as 1/20/2007 and saves it that way. Accept both
 # forms and write YYYY-MM-DD.
 to_iso <- function(x) {
+  # before
   d <- suppressWarnings(as_date(parse_date_time(x, orders = c("Ymd", "mdY"))))
+  
+  # after
+  d <- suppressWarnings(as_date(parse_date_time(x, orders = c("Ymd", "mdY", "mdy"))))
   ifelse(is.na(x) | x == "", NA_character_,
          ifelse(is.na(d), x, format(d, "%Y-%m-%d")))   # unparseable: left as is
 }
