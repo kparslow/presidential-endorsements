@@ -73,6 +73,20 @@ final dataset and documented in `docs/codebook.md`.
 | `endorser_ids.csv` | endorser | `endorser_id` | `endorser_id`, `endorser` (standardized name), `endorser_state`, `id_source` (`"bioguide"` or `"generated"`) | not started |
 | `officeholders.csv` | officeholder × contest | `endorser_id` + `contest_id` | `endorser_id`, `contest_id`, `party`, `office`, `state`, `district` | not started |
 
+`candidates.csv` columns:
+- `declared`: TRUE if the person formally entered the race; FALSE if sources
+  record endorsements of someone who never ran (e.g. Mario Cuomo, 1988D).
+- `entry_date`: date of the formal announcement of candidacy (YYYY-MM-DD).
+  Exploratory committees and FEC filings are not used. Blank if `declared`
+  is FALSE.
+- `exit_date`: date the candidate withdrew or suspended the campaign. For a
+  candidate who stayed in until the convention, the date of withdrawal or
+  concession there. Blank for the nominee.
+- `home_state`: postal code of the state the candidate represented or lived
+  in during the campaign.
+- `date_source`: citation or URL for `entry_date` and `exit_date`.
+- `notes`: anything a user of the table should know.
+
 Relationships to the final dataset:
 - Every `contest_id` in the final dataset exists in `contests.csv`.
 - Every `endorsee` + `contest_id` exists in `candidates.csv`.
