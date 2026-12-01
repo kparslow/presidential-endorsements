@@ -257,7 +257,7 @@ endorser–candidate pair). The raw pages are curated lists, not datasets.
 | `dia_2004_labor.html` | Labor Endorsements in the Race for the 2004 Dem. Nomination | through Feb. 19, 2004 (AFL-CIO endorsement of Kerry) | `extract_dia_2004_labor.R` | 78 | 2026-10-14 | complete |
 | `dia_2008_labor.html` | Labor Endorsements in the 2008 Primary Campaigns | not stated (latest entry May 21, 2008) | `extract_dia_2008_labor.R` | 73 | 2026-10-12 | complete |
 | `dia_2008_newspapers.html` | Endorsements by Newspapers and Magazines in the 2008 Primary Campaign | updated May 5, 2008 | `extract_dia_2008_newspapers.R` | 350 | 2026-09-17 | not started |
-| `dia_2008_officials.html` | Endorsements by Congressmen Senators and Governors--Feb. 5 Edition | last revised Feb. 27, 2008 | `extract_dia_2008_officials.R` | 386 | 2026-09-10 | not started |
+| `dia_2008_officials.html` | Endorsements by Congressmen Senators and Governors--Feb. 5 Edition | last revised Feb. 27, 2008 | `extract_dia_2008_officials.R` | 386 | 2026-09-10 | complete |
 | `dia_2008_organizations.html` | Endorsements by National Organizations | not stated | `extract_dia_2008_organizations.R` | 15 | 2026-09-17 | complete |
 | `dia_2012_newspapers.html` | Endorsements by Newspapers and Magazines the 2012 Presidential Primary Campaign | updated March 31, 2012 | `extract_dia_2012_newspapers.R` | 58 | 2026-09-17 | complete |
 | `dia_2012_officials.html` | National Endorsements 2012 Republican Presidential Candidates | not stated | `extract_dia_2012_officials.R` | 157 | 2026-09-10 | not started |
@@ -350,6 +350,13 @@ Extracted row counts include rows flagged for review (`parsed_ok = FALSE`, e.g.
     and have no `record_type` column. The five files extracted in Oct. 2026 use
     standardized full names (page heading kept in `endorsee_raw` /
     `section_heading`), code at-large districts as `0`, and include `record_type`.
+13. **Endorsee misassigned under mid-paragraph headings (2008 officials).** The
+    script assigns each paragraph to the first candidate heading in it. The
+    "Biden" and "Giuliani" headings sit mid-paragraph, so Obama's House
+    endorsers (rows 291-348) were labeled Biden and Giuliani's endorsers
+    (rows 118-145) were labeled Paul. The script also captured only "switched
+    from" wording, missing "previously backed" and "earlier was a candidate".
+    Both corrected in manual review.
 ### Cleaning / Transformation Steps Needed
  
 - [ ] Finish manual review of each `*_review.xlsx` file in Excel (resolve
