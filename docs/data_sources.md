@@ -427,7 +427,7 @@ endorser–candidate pair). The raw pages are curated lists and tables, not data
  
 | Raw file | Page title | URL | Extraction script | Extracted rows | First committed | Review status |
 | --- | --- | --- | --- | --- | --- | --- |
-| `bp_2020_crossparty.html` | Presidential election endorsements, 2020 | https://ballotpedia.org/Presidential_election_endorsements,_2020 | `extract_bp_2020_crossparty.R` | 283 | 2026-10-16 | not started |
+| `bp_2020_crossparty.html` | Presidential election endorsements, 2020 | https://ballotpedia.org/Presidential_election_endorsements,_2020 | `extract_bp_2020_crossparty.R` | 283 | 2026-10-16 | complete |
 | `bp_2024_endorsements.html` | Presidential election endorsements, 2024 | https://ballotpedia.org/Presidential_election_endorsements,_2024 | `extract_bp_2024_endorsements.R` | 958 | 2026-10-16 | not started |
 | `bp_master_endorsements.html` | Presidential election endorsements | https://ballotpedia.org/Presidential_election_endorsements | `extract_bp_master_endorsements.R` | 2,823 | 2026-10-16 | not started (sample check; see Cleaning steps) |
  
@@ -505,8 +505,9 @@ All three pages are UTF-8. No rows are flagged `parsed_ok = FALSE`.
    - No table gives district numbers; `district` is blank throughout.
 9. **Switches are inferred, not stated.** Ballotpedia lists an endorser once per
    candidate endorsed. Within each table, rows after an endorser's first are coded as
-   switches (`switch_direction = "from"`): 50 rows in 2020, 8 in 2024. These need
-   confirming in review.
+   switches (`switch_direction = "from"`): 50 rows in 2020, 8 in 2024. Cleared in manual review (2020 file), so that switch_direction records
+   only switches a source states; switches are derived from endorsement
+   dates in R for all sources.
 10. **Evidence links need cleaning.** `evidence_url` holds "source not available"
     (21 rows in 2024, 34 in master), "N/A" (2 in master), and in a few rows a URL
     wrapped in HTML paragraph markup (3 in 2020, 9 in master).
