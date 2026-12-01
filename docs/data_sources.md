@@ -264,7 +264,7 @@ endorser–candidate pair). The raw pages are curated lists, not datasets.
 | `dia_2012_organizations.html` | Endorsements by National Organizations in the 2012 Presidential Campaign | updated April 7, 2013 | `extract_dia_2012_organizations.R` | 42 | 2026-09-17 | complete |
 | `dia_2016_officials.html` | Endorsements by Federal and Statewide Elected Officials in the 2016 Republican Presidential Primary | updated January 13, 2016 | `extract_dia_2016_officials.R` | 143 | 2026-10-14 | complete |
 | `dia_2016_organizations.html` | Endorsements by National Organizations in the 2016 Presidential Campaign | updated September 26, 2016 | `extract_dia_2016_organizations.R` | 77 | 2026-10-14 | complete |
-| `dia_2020_officials.html` | Endorsements by Federal and Statewide Elected Officials in the 2020 Democratic Presidential Primary | updated January 31, 2020 | `extract_dia_2020_officials.R` | 156 | 2026-10-14 | not started |
+| `dia_2020_officials.html` | Endorsements by Federal and Statewide Elected Officials in the 2020 Democratic Presidential Primary | updated January 31, 2020 | `extract_dia_2020_officials.R` | 156 | 2026-10-14 | complete |
  
 Extracted row counts include rows flagged for review (`parsed_ok = FALSE`, e.g.
 `[PAGE NOTE]` and `[UNMATCHED]` rows), so they are not final endorsement counts.
