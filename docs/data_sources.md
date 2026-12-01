@@ -256,7 +256,7 @@ endorser–candidate pair). The raw pages are curated lists, not datasets.
 | --- | --- | --- | --- | --- | --- | --- |
 | `dia_2004_labor.html` | Labor Endorsements in the Race for the 2004 Dem. Nomination | through Feb. 19, 2004 (AFL-CIO endorsement of Kerry) | `extract_dia_2004_labor.R` | 78 | 2026-10-14 | complete |
 | `dia_2008_labor.html` | Labor Endorsements in the 2008 Primary Campaigns | not stated (latest entry May 21, 2008) | `extract_dia_2008_labor.R` | 73 | 2026-10-12 | complete |
-| `dia_2008_newspapers.html` | Endorsements by Newspapers and Magazines in the 2008 Primary Campaign | updated May 5, 2008 | `extract_dia_2008_newspapers.R` | 350 | 2026-09-17 | not started |
+| `dia_2008_newspapers.html` | Endorsements by Newspapers and Magazines in the 2008 Primary Campaign | updated May 5, 2008 | `extract_dia_2008_newspapers.R` | 350 | 2026-09-17 | complete |
 | `dia_2008_officials.html` | Endorsements by Congressmen Senators and Governors--Feb. 5 Edition | last revised Feb. 27, 2008 | `extract_dia_2008_officials.R` | 386 | 2026-09-10 | complete |
 | `dia_2008_organizations.html` | Endorsements by National Organizations | not stated | `extract_dia_2008_organizations.R` | 15 | 2026-09-17 | complete |
 | `dia_2012_newspapers.html` | Endorsements by Newspapers and Magazines the 2012 Presidential Primary Campaign | updated March 31, 2012 | `extract_dia_2012_newspapers.R` | 58 | 2026-09-17 | complete |
@@ -330,7 +330,11 @@ Extracted row counts include rows flagged for review (`parsed_ok = FALSE`, e.g.
    member and say so in `note`.
 8. **Rows covering several endorsers** (e.g. "Ten SEIU State Councils", "SEIU Locals
    1199 and 32BJ", TCU inside the IAM cell, three UFCW locals in one line) are
-   split into one row per endorser in the 2004 and 2008 labor extractions.
+   split into one row per endorser in the 2004 and 2008 labor extractions. Newspaper 
+   entries naming several papers from one publisher or group (e.g. "Salmon Press 
+   [11 newspapers]", "Oakland Tribune, Contra Costa Times", Seacoast Media Group) 
+   are kept as one row: the group's papers share an editorial, and the page lists 
+   them as one entry (2008 and 2012 newspapers).
 9. **Switches and retractions are written in prose** ("Originally endorsed Sen.
    Edwards", "Withdrew endorsement on February 7, 2004", a "second endorsements"
    legend on the 2020 page). Captured in `switch_direction` / `switch_candidate`
@@ -357,6 +361,7 @@ Extracted row counts include rows flagged for review (`parsed_ok = FALSE`, e.g.
     (rows 118-145) were labeled Paul. The script also captured only "switched
     from" wording, missing "previously backed" and "earlier was a candidate".
     Both corrected in manual review.
+    
 ### Cleaning / Transformation Steps Needed
  
 - [ ] Finish manual review of each `*_review.xlsx` file in Excel (resolve
