@@ -13,7 +13,7 @@ for the purpose of understanding who they endorse and when they endorse.
 
 *In progress — data compilation phase.* Raw data from all four sources
 has been acquired and extracted; manual review of the extracted files is
-next.
+complete. Cleaning and standardization in progress.
 
 ## Overview
 
@@ -33,6 +33,9 @@ beginning in 1972 up to the 2024 presidential primary.
     ├── README.Rmd
     ├── README.md
     ├── data
+    │   ├── lookups
+    │   │   ├── candidate_names.csv
+    │   │   └── candidates.csv
     │   ├── processed
     │   └── raw
     │       ├── Ballotpedia
@@ -43,8 +46,9 @@ beginning in 1972 up to the 2024 presidential primary.
     ├── docs
     │   ├── data_sources.md
     │   ├── final_schema.md
-    │   └── hidden
-    │       └── review_log.csv
+    │   ├── hidden
+    │   │   └── review_log.csv
+    │   └── review_protocol.md
     ├── output
     └── scripts
         ├── extraction
@@ -62,6 +66,9 @@ beginning in 1972 up to the 2024 presidential primary.
         │   ├── extract_dia_2016_officials.R
         │   ├── extract_dia_2016_organizations.R
         │   └── extract_dia_2020_officials.R
+        ├── lookups
+        │   ├── make_candidate_names.R
+        │   └── make_candidates.R
         └── review
             └── make_review_copies.R
 

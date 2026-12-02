@@ -61,11 +61,6 @@ means the extraction missed or duplicated entries.
    Exception: when a page groups entries under state headings, state may be filled 
    from the heading, unless the entry gives its own state. Use review_action = edited 
    and a review_note naming the source of the value.
-   
-   Exception: state may be filled when the page gives the endorser’s state, either
-   in a heading the entry sits under or in the entry’s own text. Leave it blank 
-   when the text names no state or several. Use review_action = edited and a 
-   review_note naming where the value came from.
 3. **Keep values as the page writes them.** Dates stay as written in `date_raw`
    (e.g. `Mar. 4, 2008`, `"` for a ditto mark); names keep the page's spelling.
 4. **Never edit `row_id` or `raw_text`.** `row_id` links each row to the

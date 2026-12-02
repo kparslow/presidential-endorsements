@@ -232,8 +232,8 @@ with attention to name-formatting differences between sources.
 ## Source 3: Democracy in Action — Endorsement Pages
  
 **Acquisition Status:** File acquired (HTML pages saved directly from the website)
-**Processing Status:** Extracted — manual review not started (unedited review copies
-committed 2026-10-13 and 2026-10-16; see per-file table below)
+**Processing Status:** Extracted; manual review complete (2026-12-01; see per-file
+table below). Cleaning not started.
  
 **Format:** .html (one saved web page per election cycle and endorser type)
 **File name(s):** `data/raw/Democracy in Action/dia_<year>_<type>.html` (11 files;
@@ -406,7 +406,8 @@ Extracted row counts include rows flagged for review (`parsed_ok = FALSE`, e.g.
 ## Source 4: Ballotpedia — Presidential Election Endorsements
  
 **Acquisition Status:** File acquired (HTML pages saved directly from the website)
-**Processing Status:** Extracted — manual review not started (see per-file table below)
+**Processing Status:** Extracted; manual review complete (2026-12-01; see per-file
+table below). Cleaning not started.
  
 **Format:** .html (one saved web page per Ballotpedia endorsements page)
 **File name(s):** `data/raw/Ballotpedia/bp_<cycle>_<page>.html` (3 files; see table below).

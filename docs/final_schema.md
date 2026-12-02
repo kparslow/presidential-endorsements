@@ -69,7 +69,7 @@ final dataset and documented in `docs/codebook.md`.
 | Table | One row per | Key | Fields | Status |
 | --- | --- | --- | --- | --- |
 | `contests.csv` | contest | `contest_id` | `contest_id`, `first_contest_date`, `settlement_date`, `nominee` | not started |
-| `candidates.csv` | candidate × contest | `contest_id` + `candidate` | `contest_id`, `candidate`, `entry_date`, `exit_date`, `home_state`, `declared`, `date_source`, `notes` | not started |
+| `candidates.csv` | candidate × contest | `contest_id` + `candidate` | `contest_id`, `candidate`, `entry_date`, `exit_date`, `home_state`, `declared`, `date_source`, `notes` | in progress (172 rows; 47 entry dates missing) |
 | `endorser_ids.csv` | endorser | `endorser_id` | `endorser_id`, `endorser` (standardized name), `endorser_state`, `id_source` (`"bioguide"` or `"generated"`) | not started |
 | `officeholders.csv` | officeholder × contest | `endorser_id` + `contest_id` | `endorser_id`, `contest_id`, `party`, `office`, `state`, `district` | not started |
 

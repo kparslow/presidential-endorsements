@@ -12,8 +12,8 @@ of political insiders for the purpose of understanding who they endorse and when
 
 ## Project Status
 
-*In progress — data compilation phase.* Raw data from all four sources has been acquired
-and extracted; manual review of the extracted files is next.
+*In progress — data compilation phase.* Raw data from all four sources has been acquired and extracted; manual review of the extracted files is complete. Cleaning
+and standardization in progress.
 
 ## Overview
 
