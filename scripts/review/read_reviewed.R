@@ -46,6 +46,16 @@ library(stringr)
 sources       <- c("Democracy in Action", "Ballotpedia")
 valid_actions <- c("edited", "drop", "added", "flag")   # plus blank
 
+# ---- Normalize text before comparing ----------------------------------------
+# Applied to both files, so the comparison sees only real edits:
+#   1. Line endings: Excel writes line breaks inside a cell as \r\n (Windows
+#      style) when it saves a file; the extracted CSVs use \n. Convert \r\n
+#      and lone \r to \n.
+#   2. str_trim() removes spaces and line breaks at either end
+#      (read_excel's own trim_ws does not remove line breaks).
+# Example: Ballotpedia evidence_url values wrapped in "\n<p>...\n</p>\n".
+normalize_text <- function(x) str_trim(str_replace_all(x, "\r\n?", "\n"))
+
 # ---- Read one pair of files ---------------------------------------------------
 
 read_pair <- function(review_path) {
@@ -53,15 +63,16 @@ read_pair <- function(review_path) {
   src    <- dirname(dirname(review_path))               # data/raw/<source>
   x_path <- file.path(src, "extracted", paste0(name, "_extracted.csv"))
   
-  # Text only, so Excel's cell types cannot change any value. readxl trims
-  # leading/trailing spaces by default (trim_ws = TRUE).
+  # Text only, so Excel's cell types cannot change any value. Both files go
+  # through normalize_text() (see above).
   reviewed <- read_excel(review_path, col_types = "text") |>
     filter(!if_all(everything(), is.na)) |>            # empty formatted rows
-    mutate(review_action = str_to_lower(str_trim(review_action)))
+    mutate(across(everything(), normalize_text)) |>
+    mutate(review_action = str_to_lower(review_action))
   
   extracted <- read_csv(x_path, col_types = cols(.default = col_character()),
                         na = "", show_col_types = FALSE) |>
-    mutate(across(everything(), str_trim)) |>
+    mutate(across(everything(), normalize_text)) |>
     mutate(row_id = as.character(row_number()), .before = 1)
   
   list(name = name, src = src, reviewed = reviewed, extracted = extracted)
@@ -155,7 +166,8 @@ check_review <- function(p, changes) {
 # ---- Run ------------------------------------------------------------------------
 
 review_files <- map(sources, \(s) list.files(file.path("data", "raw", s, "review"),
-                                             pattern = "_review\\.xlsx$",
+                                             # skip Excel lock files (~$...)
+                                             pattern = "^[^~].*_review\\.xlsx$",
                                              full.names = TRUE)) |>
   unlist()
 if (length(review_files) == 0) stop("No review files found. Is the working ",
