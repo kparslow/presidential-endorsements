@@ -12,8 +12,7 @@ of political insiders for the purpose of understanding who they endorse and when
 
 ## Project Status
 
-*In progress — data compilation phase.* Raw data from all four sources has been acquired and extracted; manual review of the extracted files is complete. Cleaning
-and standardization in progress.
+*In progress — data compilation phase.* Raw data from all four sources has been acquired and extracted. Manual review is complete. Source cleaning is in progress (Source 1 done).
 
 ## Overview
 
@@ -55,8 +54,7 @@ written.
 ## Requirements
 
 - R version [output of `R.version.string`]
-- Key packages: `rvest`, `xml2`, `stringr`, `dplyr`, `purrr`, `tibble` (extraction);
-  `readr`, `openxlsx` (review copies); `fs` (this README)
+- Key packages: `readxl`, `lubridate`, `tidyr`, `rvest`, `xml2`, `stringr`, `dplyr`, `purrr`, `tibble` (extraction); `readr`, `openxlsx` (review copies); `fs` (this README)
 
 ## Data Editing Notes
 

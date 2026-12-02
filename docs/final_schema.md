@@ -56,6 +56,7 @@ means the dataset doesn't force other sources to fabricate values they don't hav
 | `endorser_ideology` | numeric | Ideology score of endorser | Difficult to measure for non-elected officials |
 | `ideological_distance` | numeric | Distance between endorser and endorsee ideology | |
 | `home_state_endorsement` | boolean | Whether endorser is from endorsee's home state | |
+| `date_raw` | string | Date as written in the source, before parsing | Real dates as `YYYY-MM-DD`; text kept as written (e.g. Source 1 "pre-October 22nd") |
 
 ---
 
@@ -153,7 +154,10 @@ tracked here so they don't get lost:
       - **Decision (2026-10-16):** Add `endorser_type` with controlled values
         (see Core Fields). Parsing rules are written in the cleaning scripts.
 - [ ] **Retraction-to-switch linking logic**: define the matching rule for populating `previous_endorsee` (e.g., same endorser + same contest + retraction and endorsement within N days of each other). Confirm this logic correctly distinguishes true switches (like Thurmond/Holt) from standalone withdrawals (like Snelling) rather than incorrectly pairing unrelated records.
-- [ ] **Does Source 1 include retractions at all?** Confirm whether Source 1 has any analog to Source 2's negative-count retraction rows, or whether every Source 1 row represents a standing, uncontested endorsement.
+- [x] **Does Source 1 include retractions at all?**
+      - **Decision (2026-12-01):** No. Source 1 has no negative counts and no
+        description mentions a withdrawal or retraction; every row is coded
+        `record_type = "endorsement"`.
 - [x] **Coding at-large districts:** At-large districts are coded as `0`
 - [x] **General-election endorsements**: keep or exclude endorsements made
       after the nomination was settled?
@@ -191,5 +195,9 @@ tracked here so they don't get lost:
         `E#####` ID for all others, assigned through
         `data/lookups/endorser_ids.csv`. Matching in de-duplication and
         `previous_endorsee` uses `endorser_id`, not the name.
+- [ ] **Text dates that give a bound** (Source 1: "pre-October 22nd",
+      "post-October 6th"; 11 rows): keep as `NA`, record a range
+      (`date_earliest`/`date_latest`), or add researched dates through a
+      hand-entered lookup with citations. Check Source 2 for matches first.
 
 ---

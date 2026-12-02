@@ -12,8 +12,8 @@ for the purpose of understanding who they endorse and when they endorse.
 ## Project Status
 
 *In progress — data compilation phase.* Raw data from all four sources
-has been acquired and extracted; manual review of the extracted files is
-complete. Cleaning and standardization in progress.
+has been acquired and extracted. Manual review is complete. Source
+cleaning is in progress (Source 1 done).
 
 ## Overview
 
@@ -37,6 +37,7 @@ beginning in 1972 up to the 2024 presidential primary.
     │   │   ├── candidate_names.csv
     │   │   └── candidates.csv
     │   ├── processed
+    │   │   └── intermediate
     │   └── raw
     │       ├── Ballotpedia
     │       ├── Codebook for endorsement data.doc
@@ -51,6 +52,8 @@ beginning in 1972 up to the 2024 presidential primary.
     │   └── review_protocol.md
     ├── output
     └── scripts
+        ├── cleaning
+        │   └── clean_source1_party_decides.R
         ├── extraction
         │   ├── extract_bp_2020_crossparty.R
         │   ├── extract_bp_2024_endorsements.R
@@ -70,7 +73,8 @@ beginning in 1972 up to the 2024 presidential primary.
         │   ├── make_candidate_names.R
         │   └── make_candidates.R
         └── review
-            └── make_review_copies.R
+            ├── make_review_copies.R
+            └── read_reviewed.R
 
 - `data/raw/` — source files as acquired, with extracted (`extracted/`)
   and manually reviewed (`review/`) copies for the HTML sources
@@ -108,8 +112,9 @@ cleaning and merging stages are written.
 ## Requirements
 
 - R version \[output of `R.version.string`\]
-- Key packages: `rvest`, `xml2`, `stringr`, `dplyr`, `purrr`, `tibble`
-  (extraction); `readr`, `openxlsx` (review copies); `fs` (this README)
+- Key packages: `readxl`, `lubridate`, `tidyr`, `rvest`, `xml2`,
+  `stringr`, `dplyr`, `purrr`, `tibble` (extraction); `readr`,
+  `openxlsx` (review copies); `fs` (this README)
 
 ## Data Editing Notes
 

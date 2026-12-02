@@ -10,7 +10,10 @@ inspected, and cleaned.
 ## Source 1: The Party Decides — Endorsement Data
 
 **Acquisition Status:** File acquired (direct download)
-**Processing Status:** Not yet inspected
+**Processing Status:** Cleaned to intermediate file (2026-12-01;
+`scripts/cleaning/clean_source1_party_decides.R` →
+`data/processed/intermediate/source1_party_decides.csv`). Treatment of the 18
+text dates pending; standardization (endorser IDs, types) in later phases.
 
 **Format:** .xls (Excel 97-2003 format)
 **File name(s):** 
@@ -53,8 +56,10 @@ in this download. The 1972-1976 data is recovered from a second data set provide
 mix real numeric values with literal space-character strings (`' '`, `'  '`) as
 missing-value placeholders, causing these columns to be read as text rather than numeric.
 `Count` similarly mixes numbers with the literal string `"unknown"`.
-4. **DATE column mixes real dates and text placeholders:** 9 rows contain text like
-`"NO DATE"`, `"pre-May 27th"`, or `"post-October 6th"` instead of a parseable date.
+4. **DATE column mixes real dates and text:** 18 rows hold text instead of a date: 
+"NO DATE" (7 rows, 1996R, all from the supplemental search) and bounds without a 
+year such as "pre-October 22nd" or "post-October 6th" (11 rows, 2000R; one, 
+"pre-January 21st, 2000", gives a year). `Cal quart` and `Pol quart` are blank for all 18.
 5. **Substantial missingness in ideological variables:**  `Breadth`, `Breadth dummy`,
 `Endorser's ideology`, and related weighted columns are missing for ~61–62% of 
 rows (4,486–4,512 of 7,325). Per the codebook, this reflects real limitations in 
@@ -65,27 +70,27 @@ possible IDs, matching the codebook's stated range), but only 5,928 distinct val
 actually appear in the data — **endorser number 5105 never occurs**. Likely an ID 
 left over from the original researchers' own data cleaning (e.g., a removed duplicate), 
 but worth confirming rather than assuming if endorser-level analysis is planned.
+7. **State codes need recoding:** many values have trailing spaces; `AMSAM`, `GUAM` 
+and `NMI` are not postal codes (→ AS, GU, MP); two labor-union rows list several 
+states ("IN, KY"; "NJ, PA, DE, MD") and get `endorser_state = NA`, with the original kept in `src_state_raw`.
 
 ### Cleaning / Transformation Steps Needed
 
-- [ ] Convert `.xls` to `.csv` or `.xlsx` for long-term compatibility 
-      (note: legacy `.xls` requires `xlrd` engine in pandas, or a 
-      LibreOffice-based conversion if `xlrd` isn't available)
-- [ ] Trim trailing blank rows (keep only first 7,325 
-      data rows in each)
-- [ ] Standardize missing-value encoding: convert literal space strings 
-      and `"unknown"`/`"NO DATE"` text placeholders to proper `NA`, 
-      consistently across all columns
-- [ ] Parse `DATE` column to a proper date type; decide how to handle the 
-      9 rows with text placeholders instead of dates (drop, impute 
-      approximate date, or flag as a separate missingness category)
-- [ ] Rename columns to a consistent, script-friendly naming convention 
-      (e.g., snake_case) matching the rest of the final schema
-- [ ] Join `Extra variables` sheet to main sheet on `Endorsement number`
-- [ ] Document/infer meanings of the 16 undocumented "Extra variables" 
-      columns before using them in analysis
-- [ ] Decide on treatment of the ~61-62% missingness in ideology-related 
-      columns (e.g., separate ideology-subsample analysis vs. imputation)
+- [x] Read the `.xls` directly with `readxl` (all columns as text); the raw
+      file stays as acquired, so no conversion is needed
+- [x] Drop the trailing blank row (7,325 rows kept)
+- [x] Convert space-only cells and `"unknown"` (`Count`) to `NA`
+- [x] Parse `DATE` from Excel day counts to ISO dates
+- [ ] Decide the treatment of the 18 text dates (now `date = NA`,
+      `date_precision = "none"`, text kept in `date_raw`); check Source 2
+      for matches first
+- [x] Standardize `Endorsee` via `data/lookups/candidate_names.csv`
+- [x] Recode states to postal codes (see Known Issue 7)
+- [x] Map columns to the final schema; `source_dataset = "Cohen et al. 2008"`
+- [x] "Extra variables" sheet not joined: undocumented and not in the schema;
+      can be joined on `Endorsement number` if an analysis needs it
+- [ ] Decide on treatment of the ~61-62% missingness in ideology-related
+      columns (analysis decision; values are carried over as given)
       
 ### Join Key(s)
 
