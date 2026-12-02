@@ -1,0 +1,8 @@
+file,row_id,review_action,column,value_extracted,value_reviewed,review_note
+dia_2012_officials,13,edited,note,19 Senators,,note field cleared
+dia_2012_officials,32,edited,note,...78 House members,*,note field cleared
+dia_2012_officials,115,edited,date_raw,,01/12,moved date from note field to raw_date
+dia_2012_officials,115,edited,note,01/12,,moved date from note field to raw_date
+dia_2012_officials,134,edited,note,also note: rec'd vote of Gov. Robert Bentley (AL,,also note: rec'd vote of Gov. Robert Bentley (AL)
+dia_2012_officials,153,drop,,,,empty
+dia_2012_officials,154,drop,,,,empty

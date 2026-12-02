@@ -1,0 +1,5 @@
+file,row_id,review_action,column,value_extracted,value_reviewed,review_note
+dia_2008_organizations,12,edited,endorser_name,"U.S. Airport and Seaport Police, a member of the International Association of Airport and Seaport Police",U.S. Airport and Seaport Police,"moved ""a member of the International Associaition of Airport and Seaport Police"" from `endorser_name` to `note`."
+dia_2008_organizations,12,edited,note,IAASP,a member of the International Association of Airport and Seaport Police (IAASP),"moved ""a member of the International Associaition of Airport and Seaport Police"" from `endorser_name` to `note`."
+dia_2008_organizations,14,edited,endorser_name,Republicans for Environmental Protection,Republicans for Environmental Protection (REP),"moved ""(REP)"" from `note` to `endorser_description`."
+dia_2008_organizations,14,edited,note,REP,,"moved ""(REP)"" from `note` to `endorser_description`."

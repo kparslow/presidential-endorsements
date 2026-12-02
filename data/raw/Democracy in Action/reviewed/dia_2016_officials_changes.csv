@@ -1,0 +1,3 @@
+file,row_id,review_action,column,value_extracted,value_reviewed,review_note
+dia_2016_officials,142,drop,,,,"note describes listing decisions, not an endorsement"
+dia_2016_officials,143,drop,,,,"Note describes a previous correction, not an endorsement. The correction is reflected in the reviewed data."

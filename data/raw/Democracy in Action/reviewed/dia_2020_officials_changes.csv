@@ -1,0 +1,8 @@
+file,row_id,review_action,column,value_extracted,value_reviewed,review_note
+dia_2020_officials,9,drop,,,,Feinstein already has an entry
+dia_2020_officials,43,edited,switch_candidate,,Julian Castro,filled in switch
+dia_2020_officials,43,edited,switch_direction,,from,filled in switch
+dia_2020_officials,55,drop,,,,delegation label
+dia_2020_officials,76,drop,,,,delegation label
+dia_2020_officials,83,drop,,,,delegation label
+dia_2020_officials,154,drop,,,,McGovern already has entry

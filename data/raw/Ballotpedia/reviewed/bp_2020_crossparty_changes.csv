@@ -1,0 +1,102 @@
+file,row_id,review_action,column,value_extracted,value_reviewed,review_note
+bp_2020_crossparty,34,edited,state,,GA,filled in state from endorser description
+bp_2020_crossparty,49,edited,switch_candidate,Michael Bloomberg,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,49,edited,switch_direction,from,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,62,edited,switch_candidate,Amy Klobuchar,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,62,edited,switch_direction,from,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,73,edited,switch_candidate,Michael Bloomberg,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,73,edited,switch_direction,from,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,75,edited,switch_candidate,Kamala Harris,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,75,edited,switch_direction,from,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,79,edited,switch_candidate,Kamala Harris,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,79,edited,switch_direction,from,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,80,edited,switch_candidate,Eric Swalwell,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,80,edited,switch_direction,from,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,84,edited,switch_candidate,Michael Bloomberg,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,84,edited,switch_direction,from,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,91,edited,switch_candidate,Beto O'Rourke,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,91,edited,switch_direction,from,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,95,edited,switch_candidate,Kamala Harris,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,95,edited,switch_direction,from,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,104,edited,switch_candidate,Michael Bloomberg,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,104,edited,switch_direction,from,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,107,edited,switch_candidate,Michael Bloomberg,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,107,edited,switch_direction,from,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,115,edited,switch_candidate,Michael Bloomberg,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,115,edited,switch_direction,from,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,117,edited,switch_candidate,John Delaney,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,117,edited,switch_direction,from,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,125,edited,switch_candidate,Michael Bloomberg,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,125,edited,switch_direction,from,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,128,edited,switch_candidate,Kamala Harris,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,128,edited,switch_direction,from,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,133,edited,switch_candidate,Michael Bloomberg,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,133,edited,switch_direction,from,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,134,edited,switch_candidate,Beto O'Rourke,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,134,edited,switch_direction,from,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,138,edited,switch_candidate,Kamala Harris,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,138,edited,switch_direction,from,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,143,edited,switch_candidate,Michael Bloomberg,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,143,edited,switch_direction,from,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,147,edited,switch_candidate,Kamala Harris,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,147,edited,switch_direction,from,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,156,edited,switch_candidate,Michael Bloomberg,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,156,edited,switch_direction,from,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,158,edited,switch_candidate,Kamala Harris,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,158,edited,switch_direction,from,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,164,edited,switch_candidate,Pete Buttigieg,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,164,edited,switch_direction,from,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,168,edited,switch_candidate,Pete Buttigieg,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,168,edited,switch_direction,from,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,172,edited,switch_candidate,John Delaney,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,172,edited,switch_direction,from,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,183,edited,switch_candidate,Kamala Harris,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,183,edited,switch_direction,from,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,187,edited,switch_candidate,Michael Bloomberg,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,187,edited,switch_direction,from,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,194,edited,switch_candidate,Amy Klobuchar,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,194,edited,switch_direction,from,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,201,edited,switch_candidate,Pete Buttigieg,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,201,edited,switch_direction,from,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,204,edited,switch_candidate,Cory Booker,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,204,edited,switch_direction,from,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,206,edited,switch_candidate,Michael Bloomberg,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,206,edited,switch_direction,from,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,207,edited,switch_candidate,Cory Booker,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,207,edited,switch_direction,from,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,209,edited,switch_candidate,Pete Buttigieg,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,209,edited,switch_direction,from,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,210,edited,switch_candidate,Cory Booker,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,210,edited,switch_direction,from,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,212,edited,switch_candidate,Cory Booker,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,212,edited,switch_direction,from,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,214,edited,switch_candidate,Cory Booker,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,214,edited,switch_direction,from,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,217,edited,switch_candidate,Cory Booker,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,217,edited,switch_direction,from,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,219,edited,switch_candidate,Cory Booker,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,219,edited,switch_direction,from,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,221,edited,switch_candidate,Michael Bloomberg,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,221,edited,switch_direction,from,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,222,edited,switch_candidate,Cory Booker,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,222,edited,switch_direction,from,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,227,edited,switch_candidate,Michael Bloomberg,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,227,edited,switch_direction,from,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,231,edited,switch_candidate,Beto O'Rourke,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,231,edited,switch_direction,from,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,235,edited,switch_candidate,Pete Buttigieg,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,235,edited,switch_direction,from,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,236,edited,switch_candidate,Beto O'Rourke,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,236,edited,switch_direction,from,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,237,edited,switch_candidate,Michael Bloomberg,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,237,edited,switch_direction,from,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,243,edited,switch_candidate,Kamala Harris,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,243,edited,switch_direction,from,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,256,edited,switch_candidate,Julian Castro,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,256,edited,switch_direction,from,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,258,edited,switch_candidate,Julian Castro,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,258,edited,switch_direction,from,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,261,edited,switch_candidate,Beto O'Rourke,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,261,edited,switch_direction,from,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,271,edited,switch_candidate,Pete Buttigieg,,inferred switch cleared; page lists both endorsements but states no switch
+bp_2020_crossparty,271,edited,switch_direction,from,,inferred switch cleared; page lists both endorsements but states no switch

@@ -1,0 +1,29 @@
+file,row_id,review_action,column,value_extracted,value_reviewed,review_note
+dia_2012_organizations,7,edited,endorser_name,"Sierra Club, League of Conservation Voters, Environment Action, Clean Water Action",Sierra Club,parsed endorser_name into 4 rows
+dia_2012_organizations,new-1,added,contest_id,,2012D,parsed endorser_name from row 7
+dia_2012_organizations,new-1,added,date_raw,,04/18/12,parsed endorser_name from row 7
+dia_2012_organizations,new-1,added,endorsee,,Barack Obama,parsed endorser_name from row 7
+dia_2012_organizations,new-1,added,endorser_description,,National Organization,parsed endorser_name from row 7
+dia_2012_organizations,new-1,added,endorser_name,,League of Conservation Voters,parsed endorser_name from row 7
+dia_2012_organizations,new-1,added,evidence_url,,env041812pr.html,parsed endorser_name from row 7
+dia_2012_organizations,new-1,added,party,,D,parsed endorser_name from row 7
+dia_2012_organizations,new-1,added,raw_text,,"Sierra Club, League of Conservation Voters, Environment Action, Clean Water Action 04/18/12",parsed endorser_name from row 7
+dia_2012_organizations,new-1,added,year,,2012,parsed endorser_name from row 7
+dia_2012_organizations,new-2,added,contest_id,,2012D,parsed endorser_name from row 7
+dia_2012_organizations,new-2,added,date_raw,,04/18/12,parsed endorser_name from row 7
+dia_2012_organizations,new-2,added,endorsee,,Barack Obama,parsed endorser_name from row 7
+dia_2012_organizations,new-2,added,endorser_description,,National Organization,parsed endorser_name from row 7
+dia_2012_organizations,new-2,added,endorser_name,,Environment Action,parsed endorser_name from row 7
+dia_2012_organizations,new-2,added,evidence_url,,env041812pr.html,parsed endorser_name from row 7
+dia_2012_organizations,new-2,added,party,,D,parsed endorser_name from row 7
+dia_2012_organizations,new-2,added,raw_text,,"Sierra Club, League of Conservation Voters, Environment Action, Clean Water Action 04/18/12",parsed endorser_name from row 7
+dia_2012_organizations,new-2,added,year,,2012,parsed endorser_name from row 7
+dia_2012_organizations,new-3,added,contest_id,,2012D,parsed endorser_name from row 7
+dia_2012_organizations,new-3,added,date_raw,,04/18/12,parsed endorser_name from row 7
+dia_2012_organizations,new-3,added,endorsee,,Barack Obama,parsed endorser_name from row 7
+dia_2012_organizations,new-3,added,endorser_description,,National Organization,parsed endorser_name from row 7
+dia_2012_organizations,new-3,added,endorser_name,,Clean Water Action,parsed endorser_name from row 7
+dia_2012_organizations,new-3,added,evidence_url,,env041812pr.html,parsed endorser_name from row 7
+dia_2012_organizations,new-3,added,party,,D,parsed endorser_name from row 7
+dia_2012_organizations,new-3,added,raw_text,,"Sierra Club, League of Conservation Voters, Environment Action, Clean Water Action 04/18/12",parsed endorser_name from row 7
+dia_2012_organizations,new-3,added,year,,2012,parsed endorser_name from row 7

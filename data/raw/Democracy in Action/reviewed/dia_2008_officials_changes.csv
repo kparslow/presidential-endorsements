@@ -1,0 +1,220 @@
+file,row_id,review_action,column,value_extracted,value_reviewed,review_note
+dia_2008_officials,4,edited,switch_candidate,,Hunter,added switch from himself
+dia_2008_officials,4,edited,switch_direction,,from,added switch from himself
+dia_2008_officials,19,edited,switch_candidate,,Brownback,added switch from himself
+dia_2008_officials,19,edited,switch_direction,,from,added switch from himself
+dia_2008_officials,22,edited,endorser_description,,U.S. Senator,fill in name/state/footnote
+dia_2008_officials,22,edited,endorser_name,,Trent Lott,fill in name/state/footnote
+dia_2008_officials,22,edited,note,,"*Lott resigned effective Dec. 19, 2007",fill in name/state/footnote
+dia_2008_officials,22,edited,state,,MS,fill in name/state/footnote
+dia_2008_officials,30,drop,,,,footnote
+dia_2008_officials,32,edited,date_raw,,"Jan. 10, 2007",fill in name/state/date
+dia_2008_officials,32,edited,district,,1,fill in name/state/date
+dia_2008_officials,32,edited,endorser_description,,U.S. Representative,fill in name/state/date
+dia_2008_officials,32,edited,endorser_name,,Rick Renzi,fill in name/state/date
+dia_2008_officials,32,edited,note,,??,fill in name/state/date
+dia_2008_officials,32,edited,state,,AZ,fill in name/state/date
+dia_2008_officials,50,edited,switch_candidate,,Giuliani,filled in switch
+dia_2008_officials,50,edited,switch_direction,,from,filled in switch
+dia_2008_officials,51,edited,switch_candidate,,Giuliani,filled in switch
+dia_2008_officials,51,edited,switch_direction,,from,filled in switch
+dia_2008_officials,55,edited,switch_candidate,,Giuliani,filled in switch
+dia_2008_officials,55,edited,switch_direction,,from,filled in switch
+dia_2008_officials,64,edited,note,,"Craig resigned campaign position Sept. 1, 2007",fill in footnote
+dia_2008_officials,65,drop,,,,footnote
+dia_2008_officials,66,edited,switch_candidate,,Thompson,filled in switch
+dia_2008_officials,66,edited,switch_direction,,from,filled in switch
+dia_2008_officials,79,edited,date_raw,,"Jan. 21, 2008",fill in name/state/date
+dia_2008_officials,79,edited,district,,4,fill in name/state/date
+dia_2008_officials,79,edited,endorser_description,,U.S. Representative,fill in name/state/date
+dia_2008_officials,79,edited,endorser_name,,Ander Crenshaw,fill in name/state/date
+dia_2008_officials,79,edited,state,,FL,fill in name/state/date
+dia_2008_officials,89,edited,date_raw,,"Jan. 23, 2007","endorser_name, state, date, footnote"
+dia_2008_officials,89,edited,district,,14,"endorser_name, state, date, footnote"
+dia_2008_officials,89,edited,endorser_name,and Former Speaker Dennis Hastert (IL-14)*,Dennis Hastert,"endorser_name, state, date, footnote"
+dia_2008_officials,89,edited,note,,"*Hastert resigned effective Nov. 26, 2007","endorser_name, state, date, footnote"
+dia_2008_officials,89,edited,state,"Jan. 23, 2007",IL,"endorser_name, state, date, footnote"
+dia_2008_officials,93,edited,date_raw,,"Jan. 17, 2007",fill in name/state/date
+dia_2008_officials,93,edited,district,,4,fill in name/state/date
+dia_2008_officials,93,edited,endorser_description,,U.S. Representative,fill in name/state/date
+dia_2008_officials,93,edited,endorser_name,,Jim McCrery,fill in name/state/date
+dia_2008_officials,93,edited,state,,LA,fill in name/state/date
+dia_2008_officials,104,edited,date_raw,,late Jan./early Feb. 2007,fill in name/state/footnote
+dia_2008_officials,104,edited,district,,2,fill in name/state/footnote
+dia_2008_officials,104,edited,endorser_description,,U.S. Representative,fill in name/state/footnote
+dia_2008_officials,104,edited,endorser_name,,John Duncan Jr.,fill in name/state/footnote
+dia_2008_officials,104,edited,note,,"Duncan threw his support behind Romeny in late Jan./early Feb. 2007, but on Mar. 19, 2007 was announced as co-chair of Draft Fred Thompson and has said he will support Thompson if he gets in the race.",fill in name/state/footnote
+dia_2008_officials,104,edited,state,,TN,fill in name/state/footnote
+dia_2008_officials,104,edited,switch_candidate,,Thompson,fill in name/state/footnote
+dia_2008_officials,104,edited,switch_direction,,to,fill in name/state/footnote
+dia_2008_officials,105,edited,date_raw,,"Jan. 28, 2008",fill in name/state/footnote
+dia_2008_officials,105,edited,district,,7,fill in name/state/footnote
+dia_2008_officials,105,edited,endorser_description,,U.S. Representative,fill in name/state/footnote
+dia_2008_officials,105,edited,endorser_name,,Marsha Blackburn,fill in name/state/footnote
+dia_2008_officials,105,edited,note,,"announced as a senior advisor to Romney on Jan. 5, 2007; switched support to not-yet-announced probable candidate former Sen. Fred Thompson on May 25, 2007; re-announced support of Jan. 28, 2008.",fill in name/state/footnote
+dia_2008_officials,105,edited,state,,TN,fill in name/state/footnote
+dia_2008_officials,105,edited,switch_candidate,,Thompson,fill in name/state/footnote
+dia_2008_officials,105,edited,switch_direction,,from,fill in name/state/footnote
+dia_2008_officials,113,drop,,,,footnote
+dia_2008_officials,114,drop,,,,filler
+dia_2008_officials,115,drop,,,,filler
+dia_2008_officials,116,drop,,,,filler
+dia_2008_officials,117,drop,,,,Giuliani heading
+dia_2008_officials,118,edited,endorsee,Paul,Giuliani,changed endorsee from Paul to Giuliani
+dia_2008_officials,119,edited,endorsee,Paul,Giuliani,changed endorsee from Paul to Giuliani
+dia_2008_officials,120,edited,endorsee,Paul,Giuliani,changed endorsee from Paul to Giuliani
+dia_2008_officials,121,edited,endorsee,Paul,Giuliani,changed endorsee from Paul to Giuliani
+dia_2008_officials,122,drop,endorsee,Paul,Giuliani,footnote
+dia_2008_officials,122,drop,,,,footnote
+dia_2008_officials,123,edited,endorsee,Paul,Giuliani,changed endorsee from Paul to Giuliani
+dia_2008_officials,124,edited,endorsee,Paul,Giuliani,changed endorsee from Paul to Giuliani
+dia_2008_officials,125,edited,endorsee,Paul,Giuliani,changed endorsee from Paul to Giuliani
+dia_2008_officials,126,edited,endorsee,Paul,Giuliani,changed endorsee from Paul to Giuliani
+dia_2008_officials,127,edited,endorsee,Paul,Giuliani,changed endorsee from Paul to Giuliani
+dia_2008_officials,128,edited,endorsee,Paul,Giuliani,changed endorsee from Paul to Giuliani
+dia_2008_officials,129,edited,endorsee,Paul,Giuliani,changed endorsee from Paul to Giuliani
+dia_2008_officials,130,edited,endorsee,Paul,Giuliani,changed endorsee from Paul to Giuliani
+dia_2008_officials,131,edited,endorsee,Paul,Giuliani,changed endorsee from Paul to Giuliani
+dia_2008_officials,132,edited,endorsee,Paul,Giuliani,changed endorsee from Paul to Giuliani
+dia_2008_officials,133,edited,endorsee,Paul,Giuliani,changed endorsee from Paul to Giuliani
+dia_2008_officials,134,edited,endorsee,Paul,Giuliani,changed endorsee from Paul to Giuliani
+dia_2008_officials,135,edited,endorsee,Paul,Giuliani,changed endorsee from Paul to Giuliani
+dia_2008_officials,136,edited,endorsee,Paul,Giuliani,changed endorsee from Paul to Giuliani
+dia_2008_officials,137,edited,endorsee,Paul,Giuliani,changed endorsee from Paul to Giuliani
+dia_2008_officials,138,edited,endorsee,Paul,Giuliani,changed endorsee from Paul to Giuliani
+dia_2008_officials,139,edited,endorsee,Paul,Giuliani,changed endorsee from Paul to Giuliani
+dia_2008_officials,140,edited,endorsee,Paul,Giuliani,changed endorsee from Paul to Giuliani
+dia_2008_officials,141,edited,endorsee,Paul,Giuliani,changed endorsee from Paul to Giuliani
+dia_2008_officials,142,edited,endorsee,Paul,Giuliani,changed endorsee from Paul to Giuliani
+dia_2008_officials,143,edited,endorsee,Paul,Giuliani,changed endorsee from Paul to Giuliani
+dia_2008_officials,144,drop,endorsee,Paul,Giuliani,filler
+dia_2008_officials,144,drop,,,,filler
+dia_2008_officials,145,edited,endorsee,Paul,Giuliani,changed endorsee from Paul to Giuliani
+dia_2008_officials,161,edited,date_raw,,"March 19, 2007",name/date/state
+dia_2008_officials,161,edited,district,,2,name/date/state
+dia_2008_officials,161,edited,endorser_name,"John J. Duncan, Jr. (TN-2)*","John J. Duncan, Jr.",name/date/state
+dia_2008_officials,161,edited,note,,*,name/date/state
+dia_2008_officials,161,edited,state,"March 19, 2007",TN,name/date/state
+dia_2008_officials,162,edited,date_raw,,"May 25, 2007",name/date/state
+dia_2008_officials,162,edited,district,,7,name/date/state
+dia_2008_officials,162,edited,endorser_name,Marsha Blackburn (TN-7)*,Marsha Blackburn,name/date/state
+dia_2008_officials,162,edited,note,,*,name/date/state
+dia_2008_officials,162,edited,state,"May 25, 2007",TN,name/date/state
+dia_2008_officials,165,drop,,,,footnote
+dia_2008_officials,172,drop,,,,filler
+dia_2008_officials,174,edited,endorser_description,,U.S. Senator,fill in name/state
+dia_2008_officials,174,edited,endorser_name,,Pat Roberts,fill in name/state
+dia_2008_officials,174,edited,note,,??,fill in name/state
+dia_2008_officials,174,edited,state,,KS,fill in name/state
+dia_2008_officials,176,edited,switch_candidate,,Biden,filled in switch
+dia_2008_officials,176,edited,switch_direction,,from,filled in switch
+dia_2008_officials,185,drop,,,,filler
+dia_2008_officials,201,edited,date_raw,,"Jan. 20, 2008",fill in name/state/date
+dia_2008_officials,201,edited,district,,4,fill in name/state/date
+dia_2008_officials,201,edited,endorser_description,,U.S. Representative,fill in name/state/date
+dia_2008_officials,201,edited,endorser_name,,Ed Pastor,fill in name/state/date
+dia_2008_officials,201,edited,state,,AZ,fill in name/state/date
+dia_2008_officials,201,edited,switch_candidate,,Richardson,fill in name/state/date
+dia_2008_officials,201,edited,switch_direction,,from,fill in name/state/date
+dia_2008_officials,210,edited,date_raw,,"Sept. 27, 2007",added candidate name from raw_text
+dia_2008_officials,210,edited,district,,33,added candidate name from raw_text
+dia_2008_officials,210,edited,state,"CA-33 (Sept. 27, 2007",CA,added candidate name from raw_text
+dia_2008_officials,238,drop,,,,filler
+dia_2008_officials,268,edited,switch_candidate,,Richardson,filled in switch
+dia_2008_officials,268,edited,switch_direction,,from,filled in switch
+dia_2008_officials,270,edited,switch_candidate,,Richardson,filled in switch
+dia_2008_officials,270,edited,switch_direction,,from,filled in switch
+dia_2008_officials,272,edited,switch_candidate,,Richardson,filled in switch
+dia_2008_officials,272,edited,switch_direction,,from,filled in switch
+dia_2008_officials,275,drop,,,,filler
+dia_2008_officials,276,edited,date_raw,,"Sept. 16, 2007",fill in name/state/date
+dia_2008_officials,276,edited,endorser_description,,Delegate to Congress,fill in name/state/date
+dia_2008_officials,276,edited,endorser_name,,Donna M. Christensen,fill in name/state/date
+dia_2008_officials,276,edited,state,,USVI,fill in name/state/date
+dia_2008_officials,291,edited,endorsee,Biden,Obama,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,292,edited,endorsee,Biden,Obama,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,292,edited,switch_candidate,Edwards to Obama,Edwards,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,293,edited,endorsee,Biden,Obama,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,294,edited,endorsee,Biden,Obama,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,295,edited,district,,14,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,295,edited,endorsee,Biden,Obama,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,295,edited,state,CA-14,CA,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,295,edited,switch_candidate,,Dodd,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,295,edited,switch_direction,,from,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,296,edited,endorsee,Biden,Obama,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,297,edited,endorsee,Biden,Obama,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,298,edited,endorsee,Biden,Obama,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,298,edited,switch_candidate,,Dodd,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,298,edited,switch_direction,,from,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,299,edited,endorsee,Biden,Obama,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,300,edited,endorsee,Biden,Obama,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,301,edited,endorsee,Biden,Obama,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,301,edited,switch_candidate,,Dodd,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,301,edited,switch_direction,,from,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,302,edited,endorsee,Biden,Obama,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,302,edited,switch_candidate,,Dodd,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,302,edited,switch_direction,,from,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,303,edited,endorsee,Biden,Obama,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,303,edited,switch_candidate,,Dodd,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,303,edited,switch_direction,,from,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,304,edited,endorsee,Biden,Obama,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,305,edited,endorsee,Biden,Obama,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,306,edited,endorsee,Biden,Obama,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,307,edited,endorsee,Biden,Obama,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,308,edited,endorsee,Biden,Obama,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,309,drop,endorsee,Biden,Obama,filler
+dia_2008_officials,309,drop,,,,filler
+dia_2008_officials,310,edited,endorsee,Biden,Obama,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,311,edited,endorsee,Biden,Obama,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,312,edited,endorsee,Biden,Obama,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,313,edited,endorsee,Biden,Obama,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,314,edited,endorsee,Biden,Obama,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,315,edited,endorsee,Biden,Obama,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,316,edited,endorsee,Biden,Obama,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,317,edited,endorsee,Biden,Obama,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,318,edited,endorsee,Biden,Obama,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,319,edited,endorsee,Biden,Obama,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,320,edited,endorsee,Biden,Obama,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,321,edited,endorsee,Biden,Obama,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,322,edited,endorsee,Biden,Obama,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,322,edited,endorser_name,Rep. Betty McCollum,Betty McCollum,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,323,edited,endorsee,Biden,Obama,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,324,edited,endorsee,Biden,Obama,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,325,edited,endorsee,Biden,Obama,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,326,edited,endorsee,Biden,Obama,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,327,edited,endorsee,Biden,Obama,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,328,edited,endorsee,Biden,Obama,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,329,edited,endorsee,Biden,Obama,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,330,edited,endorsee,Biden,Obama,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,331,edited,endorsee,Biden,Obama,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,331,edited,switch_candidate,Edwards to Obama,Edwards,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,332,edited,endorsee,Biden,Obama,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,333,edited,endorsee,Biden,Obama,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,334,edited,endorsee,Biden,Obama,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,335,edited,endorsee,Biden,Obama,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,336,edited,endorsee,Biden,Obama,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,337,edited,endorsee,Biden,Obama,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,338,edited,endorsee,Biden,Obama,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,339,edited,endorsee,Biden,Obama,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,340,edited,endorsee,Biden,Obama,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,341,edited,endorsee,Biden,Obama,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,342,edited,endorsee,Biden,Obama,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,343,edited,endorsee,Biden,Obama,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,344,edited,endorsee,Biden,Obama,endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,345,drop,endorsee,Biden,Obama,filler
+dia_2008_officials,345,drop,,,,filler
+dia_2008_officials,346,edited,endorsee,Biden,Obama,fill in name/state; endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,346,edited,endorser_description,,Delegate to Congress,fill in name/state; endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,346,edited,endorser_name,,Eni Faleomavaega,fill in name/state; endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,346,edited,state,,AS,fill in name/state; endorsee: under Obama heading on page; extraction assigned Biden
+dia_2008_officials,347,drop,endorsee,Biden,Obama,filler
+dia_2008_officials,347,drop,,,,filler
+dia_2008_officials,348,drop,endorsee,Biden,Obama,filler
+dia_2008_officials,348,drop,,,,filler
+dia_2008_officials,351,drop,,,,filler
+dia_2008_officials,361,drop,,,,filler
+dia_2008_officials,362,edited,switch_candidate,Obama on Jan,Obama,filled in switch
+dia_2008_officials,367,drop,,,,filler
+dia_2008_officials,368,edited,switch_candidate,,Obama,filled in switch
+dia_2008_officials,368,edited,switch_direction,,to,filled in switch
+dia_2008_officials,379,drop,,,,filler
