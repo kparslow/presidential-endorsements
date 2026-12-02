@@ -182,8 +182,8 @@ Source 2 rows are weighted with the Party Decides system instead (see Notes).
 ### Cleaning / Transformation Steps Needed
 
 - [ ] Import only the "Raw data" sheet; discard/ignore "Pivot table"
-- [ ] Standardize `state` to consistent uppercase postal codes; recode "Northern
-    Marina Islands" and `CNMI` to `MP` (the postal code for the Northern Mariana Islands)
+- [ ] Standardize `state` via `data/lookups/state_codes.csv` (upper-case
+      first; "Northern Marina Islands" and `CNMI` → `MP` are listed there)
 - [ ] Code rows with negative `points` or `count` as `record_type = "retraction"`
 - [ ] Drop `points` after coding retractions (not carried into the final dataset)
 - [ ] Assign `weight` and `weight_category` from the Party Decides weighting system

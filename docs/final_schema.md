@@ -73,6 +73,7 @@ final dataset and documented in `docs/codebook.md`.
 | `candidates.csv` | candidate × contest | `contest_id` + `candidate` | `contest_id`, `candidate`, `entry_date`, `exit_date`, `home_state`, `declared`, `date_source`, `notes` | in progress (172 rows; 47 entry dates missing) |
 | `endorser_ids.csv` | endorser | `endorser_id` | `endorser_id`, `endorser` (standardized name), `endorser_state`, `id_source` (`"bioguide"` or `"generated"`) | not started |
 | `officeholders.csv` | officeholder × contest | `endorser_id` + `contest_id` | `endorser_id`, `contest_id`, `party`, `office`, `state`, `district` | not started |
+| `state_codes.csv` | way of writing a state | `state_raw` | `state_raw`, `state_code`, `state_name`, `note` | done (56 postal codes + source variants) |
 
 `candidates.csv` columns:
 - `declared`: TRUE if the person formally entered the race; FALSE if sources
@@ -95,9 +96,14 @@ Relationships to the final dataset:
 - `post_primary` is derived from `contests.settlement_date`; `home_state_endorsement`
   can be derived from `candidates.home_state`.
 
-The pipeline's working lookups (`candidate_names.csv`, `state_codes.csv`,
-`tpd_weights.csv`, `match_decisions.csv`) are also stored in `data/lookups/`.
-They translate source values into standard ones, and are not reference tables.
+`state_codes.csv` is a reference table independent of the sources: the 56
+postal codes (50 states, DC and five territories) with their names, plus the
+other ways sources write a state (e.g. `GUAM`, `USVI`). Cleaning scripts check
+every source's states against it and stop on a value it does not list.
+
+The pipeline's working lookups (`candidate_names.csv`, `tpd_weights.csv`,
+`match_decisions.csv`) are also stored in `data/lookups/`. They translate
+source values into standard ones, and are not reference tables.
 ---
 
 ## Source Precedence

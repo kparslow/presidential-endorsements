@@ -35,7 +35,8 @@ beginning in 1972 up to the 2024 presidential primary.
     ├── data
     │   ├── lookups
     │   │   ├── candidate_names.csv
-    │   │   └── candidates.csv
+    │   │   ├── candidates.csv
+    │   │   └── state_codes.csv
     │   ├── processed
     │   │   └── intermediate
     │   └── raw
@@ -71,18 +72,27 @@ beginning in 1972 up to the 2024 presidential primary.
         │   └── extract_dia_2020_officials.R
         ├── lookups
         │   ├── make_candidate_names.R
-        │   └── make_candidates.R
+        │   ├── make_candidates.R
+        │   └── make_state_codes.R
         └── review
             ├── make_review_copies.R
             └── read_reviewed.R
 
-- `data/raw/` — source files as acquired, with extracted (`extracted/`)
-  and manually reviewed (`review/`) copies for the HTML sources
-- `docs/` — data source documentation (`data_sources.md`) and the final
-  dataset schema (`final_schema.md`)
+- `data/raw/` — source files as acquired, with extracted (`extracted/`),
+  manually reviewed (`review/`) and exported (`reviewed/`, with change
+  logs) copies for the HTML sources
+- `data/lookups/` — standard names and reference tables (candidates,
+  states)
+- `data/processed/intermediate/` — one cleaned file per source
+- `docs/` — data source documentation (`data_sources.md`), the final
+  dataset schema (`final_schema.md`) and the manual review protocol
+  (`review_protocol.md`)
 - `scripts/extraction/` — one script per HTML page, extracting
   endorsements to CSV
-- `scripts/review/` — creates the Excel review copies
+- `scripts/review/` — creates the Excel review copies and exports the
+  reviews
+- `scripts/lookups/` — builds and checks the lookup tables
+- `scripts/cleaning/` — one cleaning script per source
 
 ## Data Sources
 

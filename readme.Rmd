@@ -25,12 +25,17 @@ about candidates and influence voter beliefs and behavior. Other data sets track
 fs::dir_tree(path = ".", recurse = 2, regexp = "\\.git|\\.Rproj|\\.user|renv", invert = TRUE)
 ```
 
-- `data/raw/` — source files as acquired, with extracted (`extracted/`) and
-  manually reviewed (`review/`) copies for the HTML sources
-- `docs/` — data source documentation (`data_sources.md`) and the final dataset
-  schema (`final_schema.md`)
+- `data/raw/` — source files as acquired, with extracted (`extracted/`),
+  manually reviewed (`review/`) and exported (`reviewed/`, with change logs)
+  copies for the HTML sources
+- `data/lookups/` — standard names and reference tables (candidates, states)
+- `data/processed/intermediate/` — one cleaned file per source
+- `docs/` — data source documentation (`data_sources.md`), the final dataset
+  schema (`final_schema.md`) and the manual review protocol (`review_protocol.md`)
 - `scripts/extraction/` — one script per HTML page, extracting endorsements to CSV
-- `scripts/review/` — creates the Excel review copies
+- `scripts/review/` — creates the Excel review copies and exports the reviews
+- `scripts/lookups/` — builds and checks the lookup tables
+- `scripts/cleaning/` — one cleaning script per source
 
 ## Data Sources
 
