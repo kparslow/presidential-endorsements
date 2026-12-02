@@ -55,3 +55,12 @@ WA,WA,Washington,postal code
 WI,WI,Wisconsin,postal code
 WV,WV,West Virginia,postal code
 WY,WY,Wyoming,postal code
+AMSAM,AS,American Samoa,Source 1 spelling
+GUAM,GU,Guam,Source 1 spelling
+NMI,MP,Northern Mariana Islands,Source 1 spelling
+CNMI,MP,,Commonweath of the Northern Mariana Islands
+USVI,VI,,U.S. Virgin Islands
+NORTHERN MARINA ISLANDS,MP,Northern Mariana Islands,Misspelling of Northern Mariana Islands (Source 2)
+"IN, KY",,,several states
+"NJ, PA, DE, MD",,,several states
+CD,,,not a state: congressional district; fixed per row in `source_corrections.csv` 
