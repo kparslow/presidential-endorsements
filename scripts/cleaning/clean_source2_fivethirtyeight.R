@@ -247,23 +247,26 @@ if (length(problems) > 0) {
 # For each retraction: did the same endorser endorse the same candidate
 # earlier in the contest, and endorse a different candidate later?
 endorsements <- filter(clean, record_type == "endorsement") |>
-  select(contest_id, endorser, endorsee, e_date = date)
+  select(contest_id, endorser, endorser_state, endorsee, e_date = date)    # 1
 
 retractions <- filter(clean, record_type == "retraction") |>
-  select(src_row_number, contest_id, endorser, endorsee, r_date = date)
+  select(src_row_number, contest_id, endorser, endorser_state, endorsee,   # 2
+         r_date = date)
 
 retraction_summary <- retractions |>
   mutate(
     earlier_same = map_lgl(seq_len(n()), \(i) any(
-      endorsements$contest_id == contest_id[i] &
-        endorsements$endorser   == endorser[i] &
-        endorsements$endorsee   == endorsee[i] &
-        endorsements$e_date    <= r_date[i])),
+      endorsements$contest_id     == contest_id[i] &
+        endorsements$endorser       == endorser[i] &
+        endorsements$endorser_state == endorser_state[i] &                   # 3
+        endorsements$endorsee       == endorsee[i] &
+        endorsements$e_date        <= r_date[i])),
     later_other = map_lgl(seq_len(n()), \(i) any(
-      endorsements$contest_id == contest_id[i] &
-        endorsements$endorser   == endorser[i] &
-        endorsements$endorsee   != endorsee[i] &
-        endorsements$e_date    >= r_date[i]))
+      endorsements$contest_id     == contest_id[i] &
+        endorsements$endorser       == endorser[i] &
+        endorsements$endorser_state == endorser_state[i] &                   # 3
+        endorsements$endorsee       != endorsee[i] &
+        endorsements$e_date        >= r_date[i]))
   )
 
 cat("\n=== Retractions (", nrow(retractions), ") ===\n", sep = "")
