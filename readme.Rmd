@@ -12,7 +12,7 @@ of political insiders for the purpose of understanding who they endorse and when
 
 ## Project Status
 
-*In progress — data compilation phase.* Raw data from all four sources has been acquired and extracted. Manual review is complete. Source cleaning is in progress (Source 1 done).
+*In progress — data compilation phase.* Raw data from all four sources has been acquired and extracted. Manual review is complete. Source cleaning is in progress (Source 1 and 2 done).
 
 ## Overview
 
@@ -36,6 +36,7 @@ fs::dir_tree(path = ".", recurse = 2, regexp = "\\.git|\\.Rproj|\\.user|renv", i
 - `scripts/review/` — creates the Excel review copies and exports the reviews
 - `scripts/lookups/` — builds and checks the lookup tables
 - `scripts/cleaning/` — one cleaning script per source
+- `scripts/functions/` — shared functions used by several scripts (e.g. `standardize_state()`)
 
 ## Data Sources
 
@@ -47,8 +48,7 @@ This project compiles data from the following sources (see `docs/data_sources.md
 4. **Ballotpedia** — presidential endorsement pages; 2012–2024 contests
 
 The FiveThirtyEight raw file was shared through personal correspondence and is not
-included in this repository. Its rows are included in the final dataset; the raw file is
-available on request from FiveThirtyEight.
+included in this repository. Its cleaned intermediate file is likewise excluded; the cleaning script stops with a message if the raw file is absent. Its rows are included in the final dataset; the raw file is available on request from FiveThirtyEight.
 
 ## Reproducing the Pipeline
 

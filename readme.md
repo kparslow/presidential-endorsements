@@ -13,7 +13,7 @@ for the purpose of understanding who they endorse and when they endorse.
 
 *In progress — data compilation phase.* Raw data from all four sources
 has been acquired and extracted. Manual review is complete. Source
-cleaning is in progress (Source 1 done).
+cleaning is in progress (Source 1 and 2 done).
 
 ## Overview
 
@@ -54,7 +54,8 @@ beginning in 1972 up to the 2024 presidential primary.
     ├── output
     └── scripts
         ├── cleaning
-        │   └── clean_source1_party_decides.R
+        │   ├── clean_source1_party_decides.R
+        │   └── clean_source2_fivethirtyeight.R
         ├── extraction
         │   ├── extract_bp_2020_crossparty.R
         │   ├── extract_bp_2024_endorsements.R
@@ -70,6 +71,8 @@ beginning in 1972 up to the 2024 presidential primary.
         │   ├── extract_dia_2016_officials.R
         │   ├── extract_dia_2016_organizations.R
         │   └── extract_dia_2020_officials.R
+        ├── functions
+        │   └── standardize_state.R
         ├── lookups
         │   ├── make_candidate_names.R
         │   ├── make_candidates.R
@@ -93,6 +96,8 @@ beginning in 1972 up to the 2024 presidential primary.
   reviews
 - `scripts/lookups/` — builds and checks the lookup tables
 - `scripts/cleaning/` — one cleaning script per source
+- `scripts/functions/` — shared functions used by several scripts
+  (e.g. `standardize_state()`)
 
 ## Data Sources
 
@@ -109,9 +114,10 @@ issues, and cleaning steps for each):
 4.  **Ballotpedia** — presidential endorsement pages; 2012–2024 contests
 
 The FiveThirtyEight raw file was shared through personal correspondence
-and is not included in this repository. Its rows are included in the
-final dataset; the raw file is available on request from
-FiveThirtyEight.
+and is not included in this repository. Its cleaned intermediate file is
+likewise excluded; the cleaning script stops with a message if the raw
+file is absent. Its rows are included in the final dataset; the raw file
+is available on request from FiveThirtyEight.
 
 ## Reproducing the Pipeline
 

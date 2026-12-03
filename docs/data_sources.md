@@ -120,7 +120,11 @@ raw data file before/during inspection.
 ## Source 2: FiveThirtyEight Presidential Primary Endorsements Data
 
 **Acquisition Status:** File acquired (shared directly by source)
-**Processing Status:** Inspected; merge and weight decisions recorded (2026-10-16)
+**Processing Status:** Cleaned to intermediate file (2026-12-02;
+`scripts/cleaning/clean_source2_fivethirtyeight.R` →
+`data/processed/intermediate/source2_fivethirtyeight.csv`, not in the public
+repo, like the raw file). Weights (Appendix B) and switches assigned in later
+phases.
 
 **Format:** .xlsx
 **File name(s):** `data/raw/Prez primary endorsements 1972-2012.xlsx`
@@ -152,44 +156,54 @@ contests from 1972 to 2012
 ### Known Issues
 
 1. **Substantial contest overlap with Source 1, much of it same-provenance**: 2,097
-of 3,422 rows (61%) fall within Source 1's contest range (1980-2004). Of those
-overlapping rows, 1,408 (67%) explicitly cite "Marty Cohen (The Party Decides)"
-as their source. Critically, **Source 2 only includes endorsements from Governors, U.S. Senators, and U.S. Representatives**,
-which is a narrower scope than Source 1. This means that for the 1980-2004 overlap period,
-Source 2 is primarily a subset of Source 1, rather than independent or additive data. Under
-the merge decision (see Notes), overlapping rows are merged with Source 1 by the Source
-Precedence rule in `docs/final_schema.md`: rows that match Source 1 collapse into one row,
-and Source 2 rows with no Source 1 match are kept.
+  of 3,422 rows (61%) fall within Source 1's contest range (1980-2004). Of those
+  overlapping rows, 1,408 (67%) explicitly cite "Marty Cohen (The Party Decides)"
+  as their source. Critically, **Source 2 only includes endorsements from Governors, U.S. Senators, and U.S. Representatives**,
+  which is a narrower scope than Source 1. This means that for the 1980-2004 overlap period,
+  Source 2 is primarily a subset of Source 1, rather than independent or additive data. Under
+  the merge decision (see Notes), overlapping rows are merged with Source 1 by the Source
+  Precedence rule in `docs/final_schema.md`: rows that match Source 1 collapse into one row,
+  and Source 2 rows with no Source 1 match are kept.
 2. **Contests unique to Source 2:** 1972D, 1976D, 1976R, 2008D, 2008R, and 2012R
-do not appear in Source 1. Notable, **1972D, 1976D, and 1976R may fill the gap** left
-by the "missing" 1972-1976 dataset referenced in Source 1's codebook.
+  do not appear in Source 1. Notable, **1972D, 1976D, and 1976R may fill the gap** left
+  by the "missing" 1972-1976 dataset referenced in Source 1's codebook.
 3. **Inconsistent state code casing:** `state` mixes uppercase (`CA`, `NY`) and lowercase
-(`ca`, `ny`) postal abbreviations for the same states, plus one full-text outlier,
-`"Northern Marina Islands"` (also likely misspelled), alongside the standard abbreviation
-`CNMI` used elsewhere. Needs standardization to a single consistent format.
-4. **Negative `points`/`count` values:** Values of -1, -5, -10 (points) and -1 (count)
-represent endorsement retractions, not opposition. They are coded as rows with
-`record_type = "retraction"` in the final schema. Whether Source 1 has any equivalent is
-still an open question in `docs/final_schema.md`.
+  (`ca`, `ny`) postal abbreviations for the same states, plus one full-text outlier,
+  `"Northern Marina Islands"` (also likely misspelled), alongside the standard abbreviation
+  `CNMI` used elsewhere. Needs standardization to a single consistent format.
+4. **Negative `count` values are retractions:** 410 rows (12%) have `count = -1`, 
+  with `points` of -1, -5 or -10 by office. Coded `record_type = "retraction"`; `endorsee` 
+  is the candidate whose endorsement is withdrawn. Source 1 has no retractions (see final_schema.md).
 5. **`url` column is entirely empty** and likely safe to drop.
 6. **48 rows missing `source`** (all in 2008D/2008R)— need to find alternative means of
-verifying provenance of specific endorsements.
-7. **`points` uses a different weighting scale from Source 1's `Weight`.** No codebook
-documents how `points` were assigned, so they are not comparable with Source 1. Per the
-weight decision in `docs/final_schema.md`, `points` are not carried into the final dataset;
-Source 2 rows are weighted with the Party Decides system instead (see Notes).
+  verifying provenance of specific endorsements.
+7. **`points` is a weight by office:** representative 1, senator 5, governor 10 
+  (negative for retractions). It repeats `description` and is not comparable with 
+  Source 1's `Weight`; dropped in cleaning. Rows are weighted with Appendix B instead (see Notes).
+8. **`description` has only three values:** U.S. Representative (2,476 rows),
+   U.S. Senator (597), Governor (349). Source 2 records no former officeholders
+   or leadership roles, so only the basic Appendix B category weights can be
+   applied to its rows.
+9. **Nine January 1 dates** (1976D, 1976R, 1980R, 1992D, 2008D), including
+   four Illinois representatives endorsing Ford on 1976-01-01. They may stand
+   in for a list date, but no rule separates them from real dates; kept as
+   given. The share of 1st-of-month dates overall (2.6%) shows no general use
+   of the 1st as a stand-in.
+10. **One group row:** 1996R, endorser "Unknown", 3 U.S. representatives (NC)
+    endorsing Dole, `count = 3`, `points = 3`. The same row is in Source 1;
+    kept as given.
 
 ### Cleaning / Transformation Steps Needed
 
-- [ ] Import only the "Raw data" sheet; discard/ignore "Pivot table"
-- [ ] Standardize `state` via `data/lookups/state_codes.csv` (upper-case
+- [X] Import only the "Raw data" sheet; discard/ignore "Pivot table"
+- [X] Standardize `state` via `data/lookups/state_codes.csv` (upper-case
       first; "Northern Marina Islands" and `CNMI` → `MP` are listed there)
-- [ ] Code rows with negative `points` or `count` as `record_type = "retraction"`
-- [ ] Drop `points` after coding retractions (not carried into the final dataset)
+- [X] Code rows with negative `points` or `count` as `record_type = "retraction"`
+- [X] Drop `points` after coding retractions (not carried into the final dataset)
 - [ ] Assign `weight` and `weight_category` from the Party Decides weighting system
     (codebook Appendix B, via `data/lookups/tpd_weights.csv`), using `description`
-- [ ] Drop empty `url` column
-- [ ] Rename columns to match final schema naming convention
+- [X] Drop empty `url` column
+- [X] Rename columns to match final schema naming convention
 - [ ] **Merge with Source 1 for 1980-2004** using the Source Precedence rule in
     `docs/final_schema.md`: match on a composite key (see Join Keys); for matched pairs keep
     the more detailed row and list the other source in `also_in_sources`; keep Source 2 rows
