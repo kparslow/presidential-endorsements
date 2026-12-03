@@ -8,6 +8,7 @@ data/.DS_Store
 
 # Exclude FiveThirtyEight raw data
 data/raw/Prez primary endorsements 1972-2012.xlsx
+data/processed/intermediate/source2_*
 
 # Hidden working notes
 docs/hidden/
