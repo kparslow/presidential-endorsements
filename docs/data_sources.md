@@ -192,6 +192,28 @@ contests from 1972 to 2012
 10. **One group row:** 1996R, endorser "Unknown", 3 U.S. representatives (NC)
     endorsing Dole, `count = 3`, `points = 3`. The same row is in Source 1;
     kept as given.
+11. **Retractions in sequence** (summary in the cleaning script, matching on
+    endorser name and state): of 410 retractions, 370 follow an endorsement
+    of the same candidate and precede an endorsement of another (switches);
+    34 have no later endorsement in Source 2; 6 retract a candidate the
+    endorser had not endorsed earlier in Source 2.
+12. **Swapped retractions (likely source errors):** in rows 1200, 1377, 1381,
+    1448 and 1665, the retraction carries the *new* candidate's name and the
+    *old* endorsement's date. Swapping them gives an ordinary switch that
+    matches Source 1's endorsement dates (e.g. Hull: McCain 1999-02-23, then
+    Bush 1999-09-28). The same pattern, with the year 2000 for 1999, explains
+    Bilbray's rows 1871-1872 (2000R, dated 2000-10-20; Elizabeth Dole
+    withdrew 1999-10-20). Row 1826 (Bartlett) retracts Quayle where the
+    sequence implies Forbes. Rows kept as written; corrections in
+    `data/lookups/source_corrections.csv` once verified against a news report.
+13. **Two endorsers named Mike Rogers** (AL and MI, both U.S. representatives,
+    2008R and 2012R): name alone does not identify an endorser. Michigan
+    Rogers' rows 3285-3286 (2012R) endorse and retract Romney on the same day;
+    unresolved.
+14. **Office changes:** Roger Wicker (2008R) appears as both representative
+    and senator (appointed to the Senate December 2007), with repeated
+    Thompson rows. Source 2 may re-record an endorsement when the endorser's
+    office changes; to be checked with `points`.
 
 ### Cleaning / Transformation Steps Needed
 
