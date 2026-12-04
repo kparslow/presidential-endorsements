@@ -154,7 +154,7 @@ if (explore) {
 #     them from real dates; kept as given (data_sources.md, Source 2 issues).
 #   - record_type = "withdrawal" where count < 0 (all 410 have count = -1).
 #     endorsee on a withdrawal is the candidate whose endorsement is
-#     withdrawn. Switches (previous_endorsee) are derived in Phase 7.
+#     withdrawn. Switches (previous_endorsee) are derived after merging.
 #   - count kept as given, including the one group row (count = 3, "Unknown",
 #     1996R; the same row is in Source 1).
 #   - points dropped: it is a weight by office (rep 1, senator 5, governor 10)
@@ -194,7 +194,7 @@ clean <- raw |>
     date_precision       = "day",
     date_raw             = format(date, "%Y-%m-%d"),
     post_primary         = NA,
-    weight               = NA_real_,              # Appendix B, Phase 7
+    weight               = NA_real_,              # Appendix B, after merging
     weight_category      = NA_character_,
     record_type          = if_else(as.numeric(count) < 0, "withdrawal",
                                    "endorsement"),

@@ -21,7 +21,7 @@
 #   - Recodes states to postal codes; rows listing several states get NA.
 #   - Keeps Weight as `weight` (not Adjusted weight); see final_schema.md
 #
-# Left NA here and filled in later phases:
+# Left NA here and filled in after merging:
 #   endorsement_id, endorser_id, endorser_type, weight_category, post_primary,
 #   previous_endorsee, also_in_sources.
 #

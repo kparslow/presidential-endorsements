@@ -17,25 +17,25 @@
 # Decisions (2026-12-04):
 #   - source_dataset = "Ballotpedia" for every row; rows identified by
 #     src_row_key = "<file>:<row_id>" (e.g. "bp_2024_endorsements:156").
-#   - 2012L and 2016L rows (13, master table) are dropped (Phase 0: D and R
-#     contests only).
+#   - 2012L and 2016L rows (13, master table) are dropped (D and R
+#     contests only; `final_schema.md` scope).
 #   - Dates: date_raw parsed with parse_dates() (precision "day"). Where the
 #     page gives no endorsement date but cites an article, the article's date
-#     (source_date) is used with date_precision = "source" (Phase 0). The
+#     (source_date) is used with date_precision = "source" (final_schema.md, Open Harmonization Decisions). The
 #     master table has no dates ("none").
 #   - "October 16, 2026" in date_raw (9 rows, 2024 general tables) is the
 #     date the page was saved, shown where Ballotpedia has no date: treated
 #     as missing (date NA, "none"); date_raw keeps it.
-#   - duplicate_in_page rows (460, 2024 page) are kept; Phase 6 removes them.
-#   - post_primary stays NA until Phase 7; the page's labels are kept in
+#   - duplicate_in_page rows (460, 2024 page) are kept; removed when duplicates are resolved during merging.
+#   - post_primary stays NA until until it is derived after merging; the page's labels are kept in
 #     src_stage (master) and src_page_section (2020 and 2024 pages).
 #   - endorser_description is kept as the page wrote it (blank on the 2024
-#     general tables and the master table; filled in Phase 7).
+#     general tables and the master table; filled in after merging).
 #   - No districts on any Ballotpedia page: district = NA.
-#   - endorser_url is kept as src_endorser_url (best matching key, Phase 6);
+#   - endorser_url is kept as src_endorser_url (best matching key when merging;
 #     evidence_url -> endorsement_evidence; citation kept as src_citation.
 #
-# Not done here: source_corrections.csv, Phase 7 fields (post_primary,
+# Not done here: source_corrections.csv, fields derived after merging (post_primary,
 # previous_endorsee, switch_type, endorser_type, weights, IDs), de-duplication.
 # ==============================================================================
 
@@ -132,7 +132,7 @@ if (explore) {
 # PART 2: Clean
 # ==============================================================================
 
-# D and R contests only (Phase 0).
+# D and R contests only.
 kept <- filter(raw, str_detect(contest_id, "^\\d{4}[DR]$"))
 cat("\nRows dropped as non-D/R contests:", nrow(raw) - nrow(kept), "\n")
 

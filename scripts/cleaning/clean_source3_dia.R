@@ -25,10 +25,10 @@
 #     for now. Two-digit years are 20YY. Dates taken from text are not
 #     flagged; date_raw keeps the original.
 #   - Page-stated switches (switch_direction, switch_candidate) are kept as
-#     src_ columns for previous_endorsee in Phase 7.
+#     src_ columns for previous_endorsee, derived after merging.
 #   - The page's own post-primary marker and page-structure columns
 #     (section_heading, subsection, org_info, table_column, ...) are kept as
-#     src_ columns; post_primary stays NA until Phase 7.
+#     src_ columns; post_primary stays NA until after merging.
 #   - endorser_description is kept as the page wrote it.
 #   - district: "AL" (at large) -> 0, then numeric.
 #   - record_type = "endorsement" where missing (the six September 2026
@@ -37,7 +37,7 @@
 #     recorded in data_sources.md).
 #
 # Not done here: rare date formats, source_corrections.csv, resolving
-# relative links, Phase 7 fields, de-duplication against other sources.
+# relative links, fields derived after merging, de-duplication against other sources.
 # ==============================================================================
 
 library(readr)
