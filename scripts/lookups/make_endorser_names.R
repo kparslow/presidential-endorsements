@@ -325,5 +325,5 @@ out <- spellings |>
          contests) |>
   arrange(id_state, name_key, endorser_raw)
 
-write_csv(out, out_path, na = "")
+write_excel_csv(out, out_path, na = "")
 cat("\nWritten:", out_path, "(", nrow(out), "rows )\n")
