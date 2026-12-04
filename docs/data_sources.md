@@ -232,6 +232,7 @@ contests from 1972 to 2012
     with no Source 1 match, after checking them by hand for name-matching misses
 
 ### Join Key(s)
+
 - No pre-built numeric ID (unlike Source 1's `Endorsement number`/`Endorser number`).
 Matching to Source 1 will likely require a composite key — candidate/contest/endorser name/date —
 with attention to name-formatting differences between sources.
@@ -339,6 +340,7 @@ Extracted row counts include rows flagged for review (`parsed_ok = FALSE`, e.g.
   links and are not extracted. They could serve as a completeness check later.
 - **Encoding:** 2004 and 2008 pages are ISO-8859-1; 2012 onward are UTF-8. Each
   script reads its page with the matching encoding and writes UTF-8.
+  
 ### Known Issues
  
 1. **Pages are snapshots, not complete records.** Each page stops at its own
@@ -431,12 +433,14 @@ Extracted row counts include rows flagged for review (`parsed_ok = FALSE`, e.g.
 - [ ] Resolve relative `evidence_url` links once each page's URL is recorded
 - [ ] Post-primary indicator from dates and `contests.csv` after merging; the
       page flags are kept as `src_post_primary`
+      
 ### Join Key(s)
  
 - No IDs in the source. Matching to Sources 1 and 2 (2004D, 2008D/R, 2012R) will
   need a composite key — `contest_id` + standardized `endorsee` + standardized
   endorser name (+ `state`/`district` for officials) — with attention to name
   formats (e.g. "Rep. Mike Rogers (AL-3)" vs. Source 1/2 formats).
+  
 ### Notes
  
 - Source 3's main contribution is **coverage beyond officeholders and beyond 2012**:
@@ -524,6 +528,7 @@ All three pages are UTF-8. No rows are flagged `parsed_ok = FALSE`.
   `contest_id` are the candidate's party; the endorser's party is in
   `endorser_party_note`; candidate names are standardized (page form kept in
   `endorsee_raw`); `record_type = "endorsement"` on every row.
+  
 ### Known Issues
  
 1. **The master table has no dates, offices, states or endorser party.**
@@ -600,12 +605,14 @@ All three pages are UTF-8. No rows are flagged `parsed_ok = FALSE`.
       "N/A" to `NA`
 - [ ] Match master-table rows to the 2020 and 2024 pages, then to other sources, using
       the Source Precedence rule in `docs/final_schema.md`
+      
 ### Join Key(s)
  
 - Between Ballotpedia files: `endorser_url` + `endorsee` + `contest_id`.
 - With other sources: a composite key of `contest_id` + standardized `endorsee` +
   standardized endorser name (+ `state` for officials). No district numbers are
   available to help match House members.
+  
 ### Notes
  
 - Source 4's main contribution is **coverage after Democracy in Action's cut-off
