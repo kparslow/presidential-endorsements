@@ -7,9 +7,9 @@ or group) endorsing one candidate in one contest.
 contests are dropped during cleaning. Endorsements made after a nomination was settled
 (including cross-party endorsements) are kept and flagged with `post_primary`.
 
-This schema is designed to be the target structure that Sources 1, 2, and future sources
-(2016-2024) are all transformed into. Core fields must be populated by every source; supplementary
-fields will be populated only where the source data supports them.
+This schema is designed to be the target structure that Sources 1-4 are all transformed 
+into. Core fields must be populated by every source; supplementary fields will be 
+populated only where the source data supports them.
 
 ---
 
