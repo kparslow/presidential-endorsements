@@ -13,7 +13,7 @@ inspected, and cleaned.
 **Processing Status:** Cleaned to intermediate file (2026-12-01;
 `scripts/cleaning/clean_source1_party_decides.R` →
 `data/processed/intermediate/source1_party_decides.csv`). Treatment of the 18
-text dates pending; standardization (endorser IDs, types) in later phases.
+text dates pending; endorser IDs and types are assigned after merging.
 
 **Format:** .xls (Excel 97-2003 format)
 **File name(s):** 
@@ -123,8 +123,7 @@ raw data file before/during inspection.
 **Processing Status:** Cleaned to intermediate file (2026-12-02;
 `scripts/cleaning/clean_source2_fivethirtyeight.R` →
 `data/processed/intermediate/source2_fivethirtyeight.csv`, not in the public
-repo, like the raw file). Weights (Appendix B) and switches assigned in later
-phases.
+repo, like the raw file). Weights (Appendix B) and switches assigned after merging.
 
 **Format:** .xlsx
 **File name(s):** `data/raw/Prez primary endorsements 1972-2012.xlsx`
@@ -173,7 +172,7 @@ contests from 1972 to 2012
   `CNMI` used elsewhere. Needs standardization to a single consistent format.
 4. **Negative `count` values:** 410 rows (12%) have `count = -1`, with `points`
    of -1, -5 or -10 by office. Coded `record_type = "withdrawal"` provisionally;
-   in Phase 7 most are folded into `previous_endorsee` as switches (see
+   after merging, most are folded into `previous_endorsee` as switches (see
    final_schema.md, Withdrawals and switches). Source 1 has no withdrawals.
 5. **`url` column is entirely empty** and likely safe to drop.
 6. **48 rows missing `source`** (all in 2008D/2008R)— need to find alternative means of
