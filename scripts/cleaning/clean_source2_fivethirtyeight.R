@@ -275,7 +275,7 @@ cat("earlier_same = FALSE: no earlier endorsement of that candidate by that",
     "endorser in Source 2 (check by name spelling).\n")
 cat("later_other = TRUE: a later endorsement of another candidate (a switch).\n")
 cat("\nWithdrawals with no earlier endorsement (first 20):\n")
-print(filter(Withdrawal_summary, !earlier_same) |> head(20))
+print(filter(withdrawal_summary, !earlier_same) |> head(20))
 
 cat("\nSame endorser endorsing the same candidate more than once:\n")
 print(filter(clean, record_type == "endorsement") |>
