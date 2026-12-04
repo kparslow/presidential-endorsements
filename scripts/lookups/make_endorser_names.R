@@ -29,7 +29,11 @@
 #   flag              why a row needs review (blank = nothing to check):
 #                       "several spellings"  more than one spelling was grouped
 #                       "no state: matched by name"  id_state taken from a
-#                                            stated spelling with the same key
+#                                            stated spelling with the same key,
+#                                            but the match is doubtful (no
+#                                            shared party, or contests more
+#                                            than 8 years apart). Close
+#                                            matches are not flagged.
 #                       "no state: several matches"  same key in several states
 #                       "possible match"     a similar name in the same state
 #                                            (see possible_matches)
@@ -206,6 +210,36 @@ spellings <- spellings |>
                            TRUE                   ~ NA_character_)
   )
 
+# A match by name is only flagged when it is doubtful: the stateless spelling
+# and the stated one share no party, or their nearest contests are more than
+# max_gap_years apart (more than two cycles). Close matches in the same party
+# are accepted without review (decided 2026-12-04).
+max_gap_years <- 8
+
+contest_parts <- \(x) {
+  c_ids <- unique(unlist(str_split(x, "; ")))
+  list(year = as.integer(str_sub(c_ids, 1, 4)), party = str_sub(c_ids, 5, 5))
+}
+
+stated_contests <- spellings |>
+  filter(!is.na(endorser_state)) |>
+  group_by(name_key) |>
+  summarise(contests_stated = paste(contests, collapse = "; "), .groups = "drop")
+
+spellings <- spellings |>
+  left_join(stated_contests, by = "name_key") |>
+  mutate(
+    match_doubtful = map2_lgl(contests, contests_stated, \(a, b) {
+      if (is.na(b)) return(NA)
+      a <- contest_parts(a); b <- contest_parts(b)
+      min(abs(outer(a$year, b$year, "-"))) > max_gap_years ||
+        !any(a$party %in% b$party)
+    }),
+    flag_state = if_else(flag_state %in% "no state: matched by name" &
+                           !match_doubtful, NA_character_, flag_state)
+  ) |>
+  select(-contests_stated, -match_doubtful)
+
 # ---- endorser: proposed standard name for new spellings ----------------------
 # Group = name_key + id_state. A name already entered for the group wins;
 # otherwise the most frequent spelling, ties to the longest.
@@ -325,5 +359,5 @@ out <- spellings |>
          contests) |>
   arrange(id_state, name_key, endorser_raw)
 
-write_excel_csv(out, out_path, na = "")
+write_excel_csv(out, out_path, na = "")  # byte-order mark so Excel reads UTF-8
 cat("\nWritten:", out_path, "(", nrow(out), "rows )\n")
