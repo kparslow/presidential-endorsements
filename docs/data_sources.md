@@ -171,9 +171,10 @@ contests from 1972 to 2012
   (`ca`, `ny`) postal abbreviations for the same states, plus one full-text outlier,
   `"Northern Marina Islands"` (also likely misspelled), alongside the standard abbreviation
   `CNMI` used elsewhere. Needs standardization to a single consistent format.
-4. **Negative `count` values are retractions:** 410 rows (12%) have `count = -1`, 
-  with `points` of -1, -5 or -10 by office. Coded `record_type = "retraction"`; `endorsee` 
-  is the candidate whose endorsement is withdrawn. Source 1 has no retractions (see final_schema.md).
+4. **Negative `count` values:** 410 rows (12%) have `count = -1`, with `points`
+   of -1, -5 or -10 by office. Coded `record_type = "withdrawal"` provisionally;
+   in Phase 7 most are folded into `previous_endorsee` as switches (see
+   final_schema.md, Withdrawals and switches). Source 1 has no withdrawals.
 5. **`url` column is entirely empty** and likely safe to drop.
 6. **48 rows missing `source`** (all in 2008D/2008R)— need to find alternative means of
   verifying provenance of specific endorsements.
@@ -606,3 +607,28 @@ All three pages are UTF-8. No rows are flagged `parsed_ok = FALSE`.
 - Citation for this data source:
   > Ballotpedia. "[page title]." https://ballotpedia.org/[page]. Accessed
   > October 16, 2026.
+  
+
+## Source Corrections
+
+Errors made by a source itself (as opposed to extraction errors, which were
+fixed in manual review) are kept as written in the raw and reviewed files and
+corrected in R from `data/lookups/source_corrections.csv`. Each correction
+records the row, the column, the value before and after, and the evidence.
+A row the evidence shows is not an endorsement is marked for removal
+(`column = row`, `value_corrected = drop`).
+
+**How errors were found.** Sources 1 and 2 overlap for 1980–2004, and many
+Source 2 rows were taken from Source 1. Source 2's retractions were checked
+against the endorsements in both sources: a retraction should follow an
+endorsement of the same candidate by the same endorser. Retractions that did
+not were examined with Source 1 and contemporary news reports (Nexis Uni,
+ProQuest News & Newspapers). This found errors in Source 2 (retractions
+naming the wrong candidate or date) and, through them, in Source 1
+(endorsement dates taken from reports that did not describe an endorsement,
+and one row coded from a report of expected rather than declared support).
+
+**Limits.** This was a targeted check, not an audit. Source 1 errors were
+found only where a Source 2 anomaly pointed to them; rows that look ordinary
+in both sources were not checked against news reports. Corrections are made
+only when contemporary reports support them; each is cited in the table.

@@ -36,8 +36,9 @@ be usable in the final dataset.
 | `post_primary` | boolean, nullable | Whether the endorsement was made after the contest's nomination was settled | `TRUE` if `date` is after the settlement date for the contest, or if the source labels it a general-election endorsement (e.g. Ballotpedia cross-party lists, `stage = "General"`). `NA` when neither the date nor the source settles it |
 | `weight` | numeric | Endorsement weight, 0.1–0.9, using the Party Decides weighting system (Cohen et al. codebook, Appendix B) | Taken directly from Source 1's `Weight` column (not `Adjusted weight`). Assigned to rows from all other sources by the same rules: the category weight for the endorser's description, the "Former" weight for former officeholders, and the named-individual exceptions. Source 2's `points` are not used |
 | `weight_category` | string | The Appendix B description used to assign `weight`, e.g. `"Governor"`, `"Senator (former)"`, `"Newspaper"` | Records how each weight was chosen, so assignments can be checked and corrected. Taken from Source 1's `Description` where it matches an Appendix B category |
-| `record_type` | string | `"endorsement"` or `"retraction"` | Retraction removes a previously-counted endorsement. Retractions most often occur when a candidate drops out and the endorser's support is removed from that candidate's count; they may or may not be followed by a new `"endorsement"` row for a different candidate ("switch"). See `previous_endorsee` below for linking these. |
-| `previous_endorsee` | string, nullable | For an `"endorsement"` row that follows a same-endorser retraction, the candidate this endorser previously supported | New, derived field populated during cleaning by matching an endorser's retraction to a subsequent endorsements (same `endorser_id`, same `contest`, nearby date). Left null for an endorser's first/only endorsement in a contest. Makes "switches" explicit and queryable without needing to infer them from paired rows at analysis time. |
+| `record_type` | string | `"endorsement"` or `"withdrawal"` | Each row records something an endorser did. `"endorsement"`: a public declaration of support. `"withdrawal"`: a public withdrawal of support reported by a source (e.g. AFSCME withdrawing its endorsement of Dean, 2004-02-07, while he was still running). Support that lapses because a candidate leaves the race is not a row; switches are recorded on the new endorsement (`previous_endorsee`, `switch_type`). Source 2's negative-count rows are classified in Phase 7 (see Open Decisions) |
+| `previous_endorsee` | string, nullable | For an `"endorsement"` row, the candidate the same endorser endorsed most recently before it in the same contest | Derived in Phase 7 from each endorser's endorsements in date order (same `endorser_id`, same `contest_id`), or taken from the source when it states the switch (Source 3 `switch_direction = "from"`). `NA` for an endorser's first endorsement in a contest, and when undated rows make the order unknown |
+| `switch_type` | string, nullable | How the endorser came to switch, for rows with a `previous_endorsee` | Checked in this order: `"after_withdrawal"` if a `"withdrawal"` row by the same endorser for the previous endorsee comes before this endorsement; `"after_exit"` if this endorsement is dated on or after the previous endorsee's `exit_date` (`candidates.csv`); `"defection"` if dated before that exit date. `NA` when there is no `previous_endorsee` or a needed date is missing |
 | `source_dataset` | string | Which raw source this row originated from (e.g., `"Cohen et al. 2008"`, `"FiveThirtyEight"`) | Essential for provenance. When an endorsement appears in several sources, this is the source of the row kept (see Source Precedence) |
 | `also_in_sources` | string, nullable | Other sources that list the same endorsement, separated by `"; "` | Filled during de-duplication; `NA` if only one source lists it |
 | `endorsement_evidence` | string (URL or citation) | Citation or link to the original public evidence of the endorsement — e.g., a news article or press release announcing it | Distinct from `source_dataset`; Source 2: the citation in its source column, which may name a dataset rather than an article. |
@@ -161,7 +162,22 @@ tracked here so they don't get lost:
 - [x] **`endorser_description` categorization for cross-source comparability**: since this field is free text rather than structured, decide whether a derived categorical field (e.g., isolating Governors/Senators/Representatives) is needed to compare against Source 2's narrower scope, and if so, how to parse it out of Source 1's `Description` and Source 2's `description` text consistently.
       - **Decision (2026-10-16):** Add `endorser_type` with controlled values
         (see Core Fields). Parsing rules are written in the cleaning scripts.
-- [ ] **Retraction-to-switch linking logic**: define the matching rule for populating `previous_endorsee` (e.g., same endorser + same contest + retraction and endorsement within N days of each other). Confirm this logic correctly distinguishes true switches (like Thurmond/Holt) from standalone withdrawals (like Snelling) rather than incorrectly pairing unrelated records.
+- [x] **Withdrawals and switches**: sources record them differently (Source 1:
+      a second endorsement row; Source 2: a negative-count row plus a new
+      endorsement; Source 3: `switch_direction`/`switch_candidate`; Source 4:
+      none stated).
+      - **Decision (2026-12-04):** Event model. A row is something an endorser
+        did: `record_type` is `"endorsement"` or `"withdrawal"` (renamed from
+        `"retraction"`); a withdrawal is a public act reported by a source.
+        No rows are created for support that lapses when a candidate leaves
+        the race. Switches are derived the same way for every source and
+        recorded on the new endorsement in `previous_endorsee` and
+        `switch_type` (`"after_withdrawal"`, `"after_exit"`, `"defection"`).
+        Source 2's negative-count rows are classified in Phase 7: rows that
+        record a switch (an endorsement of another candidate by the same
+        endorser on or after the same date) are folded into
+        `previous_endorsee` and not kept; standalone rows dated before the
+        candidate's exit are kept as `"withdrawal"` after checking.
 - [x] **Does Source 1 include retractions at all?**
       - **Decision (2026-12-01):** No. Source 1 has no negative counts and no
         description mentions a withdrawal or retraction; every row is coded
