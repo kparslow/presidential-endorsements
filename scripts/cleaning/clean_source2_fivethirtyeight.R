@@ -97,11 +97,11 @@ if (explore) {
     print(table(if_else(is_number(raw[[col]]), raw[[col]],
                         paste0("'", raw[[col]], "'")), useNA = "ifany"))
   }
-  cat("\ncount x points for negative values (retractions):\n")
+  cat("\ncount x points for negative values (withdrawals):\n")
   print(filter(raw, as.numeric(count) < 0 | as.numeric(points) < 0) |>
           count(count, points))
   
-  cat("\n=== 6. Retraction rows and the endorsement they retract ===\n")
+  cat("\n=== 6. Withdrawal rows and the endorsement they retract ===\n")
   retr <- filter(raw, as.numeric(count) < 0 | as.numeric(points) < 0)
   print(raw |>
           semi_join(retr, by = c("contest", "endorser")) |>
@@ -136,7 +136,7 @@ if (explore) {
   print(count(raw, source, sort = TRUE), n = 25)
   
   cat("\n=== 11. Same endorser listed more than once in a contest ===\n")
-  cat("(switches, retractions, or duplicates to check)\n")
+  cat("(switches, withdrawals, or duplicates to check)\n")
   print(raw |>
           add_count(contest, endorser, name = "n_listed") |>
           filter(n_listed > 1) |>
@@ -152,8 +152,8 @@ if (explore) {
 #   - All 3,422 dates are real Excel dates: date_precision = "day". The nine
 #     January 1 dates may be stand-ins for a list date, but no rule separates
 #     them from real dates; kept as given (data_sources.md, Source 2 issues).
-#   - record_type = "retraction" where count < 0 (all 410 have count = -1).
-#     endorsee on a retraction is the candidate whose endorsement is
+#   - record_type = "withdrawal" where count < 0 (all 410 have count = -1).
+#     endorsee on a withdrawal is the candidate whose endorsement is
 #     withdrawn. Switches (previous_endorsee) are derived in Phase 7.
 #   - count kept as given, including the one group row (count = 3, "Unknown",
 #     1996R; the same row is in Source 1).
@@ -196,7 +196,7 @@ clean <- raw |>
     post_primary         = NA,
     weight               = NA_real_,              # Appendix B, Phase 7
     weight_category      = NA_character_,
-    record_type          = if_else(as.numeric(count) < 0, "retraction",
+    record_type          = if_else(as.numeric(count) < 0, "withdrawal",
                                    "endorsement"),
     previous_endorsee    = NA_character_,
     source_dataset       = "FiveThirtyEight",
@@ -231,7 +231,7 @@ problems <- list(
     filter(clean, is.na(date)) |> select(src_row_number, date_raw),
   "count is not a number" =
     filter(clean, is.na(count)) |> select(src_row_number),
-  "retraction sign of count and points disagree" =
+  "withdrawal sign of count and points disagree" =
     filter(clean, sign(count) != sign(src_points)) |>
     select(src_row_number, count, src_points)
 )
@@ -243,17 +243,17 @@ if (length(problems) > 0) {
   stop("Fix the problems above before writing the output.", call. = FALSE)
 }
 
-# ---- Retractions in summary (replaces reading sections 6 and 11 row by row) ---
-# For each retraction: did the same endorser endorse the same candidate
+# ---- Withdrawals in summary (replaces reading sections 6 and 11 row by row) ---
+# For each withdrawal: did the same endorser endorse the same candidate
 # earlier in the contest, and endorse a different candidate later?
 endorsements <- filter(clean, record_type == "endorsement") |>
   select(contest_id, endorser, endorser_state, endorsee, e_date = date)    # 1
 
-retractions <- filter(clean, record_type == "retraction") |>
+withdrawals <- filter(clean, record_type == "withdrawal") |>
   select(src_row_number, contest_id, endorser, endorser_state, endorsee,   # 2
          r_date = date)
 
-retraction_summary <- retractions |>
+withdrawal_summary <- withdrawals |>
   mutate(
     earlier_same = map_lgl(seq_len(n()), \(i) any(
       endorsements$contest_id     == contest_id[i] &
@@ -269,13 +269,13 @@ retraction_summary <- retractions |>
         endorsements$e_date        >= r_date[i]))
   )
 
-cat("\n=== Retractions (", nrow(retractions), ") ===\n", sep = "")
-print(count(retraction_summary, earlier_same, later_other))
+cat("\n=== Withdrawals (", nrow(withdrawals), ") ===\n", sep = "")
+print(count(withdrawal_summary, earlier_same, later_other))
 cat("earlier_same = FALSE: no earlier endorsement of that candidate by that",
     "endorser in Source 2 (check by name spelling).\n")
 cat("later_other = TRUE: a later endorsement of another candidate (a switch).\n")
-cat("\nRetractions with no earlier endorsement (first 20):\n")
-print(filter(retraction_summary, !earlier_same) |> head(20))
+cat("\nWithdrawals with no earlier endorsement (first 20):\n")
+print(filter(Withdrawal_summary, !earlier_same) |> head(20))
 
 cat("\nSame endorser endorsing the same candidate more than once:\n")
 print(filter(clean, record_type == "endorsement") |>

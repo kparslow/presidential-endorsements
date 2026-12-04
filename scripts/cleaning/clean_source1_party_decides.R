@@ -108,7 +108,7 @@ if (explore) {
   cat("Spellings with leading/trailing spaces:",
       sum(has_edge_ws(unique(raw$Endorsee))), "\n")
   
-  cat("\n=== 9. Possible retractions ===\n")
+  cat("\n=== 9. Possible withdrawals ===\n")
   cat("Negative Count values:",
       sum(suppressWarnings(as.numeric(raw$Count)) < 0, na.rm = TRUE), "\n")
   cat("Descriptions mentioning withdraw/retract/switch/rescind:",
@@ -168,7 +168,7 @@ clean <- s1 |>
     post_primary         = NA,
     weight               = as.numeric(Weight),
     weight_category      = NA_character_,
-    record_type          = "endorsement",         # no retractions in Source 1
+    record_type          = "endorsement",         # no withdrawals in Source 1
     previous_endorsee    = NA_character_,
     source_dataset       = "Cohen et al. 2008",
     also_in_sources      = NA_character_,
