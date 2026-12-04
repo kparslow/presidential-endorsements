@@ -3,6 +3,7 @@ AK,AK,Alaska,postal code
 AL,AL,Alabama,postal code
 AR,AR,Arkansas,postal code
 AS,AS,American Samoa,postal code
+AMSAM,AS,American Samoa,Source 1 spelling
 AZ,AZ,Arizona,postal code
 CA,CA,California,postal code
 CO,CO,Colorado,postal code
@@ -12,6 +13,7 @@ DE,DE,Delaware,postal code
 FL,FL,Florida,postal code
 GA,GA,Georgia,postal code
 GU,GU,Guam,postal code
+GUAM,GU,Guam,Source 1 spelling
 HI,HI,Hawaii,postal code
 IA,IA,Iowa,postal code
 ID,ID,Idaho,postal code
@@ -27,6 +29,9 @@ MI,MI,Michigan,postal code
 MN,MN,Minnesota,postal code
 MO,MO,Missouri,postal code
 MP,MP,Northern Mariana Islands,postal code
+CNMI,MP,Northern Mariana Islands,Commonwealth of the Northern Mariana Islands
+NMI,MP,Northern Mariana Islands,Source 1 spelling
+NORTHERN MARINA ISLANDS,MP,Northern Mariana Islands,Misspelling of Northern Mariana Islands (Source 2)
 MS,MS,Mississippi,postal code
 MT,MT,Montana,postal code
 NC,NC,North Carolina,postal code
@@ -50,17 +55,12 @@ TX,TX,Texas,postal code
 UT,UT,Utah,postal code
 VA,VA,Virginia,postal code
 VI,VI,U.S. Virgin Islands,postal code
+USVI,VI,U.S. Virgin Islands,U.S. Virgin Islands
 VT,VT,Vermont,postal code
 WA,WA,Washington,postal code
 WI,WI,Wisconsin,postal code
 WV,WV,West Virginia,postal code
 WY,WY,Wyoming,postal code
-AMSAM,AS,American Samoa,Source 1 spelling
-GUAM,GU,Guam,Source 1 spelling
-NMI,MP,Northern Mariana Islands,Source 1 spelling
-CNMI,MP,,Commonweath of the Northern Mariana Islands
-USVI,VI,,U.S. Virgin Islands
-NORTHERN MARINA ISLANDS,MP,Northern Mariana Islands,Misspelling of Northern Mariana Islands (Source 2)
+CD,,,not a state: congressional district; fixed per row in `source_corrections.csv`
 "IN, KY",,,several states
 "NJ, PA, DE, MD",,,several states
-CD,,,not a state: congressional district; fixed per row in `source_corrections.csv` 
