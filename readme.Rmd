@@ -12,7 +12,7 @@ of political insiders for the purpose of understanding who they endorse and when
 
 ## Project Status
 
-*In progress — data compilation phase.* Raw data from all four sources has been acquired and extracted. Manual review is complete. Source cleaning is in progress (Source 1 and 2 done).
+*In progress — data compilation phase.* Raw data from all four sources has been acquired and extracted. Manual review is complete. All four sources have a rough clean (intermediate files); source corrections and merging are next.
 
 ## Overview
 
@@ -52,7 +52,7 @@ included in this repository. Its cleaned intermediate file is likewise excluded;
 
 ## Reproducing the Pipeline
 
-Scripts are organized by stage in `scripts/` (extraction, then review). A single script
+Scripts are organized by stage in `scripts/` (extraction, review, lookups, cleaning). A single script
 to run the full pipeline in order will be added once the cleaning and merging stages are
 written.
 

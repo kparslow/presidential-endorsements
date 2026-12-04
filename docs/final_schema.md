@@ -36,7 +36,7 @@ be usable in the final dataset.
 | `post_primary` | boolean, nullable | Whether the endorsement was made after the contest's nomination was settled | `TRUE` if `date` is after the settlement date for the contest, or if the source labels it a general-election endorsement (e.g. Ballotpedia cross-party lists, `stage = "General"`). `NA` when neither the date nor the source settles it |
 | `weight` | numeric | Endorsement weight, 0.1–0.9, using the Party Decides weighting system (Cohen et al. codebook, Appendix B) | Taken directly from Source 1's `Weight` column (not `Adjusted weight`). Assigned to rows from all other sources by the same rules: the category weight for the endorser's description, the "Former" weight for former officeholders, and the named-individual exceptions. Source 2's `points` are not used |
 | `weight_category` | string | The Appendix B description used to assign `weight`, e.g. `"Governor"`, `"Senator (former)"`, `"Newspaper"` | Records how each weight was chosen, so assignments can be checked and corrected. Taken from Source 1's `Description` where it matches an Appendix B category |
-| `record_type` | string | `"endorsement"` or `"withdrawal"` | Each row records something an endorser did. `"endorsement"`: a public declaration of support. `"withdrawal"`: a public withdrawal of support reported by a source (e.g. AFSCME withdrawing its endorsement of Dean, 2004-02-07, while he was still running). Support that lapses because a candidate leaves the race is not a row; switches are recorded on the new endorsement (`previous_endorsee`, `switch_type`). Source 2's negative-count rows are classified in Phase 7 (see Open Decisions) |
+| `record_type` | string | `"endorsement"` or `"withdrawal"` | Each row records something an endorser did. `"endorsement"`: a public declaration of support. `"withdrawal"`: a public withdrawal of support reported by a source (e.g. AFSCME withdrawing its endorsement of Dean, 2004-02-07, while he was still running). Support that lapses because a candidate leaves the race is not a row; switches are recorded on the new endorsement (`previous_endorsee`, `switch_type`). Source 2's negative-count rows are classified after the sources are merged (see Open Decisions) |
 | `previous_endorsee` | string, nullable | For an `"endorsement"` row, the candidate the same endorser endorsed most recently before it in the same contest | Derived from each endorser's endorsements in date order (same `endorser_id`, same `contest_id`), or taken from the source when it states the switch (Source 3 `switch_direction = "from"`). `NA` for an endorser's first endorsement in a contest, and when undated rows make the order unknown |
 | `switch_type` | string, nullable | How the endorser came to switch, for rows with a `previous_endorsee` | Checked in this order: `"after_withdrawal"` if a `"withdrawal"` row by the same endorser for the previous endorsee comes before this endorsement; `"after_exit"` if this endorsement is dated on or after the previous endorsee's `exit_date` (`candidates.csv`); `"defection"` if dated before that exit date. `NA` when there is no `previous_endorsee` or a needed date is missing |
 | `source_dataset` | string | Which raw source this row originated from (e.g., `"Cohen et al. 2008"`, `"FiveThirtyEight"`) | Essential for provenance. When an endorsement appears in several sources, this is the source of the row kept (see Source Precedence) |
@@ -103,7 +103,7 @@ other ways sources write a state (e.g. `GUAM`, `USVI`). Cleaning scripts check
 every source's states against it and stop on a value it does not list.
 
 The pipeline's working lookups (`candidate_names.csv`, `tpd_weights.csv`,
-`match_decisions.csv`) are also stored in `data/lookups/`. They translate
+`match_decisions.csv`, `source_corrections.csv`) are also stored in `data/lookups/`. They translate
 source values into standard ones, and are not reference tables.
 ---
 
@@ -180,7 +180,7 @@ tracked here so they don't get lost:
         candidate's exit are kept as `"withdrawal"` after checking.
 - [x] **Does Source 1 include retractions at all?**
       - **Decision (2026-12-01):** No. Source 1 has no negative counts and no
-        description mentions a withdrawal or retraction; every row is coded
+        description mentions a withdrawal; every row is coded
         `record_type = "endorsement"`.
 - [x] **Coding at-large districts:** At-large districts are coded as `0`
 - [x] **General-election endorsements**: keep or exclude endorsements made

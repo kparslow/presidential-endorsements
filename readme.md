@@ -12,8 +12,9 @@ for the purpose of understanding who they endorse and when they endorse.
 ## Project Status
 
 *In progress — data compilation phase.* Raw data from all four sources
-has been acquired and extracted. Manual review is complete. Source
-cleaning is in progress (Source 1 and 2 done).
+has been acquired and extracted. Manual review is complete. All four
+sources have a rough clean (intermediate files); source corrections and
+merging are next.
 
 ## Overview
 
@@ -36,6 +37,7 @@ beginning in 1972 up to the 2024 presidential primary.
     │   ├── lookups
     │   │   ├── candidate_names.csv
     │   │   ├── candidates.csv
+    │   │   ├── source_corrections.csv
     │   │   └── state_codes.csv
     │   ├── processed
     │   │   └── intermediate
@@ -55,7 +57,9 @@ beginning in 1972 up to the 2024 presidential primary.
     └── scripts
         ├── cleaning
         │   ├── clean_source1_party_decides.R
-        │   └── clean_source2_fivethirtyeight.R
+        │   ├── clean_source2_fivethirtyeight.R
+        │   ├── clean_source3_dia.R
+        │   └── clean_source4_ballotpedia.R
         ├── extraction
         │   ├── extract_bp_2020_crossparty.R
         │   ├── extract_bp_2024_endorsements.R
@@ -72,6 +76,7 @@ beginning in 1972 up to the 2024 presidential primary.
         │   ├── extract_dia_2016_organizations.R
         │   └── extract_dia_2020_officials.R
         ├── functions
+        │   ├── parse_dates.R
         │   └── standardize_state.R
         ├── lookups
         │   ├── make_candidate_names.R
@@ -121,9 +126,9 @@ is available on request from FiveThirtyEight.
 
 ## Reproducing the Pipeline
 
-Scripts are organized by stage in `scripts/` (extraction, then review).
-A single script to run the full pipeline in order will be added once the
-cleaning and merging stages are written.
+Scripts are organized by stage in `scripts/` (extraction, review,
+lookups, cleaning). A single script to run the full pipeline in order
+will be added once the cleaning and merging stages are written.
 
 ## Requirements
 

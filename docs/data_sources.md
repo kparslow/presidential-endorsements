@@ -220,7 +220,7 @@ contests from 1972 to 2012
 - [X] Import only the "Raw data" sheet; discard/ignore "Pivot table"
 - [X] Standardize `state` via `data/lookups/state_codes.csv` (upper-case
       first; "Northern Marina Islands" and `CNMI` → `MP` are listed there)
-- [X] Code rows with negative `points` or `count` as `record_type = "retraction"`
+- [X] Code rows with negative `points` or `count` as `record_type = "withdrawal"` (provisional; classified after merging)
 - [X] Drop `points` after coding retractions (not carried into the final dataset)
 - [ ] Assign `weight` and `weight_category` from the Party Decides weighting system
     (codebook Appendix B, via `data/lookups/tpd_weights.csv`), using `description`
@@ -259,7 +259,7 @@ with attention to name-formatting differences between sources.
   a single `weight` field using the Party Decides weighting system (Cohen et al.
   codebook, Appendix B) for every source. Source 2 rows receive the Appendix B
   weight for their `description`, and `weight_category` records the category
-  used. `points` are still used during cleaning to identify retractions.
+  used. `points` are still used during cleaning to identify negative-count rows.
 - The raw data file (Prez_primary_endorsements_1972-2012.xlsx) is intentionally 
   excluded from this public repository, since it was shared directly by Nathaniel 
   Rakich via personal correspondence and its terms for redistribution were not specified.
@@ -273,8 +273,9 @@ with attention to name-formatting differences between sources.
 ## Source 3: Democracy in Action — Endorsement Pages
  
 **Acquisition Status:** File acquired (HTML pages saved directly from the website)
-**Processing Status:** Extracted; manual review complete (2026-12-01; see per-file
-table below). Cleaning not started.
+**Processing Status:** Rough-cleaned to intermediate file (2026-12-04;
+`scripts/cleaning/clean_source3_dia.R` → `data/processed/intermediate/source3_dia.csv`).
+Source corrections, rare date formats and fields derived after merging pending.
  
 **Format:** .html (one saved web page per election cycle and endorser type)
 **File name(s):** `data/raw/Democracy in Action/dia_<year>_<type>.html` (11 files;
@@ -376,10 +377,10 @@ Extracted row counts include rows flagged for review (`parsed_ok = FALSE`, e.g.
    [11 newspapers]", "Oakland Tribune, Contra Costa Times", Seacoast Media Group) 
    are kept as one row: the group's papers share an editorial, and the page lists 
    them as one entry (2008 and 2012 newspapers).
-9. **Switches and retractions are written in prose** ("Originally endorsed Sen.
+9. **Switches and withdrawals are written in prose** ("Originally endorsed Sen.
    Edwards", "Withdrew endorsement on February 7, 2004", a "second endorsements"
    legend on the 2020 page). Captured in `switch_direction` / `switch_candidate`
-   and, for AFSCME 2004, a separate `record_type = "retraction"` row.
+   and, for AFSCME 2004, a separate `record_type = "withdrawal"` row.
 10. **Non-endorsements are listed alongside endorsements** ("No National
     Endorsement", "No Endorsement, At Least for Now", the 2008 labor Notes,
     "favorite son" resolutions). Excluded by the 2008 labor and 2016 organizations
@@ -405,21 +406,21 @@ Extracted row counts include rows flagged for review (`parsed_ok = FALSE`, e.g.
     
 ### Cleaning / Transformation Steps Needed
  
-- [X] Finish manual review of each `*_review.xlsx` file in Excel (resolve
-      `parsed_ok = FALSE` rows; delete or recode `[PAGE NOTE]` rows)
-- [ ] Bring the six Sept. 2026 extractions in line with the Oct. 2026 conventions:
-      standardized candidate names, at-large districts as `0`, `record_type`
-- [ ] Parse `date_raw` to ISO dates (`YYYY-MM-DD`); decide how to code month-only,
-      `?` and other non-date values
-- [ ] Map `switch_direction` / `switch_candidate` to the final schema's
-      `previous_endorsee` and retraction logic
-- [ ] Rename columns to the final schema (`endorser_name` → `endorser`,
-      `state` → `endorser_state`, `date_raw` → `date`, `evidence_url` →
-      `endorsement_evidence`); set `source_dataset`
-- [ ] Resolve relative `evidence_url` links (e.g. `usw060816pr.html`) to full URLs
-      using each page's base address
-- [ ] Add a post-primary indicator (e.g. for 2016 nominee endorsements)
-- [ ] Combine the 11 reviewed files into one Source 3 dataset
+- [X] Finish manual review of each `*_review.xlsx` file in Excel
+- [X] Combine the 11 reviewed files into one Source 3 dataset
+- [X] Bring the Sept. 2026 extractions in line: candidate names via
+      `candidate_names.csv`, at-large districts as `0`, `record_type` set
+- [X] Parse `date_raw` with `parse_dates()` (common formats and single dates
+      inside text); rare formats left `NA` (Known Issue 15)
+- [X] Rename columns to the final schema; `source_dataset = "Democracy in Action"`,
+      rows keyed by `src_row_key` (`<file>:<row_id>`)
+- [X] Keep `switch_direction` / `switch_candidate` as `src_` columns for
+      `previous_endorsee` and `switch_type`, derived after merging
+- [ ] Apply `source_corrections.csv` (CD states, date typo, ...)
+- [ ] Parse month-only dates (precision `"month"`); decide rows 46 and 159
+- [ ] Resolve relative `evidence_url` links once each page's URL is recorded
+- [ ] Post-primary indicator from dates and `contests.csv` after merging; the
+      page flags are kept as `src_post_primary`
 ### Join Key(s)
  
 - No IDs in the source. Matching to Sources 1 and 2 (2004D, 2008D/R, 2012R) will
@@ -434,7 +435,7 @@ Extracted row counts include rows flagged for review (`parsed_ok = FALSE`, e.g.
 - For 2008 and 2012 officials, Source 3 overlaps with Source 2's Governor / Senator /
   Representative scope and can serve as a cross-check.
 - Decisions applied in the Oct. 2026 extractions (non-endorsements excluded,
-  retractions coded, multi-endorser rows split, names standardized, at-large
+  withdrawals coded, multi-endorser rows split, names standardized, at-large
   districts as `0`) are recorded in each script's header comment and in the
   commit history (`d0da47d`, `acae0bc`, `f72b9bc`).
 - The NY AFL-CIO resolution was included in review.
@@ -447,8 +448,10 @@ Extracted row counts include rows flagged for review (`parsed_ok = FALSE`, e.g.
 ## Source 4: Ballotpedia — Presidential Election Endorsements
  
 **Acquisition Status:** File acquired (HTML pages saved directly from the website)
-**Processing Status:** Extracted; manual review complete (2026-12-01; see per-file
-table below). Cleaning not started.
+**Processing Status:** Rough-cleaned to intermediate file (2026-12-04;
+`scripts/cleaning/clean_source4_ballotpedia.R` →
+`data/processed/intermediate/source4_ballotpedia.csv`). De-duplication,
+descriptions and fields derived after merging pending.
  
 **Format:** .html (one saved web page per Ballotpedia endorsements page)
 **File name(s):** `data/raw/Ballotpedia/bp_<cycle>_<page>.html` (3 files; see table below).
@@ -569,21 +572,20 @@ All three pages are UTF-8. No rows are flagged `parsed_ok = FALSE`.
 - [X] Review `bp_master_endorsements_review.xlsx` by sample: check a random sample of
       rows (e.g. 100, fixed seed) plus every row with a blank or unusual value against
       the page; widen the check if the sample turns up extraction errors
-- [ ] Fill blank states from other tables or files during cleaning (not in review)
-- [ ] Drop `2012L` and `2016L` rows
+- [X] Drop `2012L` and `2016L` rows (13)
+- [X] Treat the nine "October 16, 2026" dates as missing
+- [X] Parse `date_raw` with `parse_dates()`; use `source_date` with
+      `date_precision = "source"` where the page gives no date (115 rows)
+- [X] Rename columns to the final schema; `source_dataset = "Ballotpedia"`, rows
+      keyed by `src_row_key`; `endorser_url` kept as `src_endorser_url`
 - [ ] Keep one copy of each `duplicate_in_page` group (2024)
 - [ ] Treat the nine "October 16, 2026" dates as missing
-- [ ] Parse `date_raw` (`Month D, YYYY`) to ISO dates; use `source_date` for list items
-      with `date_precision = "source"`
 - [ ] Set `post_primary` from `page_section`, `stage` and `date`
 - [ ] Add endorser descriptions for the 613 rows in the 2024 general tables (from
       matching rows in other tables or files, or the endorser's Ballotpedia page), so
       `endorser_type` and `weight` can be assigned
 - [ ] Clean `evidence_url`: strip HTML markup; recode "source not available" and
       "N/A" to `NA`
-- [ ] Rename columns to the final schema (`endorser_name` → `endorser`, `state` →
-      `endorser_state`, `evidence_url` → `endorsement_evidence`); set `source_dataset`
-      (e.g. `"Ballotpedia 2024"`)
 - [ ] Match master-table rows to the 2020 and 2024 pages, then to other sources, using
       the Source Precedence rule in `docs/final_schema.md`
 ### Join Key(s)
@@ -618,7 +620,7 @@ A row the evidence shows is not an endorsement is marked for removal
 (`column = row`, `value_corrected = drop`).
 
 **How errors were found.** Sources 1 and 2 overlap for 1980–2004, and many
-Source 2 rows were taken from Source 1. Source 2's retractions were checked
+Source 2 rows were taken from Source 1. Source 2's negative-count rows were checked
 against the endorsements in both sources: a retraction should follow an
 endorsement of the same candidate by the same endorser. Retractions that did
 not were examined with Source 1 and contemporary news reports (Nexis Uni,
