@@ -403,6 +403,16 @@ Extracted row counts include rows flagged for review (`parsed_ok = FALSE`, e.g.
     (rows 118-145) were labeled Paul. The script also captured only "switched
     from" wording, missing "previously backed" and "earlier was a candidate".
     Both corrected in manual review.
+14. **Dates inside text (2008 officials, 39 rows):** the page writes the date and
+    its source together, e.g. "Dec. 8, 2006 Daily News", "reported by CBS News on
+    Jan. 27, 2007". Cleaning takes the single date and adds the remaining text to
+    `src_note`.
+15. **Dates not parsed in the rough clean (120 rows):** blank (85); month-only,
+    written out ("Feb. 2007") or as MM/YY ("02/19"); damaged ("01/ /08"); two dates
+    in one value ("May 15, 2007/Sept. 25, 2007", 2008 officials row 159); no year
+    ("Jan. 10 article", row 46). All get `date = NA`, `date_precision = "none"`.
+16. **Page typo in a date:** "12/13.19" (2020 officials row 14, Roybal-Allard);
+    to be corrected through `source_corrections.csv`.
     
 ### Cleaning / Transformation Steps Needed
  
@@ -564,6 +574,7 @@ All three pages are UTF-8. No rows are flagged `parsed_ok = FALSE`.
 12. **`stage` and `outcome` describe the candidate, not the endorser.** `outcome` is
     the candidate's result (e.g. "Won General", "Withdrew in Convention"); `stage` is
     "Primary", "General", "Primary, General" or blank.
+    
 ### Cleaning / Transformation Steps Needed
  
 - [X] Review `bp_2020_crossparty_review.xlsx` and `bp_2024_endorsements_review.xlsx`
@@ -579,11 +590,12 @@ All three pages are UTF-8. No rows are flagged `parsed_ok = FALSE`.
 - [X] Rename columns to the final schema; `source_dataset = "Ballotpedia"`, rows
       keyed by `src_row_key`; `endorser_url` kept as `src_endorser_url`
 - [ ] Keep one copy of each `duplicate_in_page` group (2024)
-- [ ] Treat the nine "October 16, 2026" dates as missing
-- [ ] Set `post_primary` from `page_section`, `stage` and `date`
-- [ ] Add endorser descriptions for the 613 rows in the 2024 general tables (from
-      matching rows in other tables or files, or the endorser's Ballotpedia page), so
-      `endorser_type` and `weight` can be assigned
+- [ ] Fill blank states from other tables or files after merging (not in review)
+- [ ] Set `post_primary` from `page_section`, `stage` and `date` (after merging; page
+      labels kept as `src_page_section` and `src_stage`)
+- [ ] Add endorser descriptions for the 613 rows in the 2024 general tables and the
+      master table (from matching rows in other tables or files, or the endorser's
+      Ballotpedia page), so `endorser_type` and `weight` can be assigned
 - [ ] Clean `evidence_url`: strip HTML markup; recode "source not available" and
       "N/A" to `NA`
 - [ ] Match master-table rows to the 2020 and 2024 pages, then to other sources, using
