@@ -214,6 +214,12 @@ contests from 1972 to 2012
     and senator (appointed to the Senate December 2007), with repeated
     Thompson rows. Source 2 may re-record an endorsement when the endorser's
     office changes; to be checked with `points`.
+15. **How Source 2's negative-count rows were made.** By the evidence on each row:
+    135 say "superseded", 46 cite Marty Cohen (Source 1, which records no
+    withdrawals), 228 cite another source and 1 is blank. The first two groups
+    (181 rows, 44%) are FiveThirtyEight's records of a switch, not reported
+    withdrawals; they are folded into `previous_endorsee` after merging (see
+    final_schema.md, Withdrawals and switches).
 
 ### Cleaning / Transformation Steps Needed
 
