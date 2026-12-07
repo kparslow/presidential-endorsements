@@ -7,6 +7,13 @@ or group) endorsing one candidate in one contest.
 contests are dropped during cleaning. Endorsements made after a nomination was settled
 (including cross-party endorsements) are kept and flagged with `post_primary`.
 
+**Endorser scope (version 1):** Endorsements by sitting governors, U.S. senators and U.S.
+representatives, including non-voting delegates to the U.S. House. An endorser is classified by
+the office held on the date of the endorsement. Former officeholders, officeholders-elect who have
+not yet taken office, and party officials are excluded. Rows for other endorsers remain in the raw
+and reviewed source files and are removed during cleaning; later versions will extend the scope.
+See Open Harmonization Decisions (Endorser scope) for the rules and the reasons.
+
 This schema is designed to be the target structure that Sources 1-4 are all transformed 
 into. Core fields must be populated by every source; supplementary fields will be 
 populated only where the source data supports them.
@@ -28,13 +35,13 @@ be usable in the final dataset.
 | `endorser` | string | Name of the person or group making the endorsement | Standardize name format. Each standardized name (with `endorser_state`, to separate people who share a name) maps to one `endorser_id` |
 | `endorser_id` | string | Stable identifier for the endorser, the same across sources and contests | Bioguide ID (e.g. `S000148`) for anyone who has ever served in Congress, even when they endorsed as a governor or private citizen; a pipeline-generated ID (`E00001`, `E00002`, ...) for everyone else, including organizations and newspapers. Assigned through `data/lookups/endorser_ids.csv`. Never `NA` |
 | `endorser_description` | string | Describes the endorser's office or role on the date of the endorsement. An endorser whose office changes later in the contest keeps the description, and the weight, that applied when they endorsed; the change creates no new row. | Maps directly from `description`. Not every endorser holds elected office. Categorized in `endorser_type` |
-| `endorser_type` | string | Controlled category of endorser, derived from `endorser_description` and the source page | Allowed values: `"governor"`, `"us_senator"`, `"us_representative"`, `"other_official"`, `"organization"`, `"labor_union"`, `"newspaper"`, `"other"`. Allows comparison with Source 2's Governor/Senator/Representative scope |
+| `endorser_type` | string | Controlled category of endorser, derived from `endorser_description` and the source page | Version 1 values: `"governor"`, `"us_senator"`, `"us_representative"` (non-voting delegates are coded `"us_representative"`; `endorser_description` records that they are delegates). Reserved for later versions: `"other_official"`, `"organization"`, `"labor_union"`, `"newspaper"`, `"other"` |
 | `endorser_state` | string | State associated with the endorser | Standardize to uppercase 2-letter postal code |
 | `district` | numeric | District of the endorser | At-large districts coded as `0` |
 | `date` | date | Date of the endorsement | Standardize to ISO format (`YYYY-MM-DD`). Month-only dates are coded as the first of the month; dates that cannot be determined are `NA`. See `date_precision` |
 | `date_precision` | string | How exact `date` is | Allowed values: `"day"` (exact date), `"month"` (month known, day set to 1), `"source"` (no endorsement date; `date` is the publication date of the cited evidence, e.g. Ballotpedia's `source_date`), `"none"` (`date` is `NA`) |
 | `post_primary` | boolean, nullable | Whether the endorsement was made after the contest's nomination was settled | `TRUE` if `date` is after the settlement date for the contest, or if the source labels it a general-election endorsement (e.g. Ballotpedia cross-party lists, `stage = "General"`). `NA` when neither the date nor the source settles it |
-| `weight` | numeric | Endorsement weight, 0.1–0.9, using the Party Decides weighting system (Cohen et al. codebook, Appendix B) | Taken directly from Source 1's `Weight` column (not `Adjusted weight`). Assigned to rows from all other sources by the same rules: the category weight for the endorser's description, the "Former" weight for former officeholders, and the named-individual exceptions. Source 2's `points` are not used |
+| `weight` | numeric | Endorsement weight, 0.1–0.9, using the Party Decides weighting system (Cohen et al. codebook, Appendix B) | Taken directly from Source 1's `Weight` column (not `Adjusted weight`). Assigned to rows from all other sources by the same rules: the category weight for the endorser's description and the named-individual exceptions (former officeholders are outside the version 1 scope, so the "Former" weights are not used). Source 2's `points` are not used |
 | `weight_category` | string | The Appendix B description used to assign `weight`, e.g. `"Governor"`, `"Senator (former)"`, `"Newspaper"` | Records how each weight was chosen, so assignments can be checked and corrected. Taken from Source 1's `Description` where it matches an Appendix B category |
 | `record_type` | string | `"endorsement"` or `"withdrawal"` | Each row records something an endorser did. `"endorsement"`: a public declaration of support. `"withdrawal"`: a public withdrawal of support reported by a source (e.g. AFSCME withdrawing its endorsement of Dean, 2004-02-07, while he was still running). Support that lapses because a candidate leaves the race is not a row; switches are recorded on the new endorsement (`previous_endorsee`, `switch_type`). Source 2's negative-count rows are classified after the sources are merged (see Open Decisions) |
 | `previous_endorsee` | string, nullable | For an `"endorsement"` row, the candidate the same endorser endorsed most recently before it in the same contest | Derived from each endorser's endorsements in date order (same `endorser_id`, same `contest_id`), or taken from the source when it states the switch (Source 3 `switch_direction = "from"`). `NA` for an endorser's first endorsement in a contest, and when undated rows make the order unknown |
@@ -73,7 +80,7 @@ final dataset and documented in `docs/codebook.md`.
 | `contests.csv` | contest | `contest_id` | `contest_id`, `first_contest_date`, `settlement_date`, `nominee` | not started |
 | `candidates.csv` | candidate × contest | `contest_id` + `candidate` | `contest_id`, `candidate`, `entry_date`, `exit_date`, `home_state`, `declared`, `date_source`, `notes` | in progress (172 rows; 47 entry dates missing) |
 | `endorser_ids.csv` | endorser | `endorser_id` | `endorser_id`, `endorser` (standardized name), `endorser_state`, `id_source` (`"bioguide"` or `"generated"`) | not started |
-| `officeholders.csv` | officeholder × contest | `endorser_id` + `contest_id` | `endorser_id`, `contest_id`, `party`, `office`, `state`, `district` | not started |
+| `officeholders.csv` | officeholder × contest | `endorser_id` + `contest_id` | `endorser_id`, `contest_id`, `party`, `office`, `state`, `district` | not started; required for version 1 |
 | `state_codes.csv` | way of writing a state | `state_raw` | `state_raw`, `state_code`, `state_name`, `note` | done (56 postal codes + source variants) |
 
 `candidates.csv` columns:
@@ -94,6 +101,9 @@ Relationships to the final dataset:
 - Every `contest_id` in the final dataset exists in `contests.csv`.
 - Every `endorsee` + `contest_id` exists in `candidates.csv`.
 - Every `endorser_id` exists in `endorser_ids.csv`, and each ID has exactly one standardized name.
+- Every endorser in the final dataset appears in `officeholders.csv` for that contest. The roster
+  lists every governor, U.S. senator, U.S. representative and non-voting delegate in office during
+  each contest, so it also identifies officeholders who did not endorse.
 - `post_primary` is derived from `contests.settlement_date`; `home_state_endorsement`
   can be derived from `candidates.home_state`.
 
@@ -128,6 +138,34 @@ overlap between Sources 1 and 2.
 These need to be settled before/during the cleaning scripts, and are 
 tracked here so they don't get lost:
 
+- [x] **Endorser scope**: which endorser types does the dataset cover?
+      - **Decision (2026-12-07):** Version 1 covers sitting governors, U.S.
+        senators and U.S. representatives only. This replaces the earlier
+        plan to build the dataset with every endorser type and choose the
+        analysis sample later.
+      - **Reasons:** Recent endorsement trackers (FiveThirtyEight, Democracy
+        in Action) record endorsements by these officeholders most
+        consistently. Coverage of other endorsers (state and local officials,
+        newspapers, organizations, individuals) varies across sources and
+        election years, so combining them would produce changes over time
+        that reflect source coverage rather than endorsement behavior, and
+        extending that coverage to recent contests requires substantial new
+        data collection. The dataset's first use is dissertation research
+        that relies most directly on major officeholders.
+      - **Rules:** (1) An endorser is classified by the office held on the
+        date of the endorsement; an endorser who changes office during a
+        contest is classified separately for each endorsement (e.g. Roger
+        Wicker, 2008R: endorsed Fred Thompson as a U.S. representative in
+        September 2007 and John McCain as a U.S. senator in 2008, after his
+        appointment to the Senate on 2007-12-31).
+        (2) Non-voting delegates to the U.S. House are included.
+        (3) Former officeholders are excluded. (4) Officeholders-elect who
+        have not yet taken office are excluded. (5) Party officials (e.g.
+        national or state party chairs) are excluded unless they also hold
+        one of the three offices.
+      - **Out-of-scope rows** stay in the raw and reviewed source files, so
+        later versions can extend the scope without repeating extraction or
+        review.
 - [x] **Weight/count comparability**: Source 1 and Source 2 use different 
       scales for endorsement "weight." Decide whether to (a) keep both as 
       raw, source-specific values and avoid direct comparison, or (b) 
@@ -141,12 +179,13 @@ tracked here so they don't get lost:
 - [ ] **Applying Appendix B to Sources 2–4**: write the rules for assigning
       weights where Appendix B is silent or ambiguous, in a lookup table
       (e.g. `data/lookups/tpd_weights.csv`, transcribed from Appendix B).
-      Cases to cover: endorser types not in Appendix B (e.g. online groups,
-      super PACs); whether leadership weights (Senate leader 0.8, House
-      leader 0.6) apply by position at the time of endorsement; how "Former"
-      is detected from descriptions; and whether named exceptions are
-      extended to comparable post-2004 figures or left at the category
-      weight. Check the rules by re-deriving Source 1's own `Weight` values
+      Cases to cover for version 1: the weight for non-voting delegates to
+      the U.S. House; whether leadership weights (Senate leader 0.8, House
+      leader 0.6) apply by position at the time of endorsement; and whether
+      named exceptions are extended to comparable post-2004 figures or left
+      at the category weight. Deferred until the scope is extended: endorser
+      types not in Appendix B (e.g. online groups, super PACs) and how
+      "Former" is detected from descriptions. Check the rules by re-deriving Source 1's own `Weight` values
       from its `Description` and comparing. Source 2 rows can receive only the 
       basic category weights (representative, senator, governor); it records no 
       former officeholders or leadership roles.
