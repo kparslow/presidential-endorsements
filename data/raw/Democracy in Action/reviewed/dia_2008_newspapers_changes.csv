@@ -17,7 +17,8 @@ dia_2008_newspapers,22,edited,state,,IA,state from page section heading
 dia_2008_newspapers,23,edited,state,,IA,state from page section heading
 dia_2008_newspapers,24,edited,state,,IA,state from page section heading
 dia_2008_newspapers,25,edited,state,,IA,state from page section heading
-dia_2008_newspapers,26,edited,state,,IA,state from page section heading
+dia_2008_newspapers,26,edited,endorser_name,Iowa City Press-Citizen@@URL@@,Iowa City Press-Citizen,state from page section heading; removed @@URL@@ extraction marker from name
+dia_2008_newspapers,26,edited,state,,IA,state from page section heading; removed @@URL@@ extraction marker from name
 dia_2008_newspapers,27,edited,state,,IA,state from page section heading
 dia_2008_newspapers,28,edited,state,,IA,state from page section heading
 dia_2008_newspapers,29,edited,state,,IA,state from page section heading
@@ -34,7 +35,8 @@ dia_2008_newspapers,39,edited,state,,IA,state from page section heading
 dia_2008_newspapers,40,edited,state,,IA,state from page section heading
 dia_2008_newspapers,41,edited,state,,NH,state from page section heading
 dia_2008_newspapers,42,edited,state,,NH,state from page section heading
-dia_2008_newspapers,43,edited,state,,NH,state from page section heading
+dia_2008_newspapers,43,edited,endorser_name,"Foster’s Daily Democrat, Laconia Citizen@@URL@@","Foster’s Daily Democrat, Laconia Citizen",state from page section heading; removed @@URL@@ extraction marker from name
+dia_2008_newspapers,43,edited,state,,NH,state from page section heading; removed @@URL@@ extraction marker from name
 dia_2008_newspapers,44,edited,state,,NH,state from page section heading
 dia_2008_newspapers,45,edited,state,,NH,state from page section heading
 dia_2008_newspapers,46,edited,state,,MA,"state from ""Massachusetts see also NH Primary"" heading"
@@ -43,7 +45,8 @@ dia_2008_newspapers,48,edited,state,,NH,state from page section heading
 dia_2008_newspapers,49,edited,state,,NH,state from page section heading
 dia_2008_newspapers,50,edited,state,,NH,state from page section heading
 dia_2008_newspapers,51,edited,state,,NH,state from page section heading
-dia_2008_newspapers,52,edited,state,,NH,state from page section heading
+dia_2008_newspapers,52,edited,endorser_name,"Foster’s Daily Democrat, Laconia Citizen@@URL@@","Foster’s Daily Democrat, Laconia Citizen",state from page section heading; removed @@URL@@ extraction marker from name
+dia_2008_newspapers,52,edited,state,,NH,state from page section heading; removed @@URL@@ extraction marker from name
 dia_2008_newspapers,53,edited,state,,MA,"state from ""Massachusetts see also NH Primary"" heading"
 dia_2008_newspapers,54,edited,state,,MA,"state from ""Massachusetts see also NH Primary"" heading"
 dia_2008_newspapers,55,edited,state,,NH,state from page section heading
