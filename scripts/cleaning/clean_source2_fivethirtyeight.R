@@ -173,6 +173,32 @@ if (explore) {
 
 source("scripts/functions/standardize_state.R")
 
+# Accented letters were lost in the FiveThirtyEight file before it was
+# distributed: each shows as "ÔøΩ" (once or twice per letter), so the letter
+# cannot be recovered from the file. Known names are restored by hand; an
+# unknown damaged name stops the script. (\u escapes keep this line safe
+# whatever encoding the script file is opened in.)
+lost <- "(\u00d4\u00f8\u03a9)+"
+name_fixes <- c(
+  "Ra?l M. Grijalva" = "Ra\u00fal M. Grijalva",
+  "Linda S?nchez"    = "Linda S\u00e1nchez",
+  "Andr? Carson"     = "Andr\u00e9 Carson",
+  "Jos? Serrano"     = "Jos\u00e9 Serrano",
+  "Nydia Vel?zquez"  = "Nydia Vel\u00e1zquez",
+  "Rub?n Hinojosa"   = "Rub\u00e9n Hinojosa",
+  "Luis Fortu?o"     = "Luis Fortu\u00f1o"
+)
+damaged <- str_replace_all(raw$endorser, lost, "?")
+unknown <- unique(raw$endorser[str_detect(raw$endorser, lost) &
+                                 !damaged %in% names(name_fixes)])
+if (length(unknown) > 0) {
+  stop("Damaged names not in name_fixes: ", paste(unknown, collapse = "; "),
+       call. = FALSE)
+}
+raw <- mutate(raw, endorser = if_else(damaged %in% names(name_fixes),
+                                      unname(name_fixes[damaged]), endorser))
+cat("Damaged names restored:", sum(damaged %in% names(name_fixes)), "\n")
+
 std_names <- filter(cand_names, !is.na(candidate)) |>
   select(contest_id, endorsee_raw, candidate)
 
