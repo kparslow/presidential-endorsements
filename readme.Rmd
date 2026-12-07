@@ -56,18 +56,23 @@ The scope is applied with these rules:
 fs::dir_tree(path = ".", recurse = 2, regexp = "\\.git|\\.Rproj|\\.user|renv", invert = TRUE)
 ```
 
-- `data/raw/` — source files as acquired, with extracted (`extracted/`),
-  manually reviewed (`review/`) and exported (`reviewed/`, with change logs)
-  copies for the HTML sources
-- `data/lookups/` — standard names and reference tables (candidates, states)
-- `data/processed/intermediate/` — one cleaned file per source
+- `data/00_raw/` — source files as acquired, one folder per source
+  (`party_decides/`, `fivethirtyeight/`, `dia/`, `ballotpedia/`); never edited
+- `data/01_extracted/` — endorsements extracted from the HTML sources to CSV
+- `data/02_review/` — Excel review copies, the only files edited by hand
+- `data/03_reviewed/` — reviewed files exported to CSV, each with a change log
+- `data/04_cleaned/` — one cleaned file per source, in the final-schema columns
+- `data/lookups/reference/` — reference tables released with the data (candidates, states)
+- `data/lookups/crosswalks/` — tables that translate source values into standard
+  ones (candidate and endorser names, source corrections)
 - `docs/` — data source documentation (`data_sources.md`), the final dataset
   schema (`final_schema.md`) and the manual review protocol (`review_protocol.md`)
-- `scripts/extraction/` — one script per HTML page, extracting endorsements to CSV
-- `scripts/review/` — creates the Excel review copies and exports the reviews
+- `scripts/01_extraction/` — one script per HTML page, extracting endorsements to CSV
+- `scripts/02_review/` — creates the Excel review copies and exports the reviews
+- `scripts/03_cleaning/` — one cleaning script per source
 - `scripts/lookups/` — builds and checks the lookup tables
-- `scripts/cleaning/` — one cleaning script per source
-- `scripts/functions/` — shared functions used by several scripts (e.g. `standardize_state()`)
+- `scripts/functions/` — shared functions (e.g. `standardize_state()`) and the
+  folder paths used by every script (`paths.R`)
 
 ## Data Sources
 

@@ -33,7 +33,7 @@ be usable in the final dataset.
 | `party` | string | `"D"` or `"R"` | Derive from `contest_id` if not given directly. Rows for other parties (e.g. Ballotpedia's `2012L`, `2016L`) are dropped |
 | `endorsee` | string | Candidate being endorsed | Standardize name format (e.g., full name, consistent capitalization) across sources |
 | `endorser` | string | Name of the person or group making the endorsement | Standardize name format. Each standardized name (with `endorser_state`, to separate people who share a name) maps to one `endorser_id` |
-| `endorser_id` | string | Stable identifier for the endorser, the same across sources and contests | Bioguide ID (e.g. `S000148`) for anyone who has ever served in Congress, even when they endorsed as a governor or private citizen; a pipeline-generated ID (`E00001`, `E00002`, ...) for everyone else, including organizations and newspapers. Assigned through `data/lookups/endorser_ids.csv`. Never `NA` |
+| `endorser_id` | string | Stable identifier for the endorser, the same across sources and contests | Bioguide ID (e.g. `S000148`) for anyone who has ever served in Congress, even when they endorsed as a governor or private citizen; a pipeline-generated ID (`E00001`, `E00002`, ...) for everyone else, including organizations and newspapers. Assigned through `data/lookups/reference/endorser_ids.csv`. Never `NA` |
 | `endorser_description` | string | Describes the endorser's office or role on the date of the endorsement. An endorser whose office changes later in the contest keeps the description, and the weight, that applied when they endorsed; the change creates no new row. | Maps directly from `description`. Not every endorser holds elected office. Categorized in `endorser_type` |
 | `endorser_type` | string | Controlled category of endorser, derived from `endorser_description` and the source page | Version 1 values: `"governor"`, `"us_senator"`, `"us_representative"` (non-voting delegates are coded `"us_representative"`; `endorser_description` records that they are delegates). Reserved for later versions: `"other_official"`, `"organization"`, `"labor_union"`, `"newspaper"`, `"other"` |
 | `endorser_state` | string | State associated with the endorser | Standardize to uppercase 2-letter postal code |
@@ -68,7 +68,7 @@ means the dataset doesn't force other sources to fabricate values they don't hav
 
 ---
 
-## Reference Tables (`data/lookups/`)
+## Reference Tables (`data/lookups/reference/`)
 
 Facts about contests, candidates, endorsers and officeholders that the
 endorsement sources do not provide. Each table is a CSV, so it can be edited
@@ -113,7 +113,7 @@ other ways sources write a state (e.g. `GUAM`, `USVI`). Cleaning scripts check
 every source's states against it and stop on a value it does not list.
 
 The pipeline's working lookups (`candidate_names.csv`, `tpd_weights.csv`,
-`match_decisions.csv`, `source_corrections.csv`) are also stored in `data/lookups/`. They translate
+`match_decisions.csv`, `source_corrections.csv`) are stored in `data/lookups/crosswalks/`. They translate
 source values into standard ones, and are not reference tables.
 ---
 
@@ -178,7 +178,7 @@ tracked here so they don't get lost:
         `count` is kept, so it can be recomputed if needed.
 - [ ] **Applying Appendix B to Sources 2–4**: write the rules for assigning
       weights where Appendix B is silent or ambiguous, in a lookup table
-      (e.g. `data/lookups/tpd_weights.csv`, transcribed from Appendix B).
+      (e.g. `data/lookups/crosswalks/tpd_weights.csv`, transcribed from Appendix B).
       Cases to cover for version 1: the weight for non-voting delegates to
       the U.S. House; whether leadership weights (Senate leader 0.8, House
       leader 0.6) apply by position at the time of endorsement; and whether
@@ -256,7 +256,7 @@ tracked here so they don't get lost:
       - **Decision (2026-11-09):** Add `endorser_id` (see Core Fields):
         Bioguide ID for anyone who has served in Congress, a generated
         `E#####` ID for all others, assigned through
-        `data/lookups/endorser_ids.csv`. Matching in de-duplication and
+        `ata/lookups/reference/endorser_ids.csv`. Matching in de-duplication and
         `previous_endorsee` uses `endorser_id`, not the name.
 - [ ] **Text dates that give a bound** (Source 1: "pre-October 22nd",
       "post-October 6th"; 11 rows): keep as `NA`, record a range

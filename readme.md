@@ -70,21 +70,28 @@ The scope is applied with these rules:
     ├── README.Rmd
     ├── README.md
     ├── data
+    │   ├── 00_raw
+    │   │   ├── ballotpedia
+    │   │   ├── dia
+    │   │   ├── fivethirtyeight
+    │   │   └── party_decides
+    │   ├── 01_extracted
+    │   │   ├── ballotpedia
+    │   │   └── dia
+    │   ├── 02_review
+    │   │   ├── ballotpedia
+    │   │   └── dia
+    │   ├── 03_reviewed
+    │   │   ├── ballotpedia
+    │   │   └── dia
+    │   ├── 04_cleaned
+    │   │   ├── source1_party_decides.csv
+    │   │   ├── source2_fivethirtyeight.csv
+    │   │   ├── source3_dia.csv
+    │   │   └── source4_ballotpedia.csv
     │   ├── lookups
-    │   │   ├── candidate_names.csv
-    │   │   ├── candidates.csv
-    │   │   ├── endorser_names.csv
-    │   │   ├── nicknames.csv
-    │   │   ├── source_corrections.csv
-    │   │   └── state_codes.csv
-    │   ├── processed
-    │   │   └── intermediate
-    │   ├── raw
-    │   │   ├── Ballotpedia
-    │   │   ├── Codebook for endorsement data.doc
-    │   │   ├── Democracy in Action
-    │   │   ├── Endorsement data.xls
-    │   │   └── Prez primary endorsements 1972-2012.xlsx
+    │   │   ├── crosswalks
+    │   │   └── reference
     │   └── scratch
     │       └── pass1_options.csv
     ├── docs
@@ -95,12 +102,7 @@ The scope is applied with these rules:
     │   └── review_protocol.md
     ├── output
     └── scripts
-        ├── cleaning
-        │   ├── clean_source1_party_decides.R
-        │   ├── clean_source2_fivethirtyeight.R
-        │   ├── clean_source3_dia.R
-        │   └── clean_source4_ballotpedia.R
-        ├── extraction
+        ├── 01_extraction
         │   ├── extract_bp_2020_crossparty.R
         │   ├── extract_bp_2024_endorsements.R
         │   ├── extract_bp_master_endorsements.R
@@ -115,38 +117,52 @@ The scope is applied with these rules:
         │   ├── extract_dia_2016_officials.R
         │   ├── extract_dia_2016_organizations.R
         │   └── extract_dia_2020_officials.R
+        ├── 02_review
+        │   ├── make_review_copies.R
+        │   └── read_reviewed.R
+        ├── 03_cleaning
+        │   ├── clean_source1_party_decides.R
+        │   ├── clean_source2_fivethirtyeight.R
+        │   ├── clean_source3_dia.R
+        │   └── clean_source4_ballotpedia.R
         ├── functions
         │   ├── endorser_key.R
         │   ├── parse_dates.R
+        │   ├── paths.R
         │   └── standardize_state.R
         ├── lookups
         │   ├── make_candidate_names.R
         │   ├── make_candidates.R
         │   ├── make_endorser_names.R
         │   └── make_state_codes.R
-        ├── review
-        │   ├── make_review_copies.R
-        │   └── read_reviewed.R
         └── scratch
             └── scratch.R
 
-- `data/raw/` — source files as acquired, with extracted (`extracted/`),
-  manually reviewed (`review/`) and exported (`reviewed/`, with change
-  logs) copies for the HTML sources
-- `data/lookups/` — standard names and reference tables (candidates,
-  states)
-- `data/processed/intermediate/` — one cleaned file per source
+- `data/00_raw/` — source files as acquired, one folder per source
+  (`party_decides/`, `fivethirtyeight/`, `dia/`, `ballotpedia/`); never
+  edited
+- `data/01_extracted/` — endorsements extracted from the HTML sources to
+  CSV
+- `data/02_review/` — Excel review copies, the only files edited by hand
+- `data/03_reviewed/` — reviewed files exported to CSV, each with a
+  change log
+- `data/04_cleaned/` — one cleaned file per source, in the final-schema
+  columns
+- `data/lookups/reference/` — reference tables released with the data
+  (candidates, states)
+- `data/lookups/crosswalks/` — tables that translate source values into
+  standard ones (candidate and endorser names, source corrections)
 - `docs/` — data source documentation (`data_sources.md`), the final
   dataset schema (`final_schema.md`) and the manual review protocol
   (`review_protocol.md`)
-- `scripts/extraction/` — one script per HTML page, extracting
+- `scripts/01_extraction/` — one script per HTML page, extracting
   endorsements to CSV
-- `scripts/review/` — creates the Excel review copies and exports the
+- `scripts/02_review/` — creates the Excel review copies and exports the
   reviews
+- `scripts/03_cleaning/` — one cleaning script per source
 - `scripts/lookups/` — builds and checks the lookup tables
-- `scripts/cleaning/` — one cleaning script per source
-- `scripts/functions/` — shared functions used by several scripts
-  (e.g. `standardize_state()`)
+- `scripts/functions/` — shared functions (e.g. `standardize_state()`)
+  and the folder paths used by every script (`paths.R`)
 
 ## Data Sources
 

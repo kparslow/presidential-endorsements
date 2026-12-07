@@ -1,7 +1,7 @@
 # Manual Review Protocol
 
 Rules for the manual review of extracted files in Excel
-(`data/raw/<source>/review/*_review.xlsx`). Each review copy is checked against
+(`data/02_review/<source>/*_review.xlsx`). Each review copy is checked against
 its saved source page before any cleaning is done in R.
 
 ---
@@ -15,14 +15,14 @@ schema.
 - **In scope:** fixing rows where the extraction script misread the page.
 - **Out of scope:** standardizing names, parsing dates, filling values the page
   does not give, recoding states or districts, adding descriptions or flags.
-  These happen in the cleaning scripts (`scripts/cleaning/`), where every change
+  These happen in the cleaning scripts (`scripts/03_cleaning/`), where every change
   is written in code.
 
 ---
 
 ## Before starting a file
 
-1. Open the **saved** HTML file from `data/raw/<source>/` in a browser, not the
+1. Open the **saved** HTML file from `data/00_raw/<source>/` in a browser, not the
    live website. Live pages change; the saved file is the record.
 2. Open the matching `*_review.xlsx`. Turn on the filter row if it is off.
 3. Note the start in the review log.

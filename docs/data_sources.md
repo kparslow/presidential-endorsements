@@ -18,14 +18,14 @@ cleaning. Each source below notes what its scope means for version 1.
 
 **Acquisition Status:** File acquired (direct download)
 **Processing Status:** Cleaned to intermediate file (2026-12-01;
-`scripts/cleaning/clean_source1_party_decides.R` →
-`data/processed/intermediate/source1_party_decides.csv`). Treatment of the 18
+`scripts/03_cleaning/clean_source1_party_decides.R` →
+`data/04_cleaned/source1_party_decides.csv`). Treatment of the 18
 text dates pending; endorser IDs and types are assigned after merging.
 
 **Format:** .xls (Excel 97-2003 format)
 **File name(s):** 
-- `data/raw/Endorsement data.xls` (5.4MB)
-- `data/raw/Codebook for endorsement data.doc` (165KB)
+- `data/00_raw/party_decides/endorsement_data.xls` (5.4MB; acquired as `Endorsement data.xls`)
+- `data/00_raw/party_decides/codebook_endorsement_data.doc` (165KB; acquired as `Codebook for endorsement data.doc`)
 **Author(s):** Marty Cohen, David Karol, Hans Noel, and John Zaller
 **Provider/origin:** Direct download from Marty Cohen's personal website (http://www.martycohen.net/)
 **Date acquired:** 12/09/25
@@ -91,7 +91,7 @@ states ("IN, KY"; "NJ, PA, DE, MD") and get `endorser_state = NA`, with the orig
 - [ ] Decide the treatment of the 18 text dates (now `date = NA`,
       `date_precision = "none"`, text kept in `date_raw`); check Source 2
       for matches first
-- [x] Standardize `Endorsee` via `data/lookups/candidate_names.csv`
+- [x] Standardize `Endorsee` via `data/lookups/crosswalks/candidate_names.csv`
 - [x] Recode states to postal codes (see Known Issue 7)
 - [x] Map columns to the final schema; `source_dataset = "Cohen et al. 2008"`
 - [x] "Extra variables" sheet not joined: undocumented and not in the schema;
@@ -122,7 +122,7 @@ states ("IN, KY"; "NJ, PA, DE, MD") and get `endorser_state = NA`, with the orig
   officials, interest groups, newspapers, individuals). Version 1 uses its
   governor, senator and representative rows only. Former officeholders, which
   Source 1 records with their own Appendix B weights, are out of scope.
-- Codebook (`Codebook for endorsement data.doc`) should be reviewed alongside the
+- Codebook (`codebook_endorsement_data.doc`) should be reviewed alongside the
   raw data file before/during inspection.
 - Citation for this data source:
   > Cohen, Marty, David Karol, Hans Noel, and John Zaller. 2008. *The Party 
@@ -135,12 +135,12 @@ states ("IN, KY"; "NJ, PA, DE, MD") and get `endorser_state = NA`, with the orig
 
 **Acquisition Status:** File acquired (shared directly by source)
 **Processing Status:** Cleaned to intermediate file (2026-12-02;
-`scripts/cleaning/clean_source2_fivethirtyeight.R` →
-`data/processed/intermediate/source2_fivethirtyeight.csv`, not in the public
+`scripts/03_cleaning/clean_source2_fivethirtyeight.R` →
+`data/04_cleaned/source2_fivethirtyeight.csv`, not in the public
 repo, like the raw file). Weights (Appendix B) and switches assigned after merging.
 
 **Format:** .xlsx
-**File name(s):** `data/raw/Prez primary endorsements 1972-2012.xlsx`
+**File name(s):** `data/00_raw/fivethirtyeight/prez_primary_endorsements_1972-2012.xlsx` (received as `Prez primary endorsements 1972-2012.xlsx`)
 (2 sheets: "Pivot table", "Raw data")
 **Provider/origin:** Shared via email by Nathaniel Rakich (FiveThirtyEight) in 
 response to inquiry about the data underlying FiveThirtyEight's endorsement trackers
@@ -219,7 +219,7 @@ contests from 1972 to 2012
     Bilbray's rows 1871-1872 (2000R, dated 2000-10-20; Elizabeth Dole
     withdrew 1999-10-20). Row 1826 (Bartlett) retracts Quayle where the
     sequence implies Forbes. Rows kept as written; corrections in
-    `data/lookups/source_corrections.csv` once verified against a news report.
+    `data/lookups/crosswalks/source_corrections.csv` once verified against a news report.
 13. **Two endorsers named Mike Rogers** (AL and MI, both U.S. representatives,
     2008R and 2012R): name alone does not identify an endorser. Michigan
     Rogers' rows 3285-3286 (2012R) endorse and retract Romney on the same day;
@@ -239,12 +239,12 @@ contests from 1972 to 2012
 ### Cleaning / Transformation Steps Needed
 
 - [X] Import only the "Raw data" sheet; discard/ignore "Pivot table"
-- [X] Standardize `state` via `data/lookups/state_codes.csv` (upper-case
+- [X] Standardize `state` via `data/lookups/reference/state_codes.csv` (upper-case
       first; "Northern Marina Islands" and `CNMI` → `MP` are listed there)
 - [X] Code rows with negative `points` or `count` as `record_type = "withdrawal"` (provisional; classified after merging)
 - [X] Drop `points` after coding retractions (not carried into the final dataset)
 - [ ] Assign `weight` and `weight_category` from the Party Decides weighting system
-    (codebook Appendix B, via `data/lookups/tpd_weights.csv`), using `description`
+    (codebook Appendix B, via `data/lookups/crosswalks/tpd_weights.csv`), using `description`
 - [X] Drop empty `url` column
 - [X] Rename columns to match final schema naming convention
 - [ ] **Merge with Source 1 for 1980-2004** using the Source Precedence rule in
@@ -282,7 +282,7 @@ with attention to name-formatting differences between sources.
   codebook, Appendix B) for every source. Source 2 rows receive the Appendix B
   weight for their `description`, and `weight_category` records the category
   used. `points` are still used during cleaning to identify negative-count rows.
-- The raw data file (Prez_primary_endorsements_1972-2012.xlsx) is intentionally 
+- The raw data file (`prez_primary_endorsements_1972-2012.xlsx`) is intentionally 
   excluded from this public repository, since it was shared directly by Nathaniel 
   Rakich via personal correspondence and its terms for redistribution were not specified.
   Per the decision in `docs/final_schema.md`, Source 2 rows are still included in the
@@ -299,13 +299,14 @@ with attention to name-formatting differences between sources.
  
 **Acquisition Status:** File acquired (HTML pages saved directly from the website)
 **Processing Status:** Rough-cleaned to intermediate file (2026-12-04;
-`scripts/cleaning/clean_source3_dia.R` → `data/processed/intermediate/source3_dia.csv`).
+`scripts/03_cleaning/clean_source3_dia.R` → `data/04_cleaned/source3_dia.csv`).
 Source corrections, rare date formats and fields derived after merging pending.
  
 **Format:** .html (one saved web page per election cycle and endorser type)
-**File name(s):** `data/raw/Democracy in Action/dia_<year>_<type>.html` (11 files;
-see table below). Extracted output: `data/raw/Democracy in Action/extracted/*_extracted.csv`.
-Text-safe review copies: `data/raw/Democracy in Action/review/*_review.xlsx`.
+**File name(s):** `data/00_raw/dia/dia_<year>_<type>.html` (11 files;
+see table below). Extracted output: `data/01_extracted/dia/*_extracted.csv`.
+Text-safe review copies: `data/02_review/dia/*_review.xlsx`. Reviewed exports
+and change logs: `data/03_reviewed/dia/`.
 **Author(s):** Eric M. Appleman
 **Provider/origin:** Democracy in Action (p2004.org, p2008.org, p2012.org, p2016.org,
 democracyinaction.us), a site documenting U.S. presidential campaigns
@@ -346,7 +347,7 @@ Extracted row counts include rows flagged for review (`parsed_ok = FALSE`, e.g.
 ### Structure
  
 - **No common structure across pages.** Each page has its own HTML layout, so each
-  file has its own extraction script in `scripts/extraction/`. The layouts fall
+  file has its own extraction script in `scripts/01_extraction/`. The layouts fall
   into four types:
   - **Line lists** (organizations, newspapers): one endorsement per `<br>`-separated
     line under a candidate heading.
@@ -498,14 +499,14 @@ Extracted row counts include rows flagged for review (`parsed_ok = FALSE`, e.g.
  
 **Acquisition Status:** File acquired (HTML pages saved directly from the website)
 **Processing Status:** Rough-cleaned to intermediate file (2026-12-04;
-`scripts/cleaning/clean_source4_ballotpedia.R` →
-`data/processed/intermediate/source4_ballotpedia.csv`). De-duplication,
+`scripts/03_cleaning/clean_source4_ballotpedia.R` → `data/04_cleaned/source4_ballotpedia.csv`). De-duplication,
 descriptions and fields derived after merging pending.
  
 **Format:** .html (one saved web page per Ballotpedia endorsements page)
-**File name(s):** `data/raw/Ballotpedia/bp_<cycle>_<page>.html` (3 files; see table below).
-Extracted output: `data/raw/Ballotpedia/extracted/*_extracted.csv`. Text-safe review
-copies: `data/raw/Ballotpedia/review/*_review.xlsx`.
+**File name(s):** `data/00_raw/ballotpedia/bp_<cycle>_<page>.html` (3 files; see table below).
+Extracted output: `data/01_extracted/ballotpedia/*_extracted.csv`. Text-safe review
+copies: `data/02_review/ballotpedia/*_review.xlsx`. Reviewed exports and change
+logs: `data/03_reviewed/ballotpedia/`.
 **Author(s):** Ballotpedia staff
 **Provider/origin:** Ballotpedia (ballotpedia.org), an encyclopedia of U.S. politics and
 elections published by the Lucy Burns Institute
@@ -675,7 +676,7 @@ All three pages are UTF-8. No rows are flagged `parsed_ok = FALSE`.
 
 Errors made by a source itself (as opposed to extraction errors, which were
 fixed in manual review) are kept as written in the raw and reviewed files and
-corrected in R from `data/lookups/source_corrections.csv`. Each correction
+corrected in R from `data/lookups/crosswalks/source_corrections.csv`. Each correction
 records the row, the column, the value before and after, and the evidence.
 A row the evidence shows is not an endorsement is marked for removal
 (`column = row`, `value_corrected = drop`).
