@@ -658,3 +658,8 @@ and one row coded from a report of expected rather than declared support).
 found only where a Source 2 anomaly pointed to them; rows that look ordinary
 in both sources were not checked against news reports. Corrections are made
 only when contemporary reports support them; each is cited in the table.
+
+- Michael Leavitt (2000R) supported Bush and Hatch at the same time from 1999-06-24 
+until Hatch withdrew on 2000-01-27, and formally endorsed Bush on 2000-02-04. Both 
+endorsements are dated 1999-06-24. Same-day endorsements of two candidates by one 
+endorser need a rule when switches are derived.
