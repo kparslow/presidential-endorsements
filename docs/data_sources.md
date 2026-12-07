@@ -5,6 +5,13 @@ dataset: what it looks like, known issues, and the cleaning/transformation steps
 required before it can be merged. This file is updated as sources are collected, 
 inspected, and cleaned.
 
+**Endorser scope.** Version 1 of the final dataset covers endorsements by
+sitting governors, U.S. senators and U.S. representatives (including non-voting
+delegates), classified by the office held on the date of the endorsement (see
+`docs/final_schema.md`, Endorser scope). Several sources also record other
+endorsers. Those rows are kept in the raw and reviewed files and removed during
+cleaning. Each source below notes what its scope means for version 1.
+
 ---
 
 ## Source 1: The Party Decides — Endorsement Data
@@ -91,6 +98,9 @@ states ("IN, KY"; "NJ, PA, DE, MD") and get `endorser_state = NA`, with the orig
       can be joined on `Endorsement number` if an analysis needs it
 - [ ] Decide on treatment of the ~61-62% missingness in ideology-related
       columns (analysis decision; values are carried over as given)
+- [ ] Keep only in-scope rows for version 1 (sitting governors, U.S. senators,
+      U.S. representatives, by `Description` at the time of endorsement);
+      record the number of rows kept and removed
       
 ### Join Key(s)
 
@@ -104,12 +114,16 @@ states ("IN, KY"; "NJ, PA, DE, MD") and get `endorser_state = NA`, with the orig
 
 - Primary/foundational data source for this project.
 - This dataset supported the research underlying Cohen, Karol, Noel, and Zaller's 
-2008 book *The Party Decides: Presidential Nominations Before and After Reform* 
-(University of Chicago Press). The book's appendix to Chapter 6, "A Closer Look 
-at the Endorsement Data," provides a more reference for understanding data construction
-and coding decisions.
+  2008 book *The Party Decides: Presidential Nominations Before and After Reform* 
+  (University of Chicago Press). The book's appendix to Chapter 6, "A Closer Look 
+  at the Endorsement Data," provides a more reference for understanding data construction
+  and coding decisions.
+- Source 1 covers many endorser types (officeholders at every level, party
+  officials, interest groups, newspapers, individuals). Version 1 uses its
+  governor, senator and representative rows only. Former officeholders, which
+  Source 1 records with their own Appendix B weights, are out of scope.
 - Codebook (`Codebook for endorsement data.doc`) should be reviewed alongside the
-raw data file before/during inspection.
+  raw data file before/during inspection.
 - Citation for this data source:
   > Cohen, Marty, David Karol, Hans Noel, and John Zaller. 2008. *The Party 
   > Decides: Presidential Nominations Before and After Reform.* Chicago: 
@@ -213,7 +227,8 @@ contests from 1972 to 2012
 14. **Office changes:** Roger Wicker (2008R) appears as both representative
     and senator (appointed to the Senate December 2007), with repeated
     Thompson rows. Source 2 may re-record an endorsement when the endorser's
-    office changes; to be checked with `points`.
+    office changes; to be checked with `points`.Under the office-at-time-of-endorsement 
+    rule this is an error to check.
 15. **How Source 2's negative-count rows were made.** By the evidence on each row:
     135 say "superseded", 46 cite Marty Cohen (Source 1, which records no
     withdrawals), 228 cite another source and 1 is blank. The first two groups
@@ -274,6 +289,9 @@ with attention to name-formatting differences between sources.
   final dataset; the README states that the raw file is available on request from
   FiveThirtyEight, so replicators know the Source 2 cleaning step cannot be re-run from
   the public repo alone.
+- Source 2's scope (governors, U.S. senators, U.S. representatives) matches
+  the version 1 endorser scope, so all of its rows are in scope. Rows are still
+  checked against the office-at-time-of-endorsement rule (see Known Issue 14).
   
 ---
  
@@ -298,6 +316,13 @@ see per-file table)
 2020D (see per-file table for each page's cut-off date)
 **Unit of observation:** Endorsement event-level after extraction (one row per
 endorser–candidate pair). The raw pages are curated lists, not datasets.
+
+**Version 1 scope.** Only the four officials files (2008, 2012, 2016, 2020)
+contain in-scope endorsers. The 2016 and 2020 officials pages also list
+statewide officials other than governors (e.g. lieutenant governors,
+attorneys general), which are out of scope. The labor, newspaper and
+organization files (7 files) are out of scope for version 1; they stay
+reviewed in the repository for later versions.
  
 ### Files
  
@@ -439,6 +464,8 @@ Extracted row counts include rows flagged for review (`parsed_ok = FALSE`, e.g.
 - [ ] Resolve relative `evidence_url` links once each page's URL is recorded
 - [ ] Post-primary indicator from dates and `contests.csv` after merging; the
       page flags are kept as `src_post_primary`
+- [ ] Keep only in-scope rows for version 1: the officials files, governors,
+      U.S. senators and U.S. representatives only
       
 ### Join Key(s)
  
@@ -449,9 +476,11 @@ Extracted row counts include rows flagged for review (`parsed_ok = FALSE`, e.g.
   
 ### Notes
  
-- Source 3's main contribution is **coverage beyond officeholders and beyond 2012**:
-  newspapers, national organizations and labor unions (2004–2016), and officials
-  for 2016R and 2020D, which Sources 1 and 2 do not cover.
+- For version 1, Source 3's main contribution is officeholder endorsements for
+  2016R and 2020D, which Sources 1 and 2 do not cover, and dated officeholder
+  endorsements for 2008 and 2012 to check against Source 2. Its newspapers,
+  national organizations and labor unions (2004–2016) are out of scope for
+  version 1.
 - For 2008 and 2012 officials, Source 3 overlaps with Source 2's Governor / Senator /
   Representative scope and can serve as a cross-check.
 - Decisions applied in the Oct. 2026 extractions (non-endorsements excluded,
@@ -566,7 +595,9 @@ All three pages are UTF-8. No rows are flagged `parsed_ok = FALSE`.
 8. **Missing endorser detail.**
    - The 2024 general tables (613 rows) give name, state and party only, with no
      office or title, so `endorser_description` is blank. These rows cannot be
-     assigned an `endorser_type` or Appendix B `weight` until a description is added.
+     assigned an `endorser_type` or Appendix B `weight` until a description is 
+     added. For version 1, a row only needs enough detail to tell whether the
+     endorser held one of the three offices on the endorsement date.
    - `state` is blank for 92 rows in 2024 (91 in the Harris table) and 12 in 2020.
    - No table gives district numbers; `district` is blank throughout.
 9. **Switches are inferred, not stated.** Ballotpedia lists an endorser once per
@@ -604,13 +635,18 @@ All three pages are UTF-8. No rows are flagged `parsed_ok = FALSE`.
 - [ ] Fill blank states from other tables or files after merging (not in review)
 - [ ] Set `post_primary` from `page_section`, `stage` and `date` (after merging; page
       labels kept as `src_page_section` and `src_stage`)
-- [ ] Add endorser descriptions for the 613 rows in the 2024 general tables and the
-      master table (from matching rows in other tables or files, or the endorser's
-      Ballotpedia page), so `endorser_type` and `weight` can be assigned
+- [ ] Identify which endorsers in the 2024 general tables (613 rows) and the
+      master table are sitting governors, U.S. senators or U.S.
+      representatives (matching to other tables, other sources or the
+      officeholder roster); full descriptions for other endorsers are left
+      for later versions.
 - [ ] Clean `evidence_url`: strip HTML markup; recode "source not available" and
       "N/A" to `NA`
 - [ ] Match master-table rows to the 2020 and 2024 pages, then to other sources, using
       the Source Precedence rule in `docs/final_schema.md`
+- [ ] Keep only in-scope rows for version 1; other officeholders (e.g. mayors,
+      state legislators), former officeholders and individuals in the
+      cross-party lists are out of scope
       
 ### Join Key(s)
  
@@ -624,7 +660,7 @@ All three pages are UTF-8. No rows are flagged `parsed_ok = FALSE`.
 - Source 4's main contribution is **coverage after Democracy in Action's cut-off
   dates and for 2024**: the full 2020 Democratic primary for governors, senators and
   representatives (DiA's 2020 page stops at Jan. 31, 2020), the 2024 Republican
-  primary, and 2024 general-election endorsements.
+  primary, and 2024 general-election endorsements by officeholders..
 - The master table adds 2012 and 2016 endorsements, but without dates or offices, so
   its main use for those cycles is as a cross-check on Democracy in Action.
 - Extraction decisions (sections kept, inferred switches, standardized candidate
@@ -658,6 +694,14 @@ and one row coded from a report of expected rather than declared support).
 found only where a Source 2 anomaly pointed to them; rows that look ordinary
 in both sources were not checked against news reports. Corrections are made
 only when contemporary reports support them; each is cited in the table.
+
+**Scope.** For version 1, corrections are needed only for in-scope rows
+(governors, U.S. senators and U.S. representatives). Source errors noted for
+other endorsers are left uncorrected until the scope is extended.
+
+
+
+
 
 - Michael Leavitt (2000R) supported Bush and Hatch at the same time from 1999-06-24 
 until Hatch withdrew on 2000-01-27, and formally endorsed Bush on 2000-02-04. Both 
