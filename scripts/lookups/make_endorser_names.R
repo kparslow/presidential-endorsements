@@ -1,5 +1,5 @@
 # ==============================================================================
-# Build the endorser lookup: data/lookups/endorser_names.csv
+# Build the endorser lookup: data/lookups/crosswalks/endorser_names.csv
 #
 # One row per spelling of an endorser's name + state, as written in any
 # source. Each row says which person (or organization) the spelling means:
@@ -54,10 +54,10 @@
 # source are listed in the Console and removed. endorser_id values are kept
 # for endorsers already in the table; new endorsers get the next number.
 #
-# Input:  data/processed/intermediate/source*.csv (all four; Source 2 is
+# Input:  data/04_cleaned/source*.csv (all four; Source 2 is
 #         local only, so run this on the computer that has it)
-#         data/lookups/nicknames.csv (hand-entered: nickname -> first_name)
-# Output: data/lookups/endorser_names.csv
+#         data/lookups/crosswalks/nicknames.csv (hand-entered: nickname -> first_name)
+# Output: data/lookups/crosswalks/endorser_names.csv
 # Also uses: scripts/functions/endorser_key.R
 #
 # PART 1 explores the spellings (printout only); PART 2 builds the table.
@@ -69,16 +69,18 @@ library(stringr)
 library(purrr)
 library(tidyr)
 
+source("scripts/functions/paths.R")
+
 source("scripts/functions/endorser_key.R")
 
-out_path <- "data/lookups/endorser_names.csv"
+out_path <- file.path(dir_crosswalk, "endorser_names.csv")
 explore  <- TRUE   # FALSE skips the exploration printout
 
 paths <- c(
-  "Source 1" = "data/processed/intermediate/source1_party_decides.csv",
-  "Source 2" = "data/processed/intermediate/source2_fivethirtyeight.csv",
-  "Source 3" = "data/processed/intermediate/source3_dia.csv",
-  "Source 4" = "data/processed/intermediate/source4_ballotpedia.csv"
+  "Source 1" = file.path(dir_cleaned, "source1_party_decides.csv"),
+  "Source 2" = file.path(dir_cleaned, "source2_fivethirtyeight.csv"),
+  "Source 3" = file.path(dir_cleaned, "source3_dia.csv"),
+  "Source 4" = file.path(dir_cleaned, "source4_ballotpedia.csv")
 )
 
 # All four sources are required: building without one would remove its
@@ -90,7 +92,7 @@ if (length(missing) > 0) {
        call. = FALSE)
 }
 
-nicknames <- read_csv("data/lookups/nicknames.csv", col_types = "cc")
+nicknames <- read_csv(file.path(dir_crosswalk, "nicknames.csv"), col_types = "cc")
 
 # ---- Read: one row per endorsement row --------------------------------------
 rows <- imap(paths, \(p, src) {

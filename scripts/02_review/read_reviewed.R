@@ -7,10 +7,10 @@
 #            2. *_changes.csv   - the change log: one line per changed cell,
 #                                 added row and dropped row
 #
-# Input:   data/raw/<source>/review/*_review.xlsx      (manual review)
-#          data/raw/<source>/extracted/*_extracted.csv (before review)
-# Output:  data/raw/<source>/reviewed/*_reviewed.csv
-#          data/raw/<source>/reviewed/*_changes.csv
+# Input: data/02_review/<source>/*_review.xlsx (manual review)
+#       data/01_extracted/<source>/*_extracted.csv (before review)
+# Output: data/03_reviewed/<source>/*_reviewed.csv
+#       data/03_reviewed/<source>/*_changes.csv
 #
 # Rows marked review_action = "drop" are KEPT in *_reviewed.csv, so the file
 # is a complete record of the review. They are removed in the cleaning
@@ -43,7 +43,9 @@ library(tidyr)
 library(purrr)
 library(stringr)
 
-sources       <- c("Democracy in Action", "Ballotpedia")
+source("scripts/functions/paths.R")
+
+sources       <- c("dia", "ballotpedia")
 valid_actions <- c("edited", "drop", "added", "flag")   # plus blank
 
 # ---- Normalize text before comparing ----------------------------------------
@@ -60,8 +62,8 @@ normalize_text <- function(x) str_trim(str_replace_all(x, "\r\n?", "\n"))
 
 read_pair <- function(review_path) {
   name   <- str_remove(basename(review_path), "_review\\.xlsx$")
-  src    <- dirname(dirname(review_path))               # data/raw/<source>
-  x_path <- file.path(src, "extracted", paste0(name, "_extracted.csv"))
+  source_name <- basename(dirname(review_path))       # dia or ballotpedia
+  x_path <- file.path(dir_extracted, source_name, paste0(name, "_extracted.csv"))
   
   # Text only, so Excel's cell types cannot change any value. Both files go
   # through normalize_text() (see above).
@@ -75,7 +77,7 @@ read_pair <- function(review_path) {
     mutate(across(everything(), normalize_text)) |>
     mutate(row_id = as.character(row_number()), .before = 1)
   
-  list(name = name, src = src, reviewed = reviewed, extracted = extracted)
+  list(name = name, source_name = source_name, reviewed = reviewed, extracted = extracted)
 }
 
 # ---- Structural checks: stop if any fail ------------------------------------
@@ -165,7 +167,7 @@ check_review <- function(p, changes) {
 
 # ---- Run ------------------------------------------------------------------------
 
-review_files <- map(sources, \(s) list.files(file.path("data", "raw", s, "review"),
+review_files <- map(sources, \(s) list.files(file.path(dir_review, s),
                                              # skip Excel lock files (~$...)
                                              pattern = "^[^~].*_review\\.xlsx$",
                                              full.names = TRUE)) |>
@@ -183,7 +185,7 @@ for (p in pairs) {
   changes <- make_changes(p)
   issues  <- check_review(p, changes)
   
-  out_dir <- file.path(p$src, "reviewed")
+  out_dir <- file.path(dir_reviewed, p$source_name)
   dir.create(out_dir, showWarnings = FALSE)
   write_csv(p$reviewed, file.path(out_dir, paste0(p$name, "_reviewed.csv")),
             na = "")
@@ -214,4 +216,4 @@ if (nrow(issues) > 0) {
 } else {
   cat("\nNo review problems found.\n")
 }
-cat("\nWritten to data/raw/<source>/reviewed/\n")
+cat("\nWritten to", dir_reviewed, "\n")

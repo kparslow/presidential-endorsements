@@ -3,8 +3,8 @@
 #
 # Source page: "Endorsements by Newspapers and Magazines in the 2008 Primary
 # Campaign"
-# Input: data/raw/Democracy in Action/dia_2008_newspapers.html
-# Output: data/raw/Democracy in Action/extracted/dia_2008_newspapers_extracted.csv
+# Input: data/00_raw/dia/dia_2008_newspapers.html
+# Output: data/01_extracted/dia/dia_2008_newspapers_extracted.csv
 #
 # This page is considerably messier than the 2012 sources: 2008-era tag soup
 # mixing <font>/<u>/<b>/<span style="..."> for the same semantic roles
@@ -56,10 +56,11 @@ library(stringr)
 library(dplyr)
 library(purrr)
 library(tibble)
+source("scripts/functions/paths.R")
 
 # ---- Config ------------------------------------------------------------
-input_path  <- "data/raw/Democracy in Action/dia_2008_newspapers.html"
-output_path <- "data/raw/Democracy in Action/extracted/dia_2008_newspapers_extracted.csv"
+input_path  <- file.path(dir_raw, "dia", "dia_2008_newspapers.html")
+output_path <- file.path(dir_extracted, "dia", "dia_2008_newspapers_extracted.csv")
 
 # ---- Helper: flatten the whole <body> into <br>-and-block-separated lines --
 link_token_re <- regex('<a\\s+[^>]*?href="([^"]*)"[^>]*>(.*?)</a>', dotall = TRUE)

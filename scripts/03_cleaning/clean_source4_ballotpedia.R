@@ -6,10 +6,10 @@
 #          columns (docs/final_schema.md). A "rough" clean, like Source 3:
 #          enough to compare sources; see "Not done here".
 #
-# Input:   data/raw/Ballotpedia/reviewed/*_reviewed.csv (3 files, exported
-#          from the manual review by scripts/review/read_reviewed.R)
-#          data/lookups/candidate_names.csv, data/lookups/state_codes.csv
-# Output:  data/processed/intermediate/source4_ballotpedia.csv
+# Input:   data/03_reviewed/ballotpedia/*_reviewed.csv (3 files, exported
+#          from the manual review by scripts/02_review/read_reviewed.R)
+#          data/lookups/crosswalks/candidate_names.csv, data/lookups/reference/state_codes.csv
+# Output:  data/04_cleaned/source4_ballotpedia.csv
 # Also uses: scripts/functions/standardize_state.R, scripts/functions/parse_dates.R
 #
 # PART 1 explores the stacked data (printout only); PART 2 cleans it.
@@ -45,8 +45,10 @@ library(stringr)
 library(purrr)
 library(tidyr)
 
-in_dir   <- "data/raw/Ballotpedia/reviewed"
-out_path <- "data/processed/intermediate/source4_ballotpedia.csv"
+source("scripts/functions/paths.R")
+
+in_dir   <- file.path(dir_reviewed, "ballotpedia")
+out_path <- file.path(dir_cleaned, "source4_ballotpedia.csv")
 
 explore <- TRUE   # FALSE skips the exploration printout
 
@@ -70,9 +72,9 @@ stacked <- map(files, \(f) {
 
 raw <- filter(stacked, !review_action %in% "drop")
 
-state_codes <- read_csv("data/lookups/state_codes.csv",
+state_codes <- read_csv(file.path(dir_reference, "state_codes.csv"),
                         col_types = cols(.default = "c"))
-cand_names  <- read_csv("data/lookups/candidate_names.csv",
+cand_names  <- read_csv(file.path(dir_crosswalk, "candidate_names.csv"),
                         col_types = cols(.default = "c"))
 
 # ==============================================================================
@@ -195,7 +197,7 @@ clean <- kept |>
   select(-candidate, -endorser_name, -state, -evidence_url)
 
 # Same columns, in the same order, as the Source 1 output; src_ columns last.
-s1_cols <- names(read_csv("data/processed/intermediate/source1_party_decides.csv",
+s1_cols <- names(read_csv(file.path(dir_cleaned, "source1_party_decides.csv"),
                           n_max = 0, show_col_types = FALSE))
 s1_cols <- s1_cols[!str_starts(s1_cols, "src_")]
 clean <- select(clean, all_of(s1_cols), starts_with("src_"))

@@ -4,9 +4,9 @@
 # Purpose: Clean Source 1 (Cohen, Karol, Noel, and Zaller, The Party Decides)
 #           into the final-schema columns (docs/final_schema.md)
 #
-# Input: data/raw/Endorsement data.xls, seet "1980-2004"
-#         data/lookups/candidate_names.csv (standard candidate names)
-# Output: data/processed/intermediate/source1_party_decides.csv
+# Input: data/00_raw/party_decides/endorsement_data.xls, sheet "1980-2004"
+#       data/lookups/crosswalks/candidate_names.csv (standard candidate names)
+# Output: data/04_cleaned/source1_party_decides.csv
 #
 # One row per endorsement (7,325 rows; 10 contests, 1980D-2004D)
 #
@@ -34,8 +34,10 @@ library(readr)
 library(dplyr)
 library(stringr)
 
-in_path <- "data/raw/Endorsement data.xls"
-out_path <- "data/processed/intermediate/source1_party_decides.csv"
+source("scripts/functions/paths.R")
+
+in_path  <- file.path(dir_raw, "party_decides", "endorsement_data.xls")
+out_path <- file.path(dir_cleaned, "source1_party_decides.csv")
 
 explore <- TRUE   # FALSE skips the exploration printout below
 
@@ -144,7 +146,7 @@ parse_s1_date <- function(x) {
 state_recode <- c(AMSAM = "AS", GUAM = "GU", NMI = "MP")
 
 # ---- Standard candidate names ----------------------------------------------------
-cand_names <- read_csv("data/lookups/candidate_names.csv",
+cand_names <- read_csv(file.path(dir_crosswalk, "candidate_names.csv"),
                        col_types = cols(.default = "c")) |>
   select(contest_id, endorsee_raw, candidate)
 

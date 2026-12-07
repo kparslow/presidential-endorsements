@@ -2,8 +2,8 @@
 # Extract endorsements from Ballotpedia: "Presidential election endorsements"
 # (the master endorsements table)
 #
-# Input: data/raw/Ballotpedia/bp_master_endorsements.html
-# Output: data/raw/Ballotpedia/extracted/bp_master_endorsements_extracted.csv
+# Input: data/00_raw/ballotpedia/bp_master_endorsements.html
+# Output: data/01_extracted/ballotpedia/bp_master_endorsements_extracted.csv
 #
 # NOTE: this page is not limited to one election. It is
 # Ballotpedia's master table of every presidential endorsement it tracks:
@@ -49,10 +49,11 @@ library(stringr)
 library(dplyr)
 library(purrr)
 library(tibble)
+source("scripts/functions/paths.R")
 
 # ---- Config ----------------------------------------------------------------
-input_path  <- "data/raw/Ballotpedia/bp_master_endorsements.html"
-output_path <- "data/raw/Ballotpedia/extracted/bp_master_endorsements_extracted.csv"
+input_path  <- file.path(dir_raw, "ballotpedia", "bp_master_endorsements.html")
+output_path <- file.path(dir_extracted, "ballotpedia", "bp_master_endorsements_extracted.csv")
 
 # ---- Helper functions -------------------------------------------------------
 

@@ -2,8 +2,8 @@
 # Extract officials' endorsements from Democracy in Action (2012)
 #
 # Source page: Democracy in Action / p2012.org "National Endorsements" page.
-# Input: data/raw/Democracy in Action/dia_2012_officials.html
-# Output: data/raw/Democracy in Action/extracted/dia_2012_officials_extracted.csv
+# Input: data/00_raw/dia/dia_2012_officials.html
+# Output: data/01_extracted/dia/dia_2012_officials_extracted.csv
 #
 # This page contains four tables:
 #   1. The candidate-organized table (Romney in td[1]; Gingrich, Paul,
@@ -33,10 +33,11 @@ library(stringr)
 library(dplyr)
 library(purrr)
 library(tibble)
+source("scripts/functions/paths.R")
 
 # ---- Config ----------------------------------------------------------------
-input_path  <- "data/raw/Democracy in Action/dia_2012_officials.html"
-output_path <- "data/raw/Democracy in Action/extracted/dia_2012_officials_extracted.csv"
+input_path  <- file.path(dir_raw, "dia", "dia_2012_officials.html")
+output_path <- file.path(dir_extracted, "dia", "dia_2012_officials_extracted.csv")
 
 # ---- Helper functions -------------------------------------------------------
 

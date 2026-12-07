@@ -4,8 +4,8 @@
 # Source page: "Endorsements by Federal and Statewide Elected Officials in
 # the 2020 Democratic Presidential Primary" (updated January 31, 2020).
 # This is a snapshot: endorsements after Jan. 31, 2020 are not on it.
-# Input: data/raw/Democracy in Action/dia_2020_officials.html
-# Output: data/raw/Democracy in Action/extracted/dia_2020_officials_extracted.csv
+# Input: data/00_raw/dia/dia_2020_officials.html
+# Output: data/01_extracted/dia/dia_2020_officials_extracted.csv
 #
 # Layout: same idea as the 2016 officials page, with one <table> per
 # candidate (15 tables: BIDEN ... WARREN). Row 1 holds the candidate name
@@ -76,10 +76,11 @@ library(stringr)
 library(dplyr)
 library(purrr)
 library(tibble)
+source("scripts/functions/paths.R")
 
 # ---- Config ----------------------------------------------------------------
-input_path  <- "data/raw/Democracy in Action/dia_2020_officials.html"
-output_path <- "data/raw/Democracy in Action/extracted/dia_2020_officials_extracted.csv"
+input_path  <- file.path(dir_raw, "dia", "dia_2020_officials.html")
+output_path <- file.path(dir_extracted, "dia", "dia_2020_officials_extracted.csv")
 
 # ---- Helper functions (same as the 2016 officials script) -------------------
 

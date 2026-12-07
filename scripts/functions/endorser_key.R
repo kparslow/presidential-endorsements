@@ -5,7 +5,7 @@
 # of one name compare equal. Used by scripts/lookups/make_endorser_names.R.
 #
 #   x          character vector of endorser names as written in a source
-#   nicknames  data/lookups/nicknames.csv (columns nickname, first_name)
+#   nicknames  data/lookups/crosswalks/nicknames.csv (columns nickname, first_name)
 #
 # Steps, in order:
 #   1. accents to plain letters ("José" -> "Jose")

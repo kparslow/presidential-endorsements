@@ -1,5 +1,5 @@
 # ============================================================================
-# Build and check the state-code reference table: data/lookups/state_codes.csv
+# Build and check the state-code reference table: data/lookups/reference/state_codes.csv
 #
 # A reference table, independent of the endorsement sources: it says what
 # each state value means, and the cleaning scripts check every source's
@@ -29,7 +29,9 @@ library(readr)
 library(dplyr)
 library(stringr)
 
-out_path <- "data/lookups/state_codes.csv"
+source("scripts/functions/paths.R")
+
+out_path <- file.path(dir_reference, "state_codes.csv")
 
 # ---- The 56 postal codes and their names --------------------------------------
 # state.abb and state.name come with R (the 50 states, alphabetical by name).

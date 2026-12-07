@@ -1,54 +1,43 @@
 # ============================================================================
 # Extract endorsements from Ballotpedia: "Presidential election endorsements,
-# 2024"
+# 2020"
 #
-# Input: data/raw/Ballotpedia/bp_2024_endorsements.html
-# Output: data/raw/Ballotpedia/extracted/bp_2024_endorsements_extracted.csv
+# Input: data/00_raw/ballotpedia/bp_2020_crossparty.html
+# Output: data/01_extracted/ballotpedia/bp_2020_crossparty_extracted.csv
 #
-# The page has three parts, recorded in `page_section`:
-#   1. "Noteworthy cross-party endorsements" -- five bulleted lists (75
-#      items): Republicans endorsing Kamala Harris (54); Independent and
-#      minor party officeholders endorsing Harris (8); Democrats endorsing
-#      Donald Trump (6); Independents endorsing Trump (1); Republicans
-#      endorsing Joe Biden before he withdrew on July 21, 2024 (6). Each item
-#      reads like "Former U.S. Rep. Liz Cheney (Wyoming)[10]".
-#   2. "General endorsements from noteworthy officeholders" -- two tables:
-#      Harris (291 rows) and Trump (322 rows). Despite the section name,
-#      many Trump rows are dated during the primary (from Nov. 2022).
-#   3. "Republican primary endorsements" -- tables by office (governors 21,
-#      U.S. senators 38, U.S. representatives 171) and one table per
-#      withdrawn candidate (DeSantis 17, Burgum 3, Haley 13, Pence 4,
-#      Ramaswamy 1, Scott 2). The per-candidate tables have no Candidate
-#      column (the candidate is in the table title) and write the office
-#      into the name cell: "U.S. Rep.  Bob Good" -- title and name are split
-#      at the double space.
+# Despite the file name, this page has two parts, recorded in `page_section`:
+#   1. "Noteworthy cross-party endorsements" -- two bulleted lists
+#      (Republicans endorsing Joe Biden: 32; Democrats endorsing Donald
+#      Trump: 8). General-election endorsements. Each item reads like
+#      "Former Gov. John Kasich (Ohio)[3]": title, name, state, footnote.
+#   2. "Democratic primary endorsements" -- three tables (governors 10,
+#      U.S. senators 22, U.S. representatives 211) with columns
+#      Name | State | Party | Candidate | Date (+ "source" link).
 #
-# NOTE on duplicates: the same endorsement often appears in more than one
-# table (e.g. Katie Britt -> Trump, Dec. 6, 2023, in both the Trump table
-# and the senators table). All rows are kept; duplicate_in_page = TRUE marks
-# the 460 rows whose endorser (Ballotpedia page link) + candidate + date
-# appear in more than one table, so one copy can be kept during review.
-#
-# NOTE on switches: Ballotpedia says "An endorser may have multiple entries
-# in the tables below if they changed the candidate they endorsed." Within
-# each table, each endorser's rows are put in date order and every row
-# after the first gets switch_direction = "from" and switch_candidate = the
-# previous candidate (8 rows, e.g. Kevin Stitt: DeSantis -> Trump).
+# NOTE on switches: Ballotpedia lists an endorser once per candidate they
+# endorsed, so a person appearing twice in one table switched candidates
+# (e.g. Ruben Gallego: Swalwell -> Harris -> Biden). Within each table,
+# each endorser's rows are put in date order and every row after the first
+# gets switch_direction = "from" and switch_candidate = the previous
+# candidate. 50 rows are switches.
 #
 # NOTE on dates: the list items have no endorsement date. The footnote's
-# citation is kept in `citation`, and the first date in it in `source_date`;
-# date_raw is left blank for these rows.
+# citation (news outlet, headline, date) is kept in `citation`, and the
+# first date in it in `source_date`; date_raw is left blank for these rows.
 #
 # Column conventions follow the Democracy in Action scripts: `party` and
-# `contest_id` are the CANDIDATE's party (2024D / 2024R); the endorser's own
+# `contest_id` are the CANDIDATE's party (2020D / 2020R); the endorser's own
 # party goes in endorser_party_note. Candidate names are standardized
 # ("Kamala D. Harris" -> "Kamala Harris"); the page's form is kept in
-# endorsee_raw. record_type = "endorsement" for every row (Biden's
-# withdrawal is a candidate withdrawal, not an endorser's retraction).
+# endorsee_raw. record_type = "endorsement" for every row.
 #
 # NOTE on source quirks (kept in output rather than silently "corrected"):
-#   - 91 rows in the Harris table have a blank State cell (mostly members of
-#     Congress and statewide officials listed without a state).
+#   - "Harbors Mayor Chris Swanson" -- the town is Two Harbors, MN; the six
+#     Minnesota mayors have no state in parentheses, so state is blank.
+#   - List items give states as written ("Ill.", "Penn.", "Texas"); these
+#     are converted to postal codes, with the original kept in raw_text.
+#   - Delegates (e.g. Stacey Plaskett, USVI) and Kamala Harris as a senator
+#     have a blank State cell on the page.
 #   - The tables have no district numbers; district is blank.
 # ============================================================================
 
@@ -58,26 +47,32 @@ library(stringr)
 library(dplyr)
 library(purrr)
 library(tibble)
+source("scripts/functions/paths.R")
 
 # ---- Config ----------------------------------------------------------------
-input_path  <- "data/raw/Ballotpedia/bp_2024_endorsements.html"
-output_path <- "data/raw/Ballotpedia/extracted/bp_2024_endorsements_extracted.csv"
-year <- 2024
+input_path  <- file.path(dir_raw, "ballotpedia", "bp_2020_crossparty.html")
+output_path <- file.path(dir_extracted, "ballotpedia", "bp_2020_crossparty_extracted.csv")
+year <- 2020
 
 # ---- Helper functions -------------------------------------------------------
 
 node_text <- function(x) str_squish(str_replace_all(xml_text(x), "\u00a0", " "))
 
 # Candidate names as Ballotpedia writes them -> standardized names
-candidate_names <- c("Kamala D. Harris" = "Kamala Harris")
+candidate_names <- setNames(
+  c("Kamala Harris", "Julian Castro"),
+  c("Kamala D. Harris", "Juli\u00e1n Castro")
+)
 standardize_name <- function(x) unname(ifelse(x %in% names(candidate_names), candidate_names[x], x))
 
 # Candidate (standardized) -> party of the nomination contest
 candidate_party <- c(
-  "Kamala Harris" = "D", "Joe Biden" = "D",
-  "Donald Trump" = "R", "Doug Burgum" = "R", "Ron DeSantis" = "R",
-  "Nikki Haley" = "R", "Mike Pence" = "R", "Vivek Ramaswamy" = "R",
-  "Tim Scott" = "R"
+  "Joe Biden" = "D", "Michael Bennet" = "D", "Michael Bloomberg" = "D",
+  "Cory Booker" = "D", "Steve Bullock" = "D", "Pete Buttigieg" = "D",
+  "Julian Castro" = "D", "John Delaney" = "D", "Kirsten Gillibrand" = "D",
+  "Kamala Harris" = "D", "Jay Inslee" = "D", "Amy Klobuchar" = "D",
+  "Beto O'Rourke" = "D", "Bernie Sanders" = "D", "Eric Swalwell" = "D",
+  "Elizabeth Warren" = "D", "Donald Trump" = "R"
 )
 
 # "July 2, 2019" -> Date, without depending on the computer's locale
@@ -114,10 +109,10 @@ list_item_re <- regex(paste0(
 
 doc <- read_html(input_path, encoding = "UTF-8")
 
-# ---- Step 2: Tables -----------------------------------------------------------
+# ---- Step 2: Tables ("Democratic primary endorsements") --------------------
 
 tables <- xml_find_all(doc, "//table[contains(@class, 'endorsementTable')]")
-stopifnot(length(tables) == 11)
+stopifnot(length(tables) == 3)
 
 office_from_title <- function(title) {
   case_when(
@@ -133,24 +128,17 @@ parse_table <- function(tbl) {
   title   <- node_text(rows[[1]])
   header  <- node_text(xml_find_all(rows[[2]], "./th"))
   section <- node_text(xml_find_first(tbl, "preceding::h2[1]"))
-  # Per-candidate tables ("Noteworthy endorsements for Ron DeSantis, 2024")
-  # have no Candidate column; take the candidate from the title.
-  title_candidate <- str_match(title, "for (.+?), \\d{4}$")[1, 2]
   data_rows <- rows[-(1:2)]
-  data_rows <- data_rows[map_lgl(data_rows, ~ length(xml_find_all(.x, "./td")) > 0)]
   
   map_dfr(data_rows, function(r) {
     cells <- xml_find_all(r, "./td")
     vals  <- setNames(node_text(cells), header)
-    # "  U.S. Rep.  Bob Good" -> title "U.S. Rep.", name "Bob Good"
-    name_parts <- str_split(str_trim(str_replace_all(xml_text(cells[[1]]), "\u00a0", " ")), "\\s{2,}")[[1]]
-    has_title  <- length(name_parts) == 2
     tibble(
       page_section         = section,
       source_table         = title,
-      endorsee_raw         = if ("Candidate" %in% header) vals[["Candidate"]] else title_candidate,
-      endorser_name        = if (has_title) name_parts[2] else vals[["Name"]],
-      endorser_description = if (has_title) name_parts[1] else office_from_title(title),
+      endorsee_raw         = vals[["Candidate"]],
+      endorser_name        = vals[["Name"]],
+      endorser_description = office_from_title(title),
       endorser_party_note  = vals[["Party"]],
       state                = na_if(vals[["State"]], ""),
       date_raw             = str_squish(str_remove(vals[["Date"]], "\\s*source$")),
@@ -245,15 +233,7 @@ df <- bind_rows(list_df, table_df) %>%
     endorser_url = if_else(str_starts(endorser_url, "/"), paste0("https://ballotpedia.org", endorser_url), endorser_url),
     parsed_ok   = !is.na(endorser_name) & !is.na(endorsee),
     raw_text    = if_else(parsed_ok, raw_text, paste0("[UNMATCHED] ", raw_text))
-  )
-
-# Same endorser (Ballotpedia link) + candidate + date in more than one table
-dup_key  <- paste(df$endorser_url, df$endorsee, df$date_raw)
-n_tables <- tapply(df$source_table, dup_key, function(x) length(unique(x)))
-df$duplicate_in_page <- !is.na(df$endorser_url) & !is.na(df$date_raw) &
-  as.vector(n_tables[dup_key]) > 1
-
-df <- df %>%
+  ) %>%
   select(
     contest_id, year, party, endorsee,
     endorser_name, endorser_description, endorser_party_note,
@@ -262,28 +242,25 @@ df <- df %>%
     evidence_url,
     parsed_ok, raw_text,
     # Ballotpedia-specific columns (see header comments)
-    endorsee_raw, page_section, source_table, endorser_url, citation, source_date,
-    duplicate_in_page
+    endorsee_raw, page_section, source_table, endorser_url, citation, source_date
   )
 
 # ---- Step 5: Validation checkpoints, report, and write out -----------------
-# Expected from manual inspection: 75 list items and 883 table rows
-# (291 + 322 + 21 + 38 + 171 + 17 + 3 + 13 + 4 + 1 + 2), of which 8 are
-# switches and 460 are flagged duplicate_in_page.
+# Expected from manual inspection: 40 list items (32 + 8) and 243 table rows
+# (10 + 22 + 211), of which 50 are switches.
 
 cat("\nRows per section and table:\n")
 print(count(df, page_section, source_table))
 
 stopifnot(
-  nrow(list_df) == 75,
-  nrow(table_df) == 883,
-  sum(!is.na(df$switch_direction)) == 8,
-  sum(df$duplicate_in_page) == 460,
+  nrow(list_df) == 40,
+  nrow(table_df) == 243,
+  sum(!is.na(df$switch_direction)) == 50,
   all(df$parsed_ok)
 )
 
 cat("\nList items whose state could not be converted to a postal code:\n")
-print(df %>% filter(page_section == "Noteworthy cross-party endorsements", is.na(state)) %>% pull(raw_text))
+print(df %>% filter(page_section != "Democratic primary endorsements", is.na(state)) %>% pull(raw_text))
 
 cat("\nEndorsements per candidate:\n")
 print(count(df, endorsee, sort = TRUE))

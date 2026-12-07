@@ -2,8 +2,8 @@
 # Extract officials' endorsements from Democracy in Action (2008)
 #
 # Source page: "Endorsements by Congressmen, Senators, and Governors" (2008)
-# Input: data/raw/Democracy in Action/dia_2008_officials.html
-# Output: data/raw/Democracy in Action/extracted/dia_2008_officials_extracted.csv
+# Input: data/00_raw/dia/dia_2008_officials.html
+# Output: data/01_extracted/dia/dia_2008_officials_extracted.csv
 #
 # This page lists officials (Governors/Senators/Representatives) who endorsed
 # a 2008 presidential candidate, grouped by party then by candidate. Each
@@ -28,10 +28,11 @@ library(stringr)      # regex and text-cleaning
 library(dplyr)        # data-shaping steps
 library(purrr)         # check that removing this doesn't break anything
 library(tibble)       # builds rows of extracted data
+source("scripts/functions/paths.R")
 
 # ---- Config ----------------------------------------------------------------
-input_path <- "data/raw/Democracy in Action/dia_2008_officials.html"
-output_path <- "data/raw/Democracy in Action/extracted/dia_2008_officials_extracted.csv"
+input_path  <- file.path(dir_raw, "dia", "dia_2008_officials.html")
+output_path <- file.path(dir_extracted, "dia", "dia_2008_officials_extracted.csv")
 
 # ---- Helper functions ------------------------------------------------------
 

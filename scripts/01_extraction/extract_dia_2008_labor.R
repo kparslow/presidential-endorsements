@@ -2,8 +2,8 @@
 # Extract labor-organization endorsements from Democracy in Action (2008)
 #
 # Source page: "Labor Endorsements in the 2008 Primary Campaigns"
-# Input: data/raw/Democracy in Action/dia_2008_labor.html
-# Output: data/raw/Democracy in Action/extracted/dia_2008_labor_extracted.csv
+# Input: data/00_raw/dia/dia_2008_labor.html
+# Output: data/01_extracted/dia/dia_2008_labor_extracted.csv
 #
 # This page has four regions, handled in three passes:
 #   1. Logo grid at the top (images only) -- skipped; it carries no text.
@@ -68,10 +68,11 @@ library(stringr)
 library(dplyr)
 library(purrr)
 library(tibble)
+source("scripts/functions/paths.R")
 
 # ---- Config ----------------------------------------------------------------
-input_path  <- "data/raw/Democracy in Action/dia_2008_labor.html"
-output_path <- "data/raw/Democracy in Action/extracted/dia_2008_labor_extracted.csv"
+input_path  <- file.path(dir_raw, "dia", "dia_2008_labor.html")
+output_path <- file.path(dir_extracted, "dia", "dia_2008_labor_extracted.csv")
 
 # The Notes section is excluded (it describes non-endorsements). Set this to
 # TRUE to keep the one borderline case, the New York State AFL-CIO's May 3,

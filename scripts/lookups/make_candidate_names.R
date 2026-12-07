@@ -1,5 +1,5 @@
 # ============================================================================
-# Build the candidate-name lookup: data/lookups/candidate_names.csv
+# Build the candidate-name lookup: data/lookups/crosswalks/candidate_names.csv
 #
 # One row per contest x spelling of a candidate's name, as written in any
 # source. The `candidate` column is filled by hand in Excel with one standard
@@ -8,11 +8,11 @@
 # the same spelling can mean different people in different contests.
 #
 # Sources read:
-#   - Source 1: data/raw/Endorsement data.xls (columns Contest, Endorsee)
-#   - Source 2: data/raw/Prez primary endorsements 1972-2012.xlsx, sheet
+#   - Source 1: data/00_raw/party_decides/endorsement_data.xls (columns Contest, Endorsee)
+# - Source 2: data/00_raw/fivethirtyeight/prez_primary_endorsements_1972-2012.xlsx, sheet
 #     "Raw data" (columns contest, endorsee). Not in the public repo; skipped
 #     with a message if absent.
-#   - Sources 3 and 4: the review copies (data/raw/<source>/review/), so that
+#   - Sources 3 and 4: the review copies (data/02_review/<source>/), so that
 #     edits and added rows from manual review are included. Rows marked
 #     review_action = "drop" are left out.
 #
@@ -29,11 +29,13 @@ library(dplyr)
 library(purrr)
 library(stringr)
 
-out_path <- "data/lookups/candidate_names.csv"
-s1_path  <- "data/raw/Endorsement data.xls"
-s2_path  <- "data/raw/Prez primary endorsements 1972-2012.xlsx"
+source("scripts/functions/paths.R")
 
-dir.create("data/lookups", showWarnings = FALSE)
+out_path <- file.path(dir_crosswalk, "candidate_names.csv")
+s1_path  <- file.path(dir_raw, "party_decides", "endorsement_data.xls")
+s2_path  <- file.path(dir_raw, "fivethirtyeight", "prez_primary_endorsements_1972-2012.xlsx")
+
+dir.create(dir_crosswalk, recursive = TRUE, showWarnings = FALSE)
 
 # Standardize the three columns every source contributes.
 tidy_spellings <- function(df, source) {
@@ -63,7 +65,7 @@ if (file.exists(s2_path)) {
 }
 
 # ---- Sources 3 and 4: review copies -----------------------------------------
-review_files <- list.files("data/raw", pattern = "_review\\.xlsx$",
+review_files <- list.files(dir_review, pattern = "_review\\.xlsx$",
                            recursive = TRUE, full.names = TRUE)
 
 s34 <- map_dfr(review_files, function(f) {

@@ -2,7 +2,7 @@
 # standardize_state()
 #
 # Translate state values as written in a source to two-letter postal codes,
-# using the reference table data/lookups/state_codes.csv.
+# using the reference table data/lookups/reference/state_codes.csv.
 #
 #   x       character vector of state values from a source
 #   codes   the state_codes table (read once by the calling script)
@@ -17,7 +17,7 @@
 #
 # Usage in a cleaning script:
 #   source("scripts/functions/standardize_state.R")
-#   state_codes <- readr::read_csv("data/lookups/state_codes.csv",
+#   state_codes <- readr::read_csv("data/lookups/reference/state_codes.csv",
 #                                  col_types = readr::cols(.default = "c"))
 #   mutate(endorser_state = standardize_state(state, state_codes))
 # ==============================================================================
@@ -28,7 +28,7 @@ standardize_state <- function(x, codes) {
   
   unknown <- sort(unique(key[!is.na(key) & !key %in% codes$state_raw]))
   if (length(unknown) > 0) {
-    stop("State values not in data/lookups/state_codes.csv:\n  ",
+    stop("State values not in data/lookups/reference/state_codes.csv:\n  ",
          paste(unknown, collapse = "\n  "),
          "\nAdd them to the table, then re-run.", call. = FALSE)
   }

@@ -3,8 +3,8 @@
 #
 # Source page: "Labor Endorsements in the Race for the 2004 Democratic
 # Nomination"
-# Input: data/raw/Democracy in Action/dia_2004_labor.html
-# Output: data/raw/Democracy in Action/extracted/dia_2004_labor_extracted.csv
+# Input: data/00_raw/dia/dia_2004_labor.html
+# Output: data/01_extracted/dia/dia_2004_labor_extracted.csv
 #
 # The page states that it "only reflects endorsements during the period when
 # the nomination was being contested, up through to the AFL-CIO's
@@ -70,10 +70,11 @@ library(stringr)
 library(dplyr)
 library(purrr)
 library(tibble)
+source("scripts/functions/paths.R")
 
 # ---- Config ----------------------------------------------------------------
-input_path  <- "data/raw/Democracy in Action/dia_2004_labor.html"
-output_path <- "data/raw/Democracy in Action/extracted/dia_2004_labor_extracted.csv"
+input_path  <- file.path(dir_raw, "dia", "dia_2004_labor.html")
+output_path <- file.path(dir_extracted, "dia", "dia_2004_labor_extracted.csv")
 
 # ---- Helper functions -------------------------------------------------------
 

@@ -1,8 +1,8 @@
 # ============================================================================
-# Build the candidate reference table: data/lookups/candidates.csv
+# Build the candidate reference table: data/lookups/reference/candidates.csv
 #
 # One row per candidate x contest (key: contest_id + candidate). Rows come
-# from the standard names entered in data/lookups/candidate_names.csv; the
+# from the standard names entered in data/lookups/crosswalks/candidate_names.csv; the
 # other columns are researched and entered by hand in Excel:
 #
 #   declared     TRUE if the person formally entered the race; FALSE if
@@ -28,8 +28,10 @@ library(readr)
 library(dplyr)
 library(lubridate)
 
-names_path <- "data/lookups/candidate_names.csv"
-out_path   <- "data/lookups/candidates.csv"
+source("scripts/functions/paths.R")
+
+names_path <- file.path(dir_crosswalk, "candidate_names.csv")
+out_path   <- file.path(dir_reference, "candidates.csv")
 
 fields <- c("declared", "entry_date", "exit_date", "home_state",
             "date_source", "notes")

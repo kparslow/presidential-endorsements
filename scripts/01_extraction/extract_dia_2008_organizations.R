@@ -3,8 +3,8 @@
 #
 # Source page: "Endorsements by National Organizations in the 2008
 # Presidential Primaries"
-# Input: data/raw/Democracy in Action/dia_2008_organizations.html
-# Output: data/raw/Democracy in Action/extracted/dia_2008_organizations_extracted.csv
+# Input: data/00_raw/dia/dia_2008_organizations.html
+# Output: data/01_extracted/dia/dia_2008_organizations_extracted.csv
 #
 # Much simpler and cleaner than the 2008 newspaper page -- one small table
 # with two columns (Democratic candidates on the left, Republican on the
@@ -44,10 +44,11 @@ library(stringr)
 library(dplyr)
 library(purrr)
 library(tibble)
+source("scripts/functions/paths.R")
 
 # ---- Config ------------------------------------------------------------
-input_path  <- "data/raw/Democracy in Action/dia_2008_organizations.html"
-output_path <- "data/raw/Democracy in Action/extracted/dia_2008_organizations_extracted.csv"
+input_path  <- file.path(dir_raw, "dia", "dia_2008_organizations.html")
+output_path <- file.path(dir_extracted, "dia", "dia_2008_organizations_extracted.csv")
 
 # ---- Helper: flatten the whole <body> into <br>-and-block-separated lines --
 link_token_re <- regex('<a\\s+[^>]*?href="([^"]*)"[^>]*>(.*?)</a>', dotall = TRUE)

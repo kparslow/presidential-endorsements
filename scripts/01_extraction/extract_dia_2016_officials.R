@@ -5,8 +5,8 @@
 # the 2016 Republican Presidential Primary" -- headed "National
 # Endorsements--Republicans...to Jan. 13, 2016 only" (updated January 13,
 # 2016). This is a snapshot: endorsements after Jan. 13, 2016 are not on it.
-# Input: data/raw/Democracy in Action/dia_2016_officials.html
-# Output: data/raw/Democracy in Action/extracted/dia_2016_officials_extracted.csv
+# Input: data/00_raw/dia/dia_2016_officials.html
+# Output: data/01_extracted/dia/dia_2016_officials_extracted.csv
 #
 # Layout: one <table> per candidate (12 tables: BUSH ... WALKER). Row 1 holds
 # the candidate name; row 2 holds seven cells, used as two column groups:
@@ -66,10 +66,11 @@ library(stringr)
 library(dplyr)
 library(purrr)
 library(tibble)
+source("scripts/functions/paths.R")
 
 # ---- Config ----------------------------------------------------------------
-input_path  <- "data/raw/Democracy in Action/dia_2016_officials.html"
-output_path <- "data/raw/Democracy in Action/extracted/dia_2016_officials_extracted.csv"
+input_path  <- file.path(dir_raw, "dia", "dia_2016_officials.html")
+output_path <- file.path(dir_extracted, "dia", "dia_2016_officials_extracted.csv")
 
 # ---- Helper functions -------------------------------------------------------
 

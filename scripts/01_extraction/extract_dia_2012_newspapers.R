@@ -2,8 +2,8 @@
 # Extract newspaper endorsements from Democracy in Action (2012)
 #
 # Source page: "Newspaper Endorsements in the 2012 Primary Campaign" (2012)
-# Input: data/raw/Democracy in Action/dia_2012_newspaper.html
-# Output: data/raw/Democracy in Action/extracted/dia_2012_newspapers_extracted.csv
+# Input: data/00_raw/dia/dia_2012_newspapers.html
+# Output: data/01_extracted/dia/dia_2012_newspapers_extracted.csv
 #
 # The page is organized as one <p class="blurb> block per rough section,
 # with three kinds of content mixed together as <br>-separated lines:
@@ -36,10 +36,11 @@ library(stringr)
 library(dplyr)
 library(purrr)
 library(tibble)
+source("scripts/functions/paths.R")
 
 # ---- Config ------------------------------------------------------------
-input_path  <- "data/raw/Democracy in Action/dia_2012_newspapers.html"
-output_path <- "data/raw/Democracy in Action/extracted/dia_2012_newspapers_extracted.csv"
+input_path  <- file.path(dir_raw, "dia", "dia_2012_newspapers.html")
+output_path <- file.path(dir_extracted, "dia", "dia_2012_newspapers_extracted.csv")
 
 # ---- Helper: split one <p> node into (visible-text, evidence-url) lines ----
 #

@@ -5,11 +5,11 @@
 #          each source, so they can be edited by hand without Excel
 #          changing dates, numbers, or special characters.
 #
-# Input:   data/raw/<source>/extracted/*_extracted.csv
-# Output:  data/raw/<source>/review/*_review.xlsx
+# Input: data/01_extracted/<source>/*_extracted.csv
+# Output: data/02_review/<source>/*_review.xlsx
 #          for each <source> listed in `sources` below (currently
 #          Democracy in Action and Ballotpedia). To add a source, add its
-#          folder name under data/raw/ to `sources`.
+#          folder name under data/01_extracted/ to \sources`.
 #
 # How data is protected:
 #   1. Every column is read as text, so R does not guess types.
@@ -29,10 +29,12 @@
 library(readr)
 library(openxlsx)
 
+source("scripts/functions/paths.R")
+
 # ---- Settings ---------------------------------------------------------------
 
-# Folder names under data/raw/. Each must contain an extracted/ subfolder.
-sources       <- c("Democracy in Action", "Ballotpedia")
+# Folder names under data/01_extracted/ and data/02_review/
+sources       <- c("dia", "ballotpedia")
 overwrite     <- FALSE  # TRUE replaces existing review copies. Use with care.
 spare_rows    <- 200    # empty rows below the data also formatted as Text
 
@@ -97,8 +99,8 @@ make_review_copy <- function(csv_path, review_dir) {
 # ---- Run: each source's extracted/ folder -> its review/ folder -------------
 
 for (source_name in sources) {
-  extracted_dir <- file.path("data", "raw", source_name, "extracted")
-  review_dir    <- file.path("data", "raw", source_name, "review")
+  extracted_dir <- file.path(dir_extracted, source_name)
+  review_dir    <- file.path(dir_review, source_name)
   
   csv_files <- list.files(extracted_dir, pattern = "_extracted\\.csv$",
                           full.names = TRUE)

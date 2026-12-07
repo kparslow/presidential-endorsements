@@ -3,8 +3,8 @@
 #
 # Source page: "Endorsements by National Organizations in the 2016
 # Presidential Campaign" (page footer: updated September 26, 2016)
-# Input: data/raw/Democracy in Action/dia_2016_organizations.html
-# Output: data/raw/Democracy in Action/extracted/dia_2016_organizations_extracted.csv
+# Input: data/00_raw/dia/dia_2016_organizations.html
+# Output: data/01_extracted/dia/dia_2016_organizations_extracted.csv
 #
 # Same layout as the 2012 organizations page: one main table whose first
 # cell is a run of <br>-separated entries shaped like
@@ -56,10 +56,11 @@ library(stringr)
 library(dplyr)
 library(purrr)
 library(tibble)
+source("scripts/functions/paths.R")
 
 # ---- Config ----------------------------------------------------------------
-input_path  <- "data/raw/Democracy in Action/dia_2016_organizations.html"
-output_path <- "data/raw/Democracy in Action/extracted/dia_2016_organizations_extracted.csv"
+input_path  <- file.path(dir_raw, "dia", "dia_2016_organizations.html")
+output_path <- file.path(dir_extracted, "dia", "dia_2016_organizations_extracted.csv")
 
 # ---- Helper functions -------------------------------------------------------
 # Marker technique shared with the other DIA scripts: rewrite links and
