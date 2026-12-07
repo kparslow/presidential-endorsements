@@ -13,5 +13,8 @@ data/processed/intermediate/source2_*
 # Hidden working notes
 docs/hidden/
 
+# Hidden scratch scripts
+scripts/scratch
+
 # Excel lock files
 ~$*
