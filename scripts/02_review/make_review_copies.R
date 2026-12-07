@@ -9,7 +9,7 @@
 # Output: data/02_review/<source>/*_review.xlsx
 #          for each <source> listed in `sources` below (currently
 #          Democracy in Action and Ballotpedia). To add a source, add its
-#          folder name under data/01_extracted/ to \sources`.
+#          folder name under data/01_extracted/ to `sources`.
 #
 # How data is protected:
 #   1. Every column is read as text, so R does not guess types.
