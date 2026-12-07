@@ -4,10 +4,11 @@ presidential-endorsements
 # Presidential Endorsements Data
 
 The project compiles and cleans data from presidential primary contests
-to create a history of endorsements by elected officials, interest
-groups, and other individuals. The purpose of the dataset is to document
-and analyze patterns in the endorsement behavior of political insiders
-for the purpose of understanding who they endorse and when they endorse.
+to create a history of endorsements by political insiders. Version 1
+covers endorsements by governors, U.S. senators and U.S. representatives
+(see Scope of Version 1). The purpose of the dataset is to document and
+analyze patterns in the endorsement behavior of political insiders for
+the purpose of understanding who they endorse and when they endorse.
 
 ## Project Status
 
@@ -24,9 +25,44 @@ behavior. Other data sets tracking endorsement-level activity have
 limited scope and are often disjointed by individual election contests.
 Earlier more comprehensive endorsement data sets, e.g. Cohen et
 al. (2008), have not maintained data from elections over the past two
-decades. This project seeks to build on the comprehensive data set built
-by Cohen et al. to create an up-to-date database of endorsements
-beginning in 1972 up to the 2024 presidential primary.
+decades. This project builds on the comprehensive data set built by
+Cohen et al. to create an up-to-date database of endorsements beginning
+in 1972 up to the 2024 presidential primary.
+
+## Scope of Version 1
+
+Version 1 of the dataset is limited to endorsements by sitting
+governors, U.S. senators and U.S. representatives (including non-voting
+delegates to the U.S. House).
+
+Recent endorsement trackers, such as FiveThirtyEight and Democracy in
+Action, record endorsements by these major officeholders most
+consistently. Coverage of other endorsers (state and local officials,
+newspapers, organizations and individuals) varies across sources and
+election years, and extending it to recent contests requires substantial
+new data collection. Combining these endorser types now would produce
+changes over time that reflect which sources cover a contest rather than
+changes in endorsement behavior.
+
+The dataset was built primarily to support dissertation research that
+relies most directly on endorsements by major officeholders. The first
+version of the dataset is therefore limited in the types of endorsers it
+covers. Future versions will extend coverage to other types of
+endorsers.
+
+The scope is applied with these rules:
+
+- An endorser is classified by the office held on the date of the
+  endorsement. An endorser who changes office during a contest (for
+  example, from the House to the Senate) is classified separately for
+  each endorsement.
+- Non-voting delegates to the U.S. House are included.
+- Former officeholders, officeholders-elect who have not yet taken
+  office, and party officials (for example, national or state party
+  chairs) are excluded.
+- Endorsements by other types of endorsers that appear in the sources
+  remain in the raw and reviewed source files, so later versions can
+  build on them.
 
 ## Repository Structure
 
@@ -37,16 +73,20 @@ beginning in 1972 up to the 2024 presidential primary.
     │   ├── lookups
     │   │   ├── candidate_names.csv
     │   │   ├── candidates.csv
+    │   │   ├── endorser_names.csv
+    │   │   ├── nicknames.csv
     │   │   ├── source_corrections.csv
     │   │   └── state_codes.csv
     │   ├── processed
     │   │   └── intermediate
-    │   └── raw
-    │       ├── Ballotpedia
-    │       ├── Codebook for endorsement data.doc
-    │       ├── Democracy in Action
-    │       ├── Endorsement data.xls
-    │       └── Prez primary endorsements 1972-2012.xlsx
+    │   ├── raw
+    │   │   ├── Ballotpedia
+    │   │   ├── Codebook for endorsement data.doc
+    │   │   ├── Democracy in Action
+    │   │   ├── Endorsement data.xls
+    │   │   └── Prez primary endorsements 1972-2012.xlsx
+    │   └── scratch
+    │       └── pass1_options.csv
     ├── docs
     │   ├── data_sources.md
     │   ├── final_schema.md
@@ -76,15 +116,19 @@ beginning in 1972 up to the 2024 presidential primary.
         │   ├── extract_dia_2016_organizations.R
         │   └── extract_dia_2020_officials.R
         ├── functions
+        │   ├── endorser_key.R
         │   ├── parse_dates.R
         │   └── standardize_state.R
         ├── lookups
         │   ├── make_candidate_names.R
         │   ├── make_candidates.R
+        │   ├── make_endorser_names.R
         │   └── make_state_codes.R
-        └── review
-            ├── make_review_copies.R
-            └── read_reviewed.R
+        ├── review
+        │   ├── make_review_copies.R
+        │   └── read_reviewed.R
+        └── scratch
+            └── scratch.R
 
 - `data/raw/` — source files as acquired, with extracted (`extracted/`),
   manually reviewed (`review/`) and exported (`reviewed/`, with change
@@ -112,6 +156,8 @@ issues, and cleaning steps for each):
 
 1.  **The Party Decides** — Cohen, Karol, Noel, and Zaller (2008);
     1980–2004 contests
+    - covers many endorser types; Version 1 uses its officeholder rows
+      only.
 2.  **FiveThirtyEight (538)** — endorsement data shared by Nathaniel
     Rakich; 1972–2012 contests
 3.  **Democracy in Action** — Eric M. Appleman’s endorsement pages;
