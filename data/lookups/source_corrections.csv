@@ -1,0 +1,3 @@
+﻿source_dataset,row_id,column,value_raw,value_corrected,reason
+FiveThirtyEight,1200,endorsee,Bob Dole,Pete Wilson,"Retraction names the new candidate and the old date. Bilbray endorsed Wilson 1995-04-18 (Source 1) and still backed him 1995-07-19 [The Hill, 1995-07-19, Dole Leads Among Congressional Endorsements; Nexis Uni]; he endorsed Dole 1995-11-22, reported as a new endorsement [The Hotline, 1995-11-22, Dole: Voinovich is ""Eating His Words""; Nexis Uni]. No earlier Dole endorsement found (ProQuest News & Newspapers and Nexis Uni, 1995)"
+FiveThirtyEight,1200,date,1995-04-18,1995-11-22,"Retraction of Wilson dated with the switch to Dole [The Hotline, 1995-11-22; Nexis Uni], as Source 2 dates other switches"
