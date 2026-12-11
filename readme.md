@@ -14,8 +14,8 @@ the purpose of understanding who they endorse and when they endorse.
 
 *In progress — data compilation phase.* Raw data from all four sources
 has been acquired and extracted. Manual review is complete. All four
-sources have a rough clean (intermediate files); source corrections and
-merging are next.
+sources have a rough clean (standardized intermediate files); source
+corrections and merging are next.
 
 ## Overview
 
@@ -84,11 +84,11 @@ The scope is applied with these rules:
     │   ├── 03_reviewed
     │   │   ├── ballotpedia
     │   │   └── dia
-    │   ├── 04_cleaned
-    │   │   ├── source1_party_decides.csv
-    │   │   ├── source2_fivethirtyeight.csv
-    │   │   ├── source3_dia.csv
-    │   │   └── source4_ballotpedia.csv
+    │   ├── 04_standardized
+    │   │   ├── source1_party_decides_standardized.csv
+    │   │   ├── source2_fivethirtyeight_standardized.csv
+    │   │   ├── source3_dia_standardized.csv
+    │   │   └── source4_ballotpedia_standardized.csv
     │   ├── lookups
     │   │   ├── crosswalks
     │   │   └── reference
@@ -120,11 +120,11 @@ The scope is applied with these rules:
         ├── 02_review
         │   ├── make_review_copies.R
         │   └── read_reviewed.R
-        ├── 03_cleaning
-        │   ├── clean_source1_party_decides.R
-        │   ├── clean_source2_fivethirtyeight.R
-        │   ├── clean_source3_dia.R
-        │   └── clean_source4_ballotpedia.R
+        ├── 03_standardize
+        │   ├── standardize_source1_party_decides.R
+        │   ├── standardize_source2_fivethirtyeight.R
+        │   ├── standardize_source3_dia.R
+        │   └── standardize_source4_ballotpedia.R
         ├── functions
         │   ├── endorser_key.R
         │   ├── parse_dates.R
@@ -146,8 +146,8 @@ The scope is applied with these rules:
 - `data/02_review/` — Excel review copies, the only files edited by hand
 - `data/03_reviewed/` — reviewed files exported to CSV, each with a
   change log
-- `data/04_cleaned/` — one cleaned file per source, in the final-schema
-  columns
+- `data/04_standardized/` — one standardized file per source, in the
+  final-schema columns
 - `data/lookups/reference/` — reference tables released with the data
   (candidates, states)
 - `data/lookups/crosswalks/` — tables that translate source values into
@@ -159,7 +159,7 @@ The scope is applied with these rules:
   endorsements to CSV
 - `scripts/02_review/` — creates the Excel review copies and exports the
   reviews
-- `scripts/03_cleaning/` — one cleaning script per source
+- `scripts/03_standardize/` — one standardizing script per source
 - `scripts/lookups/` — builds and checks the lookup tables
 - `scripts/functions/` — shared functions (e.g. `standardize_state()`)
   and the folder paths used by every script (`paths.R`)
@@ -181,16 +181,16 @@ issues, and cleaning steps for each):
 4.  **Ballotpedia** — presidential endorsement pages; 2012–2024 contests
 
 The FiveThirtyEight raw file was shared through personal correspondence
-and is not included in this repository. Its cleaned intermediate file is
-likewise excluded; the cleaning script stops with a message if the raw
-file is absent. Its rows are included in the final dataset; the raw file
-is available on request from FiveThirtyEight.
+and is not included in this repository. Its standardized intermediate
+file is likewise excluded; the cleaning script stops with a message if
+the raw file is absent. Its rows are included in the final dataset; the
+raw file is available on request from FiveThirtyEight.
 
 ## Reproducing the Pipeline
 
 Scripts are organized by stage in `scripts/` (extraction, review,
-lookups, cleaning). A single script to run the full pipeline in order
-will be added once the cleaning and merging stages are written.
+lookups, standardizing). A single script to run the full pipeline in
+order will be added once the cleaning and merging stages are written.
 
 ## Requirements
 

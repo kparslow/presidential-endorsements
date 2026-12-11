@@ -15,7 +15,7 @@ schema.
 - **In scope:** fixing rows where the extraction script misread the page.
 - **Out of scope:** standardizing names, parsing dates, filling values the page
   does not give, recoding states or districts, adding descriptions or flags.
-  These happen in the cleaning scripts (`scripts/03_cleaning/`), where every change
+  These happen in the cleaning scripts (`scripts/03_standardize/`), where every change
   is written in code.
 
 ---

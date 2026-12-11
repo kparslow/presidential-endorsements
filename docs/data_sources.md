@@ -18,8 +18,8 @@ cleaning. Each source below notes what its scope means for version 1.
 
 **Acquisition Status:** File acquired (direct download)
 **Processing Status:** Cleaned to intermediate file (2026-12-01;
-`scripts/03_cleaning/clean_source1_party_decides.R` →
-`data/04_cleaned/source1_party_decides.csv`). Treatment of the 18
+`scripts/03_standardize/standardize_source1_party_decides.R` →
+`data/04_standardized/source1_party_decides_standardized.csv`). Treatment of the 18
 text dates pending; endorser IDs and types are assigned after merging.
 
 **Format:** .xls (Excel 97-2003 format)
@@ -135,8 +135,8 @@ states ("IN, KY"; "NJ, PA, DE, MD") and get `endorser_state = NA`, with the orig
 
 **Acquisition Status:** File acquired (shared directly by source)
 **Processing Status:** Cleaned to intermediate file (2026-12-02;
-`scripts/03_cleaning/clean_source2_fivethirtyeight.R` →
-`data/04_cleaned/source2_fivethirtyeight.csv`, not in the public
+`scripts/03_standardize/standardize_source2_fivethirtyeight.R` →
+`data/04_standardized/source2_fivethirtyeight_standardized.csv`, not in the public
 repo, like the raw file). Weights (Appendix B) and switches assigned after merging.
 
 **Format:** .xlsx
@@ -299,7 +299,7 @@ with attention to name-formatting differences between sources.
  
 **Acquisition Status:** File acquired (HTML pages saved directly from the website)
 **Processing Status:** Rough-cleaned to intermediate file (2026-12-04;
-`scripts/03_cleaning/clean_source3_dia.R` → `data/04_cleaned/source3_dia.csv`).
+`scripts/03_standardize/standardize_source3_dia.R` → `data/04_standardized/source3_dia_standardized.csv`).
 Source corrections, rare date formats and fields derived after merging pending.
  
 **Format:** .html (one saved web page per election cycle and endorser type)
@@ -499,7 +499,7 @@ Extracted row counts include rows flagged for review (`parsed_ok = FALSE`, e.g.
  
 **Acquisition Status:** File acquired (HTML pages saved directly from the website)
 **Processing Status:** Rough-cleaned to intermediate file (2026-12-04;
-`scripts/03_cleaning/clean_source4_ballotpedia.R` → `data/04_cleaned/source4_ballotpedia.csv`). De-duplication,
+`scripts/03_standardize/standardize_source4_ballotpedia.R` → `data/04_standardized/source4_ballotpedia_standardized.csv`). De-duplication,
 descriptions and fields derived after merging pending.
  
 **Format:** .html (one saved web page per Ballotpedia endorsements page)
