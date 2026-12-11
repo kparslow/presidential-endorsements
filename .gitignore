@@ -8,7 +8,7 @@ data/.DS_Store
 
 # Exclude FiveThirtyEight raw data
 data/00_raw/fivethirtyeight/
-data/04_cleaned/source2_*
+data/04_standardized/source2_*
 
 # Hidden working notes
 docs/hidden/

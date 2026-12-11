@@ -1,14 +1,14 @@
 # ==============================================================================
-# clean_source3_dia.R
+# standardize_source3_dia.R
 #
-# Purpose: Stack and clean Source 3 (Democracy in Action, 11 pages, 2004-2020)
+# Purpose: Stack and standardize Source 3 (Democracy in Action, 11 pages, 2004-2020)
 #          into the final-schema columns (docs/final_schema.md). This is a
 #          "rough" clean: enough to compare sources; see "Not done here".
 #
 # Input: data/03_reviewed/dia/*_reviewed.csv (11 files,
 #         exported from the manual review by scripts/02_review/read_reviewed.R)
 #         data/lookups/crosswalks/candidate_names.csv, data/lookups/reference/state_codes.csv
-# Output:  data/04_cleaned/source3_dia.csv
+# Output:  data/04_standardized/source3_dia_standardized.csv
 # Also uses: scripts/functions/standardize_state.R, scripts/functions/parse_dates.R
 #
 # PART 1 explores the stacked data (printout only); PART 2 cleans it.
@@ -49,7 +49,7 @@ library(tidyr)
 source("scripts/functions/paths.R")
 
 in_dir   <- file.path(dir_reviewed, "dia")
-out_path <- file.path(dir_cleaned, "source3_dia.csv")
+out_path <- file.path(dir_standardized, "source3_dia_standardized.csv")
 
 explore <- TRUE   # FALSE skips the exploration printout
 
@@ -224,7 +224,7 @@ clean <- raw |>
   select(-candidate, -endorser_name, -state, -evidence_url)
 
 # Same columns, in the same order, as the Source 1 output; src_ columns last.
-s1_cols <- names(read_csv(file.path(dir_cleaned, "source1_party_decides.csv"),
+s1_cols <- names(read_csv(file.path(dir_standardized, "source1_party_decides_standardized.csv"),
                           n_max = 0, show_col_types = FALSE))
 s1_cols <- s1_cols[!str_starts(s1_cols, "src_")]
 clean <- select(clean, all_of(s1_cols), starts_with("src_"))

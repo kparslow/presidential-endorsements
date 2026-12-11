@@ -16,8 +16,8 @@
 #     Congress may replace these later.
 #
 # Columns:
-#   endorser_raw      the name as written in the cleaned source data
-#   endorser_state    the state as written in the cleaned source data (blank =
+#   endorser_raw      the name as written in the standardized source data
+#   endorser_state    the state as written in the standardized source data (blank =
 #                     no state)
 #   endorser          standard name. Proposed by this script; edit by hand.
 #   id_state          the state that identifies the endorser. Usually
@@ -54,7 +54,7 @@
 # source are listed in the Console and removed. endorser_id values are kept
 # for endorsers already in the table; new endorsers get the next number.
 #
-# Input:  data/04_cleaned/source*.csv (all four; Source 2 is
+# Input:  data/04_standardized/source*.csv (all four; Source 2 is
 #         local only, so run this on the computer that has it)
 #         data/lookups/crosswalks/nicknames.csv (hand-entered: nickname -> first_name)
 # Output: data/lookups/crosswalks/endorser_names.csv
@@ -77,17 +77,17 @@ out_path <- file.path(dir_crosswalk, "endorser_names.csv")
 explore  <- TRUE   # FALSE skips the exploration printout
 
 paths <- c(
-  "Source 1" = file.path(dir_cleaned, "source1_party_decides.csv"),
-  "Source 2" = file.path(dir_cleaned, "source2_fivethirtyeight.csv"),
-  "Source 3" = file.path(dir_cleaned, "source3_dia.csv"),
-  "Source 4" = file.path(dir_cleaned, "source4_ballotpedia.csv")
+  "Source 1" = file.path(dir_standardized, "source1_party_decides_standardized.csv"),
+  "Source 2" = file.path(dir_standardized, "source2_fivethirtyeight_standardized.csv"),
+  "Source 3" = file.path(dir_standardized, "source3_dia_standardized.csv"),
+  "Source 4" = file.path(dir_standardized, "source4_ballotpedia_standardized.csv")
 )
 
 # All four sources are required: building without one would remove its
 # spellings, and the hand-entered names with them.
 missing <- paths[!file.exists(paths)]
 if (length(missing) > 0) {
-  stop("Missing cleaned source file(s): ", paste(missing, collapse = ", "),
+  stop("Missing standardized source file(s): ", paste(missing, collapse = ", "),
        "\nRun the cleaning scripts first (Source 2 needs the local raw file).",
        call. = FALSE)
 }

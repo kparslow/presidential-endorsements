@@ -1,13 +1,13 @@
 # ==============================================================================
-# clean_source2_fivethirtyeight.R
+# standardize_source2_fivethirtyeight.R
 #
-# Purpose: Clean Source 2 (FiveThirtyEight presidential primary endorsements,
+# Purpose: Standardize Source 2 (FiveThirtyEight presidential primary endorsements,
 #          1972-2012) into the final-schema columns (docs/final_schema.md).
 #
 # Input:   data/00_raw/fivethirtyeight/prez_primary_endorsements_1972-2012.xlsx, sheet "Raw data"
 #          (local only: excluded from the public repo; see data_sources.md)
 #          data/lookups/crosswalks/candidate_names.csv, data/lookups/reference/state_codes.csv
-# Output:  data/04_cleaned/source2_fivethirtyeight.csv
+# Output:  data/04_standardized/source2_fivethirtyeight_standardized.csv
 #
 # Status:  PART 1 (exploration) written. PART 2 (cleaning) to be written after
 #          reviewing the exploration output.
@@ -23,7 +23,7 @@ library(tidyr)
 source("scripts/functions/paths.R")
 
 in_path  <- file.path(dir_raw, "fivethirtyeight", "prez_primary_endorsements_1972-2012.xlsx")
-out_path <- file.path(dir_cleaned, "source2_fivethirtyeight.csv")
+out_path <- file.path(dir_standardized, "source2_fivethirtyeight_standardized.csv")
 
 explore <- TRUE   # FALSE skips the exploration printout
 
@@ -246,7 +246,7 @@ clean <- raw |>
   select(-candidate)
 
 # Same columns, in the same order, as the Source 1 output.
-s1_cols <- names(read_csv(file.path(dir_cleaned, "source1_party_decides.csv"),
+s1_cols <- names(read_csv(file.path(dir_standardized, "source1_party_decides_standardized.csv"),
                           n_max = 0, show_col_types = FALSE))
 s1_cols <- s1_cols[!str_starts(s1_cols, "src_")]
 clean <- select(clean, all_of(s1_cols), starts_with("src_"))

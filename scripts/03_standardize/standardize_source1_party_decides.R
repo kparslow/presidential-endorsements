@@ -1,12 +1,12 @@
 # =============================================================================
-# clean_source1_party_decides.R
+# standardize_source1_party_decides.R
 #
-# Purpose: Clean Source 1 (Cohen, Karol, Noel, and Zaller, The Party Decides)
+# Purpose: Standardize Source 1 (Cohen, Karol, Noel, and Zaller, The Party Decides)
 #           into the final-schema columns (docs/final_schema.md)
 #
 # Input: data/00_raw/party_decides/endorsement_data.xls, sheet "1980-2004"
 #       data/lookups/crosswalks/candidate_names.csv (standard candidate names)
-# Output: data/04_cleaned/source1_party_decides.csv
+# Output: data/04_standardized/source1_party_decides_standardized.csv
 #
 # One row per endorsement (7,325 rows; 10 contests, 1980D-2004D)
 #
@@ -37,7 +37,7 @@ library(stringr)
 source("scripts/functions/paths.R")
 
 in_path  <- file.path(dir_raw, "party_decides", "endorsement_data.xls")
-out_path <- file.path(dir_cleaned, "source1_party_decides.csv")
+out_path <- file.path(dir_standardized, "source1_party_decides_standardized.csv")
 
 explore <- TRUE   # FALSE skips the exploration printout below
 
