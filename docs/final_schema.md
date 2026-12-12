@@ -95,7 +95,7 @@ final dataset and documented in `docs/codebook.md`.
 | `contests.csv` | contest | `contest_id` | `contest_id`, `first_contest_date`, `settlement_date`, `nominee` | not started |
 | `candidates.csv` | candidate × contest | `contest_id` + `candidate` | `contest_id`, `candidate`, `entry_date`, `exit_date`, `home_state`, `declared`, `date_source`, `notes` | in progress (172 rows; 47 entry dates missing) |
 | `endorser_ids.csv` | endorser | `endorser_id` | `endorser_id`, `endorser` (standardized name), `endorser_state`, `id_source` (`"bioguide"` or `"generated"`) | not started |
-| `officeholders.csv` | officeholder × contest | `endorser_id` + `contest_id` | `endorser_id`, `contest_id`, `party`, `office`, `state`, `district` | not started; required for version 1 |
+| `officeholders.csv` | person × office × term | `endorser_id` + `office` + `start_date` | see `officeholders.csv` columns below | done (14,668 rows: Congress and governors, 1969–2024) |
 | `state_codes.csv` | way of writing a state | `state_raw` | `state_raw`, `state_code`, `state_name`, `note` | done (56 postal codes + source variants) |
 
 `candidates.csv` columns:
@@ -112,13 +112,45 @@ final dataset and documented in `docs/codebook.md`.
 - `date_source`: citation or URL for `entry_date` and `exit_date`.
 - `notes`: anything a user of the table should know.
 
+`officeholders.csv` columns (one row per person, office and continuous term;
+a term is split where the person changed party during it):
+- `endorser_id`: Bioguide ID for anyone who has served in Congress, including
+  governors who served there before or after; a generated `E#####` ID for
+  other governors. These generated IDs replace the provisional IDs in
+  `endorser_names.csv` when endorsers are matched to the roster.
+- `full_name`, `first_name`, `middle_name`, `last_name`, `suffix`, `nickname`:
+  name parts used for matching endorsers to the roster.
+- `office`: `governor`, `us_senator` or `us_representative`.
+- `delegate`: `TRUE` for non-voting delegates and resident commissioners to the
+  U.S. House (DC, PR, GU, VI, AS, MP); coded `us_representative`.
+- `state`, `district` (House only; at-large seats and delegates `0`),
+  `senate_class` (Senate only).
+- `party`: Congress as written in the source; governors reduced to
+  `Democrat`, `Republican`, `Independent` or `Other` (state affiliates such as
+  Minnesota's DFL count as `Democrat`).
+- `start_date`, `end_date`: an officeholder is in office on a date when
+  `start_date <= date < end_date`, so a changeover date belongs to the
+  incoming officeholder. A blank `end_date` (governors only) means still in
+  office at the end of 2024.
+- `how_started`: `appointment` or `special-election` (Congress, where the
+  source says), `acting` (acting governors).
+- `source`: URL of the source for the row.
+- `dates_exact`: `FALSE` where the dates are known to be imprecise (see
+  `docs/data_sources.md`, Officeholder Roster).
+
+Acting governors are included, including those who acted while the governor
+remained in office (e.g. during an impeachment trial or illness), so a state
+can have a governor and an acting governor on the same date. Territorial
+governors are not included.
+
 Relationships to the final dataset:
 - Every `contest_id` in the final dataset exists in `contests.csv`.
 - Every `endorsee` + `contest_id` exists in `candidates.csv`.
 - Every `endorser_id` exists in `endorser_ids.csv`, and each ID has exactly one standardized name.
-- Every endorser in the final dataset appears in `officeholders.csv` for that contest. The roster
-  lists every governor, U.S. senator, U.S. representative and non-voting delegate in office during
-  each contest, so it also identifies officeholders who did not endorse.
+- Every endorser in the final dataset is in office on the endorsement date according to
+  `officeholders.csv`. The roster lists every governor, U.S. senator, U.S. representative and
+  non-voting delegate in office from 1969 to 2024, so it also identifies officeholders who did not
+  endorse.
 - `post_primary` is derived from `contests.settlement_date`; `home_state_endorsement`
   can be derived from `candidates.home_state`.
 
@@ -271,8 +303,17 @@ tracked here so they don't get lost:
       - **Decision (2026-11-09):** Add `endorser_id` (see Core Fields):
         Bioguide ID for anyone who has served in Congress, a generated
         `E#####` ID for all others, assigned through
-        `ata/lookups/reference/endorser_ids.csv`. Matching in de-duplication and
+        `data/lookups/reference/endorser_ids.csv`. Matching in de-duplication and
         `previous_endorsee` uses `endorser_id`, not the name.
+- [x] **Officeholder roster design**
+      - **Decision (2026-12-11):** One row per person × office × term with
+        start and end dates, rather than one row per officeholder × contest,
+        so that office changes within a contest (e.g. an appointment to the
+        Senate) are recorded by date. Covers terms overlapping 1969-01-01 to
+        2024-12-31. Includes non-voting delegates and acting governors;
+        excludes territorial governors. Governors who never served in
+        Congress get new `E#####` IDs; the IDs in `endorser_names.csv` are
+        provisional and are replaced by the roster's.
 - [x] **Row identifiers and which stage fills each field**
       - **Decision (2026-12-11):** `endorsement_id` is assigned last, in
         the final dataset only. Before that, rows are identified by

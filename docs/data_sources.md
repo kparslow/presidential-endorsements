@@ -672,6 +672,85 @@ All three pages are UTF-8. No rows are flagged `parsed_ok = FALSE`.
   > October 16, 2026.
   
 
+## Officeholder Roster (reference table)
+
+**File:** `data/lookups/reference/officeholders.csv`
+**Status:** Complete for Congress and governors, 1969–2024 (committed
+2026-12-11). 14,668 rows: 13,006 U.S. House (including 135 delegate rows),
+1,142 U.S. Senate, 520 governor rows. Structure and columns are described in
+`docs/final_schema.md` (Reference Tables).
+**Purpose:** Lists everyone who held a version 1 office on each date, so that
+endorsers can be identified (`endorser_id`) and their office on the
+endorsement date determined, and so officeholders who did not endorse can be
+counted.
+
+### Sources
+
+1. **Members of Congress:** the `unitedstates/congress-legislators` project
+   (https://github.com/unitedstates/congress-legislators), files
+   `legislators-historical.yaml` and `legislators-current.yaml` at commit
+   `feb08e19f01fbdb257645874b700e6f5ed24ccec` (2026-12-02), downloaded
+   2026-12-11. Every term overlapping 1969-01-01 to 2024-12-31 is included,
+   with Bioguide IDs; terms are split at recorded party switches. The
+   `source` column links each row to the pinned file. The YAML files are not
+   stored in the repository.
+2. **Governors:** Wikipedia's "List of governors of [State]" pages, one per
+   state, retrieved December 2026. A few rows come from other pages, each
+   linked in `source`: acting periods not dated on the state lists (Rose
+   Mofford, Arizona 1988; George Ariyoshi, Hawaii 1973–1974; Earl Ray Tomblin,
+   West Virginia 2010–2011) and Richard Codey's 2007 acting period in New
+   Jersey (Rutgers Center on the American Governor). Party switches in office
+   (Charlie Crist, 2010-04-29; Jim Justice, 2017-08-03) split a term into two
+   rows.
+3. **Cross-check (not a source of rows):** Jacob Kaplan, "United States
+   Governors 1775–2020" (openICPSR), which records governors by year without
+   exact dates. Every state-year from 1969 to 2020 was compared with the
+   governor rows. All disagreements were errors or gaps in the Kaplan file or
+   effects of its year-level coding (two governors in a changeover year);
+   none required a change to the roster, except that the comparison found ten
+   governors whose terms ended in January 1969, which were added. Examples of
+   Kaplan errors: term years "1951 - 1995" for John Howard Pyle (Arizona) and
+   "1873 - 1975" for Robert Furnas (Nebraska); Louisiana terms for Edwin
+   Edwards and Mike Foster (checked against the Louisiana Secretary of State);
+   no governor recorded for 170 state-years (e.g. North Carolina 2017–2020,
+   Utah 2010–2020). The file is not stored in the repository.
+
+### Known Issues
+
+1. **Imprecise House dates before 1989 (144 rows, `dates_exact = FALSE`).**
+   Where a House seat changed hands during a Congress (death, resignation,
+   special election), the source sometimes gives both members the full
+   Congress dates, so both appear to hold the seat at once (e.g. Edwin
+   Edwards and John Breaux, LA-7, 1971–1973). All such rows are House terms
+   starting 1967–1987. Check exact dates on the Bioguide site if an
+   endorsement falls in one of these terms.
+2. **Acting periods left out:** acting governors whose dates the sources do
+   not give (Jeff Kottkamp, Florida 2008; Joe Scarnati and Kim Ward,
+   Pennsylvania) and the brief acting periods while a governor was out of
+   state, which sources do not record consistently.
+3. **Ariyoshi's acting start date** is given as 1973-10-17 (his and John
+   Burns's Wikipedia pages, NGA); other pages give 1973-10-26.
+4. **Party values for Congress are as the source writes them**, including
+   minor labels; one value, `AL` for Aníbal Acevedo-Vilá (PR, 2001), appears
+   to be a source error.
+5. **Governors in office at the end of 2024** have a blank `end_date`
+   (40 rows); members of Congress in office have the scheduled end of their
+   term.
+
+### Checks run
+
+- Exactly 100 senators in office on sample dates from 1972 to 2024; 430–436
+  voting House members (vacancies) plus delegates.
+- Every state has a governor (regular or acting) on every day from
+  1969-01-01 to 2024-12-31; no two regular governors overlap in a state.
+- No person has overlapping terms in Congress; no ID has two names.
+- Office changes and departures are dated (e.g. Roger Wicker: House until
+  2007-12-31, Senate from 2007-12-31 by appointment).
+- Governors matched to Bioguide IDs were checked by hand, including
+  same-name relatives (e.g. Bob Casey Sr., Larry Hogan and Tom Kean are not
+  their congressional namesakes) and a governor who served in Congress for
+  another state (Mitt Romney).
+
 ## Source Corrections
 
 Errors made by a source itself (as opposed to extraction errors, which were
