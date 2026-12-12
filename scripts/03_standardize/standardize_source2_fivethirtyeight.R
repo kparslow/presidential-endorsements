@@ -9,8 +9,24 @@
 #          data/lookups/crosswalks/candidate_names.csv, data/lookups/reference/state_codes.csv
 # Output:  data/04_standardized/source2_fivethirtyeight_standardized.csv
 #
-# Status:  PART 1 (exploration) written. PART 2 (cleaning) to be written after
-#          reviewing the exploration output.
+# What this script does (formats only; no scope, corrections or IDs):
+#   - Reads the "Raw data" sheet as text (3,422 rows); prints an exploration
+#     of it (set explore = FALSE to skip).
+#   - Restores 7 endorser names whose accented letters were lost in the
+#     distributed file; stops on any other damaged name.
+#   - Trims every value (str_squish); upper-cases contest; converts Excel day
+#     counts to dates (all exact: date_precision = "day").
+#   - record_type = "withdrawal" where count < 0 (provisional; classified
+#     after the sources are merged, see final_schema.md).
+#   - endorser_state via standardize_state(); endorsee via candidate_names.csv.
+#   - source -> endorsement_evidence; points and url are not kept as schema
+#     fields (points stays as src_points for checks).
+#   - source_row_key = "fivethirtyeight:<n>", n = data row in the raw sheet
+#     (Excel row minus 1); source_corrections.csv uses the same numbers.
+#
+# Fields this source cannot supply, or that later stages fill (endorser_id,
+# endorser_type, weight, post_primary, ...), are not written here; see the
+# stage table in docs/final_schema.md.
 # ==============================================================================
 
 library(readxl)
@@ -35,6 +51,7 @@ if (!file.exists(in_path)) {
 # ---- Read ------------------------------------------------------------------------
 # All columns as text, as for Source 1. Dates arrive as Excel day counts.
 raw <- read_excel(in_path, sheet = "Raw data", col_types = "text")
+stopifnot(nrow(raw) == 3422)
 
 state_codes <- read_csv(file.path(dir_reference, "state_codes.csv"),
                         col_types = cols(.default = "c"))
@@ -148,7 +165,7 @@ if (explore) {
 }
 
 # ==============================================================================
-# PART 2: Clean
+# PART 2: Standardize
 #
 # Decisions (from the PART 1 output, 2026-12-02):
 #   - All 3,422 dates are real Excel dates: date_precision = "day". The nine
@@ -207,37 +224,24 @@ std_names <- filter(cand_names, !is.na(candidate)) |>
 clean <- raw |>
   mutate(across(everything(), str_squish)) |>
   transmute(
-    endorsement_id       = NA_integer_,
     contest_id           = str_to_upper(contest),
     year                 = as.integer(str_sub(contest_id, 1, 4)),
     party                = str_sub(contest_id, 5, 5),
     src_endorsee_raw     = endorsee,
     endorser             = endorser,
-    endorser_id          = NA_character_,
     endorser_description = description,
-    endorser_type        = NA_character_,
     endorser_state       = standardize_state(state, state_codes),
-    district             = NA_real_,              # not in Source 2
     date                 = excel_date(date),
     date_precision       = "day",
     date_raw             = format(date, "%Y-%m-%d"),
-    post_primary         = NA,
-    weight               = NA_real_,              # Appendix B, after merging
-    weight_category      = NA_character_,
     record_type          = if_else(as.numeric(count) < 0, "withdrawal",
                                    "endorsement"),
-    previous_endorsee    = NA_character_,
     source_dataset       = "FiveThirtyEight",
-    also_in_sources      = NA_character_,
     endorsement_evidence = source,
     # Supplementary fields
     count                  = as.numeric(count),
-    endorser_region        = NA_character_,
-    endorser_ideology      = NA_real_,
-    ideological_distance   = NA_real_,
-    home_state_endorsement = NA,
     # Source-specific columns for later steps
-    src_row_number = row_number(),                # position in the raw sheet
+    source_row_key = paste0("fivethirtyeight:", row_number()),   # data row in the raw sheet
     src_state_raw  = state,
     src_points     = as.numeric(points)
   ) |>
@@ -245,23 +249,28 @@ clean <- raw |>
   mutate(endorsee = candidate, .after = party) |>
   select(-candidate)
 
-# Same columns, in the same order, as the Source 1 output.
-s1_cols <- names(read_csv(file.path(dir_standardized, "source1_party_decides_standardized.csv"),
-                          n_max = 0, show_col_types = FALSE))
-s1_cols <- s1_cols[!str_starts(s1_cols, "src_")]
-clean <- select(clean, all_of(s1_cols), starts_with("src_"))
+source("scripts/functions/standardized_columns.R")
+clean <- select(clean, any_of(std_cols), starts_with("src_"))
 
 # ---- Checks -----------------------------------------------------------------------
 problems <- list(
   "endorsee not in candidate_names.csv" =
     filter(clean, is.na(endorsee)) |> distinct(contest_id, src_endorsee_raw),
   "date missing" =
-    filter(clean, is.na(date)) |> select(src_row_number, date_raw),
+    filter(clean, is.na(date)) |> select(source_row_key, date_raw),
   "count is not a number" =
-    filter(clean, is.na(count)) |> select(src_row_number),
+    filter(clean, is.na(count)) |> select(source_row_key),
   "withdrawal sign of count and points disagree" =
     filter(clean, sign(count) != sign(src_points)) |>
-    select(src_row_number, count, src_points)
+    select(source_row_key, count, src_points),
+  "source_row_key not unique" =
+    filter(clean, duplicated(source_row_key)) |> select(source_row_key),
+  "contest_id not a D or R contest" =
+    filter(clean, !str_detect(contest_id, "^\\d{4}[DR]$")) |> distinct(contest_id),
+  "state is not a postal code" =
+    filter(clean, !is.na(endorser_state),
+           !endorser_state %in% state_codes$state_code[state_codes$note == "postal code"]) |>
+    distinct(src_state_raw, endorser_state)
 )
 problems <- problems[vapply(problems, nrow, integer(1)) > 0]
 if (length(problems) > 0) {
@@ -274,11 +283,13 @@ if (length(problems) > 0) {
 # ---- Withdrawals in summary (replaces reading sections 6 and 11 row by row) ---
 # For each withdrawal: did the same endorser endorse the same candidate
 # earlier in the contest, and endorse a different candidate later?
+
+if (explore) {
 endorsements <- filter(clean, record_type == "endorsement") |>
   select(contest_id, endorser, endorser_state, endorsee, e_date = date)    # 1
 
 withdrawals <- filter(clean, record_type == "withdrawal") |>
-  select(src_row_number, contest_id, endorser, endorser_state, endorsee,   # 2
+  select(source_row_key, contest_id, endorser, endorser_state, endorsee,   # 2
          r_date = date)
 
 withdrawal_summary <- withdrawals |>
@@ -309,7 +320,7 @@ cat("\nSame endorser endorsing the same candidate more than once:\n")
 print(filter(clean, record_type == "endorsement") |>
         count(contest_id, endorser, endorsee) |>
         filter(n > 1), n = 30)
-
+}
 # ---- Report and write ------------------------------------------------------------
 cat("\nRows per contest and record_type:\n")
 print(count(clean, contest_id, record_type) |>
