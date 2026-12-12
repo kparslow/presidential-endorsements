@@ -1,42 +1,59 @@
 # ==============================================================================
 # standardize_source4_ballotpedia.R
 #
-# Purpose: Stack and standardize Source 4 (Ballotpedia: 2020 and 2024 endorsement
-#          pages and the master endorsement table) into the final-schema
-#          columns (docs/final_schema.md). A "rough" clean, like Source 3:
-#          enough to compare sources; see "Not done here".
+# Purpose: Stack and standardize Source 4 (Ballotpedia) into common formats
+#          (docs/final_schema.md). Formats only: no scope, corrections, IDs or
+#          de-duplication.
+#
+# Files: all three reviewed files are read.
+#   - bp_2020_crossparty, bp_2024_endorsements: the dated endorsement pages.
+#   - bp_master_endorsements: Ballotpedia's master table (no dates, offices or
+#     states). It is the only Source 4 file for 2012 and 2016, and the only
+#     source of any kind for 2016D officeholder endorsements. Its 2020 and 2024
+#     rows mostly repeat the dated pages, but some (e.g. 2024D primary
+#     endorsements) appear only here.
+#   Within-source duplicates are removed in the final clean, not here: repeated
+#   rows on the 2024 page (src_duplicate_in_page), and master rows that match a
+#   dated-page row on src_endorser_url + endorsee + contest_id (the page row is
+#   kept, since it has the date).
 #
 # Input:   data/03_reviewed/ballotpedia/*_reviewed.csv (3 files, exported
 #          from the manual review by scripts/02_review/read_reviewed.R)
-#          data/lookups/crosswalks/candidate_names.csv, data/lookups/reference/state_codes.csv
+#          data/lookups/crosswalks/candidate_names.csv,
+#          data/lookups/reference/state_codes.csv
 # Output:  data/04_standardized/source4_ballotpedia_standardized.csv
-# Also uses: scripts/functions/standardize_state.R, scripts/functions/parse_dates.R
+# Also uses: scripts/functions/standardize_state.R, scripts/functions/parse_dates.R,
+#          scripts/functions/standardized_columns.R
 #
-# PART 1 explores the stacked data (printout only); PART 2 cleans it.
+# PART 1 explores the stacked data (printout only); PART 2 standardizes it.
 #
-# Decisions (2026-12-04):
-#   - source_dataset = "Ballotpedia" for every row; rows identified by
-#     src_row_key = "<file>:<row_id>" (e.g. "bp_2024_endorsements:156").
-#   - 2012L and 2016L rows (13, master table) are dropped (D and R
-#     contests only; `final_schema.md` scope).
+# Decisions (2026-12-12):
+#   - source_dataset = "Ballotpedia" for every row. Rows are identified by
+#     source_row_key = "<file>:<row_id>" (e.g. "bp_2024_endorsements:156");
+#     source_corrections.csv uses it as row_id.
+#   - 2012L and 2016L rows (13, master table) are dropped: D and R contests
+#     only (docs/final_schema.md).
 #   - Dates: date_raw parsed with parse_dates() (precision "day"). Where the
 #     page gives no endorsement date but cites an article, the article's date
-#     (source_date) is used with date_precision = "source" (final_schema.md, Open Harmonization Decisions). The
-#     master table has no dates ("none").
+#     (source_date) is used with date_precision = "source". The master table
+#     has no dates ("none").
 #   - "October 16, 2026" in date_raw (9 rows, 2024 general tables) is the
 #     date the page was saved, shown where Ballotpedia has no date: treated
 #     as missing (date NA, "none"); date_raw keeps it.
-#   - duplicate_in_page rows (460, 2024 page) are kept; removed when duplicates are resolved during merging.
-#   - post_primary stays NA until until it is derived after merging; the page's labels are kept in
-#     src_stage (master) and src_page_section (2020 and 2024 pages).
+#   - The page's stage labels are kept as src_stage (master) and
+#     src_page_section (2020 and 2024 pages); post_primary is derived after
+#     the sources are merged.
 #   - endorser_description is kept as the page wrote it (blank on the 2024
-#     general tables and the master table; filled in after merging).
-#   - No districts on any Ballotpedia page: district = NA.
-#   - endorser_url is kept as src_endorser_url (best matching key when merging;
-#     evidence_url -> endorsement_evidence; citation kept as src_citation.
+#     general tables and the master table).
+#   - endorser_url is kept as src_endorser_url (the best key for matching
+#     endorsers); citation is kept as src_citation.
+#   - endorsement_evidence = evidence_url with HTML tags (<p>...</p>) removed.
+#     Values that are not evidence ("source not available", "N/A",
+#     "No footnote") become NA.
 #
-# Not done here: source_corrections.csv, fields derived after merging (post_primary,
-# previous_endorsee, switch_type, endorser_type, weights, IDs), de-duplication.
+# Fields this source cannot supply, or that later stages fill (district,
+# endorser_id, endorser_type, weight, post_primary, ...), are not written
+# here; see the stage table in docs/final_schema.md.
 # ==============================================================================
 
 library(readr)
@@ -53,6 +70,7 @@ out_path <- file.path(dir_standardized, "source4_ballotpedia_standardized.csv")
 explore <- TRUE   # FALSE skips the exploration printout
 
 placeholder_date <- "October 16, 2026"   # page save date, not an endorsement date
+no_evidence      <- c("source not available", "N/A", "No footnote")
 
 source("scripts/functions/standardize_state.R")
 source("scripts/functions/parse_dates.R")
@@ -131,7 +149,7 @@ if (explore) {
 }
 
 # ==============================================================================
-# PART 2: Clean
+# PART 2: Standardize
 # ==============================================================================
 
 # D and R contests only.
@@ -161,58 +179,47 @@ clean <- kept |>
   rename_with(\(x) paste0("src_", x),
               .cols = !any_of(c(mapped, "src_file", "src_endorsee_page"))) |>
   mutate(
-    src_row_key          = paste0(src_file, ":", src_row_id),
+    source_row_key       = paste0(src_file, ":", src_row_id),
     src_endorsee_raw     = str_squish(endorsee),
     src_state_raw        = state,
-    endorsement_id       = NA_integer_,
     contest_id           = str_squish(contest_id),
     year                 = as.integer(str_sub(contest_id, 1, 4)),
     party                = str_sub(contest_id, 5, 5),
     endorser             = str_squish(endorser_name),
-    endorser_id          = NA_character_,
     endorser_description = str_squish(endorser_description),
-    endorser_type        = NA_character_,
     endorser_state       = standardize_state(state, state_codes),
-    district             = NA_real_,
     date                 = if_else(use_src, src_date$date, page_date$date),
-    date_precision       = case_when(use_src              ~ "source",
+    date_precision       = case_when(use_src                ~ "source",
                                      !is.na(page_date$date) ~ "day",
-                                     TRUE                 ~ "none"),
-    post_primary         = NA,
-    weight               = NA_real_,
-    weight_category      = NA_character_,
+                                     TRUE                   ~ "none"),
     record_type          = coalesce(record_type, "endorsement"),
-    previous_endorsee    = NA_character_,
     source_dataset       = "Ballotpedia",
-    also_in_sources      = NA_character_,
-    endorsement_evidence = evidence_url,
-    count                  = NA_real_,
-    endorser_region        = NA_character_,
-    endorser_ideology      = NA_real_,
-    ideological_distance   = NA_real_,
-    home_state_endorsement = NA
+    endorsement_evidence = str_squish(str_remove_all(evidence_url, "<[^>]+>")),
+    endorsement_evidence = if_else(endorsement_evidence %in% c(no_evidence, ""),
+                                   NA_character_, endorsement_evidence)
   ) |>
   left_join(std_names, by = c("contest_id", "src_endorsee_raw" = "endorsee_raw")) |>
   mutate(endorsee = candidate) |>
   select(-candidate, -endorser_name, -state, -evidence_url)
 
-# Same columns, in the same order, as the Source 1 output; src_ columns last.
-s1_cols <- names(read_csv(file.path(dir_standardized, "source1_party_decides_standardized.csv"),
-                          n_max = 0, show_col_types = FALSE))
-s1_cols <- s1_cols[!str_starts(s1_cols, "src_")]
-clean <- select(clean, all_of(s1_cols), starts_with("src_"))
+source("scripts/functions/standardized_columns.R")
+clean <- select(clean, any_of(std_cols), starts_with("src_"))
 
 # ---- Checks -----------------------------------------------------------------------
 problems <- list(
   "endorsee not in candidate_names.csv" =
     filter(clean, is.na(endorsee)) |> distinct(contest_id, src_endorsee_raw),
-  "src_row_key not unique" =
-    filter(clean, duplicated(src_row_key) | duplicated(src_row_key, fromLast = TRUE)) |>
-    select(src_row_key),
+  "source_row_key not unique" =
+    filter(clean, duplicated(source_row_key) | duplicated(source_row_key, fromLast = TRUE)) |>
+    select(source_row_key),
   "date_raw given but not parsed (other than the placeholder)" =
     filter(clean, !is.na(date_raw), !date_raw %in% placeholder_date,
            date_precision != "day") |>
-    select(src_row_key, date_raw),
+    select(source_row_key, date_raw),
+  "state is not a postal code" =
+    filter(clean, !is.na(endorser_state),
+           !endorser_state %in% state_codes$state_code[state_codes$note == "postal code"]) |>
+    distinct(src_state_raw, endorser_state),
   "rows lost between reading and writing" =
     count(kept, src_file, name = "kept") |>
     left_join(count(clean, src_file, name = "written"), by = "src_file") |>
@@ -235,17 +242,22 @@ cat("\nRows by file and date_precision:\n")
 print(count(clean, src_file, date_precision) |>
         pivot_wider(names_from = date_precision, values_from = n, values_fill = 0))
 
+cat("\nendorsement_evidence values that do not start with http:\n")
+print(filter(clean, !is.na(endorsement_evidence),
+             !str_detect(endorsement_evidence, "^https?://")) |>
+        count(endorsement_evidence, sort = TRUE), n = Inf, width = Inf)
+
 cat("\nParsed dates outside the contest window",
     "(3 years before the contest year to the contest year):\n")
 print(filter(clean, !is.na(date),
              as.integer(format(date, "%Y")) < year - 3 |
                as.integer(format(date, "%Y")) > year) |>
-        select(src_row_key, contest_id, endorser, date_raw, date, date_precision),
+        select(source_row_key, contest_id, endorser, date_raw, date, date_precision),
       n = Inf, width = Inf)
 
 cat("\nStates set to NA from a non-blank value:\n")
 print(filter(clean, is.na(endorser_state), !is.na(src_state_raw)) |>
-        select(src_row_key, endorser, src_state_raw), n = Inf)
+        select(source_row_key, endorser, src_state_raw), n = Inf)
 
 dir.create(dirname(out_path), recursive = TRUE, showWarnings = FALSE)
 write_csv(clean, out_path, na = "")
