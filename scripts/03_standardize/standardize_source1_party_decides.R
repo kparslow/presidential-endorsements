@@ -224,7 +224,8 @@ problems <- list(
   "contest_id not a D or R contest" =
     filter(clean, !str_detect(contest_id, "^\\d{4}[DR]$")) |> distinct(contest_id),
   # party_decides:5093 (Don Evans, 2000R): Party number 1 is a source typo; Contest,
-  # Contest number and endorsee all show 2000R. See data_sources.md, Source 1.
+  # Contest number and endorsee all show 2000R. To be fixed in source_corrections.csv;
+  # remove this exemption once the correction is applied.
   "party does not match Source 1's party number" =
     filter(clean, !(party == "D" & src_party_number == "1" |
                       party == "R" & src_party_number == "2"),
