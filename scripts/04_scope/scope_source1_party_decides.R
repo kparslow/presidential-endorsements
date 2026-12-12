@@ -2,7 +2,7 @@
 # scope_source1_party_decides.R
 #
 # Purpose: Keep the Source 1 rows whose endorser is in scope for version 1: a
-#          sitting governor (states and territories), U.S. senator, U.S.
+#          sitting governor (states only; territorial governors are out), U.S. senator, U.S.
 #          representative or non-voting delegate to Congress.
 #
 # Input:  data/04_standardized/source1_party_decides_standardized.csv
@@ -78,11 +78,15 @@ lowest_office_weight <- map_dbl(roles, \(r) {
 })
 
 # ---- Rule -------------------------------------------------------------------
+territories <- c("PR", "GU", "AS", "MP", "VI")
+
 std <- std |>
   mutate(
     office_weight = lowest_office_weight,
     weight_num    = as.numeric(weight),
     scope_rule = case_when(
+      str_detect(str_to_lower(endorser_description), "^governors?\\b(?!')") &
+        endorser_state %in% territories                   ~ "out",
       !is.na(office_weight) & weight_num >= office_weight ~ "in",
       !is.na(office_weight)                               ~ "review",
       weight_num %in% c(0.6, 0.8)                         ~ "review",

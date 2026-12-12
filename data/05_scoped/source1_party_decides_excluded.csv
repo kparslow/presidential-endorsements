@@ -2493,6 +2493,7 @@ contest_id,year,party,endorsee,endorser,endorser_description,endorser_state,date
 2000D,2000,D,Al Gore,Rebecca Vigil-Giron,Secretary of State,NM,1999-09-14,day,1999-09-14,0.2,endorsement,Cohen et al. 2008,party_decides:3363,1,West/Southwest,,,FALSE,8,1,3638,Gore,NM,0,1,out
 2000D,2000,D,Al Gore,Ken Salazar,State attorney general,CO,1999-09-14,day,1999-09-14,0.2,endorsement,Cohen et al. 2008,party_decides:3364,1,West/Plains,-0.11041721599999998,0.310417216,FALSE,8,1,5515,Gore,CO,0,1,out
 2000D,2000,D,Al Gore,Patricia Madrid,State attorney general,NM,1999-09-14,day,1999-09-14,0.2,endorsement,Cohen et al. 2008,party_decides:3365,1,West/Southwest,,,FALSE,8,1,5650,Gore,NM,0,1,out
+2000D,2000,D,Al Gore,Pedro Rossello,Governor,PR,1999-09-14,day,1999-09-14,0.8,endorsement,Cohen et al. 2008,party_decides:3375,1,Other,,,FALSE,8,1,3485,Gore,PR,0,1,out
 2000D,2000,D,Al Gore,Vera Katz,Mayor of Portland,OR,1999-09-15,day,1999-09-15,0.4,endorsement,Cohen et al. 2008,party_decides:3376,1,West,,,FALSE,8,1,4850,Gore,OR,0,1,out
 2000D,2000,D,Bill Bradley,Samuel L. Jackson,Actor,CA,1999-09-17,day,1999-09-17,0.1,endorsement,Cohen et al. 2008,party_decides:3392,1,West,,,FALSE,8,1,3977,Bradley,CA,0,0,out
 2000D,2000,D,Bill Bradley,Roger Wilkins,Civil rights leader,VA,1999-09-17,day,1999-09-17,0.1,endorsement,Cohen et al. 2008,party_decides:3393,1,South,1,0.7,FALSE,8,1,3864,Bradley,VA,0,0,out

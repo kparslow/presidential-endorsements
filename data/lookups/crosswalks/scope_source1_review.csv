@@ -1,4 +1,4 @@
-"source_row_key","contest_id","endorser","endorser_state","endorser_description","weight","date","scope_decision"
+﻿"source_row_key","contest_id","endorser","endorser_state","endorser_description","weight","date","scope_decision"
 "party_decides:1","1980D","Cardiss Collins","IL","Chair black congressional caucus","0.6","1979-02-14","in"
 "party_decides:2034","1992D","Harold Hughes","IA","Former governor, U.S. Senator","0.3","1991-08-31","out"
 "party_decides:2809","1996R","Henry Bellmon","OK","Former governor, U.S. senator","0.3","1995-09-12","out"

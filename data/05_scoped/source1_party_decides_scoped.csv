@@ -879,7 +879,6 @@ contest_id,year,party,endorsee,endorser,endorser_description,endorser_state,date
 2000D,2000,D,Al Gore,Ruben Hinojosa,U.S. rep.,TX,1999-09-14,day,1999-09-14,0.4,endorsement,Cohen et al. 2008,party_decides:3372,1,South/Southwest,-0.09584380599999996,0.295843806,FALSE,8,1,3922,Gore,TX,0,1
 2000D,2000,D,Al Gore,Silvestre Reyes,U.S. rep.,TX,1999-09-14,day,1999-09-14,0.4,endorsement,Cohen et al. 2008,party_decides:3373,1,South/Southwest,-0.19494299400000004,0.3949429940000001,FALSE,8,1,5793,Gore,TX,0,1
 2000D,2000,D,Al Gore,Solomon Ortiz,U.S. rep.,TX,1999-09-14,day,1999-09-14,0.4,endorsement,Cohen et al. 2008,party_decides:3374,1,South/Southwest,-0.46600842,0.66600842,FALSE,8,1,5795,Gore,TX,0,1
-2000D,2000,D,Al Gore,Pedro Rossello,Governor,PR,1999-09-14,day,1999-09-14,0.8,endorsement,Cohen et al. 2008,party_decides:3375,1,Other,,,FALSE,8,1,3485,Gore,PR,0,1
 2000D,2000,D,Al Gore,Darlene Hooley,U.S. rep.,OR,1999-09-15,day,1999-09-15,0.4,endorsement,Cohen et al. 2008,party_decides:3377,1,West,-0.07835571399999997,0.278355714,FALSE,8,1,904,Gore,OR,0,1
 2000D,2000,D,Al Gore,Peter DeFazio,U.S. rep.,OR,1999-09-15,day,1999-09-15,0.4,endorsement,Cohen et al. 2008,party_decides:3378,1,West,0.734840564,0.534840564,FALSE,8,1,3507,Gore,OR,0,1
 2000D,2000,D,Al Gore,Robert Menendez,U.S. rep.,NJ,1999-09-15,day,1999-09-15,0.4,endorsement,Cohen et al. 2008,party_decides:3379,1,Northeast,0.09943988800000005,0.10056011199999998,FALSE,8,1,3803,Gore,NJ,0,1
