@@ -1,0 +1,7 @@
+"source_row_key","contest_id","endorser","endorser_state","endorser_description","weight","date","scope_decision"
+"party_decides:1","1980D","Cardiss Collins","IL","Chair black congressional caucus","0.6","1979-02-14","in"
+"party_decides:2034","1992D","Harold Hughes","IA","Former governor, U.S. Senator","0.3","1991-08-31","out"
+"party_decides:2809","1996R","Henry Bellmon","OK","Former governor, U.S. senator","0.3","1995-09-12","out"
+"party_decides:3155","2000D","Hillary Rodham Clinton","NY","First lady","0.8","1999-06-01","out"
+"party_decides:3919","2000D","Jim Mattox","TX","Former state attorney general, U.S. rep.","0.2","1999-09-27","out"
+"party_decides:6774","2004D","Elijah Cummings","MD","Chair black congressional caucus","0.6","2003-11-20","in"
