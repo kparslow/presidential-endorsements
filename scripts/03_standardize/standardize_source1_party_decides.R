@@ -6,24 +6,29 @@
 #
 # Input: data/00_raw/party_decides/endorsement_data.xls, sheet "1980-2004"
 #       data/lookups/crosswalks/candidate_names.csv (standard candidate names)
+#       data/lookups/reference/state_codes.csv (state spellings -> postal codes)
 # Output: data/04_standardized/source1_party_decides_standardized.csv
 #
 # One row per endorsement (7,325 rows; 10 contests, 1980D-2004D)
 #
-# What this script does:
+# What this script does (formats only; no scope, corrections or IDs):
 #   - Reads every column as text, so nothing is converted by guesswork.
 #   - Prints an exploration of the raw data (missing values per column, text
 #     dates, non-numeric values, odd states, ...). Set explore = FALSE to skip.
-#   - Converts the source's missing-value codes (" ", "unknown", text dates)
-#     to NA.
-#   - Parsed DATE (date the endorsement was reported, per the codebook). 
+#   - Trims every value and collapses repeated internal spaces (str_squish);
+#     converts blank values and "unknown" (Count) to NA.
+#   - Parses DATE (date the endorsement was reported, per the codebook). Text
+#     dates stay NA, with the text in date_raw; they are settled in the final
+#     clean.
 #   - Standardizes endorsee to the full name in candidate_names.csv.
-#   - Recodes states to postal codes; rows listing several states get NA.
-#   - Keeps Weight as `weight` (not Adjusted weight); see final_schema.md
+#   - Recodes states to postal codes with standardize_state() and
+#     state_codes.csv; rows listing several states get NA.
+#   - Keeps Weight as `weight` (not Adjusted weight); see final_schema.md.
+#   - Identifies each row by source_row_key ("party_decides:<Endorsement number>").
 #
-# Left NA here and filled in after merging:
-#   endorsement_id, endorser_id, endorser_type, weight_category, post_primary,
-#   previous_endorsee, also_in_sources.
+# Fields this source cannot supply, or that later stages fill (endorser_id,
+# endorser_type, post_primary, weight_category, ...), are not written here;
+# see the stage table in docs/final_schema.md.
 #
 # Source-specific columns kept for later steps are prefixed src_.
 # The "Extra variables" sheet (undocumented) is not used.
@@ -41,14 +46,21 @@ out_path <- file.path(dir_standardized, "source1_party_decides_standardized.csv"
 
 explore <- TRUE   # FALSE skips the exploration printout below
 
-valid_states <- c(state.abb, "DC", "PR", "GU", "VI", "AS", "MP")
-
 # ------- Read ----------------------------------------------------------------
 raw_all <- read_excel(in_path, sheet = "1980-2004", col_types = "text")
 raw <- filter(raw_all, !is.na(Contest))   # drops trailing blank rows
 
 stopifnot(nrow(raw) == 7325,
         !any(duplicated(raw$`Endorsement number`)))
+
+# ---- States ---------------------------------------------------------------------
+# Source spellings (AMSAM, GUAM, NMI) and multi-state values ("IN, KY";
+# "NJ, PA, DE, MD", which map to no single state) are listed in
+# state_codes.csv; standardize_state() stops on any value not listed there.
+source("scripts/functions/standardize_state.R")
+state_codes <- read_csv(file.path(dir_reference, "state_codes.csv"),
+                        col_types = cols(.default = "c"))
+postal <- state_codes$state_code[state_codes$note == "postal code"]
 
 # ------ Explore the raw data -------------------------------------------------
 # Printout only: nothing here changes the data. It documents what the cleaning
@@ -98,7 +110,7 @@ if (explore) {
   }
   
   cat("\n=== 6. State values that are not postal codes (as written) ===\n")
-  print(filter(raw, !is.na(State), !State %in% valid_states) |>
+  print(filter(raw, !is.na(State), !str_squish(State) %in% postal) |>
           count(State = paste0("'", State, "'"), sort = TRUE), n = Inf)
   
   cat("\n=== 7. Weight ===\n")
@@ -140,10 +152,6 @@ parse_s1_date <- function(x) {
   out
 }
 
-# ---- States ---------------------------------------------------------------------
-# Source codes that are not postal codes. Values naming several states
-# ("IN, KY"; "NJ, PA, DE, MD") get NA, as in the review protocol.
-state_recode <- c(AMSAM = "AS", GUAM = "GU", NMI = "MP")
 
 # ---- Standard candidate names ----------------------------------------------------
 cand_names <- read_csv(file.path(dir_crosswalk, "candidate_names.csv"),
@@ -153,28 +161,20 @@ cand_names <- read_csv(file.path(dir_crosswalk, "candidate_names.csv"),
 # ---- Build final-schema columns -------------------------------------------------
 clean <- s1 |>
   transmute(
-    endorsement_id       = NA_integer_,
     contest_id           = Contest,
     year                 = as.integer(str_sub(Contest, 1, 4)),
     party                = str_sub(Contest, 5, 5),
     endorser             = Endorser,
-    endorser_id          = NA_character_,
     endorser_description = Description,
-    endorser_type        = NA_character_,
-    endorser_state       = recode(str_to_upper(State), !!!state_recode),
-    district             = NA_real_,              # not in Source 1
+    endorser_state = standardize_state(State, state_codes),
     date                 = parse_s1_date(DATE),
     # As in the source: the text for text dates; a real date (stored by Excel
     # as a day count) written as YYYY-MM-DD.
     date_raw             = if_else(is.na(date), DATE, format(date, "%Y-%m-%d")),
-    post_primary         = NA,
     weight               = as.numeric(Weight),
-    weight_category      = NA_character_,
     record_type          = "endorsement",         # no withdrawals in Source 1
-    previous_endorsee    = NA_character_,
     source_dataset       = "Cohen et al. 2008",
-    also_in_sources      = NA_character_,
-    endorsement_evidence = NA_character_,         # Source 1 gives no citations
+    source_row_key = paste0("party_decides:", `Endorsement number`),
     # Supplementary fields
     count                  = suppressWarnings(as.numeric(Count)),  # "unknown" -> NA
     endorser_region        = Region,
@@ -183,40 +183,53 @@ clean <- s1 |>
     home_state_endorsement = case_when(`Home state endorsement` == "1" ~ TRUE,
                                        `Home state endorsement` == "0" ~ FALSE),
     # Source-specific columns for later steps
-    src_endorsement_number = `Endorsement number`,
+    src_contest_number = `Contest number`,
+    src_party_number   = `Party number`,     # 1 = D, 2 = R
     src_endorser_number    = `Endorser number`,
     src_endorsee_raw       = Endorsee,
     src_state_raw          = State,
     src_supplemental_search = `Supplemental search`,
     src_nominee            = Nominee
   ) |>
-  mutate(
-    endorser_state = if_else(str_detect(endorser_state, ","), NA_character_,
-                             endorser_state),
-    date_precision = if_else(is.na(date), "none", "day"),
+    mutate(
+      date_precision = if_else(is.na(date), "none", "day"),
     .after = date
   ) |>
   left_join(cand_names, by = c("contest_id", "src_endorsee_raw" = "endorsee_raw")) |>
   mutate(endorsee = candidate, .after = party) |>
   select(-candidate)
 
+source("scripts/functions/standardized_columns.R")
+clean <- select(clean, any_of(std_cols), starts_with("src_"))
+
 # ---- Checks -----------------------------------------------------------------------
 problems <- list(
   "endorsee not in candidate_names.csv" =
     filter(clean, is.na(endorsee)) |> distinct(contest_id, src_endorsee_raw),
   "state is not a postal code" =
-    filter(clean, !is.na(endorser_state), !endorser_state %in% valid_states) |>
+    filter(clean, !is.na(endorser_state), !endorser_state %in% postal) |>
     distinct(src_state_raw, endorser_state),
   "weight missing or outside 0.1-0.9" =
     filter(clean, is.na(weight) | weight < 0.1 | weight > 0.9) |>
-    select(src_endorsement_number, weight),
+    select(source_row_key, weight),
   # Endorsements should be reported in the 3 years before the election year
   # or the election year itself.
   "date outside the contest's window" =
     filter(clean, !is.na(date),
            as.integer(format(date, "%Y")) < year - 3 |
              as.integer(format(date, "%Y")) > year) |>
-    select(src_endorsement_number, contest_id, date, date_raw)
+    select(source_row_key, contest_id, date, date_raw),
+  "source_row_key not unique" =
+    filter(clean, duplicated(source_row_key)) |> select(source_row_key),
+  "contest_id not a D or R contest" =
+    filter(clean, !str_detect(contest_id, "^\\d{4}[DR]$")) |> distinct(contest_id),
+  # party_decides:5093 (Don Evans, 2000R): Party number 1 is a source typo; Contest,
+  # Contest number and endorsee all show 2000R. See data_sources.md, Source 1.
+  "party does not match Source 1's party number" =
+    filter(clean, !(party == "D" & src_party_number == "1" |
+                      party == "R" & src_party_number == "2"),
+           !source_row_key %in% "party_decides:5093") |>
+    select(source_row_key, contest_id, src_party_number)
 )
 problems <- problems[vapply(problems, nrow, integer(1)) > 0]
 if (length(problems) > 0) {
@@ -234,7 +247,7 @@ print(filter(clean, date_precision == "none") |>
         count(date_raw, sort = TRUE), n = Inf)
 cat("\nStates set to NA from multi-state values:\n")
 print(filter(clean, is.na(endorser_state), !is.na(src_state_raw)) |>
-        select(src_endorsement_number, endorser, src_state_raw), n = Inf)
+        select(source_row_key, endorser, src_state_raw), n = Inf)
 
 dir.create(dirname(out_path), recursive = TRUE, showWarnings = FALSE)
 write_csv(clean, out_path, na = "")
