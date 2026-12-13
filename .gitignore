@@ -10,6 +10,7 @@ data/.DS_Store
 data/00_raw/fivethirtyeight/
 data/04_standardized/source2_*
 data/05_scoped/source2_*
+data/06_corrected/source2_*
 
 # Hidden working notes
 docs/hidden/
