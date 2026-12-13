@@ -775,6 +775,13 @@ found only where a Source 2 anomaly pointed to them; rows that look ordinary
 in both sources were not checked against news reports. Corrections are made
 only when contemporary reports support them; each is cited in the table.
 
+**What counts as an endorsement.** Corrections follow each source's own
+definition. Sources record public statements of support short of a formal
+endorsement, e.g. governors urging George W. Bush to run in February 1999;
+these rows are kept as coded. A row is corrected only when the evidence shows
+no public statement of support was made (e.g. a report that an endorser was
+"expected to support" a candidate), or that it was made on a different date.
+
 **Scope.** For version 1, corrections are needed only for in-scope rows
 (governors, U.S. senators and U.S. representatives). Source errors noted for
 other endorsers are left uncorrected until the scope is extended.
