@@ -21,7 +21,7 @@ stages, and each stage adds the fields it can fill:
 | --- | --- | --- |
 | Standardize | `data/04_standardized/` | Fields the source supplies, in common formats (`contest_id`, `year`, `party`, `endorsee`, `endorser`, `endorser_description`, `endorser_state`, `district`, `date`, `date_precision`, `record_type`, `source_dataset`, `endorsement_evidence`, supplementary fields; `weight` for Source 1), plus `source_row_key` and `src_` columns |
 | Define scope | `data/05_scoped/` | `endorser_id`, `endorser_type`, and the working fields `scope_screen` and `in_scope` |
-| Corrections | `data/06_corrected/` | No new fields; values corrected from `source_corrections.csv` |
+| Corrections | `data/06_corrected/` | No new fields; values corrected from `corrections_<source>.csv` |
 | Final clean | `data/07_source_final/` | In-scope rows only; every core field the source can supply |
 | Merge | `data/08_merged/` | `also_in_sources` |
 | Derived fields | final dataset | `previous_endorsee`, `switch_type`, `post_primary`, `weight` and `weight_category` (Sources 2–4; `weight_category` for Source 1), then `endorsement_id` last |
@@ -61,7 +61,7 @@ be usable in the final dataset.
 | `previous_endorsee` | string, nullable | For an `"endorsement"` row, the candidate the same endorser endorsed most recently before it in the same contest | Derived from each endorser's endorsements in date order (same `endorser_id`, same `contest_id`), or taken from the source when it states the switch (Source 3 `switch_direction = "from"`). `NA` for an endorser's first endorsement in a contest, and when undated rows make the order unknown |
 | `switch_type` | string, nullable | How the endorser came to switch, for rows with a `previous_endorsee` | Checked in this order: `"after_withdrawal"` if a `"withdrawal"` row by the same endorser for the previous endorsee comes before this endorsement; `"after_exit"` if this endorsement is dated on or after the previous endorsee's `exit_date` (`candidates.csv`); `"defection"` if dated before that exit date. `NA` when there is no `previous_endorsee` or a needed date is missing |
 | `source_dataset` | string | Which raw source this row originated from (e.g., `"Cohen et al. 2008"`, `"FiveThirtyEight"`) | Essential for provenance. When an endorsement appears in several sources, this is the source of the row kept (see Source Precedence) |
-| `source_row_key` | string | Identifies the row in its source file, as `"<source or file>:<row>"`, e.g. `"party_decides:4372"`, `"fivethirtyeight:1200"`, `"dia_2008_officials:46"` | Assigned at standardizing and kept in the final dataset for provenance. When duplicates are merged, it is the key of the row kept. `source_corrections.csv` identifies rows by this key (its `row_id` column) |
+| `source_row_key` | string | Identifies the row in its source file, as `"<source or file>:<row>"`, e.g. `"party_decides:4372"`, `"fivethirtyeight:1200"`, `"dia_2008_officials:46"` | Assigned at standardizing and kept in the final dataset for provenance. When duplicates are merged, it is the key of the row kept. The per-source corrections files (`corrections_<source>.csv`) identify rows by this key (their `source_row_key` column) |
 | `also_in_sources` | string, nullable | Other sources that list the same endorsement, separated by `"; "` | Filled during de-duplication; `NA` if only one source lists it |
 | `endorsement_evidence` | string (URL or citation) | Citation or link to the original public evidence of the endorsement — e.g., a news article or press release announcing it | Distinct from `source_dataset`; Source 2: the citation in its source column, which may name a dataset rather than an article. |
 
@@ -160,7 +160,7 @@ other ways sources write a state (e.g. `GUAM`, `USVI`). Cleaning scripts check
 every source's states against it and stop on a value it does not list.
 
 The pipeline's working lookups (`candidate_names.csv`, `tpd_weights.csv`,
-`match_decisions.csv`, `source_corrections.csv`) are stored in `data/lookups/crosswalks/`. They translate
+`match_decisions.csv`, `corrections_<source>.csv`) are stored in `data/lookups/crosswalks/`. They translate
 source values into standard ones, and are not reference tables.
 ---
 

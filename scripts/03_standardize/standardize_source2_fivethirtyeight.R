@@ -22,7 +22,7 @@
 #   - source -> endorsement_evidence; points and url are not kept as schema
 #     fields (points stays as src_points for checks).
 #   - source_row_key = "fivethirtyeight:<n>", n = data row in the raw sheet
-#     (Excel row minus 1); source_corrections.csv uses the same numbers.
+#     (Excel row minus 1); corrections_source2_fivethirtyeight.csv uses this key.
 #
 # Fields this source cannot supply, or that later stages fill (endorser_id,
 # endorser_type, weight, post_primary, ...), are not written here; see the

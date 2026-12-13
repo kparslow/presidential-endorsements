@@ -28,7 +28,7 @@
 # Decisions (2026-12-03):
 #   - source_dataset = "Democracy in Action" for every row. Rows are
 #     identified by source_row_key = "<file>:<row_id>" (e.g.
-#     "dia_2012_officials:41"); source_corrections.csv uses it as row_id.
+#     "dia_2012_officials:41"); corrections_source3_dia.csv uses it as source_row_key.
 #   - Dates: parse_dates() handles MM/DD/YY and "Mon. D, YYYY" / "Month D,
 #     YYYY", and a single "Mon. D, YYYY" date inside other text (39 rows in
 #     2008 officials, e.g. "Dec. 8, 2006 Daily News"). The text around such a

@@ -30,7 +30,7 @@
 # Decisions (2026-12-12):
 #   - source_dataset = "Ballotpedia" for every row. Rows are identified by
 #     source_row_key = "<file>:<row_id>" (e.g. "bp_2024_endorsements:156");
-#     source_corrections.csv uses it as row_id.
+#     corrections_source4_ballotpedia.csv uses it as source_row_key.
 #   - 2012L and 2016L rows (13, master table) are dropped: D and R contests
 #     only (docs/final_schema.md).
 #   - Dates: date_raw parsed with parse_dates() (precision "day"). Where the

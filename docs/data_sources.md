@@ -219,7 +219,7 @@ contests from 1972 to 2012
     Bilbray's rows 1871-1872 (2000R, dated 2000-10-20; Elizabeth Dole
     withdrew 1999-10-20). Row 1826 (Bartlett) retracts Quayle where the
     sequence implies Forbes. Rows kept as written; corrections in
-    `data/lookups/crosswalks/source_corrections.csv` once verified against a news report.
+    `data/lookups/crosswalks/corrections_source2_fivethirtyeight.csv` once verified against a news report.
 13. **Two endorsers named Mike Rogers** (AL and MI, both U.S. representatives,
     2008R and 2012R): name alone does not identify an endorser. Michigan
     Rogers' rows 3285-3286 (2012R) endorse and retract Romney on the same day;
@@ -446,7 +446,7 @@ Extracted row counts include rows flagged for review (`parsed_ok = FALSE`, e.g.
     in one value ("May 15, 2007/Sept. 25, 2007", 2008 officials row 159); no year
     ("Jan. 10 article", row 46). All get `date = NA`, `date_precision = "none"`.
 16. **Page typo in a date:** "12/13.19" (2020 officials row 14, Roybal-Allard);
-    to be corrected through `source_corrections.csv`.
+    to be corrected through `corrections_source3_dia.csv`.
     
 ### Cleaning / Transformation Steps Needed
  
@@ -460,7 +460,7 @@ Extracted row counts include rows flagged for review (`parsed_ok = FALSE`, e.g.
       rows keyed by `src_row_key` (`<file>:<row_id>`)
 - [X] Keep `switch_direction` / `switch_candidate` as `src_` columns for
       `previous_endorsee` and `switch_type`, derived after merging
-- [ ] Apply `source_corrections.csv` (CD states, date typo, ...)
+- [ ] Apply `corrections_source3_dia.csv` (CD states, date typo, ...)
 - [ ] Parse month-only dates (precision `"month"`); decide rows 46 and 159
 - [ ] Resolve relative `evidence_url` links once each page's URL is recorded
 - [ ] Post-primary indicator from dates and `contests.csv` after merging; the
@@ -755,7 +755,7 @@ counted.
 
 Errors made by a source itself (as opposed to extraction errors, which were
 fixed in manual review) are kept as written in the raw and reviewed files and
-corrected in R from `data/lookups/crosswalks/source_corrections.csv`. Each correction
+corrected in R from one file per source, `data/lookups/crosswalks/corrections_<source>.csv`. Each correction
 records the row, the column, the value before and after, and the evidence.
 A row the evidence shows is not an endorsement is marked for removal
 (`column = row`, `value_corrected = drop`).
