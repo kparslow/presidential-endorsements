@@ -773,7 +773,7 @@ and one row coded from a report of expected rather than declared support).
 **Limits.** This was a targeted check, not an audit. Source 1 errors were
 found only where a Source 2 anomaly pointed to them; rows that look ordinary
 in both sources were not checked against news reports. Corrections are made
-only when contemporary reports support them; each is cited in the table.
+only when contemporary reports support them; each is cited in its source's corrections file.
 
 **What counts as an endorsement.** Corrections follow each source's own
 definition. Sources record public statements of support short of a formal
