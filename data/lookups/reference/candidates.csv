@@ -37,7 +37,7 @@ contest_id,candidate,declared,entry_date,exit_date,home_state,date_source,notes
 1988D,Al Gore,TRUE,,1988-04-21,TN,https://en.wikipedia.org/wiki/1988_Democratic_Party_presidential_primaries,
 1988D,Bill Bradley,FALSE,,,NJ,https://en.wikipedia.org/wiki/1988_Democratic_Party_presidential_primaries,
 1988D,Bruce Babbitt,TRUE,,1988-02-18,AR,https://en.wikipedia.org/wiki/1988_Democratic_Party_presidential_primaries,
-1988D,Gary Hart,TRUE,,1988-03-12,CO,https://en.wikipedia.org/wiki/1988_Democratic_Party_presidential_primaries,Suspended campaign 1987-03-08; re-entered 1987-12-12
+1988D,Gary Hart,TRUE,1987-04-13,1988-03-12,CO,https://en.wikipedia.org/wiki/1988_Democratic_Party_presidential_primaries,Suspended campaign 1987-05-08; re-entered 1987-12-12
 1988D,Jesse Jackson,TRUE,,1988-07-21,SC,https://en.wikipedia.org/wiki/1988_Democratic_Party_presidential_primaries,
 1988D,Joe Biden,TRUE,,1987-09-23,DE,https://en.wikipedia.org/wiki/1988_Democratic_Party_presidential_primaries,
 1988D,Mario Cuomo,FALSE,,,NY,https://en.wikipedia.org/wiki/1988_Democratic_Party_presidential_primaries,
