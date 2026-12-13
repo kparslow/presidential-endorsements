@@ -35,7 +35,8 @@
 #     date ("Daily News") is added to src_note. Everything else (blank,
 #     month-only, two dates, no year) gets date = NA, date_precision = "none";
 #     in-scope rows are settled in the final clean. Two-digit years are 20YY.
-#     date_raw keeps the original.
+#     A date in "switched to X on <date>" is the switch date, not the row's,
+#     and is left unparsed (one row, dia_2008_officials:368). date_raw keeps the original.
 #   - Page-stated switches (switch_direction, switch_candidate) are kept as
 #     src_ columns for previous_endorsee, derived after the sources are merged.
 #   - The page's post-primary marker and page-structure columns
@@ -192,6 +193,13 @@ mapped <- c("contest_id", "year", "party", "endorsee", "endorser_name",
             "record_type", "evidence_url")
 
 dated <- parse_dates(raw$date_raw)
+# A date in "switched to X on <date>" is the date of the switch, not of this
+# row's endorsement (dia_2008_officials:368, Butterfield); leave it unparsed.
+switch_only <- str_detect(str_squish(raw$date_raw),
+                          regex("^switched to", ignore_case = TRUE)) %in% TRUE
+dated$date[switch_only]           <- as.Date(NA)
+dated$date_precision[switch_only] <- "none"
+dated$date_text[switch_only]      <- NA_character_
 
 clean <- raw |>
   rename(any_of(c(src_endorsee_page = "endorsee_raw"))) |>
