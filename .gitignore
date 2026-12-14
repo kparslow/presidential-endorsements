@@ -12,6 +12,7 @@ data/04_standardized/source2_*
 data/05_scoped/source2_*
 data/06_corrected/source2_*
 data/07_matched/source2_*
+data/08_source_final/source2_*
 
 # Hidden working notes
 docs/hidden/
