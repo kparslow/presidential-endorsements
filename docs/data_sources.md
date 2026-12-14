@@ -769,6 +769,9 @@ ProQuest News & Newspapers). This found errors in Source 2 (retractions
 naming the wrong candidate or date) and, through them, in Source 1
 (endorsement dates taken from reports that did not describe an endorsement,
 and one row coded from a report of expected rather than declared support).
+Matching endorsers to the officeholder roster found further source errors:
+wrong states, descriptions naming an office held earlier or later, and
+endorsements made before the endorser took office or after they left it.
 
 **Limits.** This was a targeted check, not an audit. Source 1 errors were
 found only where a Source 2 anomaly pointed to them; rows that look ordinary
@@ -785,6 +788,17 @@ no public statement of support was made (e.g. a report that an endorser was
 **Scope.** For version 1, corrections are needed only for in-scope rows
 (governors, U.S. senators and U.S. representatives). Source errors noted for
 other endorsers are left uncorrected until the scope is extended.
+
+**Unattributed endorsers.** Source 1 codes three unnamed North Carolina U.S.
+representatives endorsing Dole on 1995-06-02 (`party_decides:2487`, endorser
+"Unknown", count 3), separately from Coble and Burr; Source 2 copied the row
+(`fivethirtyeight:1229`). A Congressional Quarterly report counts three House
+members from the state among Dole's backers without naming them, and searches
+did not identify them. Instead of dropping the row, each endorser gets an ID
+(`U00001`–`U00003`) in `data/lookups/reference/unattributed_endorsers.csv`,
+and the row is split at Match into three rows with count 1. They count toward
+candidate-level totals, but endorser-level fields that need a named person
+(e.g. ideology) are not available for them.
 
 
 
