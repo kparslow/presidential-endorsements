@@ -1,1 +1,5 @@
 ﻿"source_row_key","column","value_raw","value_corrected","reason"
+"bp_2020_crossparty:154","row","","drop","Not a version 1 office: Susana Mendoza was Illinois comptroller when she endorsed Biden on 2020-03-10; she has never held an office in officeholders.csv. The source describes her as ""U.S. Representative"""
+"bp_2020_crossparty:173","row","","drop","Not in office: Trone took office as MD-6's representative on 2019-01-03 [officeholders.csv, T000483]; the endorsement of Delaney is dated 2017-07-28 (his tweet), when he was a candidate. The source's description names his later office"
+"bp_master_endorsements:1297","row","","drop","Not in office: the same endorsement of Delaney as bp_2020_crossparty:173 (the same tweet, 2017-07-28), before Trone took office on 2019-01-03 [officeholders.csv, T000483]"
+"bp_2020_crossparty:182","row","","drop","Not in office: Bonior left the House on 2003-01-03 [officeholders.csv, B000619]; the endorsement of Warren is dated 2019-07-21, so it was made as a former representative. The source's description names his former office"
