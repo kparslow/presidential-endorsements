@@ -8,12 +8,14 @@
 # Input:  data/06_corrected/source1_party_decides_corrected.csv
 #         data/lookups/reference/officeholders.csv (roster)
 #         data/lookups/crosswalks/nicknames.csv
+#         data/lookups/reference/unattributed_endorsers.csv
 #         data/lookups/crosswalks/match_source1_party_decides_review.csv
 #         (written by this script and edited in Excel)
 # Output: data/07_matched/source1_party_decides_matched.csv
 #
 # Columns added:
-#   endorser_id    roster ID (Bioguide or E#####) of the person
+#   endorser_id    roster ID (Bioguide or E#####) of the person, or a
+#                  U##### ID for an endorser the sources do not name
 #   endorser_type  office that person held on the endorsement date:
 #                  "governor", "us_senator" or "us_representative"
 #                  (non-voting delegates are "us_representative")
@@ -40,6 +42,11 @@
 #   father and son with the same name and state are kept apart; other rows
 #   with that name are listed in the Console. Decisions are never
 #   overwritten, and keys no longer flagged stay in the file.
+#
+# Unattributed endorsers: a row that records several unnamed endorsers is
+# listed in unattributed_endorsers.csv with one U##### ID per endorser. It is
+# replaced by one row per ID, with source_row_key "<key>-1", "<key>-2", ...,
+# count 1, and the endorser_type from that file; it is not matched by name.
 #
 # Rows without an endorser_id are written with it blank and counted in the
 # Console; final clean requires every row to have one.
@@ -68,7 +75,33 @@ corrected <- read_text(in_path)
 stopifnot(nrow(corrected) == 1369, !anyDuplicated(corrected$source_row_key))
 
 roster    <- read_text(file.path(dir_reference, "officeholders.csv"))
+unattributed <- read_text(file.path(dir_reference, "unattributed_endorsers.csv"))
 nicknames <- read_text(file.path(dir_crosswalk, "nicknames.csv"))
+
+# ---- Unattributed endorsers: one row per U##### ID ---------------------------
+unattr <- unattributed |>
+  filter(source_row_key %in% corrected$source_row_key) |>
+  arrange(source_row_key, endorser_id) |>
+  group_by(source_row_key) |>
+  mutate(new_key = paste0(source_row_key, "-", row_number())) |>
+  ungroup()
+stopifnot(all(str_detect(unattributed$endorser_id, "^U\\d{5}$")),
+          !anyDuplicated(unattributed[c("endorser_id", "source_row_key")]),
+          all(unattributed$endorser_type %in%
+                c("governor", "us_senator", "us_representative")))
+
+# left_join() keeps the row order and repeats a row once per matching ID
+corrected <- corrected |>
+  left_join(select(unattr, source_row_key, new_key), by = "source_row_key",
+            relationship = "one-to-many") |>
+  mutate(count = if_else(is.na(new_key), count, "1"),
+         source_row_key = coalesce(new_key, source_row_key)) |>
+  select(-new_key)
+stopifnot(!anyDuplicated(corrected$source_row_key))
+
+by_unattributed <- unattr |>
+  transmute(source_row_key = new_key, endorser_id, endorser_type,
+            match_method = "review")
 
 # Spans in office; delegates are coded as representatives
 spans <- roster_spans(roster) |>
@@ -87,7 +120,8 @@ rows <- corrected |>
          win_start   = as.Date(paste0(as.integer(year) - 2, "-01-01")),
          win_end     = as.Date(paste0(as.integer(year) + 1, "-01-01"))) |>
   select(source_row_key, endorser, match_state, contest_id, date,
-         name_key, surname, test_date, win_start, win_end)
+         name_key, surname, test_date, win_start, win_end) |>
+  filter(!source_row_key %in% by_unattributed$source_row_key)
 
 # Spans of the candidate people that cover each row's date (or overlap its
 # window). cand has columns source_row_key and endorser_id.
@@ -142,7 +176,7 @@ by_review <- dec_hits |>
   filter(n_types == 1) |>
   transmute(source_row_key, endorser_id, endorser_type, match_method = "review")
 
-matched <- bind_rows(by_auto, by_review)
+matched <- bind_rows(by_auto, by_review, by_unattributed)
 stopifnot(!anyDuplicated(matched$source_row_key))
 
 # ---- Review file ------------------------------------------------------------
@@ -176,7 +210,9 @@ similar <- no_possible |>
   select(source_row_key, match_state, surname) |>
   inner_join(roster_surnames, by = c("match_state" = "state"),
              relationship = "many-to-many") |>
-  filter(mapply(\(a, b) utils::adist(a, b) <= 2, surname, last_key) |
+  filter(vapply(seq_along(surname),
+                \(i) utils::adist(surname[i], last_key[i])[1, 1] <= 2,
+                logical(1)) |
            str_detect(last_key, fixed(surname))) |>
   distinct(source_row_key, endorser_id) |>
   in_office() |>
