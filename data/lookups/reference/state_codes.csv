@@ -1,66 +1,66 @@
-state_raw,state_code,state_name,note
-AK,AK,Alaska,postal code
-AL,AL,Alabama,postal code
-AR,AR,Arkansas,postal code
-AS,AS,American Samoa,postal code
-AMSAM,AS,American Samoa,Source 1 spelling
-AZ,AZ,Arizona,postal code
-CA,CA,California,postal code
-CO,CO,Colorado,postal code
-CT,CT,Connecticut,postal code
-DC,DC,District of Columbia,postal code
-DE,DE,Delaware,postal code
-FL,FL,Florida,postal code
-GA,GA,Georgia,postal code
-GU,GU,Guam,postal code
-GUAM,GU,Guam,Source 1 spelling
-HI,HI,Hawaii,postal code
-IA,IA,Iowa,postal code
-ID,ID,Idaho,postal code
-IL,IL,Illinois,postal code
-IN,IN,Indiana,postal code
-KS,KS,Kansas,postal code
-KY,KY,Kentucky,postal code
-LA,LA,Louisiana,postal code
-MA,MA,Massachusetts,postal code
-MD,MD,Maryland,postal code
-ME,ME,Maine,postal code
-MI,MI,Michigan,postal code
-MN,MN,Minnesota,postal code
-MO,MO,Missouri,postal code
-MP,MP,Northern Mariana Islands,postal code
-CNMI,MP,Northern Mariana Islands,Commonwealth of the Northern Mariana Islands
-NMI,MP,Northern Mariana Islands,Source 1 spelling
-NORTHERN MARINA ISLANDS,MP,Northern Mariana Islands,Misspelling of Northern Mariana Islands (Source 2)
-MS,MS,Mississippi,postal code
-MT,MT,Montana,postal code
-NC,NC,North Carolina,postal code
-ND,ND,North Dakota,postal code
-NE,NE,Nebraska,postal code
-NH,NH,New Hampshire,postal code
-NJ,NJ,New Jersey,postal code
-NM,NM,New Mexico,postal code
-NV,NV,Nevada,postal code
-NY,NY,New York,postal code
-OH,OH,Ohio,postal code
-OK,OK,Oklahoma,postal code
-OR,OR,Oregon,postal code
-PA,PA,Pennsylvania,postal code
-PR,PR,Puerto Rico,postal code
-RI,RI,Rhode Island,postal code
-SC,SC,South Carolina,postal code
-SD,SD,South Dakota,postal code
-TN,TN,Tennessee,postal code
-TX,TX,Texas,postal code
-UT,UT,Utah,postal code
-VA,VA,Virginia,postal code
-VI,VI,U.S. Virgin Islands,postal code
-USVI,VI,U.S. Virgin Islands,U.S. Virgin Islands
-VT,VT,Vermont,postal code
-WA,WA,Washington,postal code
-WI,WI,Wisconsin,postal code
-WV,WV,West Virginia,postal code
-WY,WY,Wyoming,postal code
-CD,,,not a state: congressional district; fixed per row in `source_corrections.csv`
-"IN, KY",,,several states
-"NJ, PA, DE, MD",,,several states
+state_raw,state_code,state_name,region,note
+AK,AK,Alaska,Own,postal code
+AL,AL,Alabama,South,postal code
+AR,AR,Arkansas,South,postal code
+AS,AS,American Samoa,Other,postal code
+AMSAM,AS,American Samoa,Other,Source 1 spelling
+AZ,AZ,Arizona,Southwest,postal code
+CA,CA,California,West,postal code
+CO,CO,Colorado,West,postal code
+CT,CT,Connecticut,Northeast,postal code
+DC,DC,District of Columbia,,postal code
+DE,DE,Delaware,Northeast,postal code
+FL,FL,Florida,South,postal code
+GA,GA,Georgia,South,postal code
+GU,GU,Guam,Other,postal code
+GUAM,GU,Guam,Other,Source 1 spelling
+HI,HI,Hawaii,Own,postal code
+IA,IA,Iowa,Plains,postal code
+ID,ID,Idaho,Plains,postal code
+IL,IL,Illinois,Midwest,postal code
+IN,IN,Indiana,Midwest,postal code
+KS,KS,Kansas,Plains,postal code
+KY,KY,Kentucky,South,postal code
+LA,LA,Louisiana,South,postal code
+MA,MA,Massachusetts,Northeast,postal code
+MD,MD,Maryland,Northeast,postal code
+ME,ME,Maine,Northeast,postal code
+MI,MI,Michigan,Midwest,postal code
+MN,MN,Minnesota,Plains,postal code
+MO,MO,Missouri,Plains,postal code
+MP,MP,Northern Mariana Islands,Other,postal code
+CNMI,MP,Northern Mariana Islands,Other,Commonwealth of the Northern Mariana Islands
+NMI,MP,Northern Mariana Islands,Other,Source 1 spelling
+NORTHERN MARINA ISLANDS,MP,Northern Mariana Islands,Other,Misspelling of Northern Mariana Islands (Source 2)
+MS,MS,Mississippi,South,postal code
+MT,MT,Montana,Plains,postal code
+NC,NC,North Carolina,South,postal code
+ND,ND,North Dakota,Plains,postal code
+NE,NE,Nebraska,Plains,postal code
+NH,NH,New Hampshire,Northeast,postal code
+NJ,NJ,New Jersey,Northeast,postal code
+NM,NM,New Mexico,South,postal code
+NV,NV,Nevada,West,postal code
+NY,NY,New York,Northeast,postal code
+OH,OH,Ohio,Midwest,postal code
+OK,OK,Oklahoma,Plains,postal code
+OR,OR,Oregon,West,postal code
+PA,PA,Pennsylvania,Northeast,postal code
+PR,PR,Puerto Rico,Other,postal code
+RI,RI,Rhode Island,Northeast,postal code
+SC,SC,South Carolina,South,postal code
+SD,SD,South Dakota,Plains,postal code
+TN,TN,Tennessee,South,postal code
+TX,TX,Texas,South,postal code
+UT,UT,Utah,Plains,postal code
+VA,VA,Virginia,South,postal code
+VI,VI,U.S. Virgin Islands,Other,postal code
+USVI,VI,U.S. Virgin Islands,Other,U.S. Virgin Islands
+VT,VT,Vermont,Northeast,postal code
+WA,WA,Washington,West,postal code
+WI,WI,Wisconsin,Midwest,postal code
+WV,WV,West Virginia,Midwest,postal code
+WY,WY,Wyoming,West,postal code
+CD,,,,not a state: congressional district; fixed per row in `source_corrections.csv`
+"IN, KY",,,,several states
+"NJ, PA, DE, MD",,,,several states
