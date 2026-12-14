@@ -1175,7 +1175,7 @@ contest_id,year,party,endorsee,endorser,endorser_description,endorser_state,date
 2000R,2000,R,George W. Bush,Joe Skeen,U.S. rep.,NM,1999-07-09,day,1999-07-09,0.4,endorsement,Cohen et al. 2008,party_decides:5001,1,West/Southwest,-0.13081999,0.43081999,FALSE,9,2,5460,Bush,NM,1,1
 2000R,2000,R,George W. Bush,Pete Domenici,U.S. Senator,NM,1999-07-09,day,1999-07-09,0.6,endorsement,Cohen et al. 2008,party_decides:5002,1,West/Southwest,-0.25906599799999996,0.5590659979999999,FALSE,9,2,5671,Bush,NM,1,1
 2000R,2000,R,George W. Bush,Robert Ehrlich,U.S. rep.,MD,1999-07-14,day,1999-07-14,0.4,endorsement,Cohen et al. 2008,party_decides:5013,1,Northeast,0.11401329800000017,0.18598670199999984,FALSE,9,2,3773,Bush,MD,1,1
-2000R,2000,R,John Kasich,Robert Ehrlich,U.S. rep.,MD,,none,1999-07-14,0.4,endorsement,Cohen et al. 2008,party_decides:5014,1,Northeast,0.11401329800000017,0.18598670199999984,FALSE,9,2,3774,Kasich,MD,1,0
+2000R,2000,R,John Kasich,Robert Ehrlich,U.S. rep.,MD,1999-07-14,day,1999-07-14,0.4,endorsement,Cohen et al. 2008,party_decides:5014,1,Northeast,0.11401329800000017,0.18598670199999984,FALSE,9,2,3774,Kasich,MD,1,0
 2000R,2000,R,George W. Bush,Bob Ney,U.S. rep.,OH,1999-07-15,day,1999-07-15,0.4,endorsement,Cohen et al. 2008,party_decides:5019,1,Midwest,-0.10458785199999998,0.404587852,FALSE,9,2,466,Bush,OH,1,1
 2000R,2000,R,George W. Bush,David Hobson,U.S. rep.,OH,1999-07-15,day,1999-07-15,0.4,endorsement,Cohen et al. 2008,party_decides:5020,1,Midwest,-0.03463548399999994,0.3346354839999999,FALSE,9,2,951,Bush,OH,1,1
 2000R,2000,R,George W. Bush,Deborah Pryce,U.S. rep.,OH,1999-07-15,day,1999-07-15,0.4,endorsement,Cohen et al. 2008,party_decides:5021,1,Midwest,0.041146248,0.258853752,FALSE,9,2,1043,Bush,OH,1,1

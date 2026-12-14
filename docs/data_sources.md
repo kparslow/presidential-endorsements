@@ -100,7 +100,7 @@ states ("IN, KY"; "NJ, PA, DE, MD") and get `endorser_state = NA`, with the orig
 - [ ] Decide on treatment of the ~61-62% missingness in ideology-related
       columns (analysis decision; values are carried over as given)
 - [x] Keep only in-scope rows for version 1 (`scripts/04_scope/`): 1,372 rows kept
-- [x] Apply source corrections (`corrections_source1_party_decides.csv`, 21 rows): 1,368 rows
+- [x] Apply source corrections (`corrections_source1_party_decides.csv`, 19 rows): 1,368 rows
 - [x] Match endorsers to the officeholder roster (`scripts/06_match/`): 1,370
       rows with `endorser_id` and `endorser_type` (see Endorser Matching)
       
@@ -250,7 +250,7 @@ contests from 1972 to 2012
 - [X] Drop empty `url` column
 - [X] Rename columns to match final schema naming convention
 - [x] Keep only in-scope rows for version 1 (`scripts/04_scope/`): 3,416 rows kept
-- [x] Apply source corrections (`corrections_source2_fivethirtyeight.csv`, 62 rows): 3,398 rows
+- [x] Apply source corrections (`corrections_source2_fivethirtyeight.csv`, 60 rows): 3,398 rows
 - [x] Match endorsers to the officeholder roster (`scripts/06_match/`): 3,400
       rows with `endorser_id` and `endorser_type` (see Endorser Matching)
 - [ ] **Merge with Source 1 for 1980-2004** using the Source Precedence rule in
