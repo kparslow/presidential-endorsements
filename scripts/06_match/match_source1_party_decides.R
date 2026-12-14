@@ -72,7 +72,7 @@ read_text <- function(path) {
 
 # ---- Read -------------------------------------------------------------------
 corrected <- read_text(in_path)
-stopifnot(nrow(corrected) == 1369, !anyDuplicated(corrected$source_row_key))
+stopifnot(nrow(corrected) == 1368, !anyDuplicated(corrected$source_row_key))
 
 roster    <- read_text(file.path(dir_reference, "officeholders.csv"))
 unattributed <- read_text(file.path(dir_reference, "unattributed_endorsers.csv"))
