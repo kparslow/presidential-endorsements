@@ -95,7 +95,8 @@ match_to_roster <- function(corrected, review_path, roster, nicknames,
   corrected <- corrected |>
     dplyr::left_join(dplyr::select(unattr, source_row_key, new_key),
                      by = "source_row_key", relationship = "one-to-many") |>
-    dplyr::mutate(count = dplyr::if_else(is.na(new_key), count, "1"),
+    dplyr::mutate(dplyr::across(dplyr::any_of("count"),
+                                \(x) dplyr::if_else(is.na(new_key), x, "1")),
                   source_row_key = dplyr::coalesce(new_key, source_row_key)) |>
     dplyr::select(-new_key)
   stopifnot(!anyDuplicated(corrected$source_row_key))
@@ -195,12 +196,25 @@ match_to_roster <- function(corrected, review_path, roster, nicknames,
     dplyr::distinct(source_row_key, endorser_id)
   name_hits <- in_office(name_cand)
 
-  by_auto <- name_hits |>
+  one_hit <- name_hits |>
     dplyr::group_by(source_row_key) |>
     dplyr::filter(dplyr::n_distinct(endorser_id) == 1, dplyr::n() == 1) |>
-    dplyr::ungroup() |>
-    dplyr::semi_join(dplyr::filter(rows, !is.na(test_date)),
-                     by = "source_row_key") |>
+    dplyr::ungroup()
+  # Undated rows: only when that office was held for the whole window
+  whole_window <- one_hit |>
+    dplyr::inner_join(dplyr::filter(rows, is.na(test_date)) |>
+                        dplyr::select(source_row_key, win_start, win_end),
+                      by = "source_row_key") |>
+    dplyr::inner_join(dplyr::select(spans, endorser_id, endorser_type,
+                                    start, end),
+                      by = c("endorser_id", "endorser_type"),
+                      relationship = "many-to-many") |>
+    dplyr::filter(start <= win_start, end >= win_end) |>
+    dplyr::distinct(source_row_key)
+  by_auto <- one_hit |>
+    dplyr::filter(source_row_key %in%
+                    c(rows$source_row_key[!is.na(rows$test_date)],
+                      whole_window$source_row_key)) |>
     dplyr::transmute(source_row_key, endorser_id, endorser_type,
                      match_method = "auto")
 
