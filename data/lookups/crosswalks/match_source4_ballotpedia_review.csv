@@ -1,49 +1,49 @@
-﻿"endorser","match_state","n_rows","contests","dates","possible_matches","endorser_id","copied_from"
-"Dale Strong","AL","1","2024R","2022-11-29","S001220 Dale W. Strong (AL): us_representative 2023-01-03 to 2025-01-03",,
-"Eli Crane","AZ","1","2024R","2022-11-15","C001132 Elijah Crane (AZ): us_representative 2023-01-03 to 2025-01-03",,
-"Gil Cisneros","CA","1","2020D","2020-03-02","C001123 Gilbert Ray Cisneros, Jr. (CA): us_representative 2019-01-03 to 2021-01-03","C001123","scope_source4_identity"
-"Lou Correa","CA","2","2020D; 2024D","2019-08-22; 2024-08-27","C001110 J. Luis Correa (CA): us_representative 2017-01-03 to 2025-01-03","C001110","scope_source4_identity; source3_dia"
-"Chris Coons","DE","2","2020D; 2024D","2019-02-26; 2024-07-21","C001088 Christopher A. Coons (DE): us_senator 2010-11-15 to 2027-01-03","C001088","scope_source4_identity; source3_dia"
-"Alfred Lawson","FL","1","2020D","2019-05-30","L000586 Al Lawson, Jr. (FL): us_representative 2017-01-03 to 2023-01-03","L000586","scope_source4_identity"
-"Cindy Axne","IA","1","2020D","2020-01-25","A000378 Cynthia Axne (IA): us_representative 2019-01-03 to 2023-01-03","A000378","source3_dia"
-"Zach Nunn","IA","1","2024R","2024-09-07","N000193 Zachary Nunn (IA): us_representative 2023-01-03 to 2025-01-03","N000193","scope_source4_identity"
-"Susana Mendoza","IL","1","2020D","2020-03-10","",,
-"David Trone","MD","1","2020D","2017-07-28","T000483 David J. Trone (MD): us_representative 2019-01-03 to 2025-01-03","T000483","source3_dia"
-"David Bonior","MI","1","2020D","2019-07-21","B000619 David E. Bonior (MI): us_representative 1977-01-04 to 1979-01-03; us_representative 1979-01-15 to 2003-01-03",,
-"William Lacy Clay","MO","1","2020D","2019-06-25","C000488 William Lacy Clay Sr. (MO): us_representative 1969-01-03 to 1971-01-03; us_representative 1971-01-21 to 1975-01-03; us_representative 1975-01-14 to 1979-01-03; us_representative 1979-01-15 to 2001-01-03 | C001049 Wm. Lacy Clay (MO): us_representative 2001-01-03 to 2021-01-03","C001049","source1_party_decides; source2_fivethirtyeight; source3_dia"
-"Annie Kuster","NH","2","2020D","2020-01-15; 2020-03-05","K000382 Ann M. Kuster (NH): us_representative 2013-01-03 to 2025-01-03","K000382","scope_source4_identity; source3_dia"
-"Jeff Van Drew","NJ","3","2020D; 2024R","2019-02-21; 2022-11-15","V000133 Jefferson Van Drew (NJ): us_representative 2019-01-03 to 2025-01-03","V000133","scope_source4_identity; source3_dia"
-"Robert Menendez Jr.","NJ","1","2024D","2024-07-22","M000639 Robert Menendez (NJ): us_representative 1993-01-05 to 2006-01-16; us_senator 2006-01-18 to 2024-08-20 | M001226 Robert Menendez (NJ): us_representative 2023-01-03 to 2025-01-03","M001226","scope_source4_identity"
-"Pat Ryan","NY","1","2024D","2024-07-22","R000579 Patrick Ryan (NY): us_representative 2022-09-13 to 2025-01-03","R000579","scope_source4_identity"
-"Max Miller","OH","1","2024R","2022-11-15","M001222 Max L. Miller (OH): us_representative 2023-01-03 to 2025-01-03",,
-"Richard Michael DeWine","OH","1","2024R","2024-03-20","D000294 Michael DeWine (OH): us_representative 1983-01-03 to 1991-01-03; us_senator 1995-01-04 to 2007-01-03; governor 2019-01-14 to ","D000294","scope_source4_identity"
-"Wesley Hunt","TX","1","2024R","2022-11-15","H001095 Wesley Hunt (TX): us_representative 2023-01-03 to 2025-01-03",,
-"Aston Donald McEachin","VA","1","2020D","2019-05-03","M001200 A. Donald McEachin (VA): us_representative 2017-01-03 to 2022-11-28","M001200","scope_source4_identity"
-"Harriet Hageman","WY","1","2024R","2022-11-17","H001096 Harriet M. Hageman (WY): us_representative 2023-01-03 to 2025-01-03",,
-"Alfred Lawson",,"1","2020D","no date","","L000586","scope_source4_identity"
-"Andrew Kim",,"1","2024D","no date","K000394 Andy Kim (NJ): us_representative 2019-01-03 to 2024-12-08; us_senator 2024-12-09 to 2025-01-03",,
-"Annie Kuster",,"5","2016D; 2020D; 2024D","2024-07-21; no date","","K000382","scope_source4_identity; source3_dia"
-"Aston Donald McEachin",,"1","2020D","no date","","M001200","scope_source4_identity"
-"Bill Johnson",,"1","2024R","no date","J000292 Bill Johnson (OH): us_representative 2011-01-05 to 2024-01-21",,
-"Bill Pascrell",,"1","2024D","no date","P000096 Bill Pascrell, Jr. (NJ): us_representative 1997-01-07 to 2024-08-21",,
-"Bobby Jindal",,"1","2016R","no date","J000287 Bobby Jindal (LA): us_representative 2005-01-04 to 2008-01-14; governor 2008-01-14 to 2016-01-11",,
-"Chris Coons",,"4","2016D; 2020D; 2024D","no date","","C001088","scope_source4_identity; source3_dia"
-"Chris Murphy",,"4","2012R; 2024D","2024-07-21; no date","","M001169","scope_source4_identity; source2_fivethirtyeight; source3_dia"
-"Cindy Axne",,"1","2020D","no date","","A000378","source3_dia"
-"David Trone",,"1","2020D","no date","T000483 David J. Trone (MD): us_representative 2019-01-03 to 2025-01-03","T000483","source3_dia"
-"Doug Burgum",,"1","2024R","no date","E00209 Doug Burgum (ND): governor 2016-12-15 to 2024-12-15",,
-"George Santos",,"1","2024R","no date","S001222 George Santos (NY): us_representative 2023-01-03 to 2023-12-01",,
-"Gil Cisneros",,"1","2020D","no date","","C001123","scope_source4_identity"
-"Jeff Van Drew",,"2","2020D; 2024R","no date","","V000133","scope_source4_identity; source3_dia"
-"John Lewis",,"1","2020D","no date","L000287 John Lewis (GA): us_representative 1987-01-06 to 2020-07-17",,
-"Kelly Armstrong",,"1","2024R","no date","A000377 Kelly Armstrong (ND): us_representative 2019-01-03 to 2024-12-14; governor 2024-12-15 to ",,
-"Kevin McCarthy",,"1","2024R","no date","M001165 Kevin McCarthy (CA): us_representative 2007-01-04 to 2023-12-31",,
-"Lou Correa",,"2","2020D; 2024D","no date","","C001110","scope_source4_identity; source3_dia"
-"Mark Takai",,"1","2016D","no date","T000473 Mark Takai (HI): us_representative 2015-01-06 to 2016-07-20",,
-"Pat Ryan",,"1","2024D","no date","","R000579","scope_source4_identity"
-"Pete Ricketts",,"1","2024R","no date","R000618 Pete Ricketts (NE): governor 2015-01-08 to 2023-01-05; us_senator 2023-01-23 to 2027-01-03",,
-"Richard Michael DeWine",,"1","2024R","no date","","D000294","scope_source4_identity"
-"Robert Menendez Jr.",,"1","2024D","no date","M000639 Robert Menendez (NJ): us_representative 1993-01-05 to 2006-01-16; us_senator 2006-01-18 to 2024-08-20 | M001226 Robert Menendez (NJ): us_representative 2023-01-03 to 2025-01-03","M001226","scope_source4_identity"
-"Ted Budd",,"1","2024R","no date","B001305 Ted Budd (NC): us_representative 2017-01-03 to 2023-01-03; us_senator 2023-01-03 to 2029-01-03",,
-"Timothy V. Johnson",,"1","2012R","no date","J000177 Tim Johnson (SD): us_representative 1987-01-06 to 1997-01-03; us_senator 1997-01-07 to 2015-01-03 | J000285 Timothy V. Johnson (IL): us_representative 2001-01-03 to 2013-01-03",,
-"Zach Nunn",,"1","2024R","no date","","N000193","scope_source4_identity"
+﻿endorser,match_state,n_rows,contests,dates,possible_matches,endorser_id,copied_from
+Dale Strong,AL,1,2024R,11/29/22,S001220 Dale W. Strong (AL): us_representative 2023-01-03 to 2025-01-03,S001220,
+Eli Crane,AZ,1,2024R,11/15/22,C001132 Elijah Crane (AZ): us_representative 2023-01-03 to 2025-01-03,C001132,
+Gil Cisneros,CA,1,2020D,3/2/20,"C001123 Gilbert Ray Cisneros, Jr. (CA): us_representative 2019-01-03 to 2021-01-03",C001123,scope_source4_identity
+Lou Correa,CA,2,2020D; 2024D,2019-08-22; 2024-08-27,C001110 J. Luis Correa (CA): us_representative 2017-01-03 to 2025-01-03,C001110,scope_source4_identity; source3_dia
+Chris Coons,DE,2,2020D; 2024D,2019-02-26; 2024-07-21,C001088 Christopher A. Coons (DE): us_senator 2010-11-15 to 2027-01-03,C001088,scope_source4_identity; source3_dia
+Alfred Lawson,FL,1,2020D,5/30/19,"L000586 Al Lawson, Jr. (FL): us_representative 2017-01-03 to 2023-01-03",L000586,scope_source4_identity
+Cindy Axne,IA,1,2020D,1/25/20,A000378 Cynthia Axne (IA): us_representative 2019-01-03 to 2023-01-03,A000378,source3_dia
+Zach Nunn,IA,1,2024R,9/7/24,N000193 Zachary Nunn (IA): us_representative 2023-01-03 to 2025-01-03,N000193,scope_source4_identity
+Susana Mendoza,IL,1,2020D,3/10/20,,,
+David Trone,MD,1,2020D,7/28/17,T000483 David J. Trone (MD): us_representative 2019-01-03 to 2025-01-03,T000483,source3_dia
+David Bonior,MI,1,2020D,7/21/19,B000619 David E. Bonior (MI): us_representative 1977-01-04 to 1979-01-03; us_representative 1979-01-15 to 2003-01-03,,
+William Lacy Clay,MO,1,2020D,6/25/19,C000488 William Lacy Clay Sr. (MO): us_representative 1969-01-03 to 1971-01-03; us_representative 1971-01-21 to 1975-01-03; us_representative 1975-01-14 to 1979-01-03; us_representative 1979-01-15 to 2001-01-03 | C001049 Wm. Lacy Clay (MO): us_representative 2001-01-03 to 2021-01-03,C001049,source1_party_decides; source2_fivethirtyeight; source3_dia
+Annie Kuster,NH,2,2020D,2020-01-15; 2020-03-05,K000382 Ann M. Kuster (NH): us_representative 2013-01-03 to 2025-01-03,K000382,scope_source4_identity; source3_dia
+Jeff Van Drew,NJ,3,2020D; 2024R,2019-02-21; 2022-11-15,V000133 Jefferson Van Drew (NJ): us_representative 2019-01-03 to 2025-01-03,V000133,scope_source4_identity; source3_dia
+Robert Menendez Jr.,NJ,1,2024D,7/22/24,M000639 Robert Menendez (NJ): us_representative 1993-01-05 to 2006-01-16; us_senator 2006-01-18 to 2024-08-20 | M001226 Robert Menendez (NJ): us_representative 2023-01-03 to 2025-01-03,M001226,scope_source4_identity
+Pat Ryan,NY,1,2024D,7/22/24,R000579 Patrick Ryan (NY): us_representative 2022-09-13 to 2025-01-03,R000579,scope_source4_identity
+Max Miller,OH,1,2024R,11/15/22,M001222 Max L. Miller (OH): us_representative 2023-01-03 to 2025-01-03,M001222,
+Richard Michael DeWine,OH,1,2024R,3/20/24,D000294 Michael DeWine (OH): us_representative 1983-01-03 to 1991-01-03; us_senator 1995-01-04 to 2007-01-03; governor 2019-01-14 to ,D000294,scope_source4_identity
+Wesley Hunt,TX,1,2024R,11/15/22,H001095 Wesley Hunt (TX): us_representative 2023-01-03 to 2025-01-03,H001095,
+Aston Donald McEachin,VA,1,2020D,5/3/19,M001200 A. Donald McEachin (VA): us_representative 2017-01-03 to 2022-11-28,M001200,scope_source4_identity
+Harriet Hageman,WY,1,2024R,11/17/22,H001096 Harriet M. Hageman (WY): us_representative 2023-01-03 to 2025-01-03,H001096,
+Alfred Lawson,,1,2020D,no date,,L000586,scope_source4_identity
+Andrew Kim,,1,2024D,no date,K000394 Andy Kim (NJ): us_representative 2019-01-03 to 2024-12-08; us_senator 2024-12-09 to 2025-01-03,K000394,
+Annie Kuster,,5,2016D; 2020D; 2024D,2024-07-21; no date,,K000382,scope_source4_identity; source3_dia
+Aston Donald McEachin,,1,2020D,no date,,M001200,scope_source4_identity
+Bill Johnson,,1,2024R,no date,J000292 Bill Johnson (OH): us_representative 2011-01-05 to 2024-01-21,J000292,
+Bill Pascrell,,1,2024D,no date,"P000096 Bill Pascrell, Jr. (NJ): us_representative 1997-01-07 to 2024-08-21",P000096,
+Bobby Jindal,,1,2016R,no date,J000287 Bobby Jindal (LA): us_representative 2005-01-04 to 2008-01-14; governor 2008-01-14 to 2016-01-11,J000287,
+Chris Coons,,4,2016D; 2020D; 2024D,no date,,C001088,scope_source4_identity; source3_dia
+Chris Murphy,,4,2012R; 2024D,2024-07-21; no date,,M001169,scope_source4_identity; source2_fivethirtyeight; source3_dia
+Cindy Axne,,1,2020D,no date,,A000378,source3_dia
+David Trone,,1,2020D,no date,T000483 David J. Trone (MD): us_representative 2019-01-03 to 2025-01-03,T000483,source3_dia
+Doug Burgum,,1,2024R,no date,E00209 Doug Burgum (ND): governor 2016-12-15 to 2024-12-15,E00209,
+George Santos,,1,2024R,no date,S001222 George Santos (NY): us_representative 2023-01-03 to 2023-12-01,S001222,
+Gil Cisneros,,1,2020D,no date,,C001123,scope_source4_identity
+Jeff Van Drew,,2,2020D; 2024R,no date,,V000133,scope_source4_identity; source3_dia
+John Lewis,,1,2020D,no date,L000287 John Lewis (GA): us_representative 1987-01-06 to 2020-07-17,L000287,
+Kelly Armstrong,,1,2024R,no date,A000377 Kelly Armstrong (ND): us_representative 2019-01-03 to 2024-12-14; governor 2024-12-15 to ,A000377,
+Kevin McCarthy,,1,2024R,no date,M001165 Kevin McCarthy (CA): us_representative 2007-01-04 to 2023-12-31,M001165,
+Lou Correa,,2,2020D; 2024D,no date,,C001110,scope_source4_identity; source3_dia
+Mark Takai,,1,2016D,no date,T000473 Mark Takai (HI): us_representative 2015-01-06 to 2016-07-20,T000473,
+Pat Ryan,,1,2024D,no date,,R000579,scope_source4_identity
+Pete Ricketts,,1,2024R,no date,R000618 Pete Ricketts (NE): governor 2015-01-08 to 2023-01-05; us_senator 2023-01-23 to 2027-01-03,R000618,
+Richard Michael DeWine,,1,2024R,no date,,D000294,scope_source4_identity
+Robert Menendez Jr.,,1,2024D,no date,M000639 Robert Menendez (NJ): us_representative 1993-01-05 to 2006-01-16; us_senator 2006-01-18 to 2024-08-20 | M001226 Robert Menendez (NJ): us_representative 2023-01-03 to 2025-01-03,M001226,scope_source4_identity
+Ted Budd,,1,2024R,no date,B001305 Ted Budd (NC): us_representative 2017-01-03 to 2023-01-03; us_senator 2023-01-03 to 2029-01-03,B001305,
+Timothy V. Johnson,,1,2012R,no date,J000177 Tim Johnson (SD): us_representative 1987-01-06 to 1997-01-03; us_senator 1997-01-07 to 2015-01-03 | J000285 Timothy V. Johnson (IL): us_representative 2001-01-03 to 2013-01-03,J000177,
+Zach Nunn,,1,2024R,no date,,N000193,scope_source4_identity
