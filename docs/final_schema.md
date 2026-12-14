@@ -94,7 +94,7 @@ final dataset and documented in `docs/codebook.md`.
 | Table | One row per | Key | Fields | Status |
 | --- | --- | --- | --- | --- |
 | `contests.csv` | contest | `contest_id` | `contest_id`, `first_contest_date`, `settlement_date`, `nominee` | not started |
-| `candidates.csv` | candidate × contest | `contest_id` + `candidate` | `contest_id`, `candidate`, `entry_date`, `exit_date`, `home_state`, `declared`, `date_source`, `notes` | in progress (172 rows; 47 entry dates missing) |
+| `candidates.csv` | candidate × contest | `contest_id` + `candidate` | `contest_id`, `candidate`, `entry_date`, `exit_date`, `home_state`, `declared`, `date_source`, `notes` | in progress (172 rows; entry dates missing for 45 declared candidates) |
 | `endorser_ids.csv` | endorser | `endorser_id` | `endorser_id`, `endorser` (standardized name), `endorser_state`, `id_source` (`"bioguide"`, `"generated"` or `"unattributed"`) | not started |
 | `officeholders.csv` | person × office × term | `endorser_id` + `office` + `start_date` | see `officeholders.csv` columns below | done (14,668 rows: Congress and governors, 1969–2024) |
 | `unattributed_endorsers.csv` | unattributed endorser × source row | `endorser_id` + `source_row_key` | `endorser_id`, `source_row_key`, `endorser_type`, `state`, `contest_id`, `note` | done (6 rows: U00001–U00003 for `party_decides:2487` and `fivethirtyeight:1229`) |

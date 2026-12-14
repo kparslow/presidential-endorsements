@@ -108,7 +108,7 @@ contest_id,candidate,declared,entry_date,exit_date,home_state,date_source,notes
 2008D,Hillary Clinton,TRUE,2007-01-20,2008-06-07,NY,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/documents-related-presidential-elections/2008,
 2008D,Joe Biden,TRUE,2007-01-31,2008-01-03,DE,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/documents-related-presidential-elections/2008,
 2008D,John Edwards,TRUE,2006-12-27,2008-01-30,NC,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/documents-related-presidential-elections/2008,
-2008R,Duncan Hunter,TRUE,,2008-01-19,CA,https://en.wikipedia.org/wiki/2008_Republican_Party_presidential_primaries,
+2008R,Duncan Hunter,TRUE,2007-01-25,2008-01-19,CA,https://en.wikipedia.org/wiki/2008_Republican_Party_presidential_primaries,"Entry date: formal announcement in Spartanburg, SC, on 2007-01-25 (Reuters, 2007-01-25; CBS News candidate profile). Hunter announced his intention to run and an exploratory committee on 2006-10-30 (UPI, 2006-10-31), which is not used as the entry date"
 2008R,Fred Thompson,TRUE,2007-09-06,2008-01-22,TN,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/documents-related-presidential-elections/2008,
 2008R,John McCain,TRUE,2007-04-25,,AZ,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/documents-related-presidential-elections/2008,
 2008R,Mike Huckabee,TRUE,2007-01-28,2008-03-04,AR,https://www.presidency.ucsb.edu/documents/presidential-documents-archive-guidebook/documents-related-presidential-elections/2008,
