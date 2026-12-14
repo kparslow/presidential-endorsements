@@ -9,8 +9,9 @@ contests are dropped during cleaning. Endorsements made after a nomination was s
 
 **Endorser scope (version 1):** Endorsements by sitting governors, U.S. senators and U.S.
 representatives, including non-voting delegates to the U.S. House. An endorser is classified by
-the office held on the date of the endorsement. Former officeholders, officeholders-elect who have
-not yet taken office, and party officials are excluded. Rows for other endorsers remain in the raw
+the office held on the date of the endorsement. Officeholders-elect who won a November general
+election and endorsed before taking office the next January are included, classified by the office
+they won. Former officeholders, candidates who have not yet won, and party officials are excluded. Rows for other endorsers remain in the raw
 and reviewed source files and are removed in the final clean of each source; later versions will extend the scope.
 See Open Harmonization Decisions (Endorser scope) for the rules and the reasons.
 
@@ -208,8 +209,12 @@ tracked here so they don't get lost:
         September 2007 and John McCain as a U.S. senator in 2008, after his
         appointment to the Senate on 2007-12-31).
         (2) Non-voting delegates to the U.S. House are included.
-        (3) Former officeholders are excluded. (4) Officeholders-elect who
-        have not yet taken office are excluded. (5) Party officials (e.g.
+        (3) Former officeholders are excluded. (4) Officeholders-elect are
+        included from the November general election they won until they
+        take office the next January, classified by the office won
+        (Decision 2026-12-14; previously excluded). Candidates who have not
+        yet won, and winners of special elections before they take office,
+        are excluded. (5) Party officials (e.g.
         national or state party chairs) are excluded unless they also hold
         one of the three offices.
       - **Out-of-scope rows** stay in the raw and reviewed source files, so
