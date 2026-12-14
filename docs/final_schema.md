@@ -20,11 +20,11 @@ stages, and each stage adds the fields it can fill:
 | Stage | Output | Fields added or filled |
 | --- | --- | --- |
 | Standardize | `data/04_standardized/` | Fields the source supplies, in common formats (`contest_id`, `year`, `party`, `endorsee`, `endorser`, `endorser_description`, `endorser_state`, `district`, `date`, `date_precision`, `record_type`, `source_dataset`, `endorsement_evidence`, supplementary fields; `weight` for Source 1), plus `source_row_key` and `src_` columns |
-| Define scope | `data/05_scoped/` | `endorser_id`, `endorser_type`, and the working fields `scope_screen` and `in_scope` |
+| Define scope | `data/05_scoped/` | No new fields; keeps in-scope rows (the rest go to `<source>_excluded.csv`) |
 | Corrections | `data/06_corrected/` | No new fields; values corrected from `corrections_<source>.csv` |
-| Final clean | `data/07_source_final/` | In-scope rows only; every core field the source can supply |
-| Merge | `data/08_merged/` | `also_in_sources` |
-| Derived fields | final dataset | `previous_endorsee`, `switch_type`, `post_primary`, `weight` and `weight_category` (Sources 2–4; `weight_category` for Source 1), then `endorsement_id` last |
+| Match | `data/07_matched/` | `endorser_id`, `endorser_type`, and the working field `match_method` (`"auto"` or `"review"`) |
+| Final clean | `data/08_source_final/` | In-scope rows only; every core field the source can supply |
+| Merge | `data/09_merged/` | `also_in_sources` |
 
 Intermediate files carry only the fields their stage has filled, not empty
 placeholders for later ones. Columns prefixed `src_` keep source-specific
@@ -47,9 +47,9 @@ be usable in the final dataset.
 | `party` | string | `"D"` or `"R"` | Derive from `contest_id` if not given directly. Rows for other parties (e.g. Ballotpedia's `2012L`, `2016L`) are dropped. Kept as a string code rather than a number, so it needs no lookup and matches `contest_id`; Source 1's numeric party code stays in a `src_` column |
 | `endorsee` | string | Candidate being endorsed | Standardize name format (e.g., full name, consistent capitalization) across sources |
 | `endorser` | string | Name of the person or group making the endorsement | Standardize name format. Each standardized name (with `endorser_state`, to separate people who share a name) maps to one `endorser_id` |
-| `endorser_id` | string | Stable identifier for the endorser, the same across sources and contests | Bioguide ID (e.g. `S000148`) for anyone who has ever served in Congress, even when they endorsed as a governor or private citizen; a pipeline-generated ID (`E00001`, `E00002`, ...) for everyone else, including organizations and newspapers. Assigned through `data/lookups/reference/endorser_ids.csv`. Never `NA` |
+| `endorser_id` | string | Stable identifier for the endorser, the same across sources and contests | Bioguide ID (e.g. `S000148`) for anyone who has ever served in Congress, even when they endorsed as a governor or private citizen; a pipeline-generated ID (`E00001`, `E00002`, ...) for everyone else, including organizations and newspapers. Assigned at Match from the officeholder roster (`officeholders.csv`); `data/lookups/reference/endorser_ids.csv` (one row per ID) is built later from the IDs assigned. Never `NA` |
 | `endorser_description` | string | Describes the endorser's office or role on the date of the endorsement. An endorser whose office changes later in the contest keeps the description, and the weight, that applied when they endorsed; the change creates no new row. | Maps directly from `description`. Not every endorser holds elected office. Categorized in `endorser_type` |
-| `endorser_type` | string | Office held by the endorser on the date of the endorsement | Assigned at Define scope from the officeholder roster (`officeholders.csv`); `endorser_description` serves as a cross-check. Version 1 values: `"governor"`, `"us_senator"`, `"us_representative"` (non-voting delegates are coded `"us_representative"`; `endorser_description` records that they are delegates). Reserved for later versions: `"other_official"`, `"organization"`, `"labor_union"`, `"newspaper"`, `"other"` |
+| `endorser_type` | string | Office held by the endorser on the date of the endorsement | Assigned at Match from the officeholder roster; `endorser_description` serves as a cross-check. Version 1 values: `"governor"`, `"us_senator"`, `"us_representative"` (non-voting delegates are coded `"us_representative"`; `endorser_description` records that they are delegates). Reserved for later versions: `"other_official"`, `"organization"`, `"labor_union"`, `"newspaper"`, `"other"` |
 | `endorser_state` | string | State associated with the endorser | Standardize to uppercase 2-letter postal code |
 | `district` | numeric | District of the endorser | At-large districts coded as `0` |
 | `date` | date | Date of the endorsement | Standardize to ISO format (`YYYY-MM-DD`). Month-only dates are coded as the first of the month; dates that cannot be determined are `NA`. See `date_precision` |
