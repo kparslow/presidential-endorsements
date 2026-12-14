@@ -22,7 +22,7 @@ stages, and each stage adds the fields it can fill:
 | Standardize | `data/04_standardized/` | Fields the source supplies, in common formats (`contest_id`, `year`, `party`, `endorsee`, `endorser`, `endorser_description`, `endorser_state`, `district`, `date`, `date_precision`, `record_type`, `source_dataset`, `endorsement_evidence`, supplementary fields; `weight` for Source 1), plus `source_row_key` and `src_` columns |
 | Define scope | `data/05_scoped/` | No new fields; keeps in-scope rows (the rest go to `<source>_excluded.csv`) |
 | Corrections | `data/06_corrected/` | No new fields; values corrected from `corrections_<source>.csv` |
-| Match | `data/07_matched/` | `endorser_id`, `endorser_type`, and the working field `match_method` (`"auto"` or `"review"`) |
+| Match | `data/07_matched/` | `endorser_id`, `endorser_type`, and the working field `match_method` (`"auto"` or `"review"`); a row recording several unnamed endorsers is split into one row per `U#####` ID |
 | Final clean | `data/08_source_final/` | In-scope rows only; every core field the source can supply |
 | Merge | `data/09_merged/` | `also_in_sources` |
 
@@ -47,7 +47,7 @@ be usable in the final dataset.
 | `party` | string | `"D"` or `"R"` | Derive from `contest_id` if not given directly. Rows for other parties (e.g. Ballotpedia's `2012L`, `2016L`) are dropped. Kept as a string code rather than a number, so it needs no lookup and matches `contest_id`; Source 1's numeric party code stays in a `src_` column |
 | `endorsee` | string | Candidate being endorsed | Standardize name format (e.g., full name, consistent capitalization) across sources |
 | `endorser` | string | Name of the person or group making the endorsement | Standardize name format. Each standardized name (with `endorser_state`, to separate people who share a name) maps to one `endorser_id` |
-| `endorser_id` | string | Stable identifier for the endorser, the same across sources and contests | Bioguide ID (e.g. `S000148`) for anyone who has ever served in Congress, even when they endorsed as a governor or private citizen; a pipeline-generated ID (`E00001`, `E00002`, ...) for everyone else, including organizations and newspapers. Assigned at Match from the officeholder roster (`officeholders.csv`); `data/lookups/reference/endorser_ids.csv` (one row per ID) is built later from the IDs assigned. Never `NA` |
+| `endorser_id` | string | Stable identifier for the endorser, the same across sources and contests | Bioguide ID (e.g. `S000148`) for anyone who has ever served in Congress, even when they endorsed as a governor or private citizen; a pipeline-generated ID (`E00001`, `E00002`, ...) for everyone else, including organizations and newspapers; a `U#####` ID (`U00001`, ...) for each endorser a source records without naming, listed in `data/lookups/reference/unattributed_endorsers.csv`. Assigned at Match from the officeholder roster (`officeholders.csv`); `data/lookups/reference/endorser_ids.csv` (one row per ID) is built later from the IDs assigned. Never `NA` |
 | `endorser_description` | string | Describes the endorser's office or role on the date of the endorsement. An endorser whose office changes later in the contest keeps the description, and the weight, that applied when they endorsed; the change creates no new row. | Maps directly from `description`. Not every endorser holds elected office. Categorized in `endorser_type` |
 | `endorser_type` | string | Office held by the endorser on the date of the endorsement | Assigned at Match from the officeholder roster; `endorser_description` serves as a cross-check. Version 1 values: `"governor"`, `"us_senator"`, `"us_representative"` (non-voting delegates are coded `"us_representative"`; `endorser_description` records that they are delegates). Reserved for later versions: `"other_official"`, `"organization"`, `"labor_union"`, `"newspaper"`, `"other"` |
 | `endorser_state` | string | State associated with the endorser | Standardize to uppercase 2-letter postal code |
@@ -61,7 +61,7 @@ be usable in the final dataset.
 | `previous_endorsee` | string, nullable | For an `"endorsement"` row, the candidate the same endorser endorsed most recently before it in the same contest | Derived from each endorser's endorsements in date order (same `endorser_id`, same `contest_id`), or taken from the source when it states the switch (Source 3 `switch_direction = "from"`). `NA` for an endorser's first endorsement in a contest, and when undated rows make the order unknown |
 | `switch_type` | string, nullable | How the endorser came to switch, for rows with a `previous_endorsee` | Checked in this order: `"after_withdrawal"` if a `"withdrawal"` row by the same endorser for the previous endorsee comes before this endorsement; `"after_exit"` if this endorsement is dated on or after the previous endorsee's `exit_date` (`candidates.csv`); `"defection"` if dated before that exit date. `NA` when there is no `previous_endorsee` or a needed date is missing |
 | `source_dataset` | string | Which raw source this row originated from (e.g., `"Cohen et al. 2008"`, `"FiveThirtyEight"`) | Essential for provenance. When an endorsement appears in several sources, this is the source of the row kept (see Source Precedence) |
-| `source_row_key` | string | Identifies the row in its source file, as `"<source or file>:<row>"`, e.g. `"party_decides:4372"`, `"fivethirtyeight:1200"`, `"dia_2008_officials:46"` | Assigned at standardizing and kept in the final dataset for provenance. When duplicates are merged, it is the key of the row kept. The per-source corrections files (`corrections_<source>.csv`) identify rows by this key (their `source_row_key` column) |
+| `source_row_key` | string | Identifies the row in its source file, as `"<source or file>:<row>"`, e.g. `"party_decides:4372"`, `"fivethirtyeight:1200"`, `"dia_2008_officials:46"` | Assigned at standardizing and kept in the final dataset for provenance. A row split at Match into unattributed endorsers gets one key per endorser, `"<key>-1"`, `"<key>-2"`, ... (e.g. `"party_decides:2487-1"`). When duplicates are merged, it is the key of the row kept. The per-source corrections files (`corrections_<source>.csv`) identify rows by this key (their `source_row_key` column) |
 | `also_in_sources` | string, nullable | Other sources that list the same endorsement, separated by `"; "` | Filled during de-duplication; `NA` if only one source lists it |
 | `endorsement_evidence` | string (URL or citation) | Citation or link to the original public evidence of the endorsement — e.g., a news article or press release announcing it | Distinct from `source_dataset`; Source 2: the citation in its source column, which may name a dataset rather than an article. |
 
@@ -94,8 +94,9 @@ final dataset and documented in `docs/codebook.md`.
 | --- | --- | --- | --- | --- |
 | `contests.csv` | contest | `contest_id` | `contest_id`, `first_contest_date`, `settlement_date`, `nominee` | not started |
 | `candidates.csv` | candidate × contest | `contest_id` + `candidate` | `contest_id`, `candidate`, `entry_date`, `exit_date`, `home_state`, `declared`, `date_source`, `notes` | in progress (172 rows; 47 entry dates missing) |
-| `endorser_ids.csv` | endorser | `endorser_id` | `endorser_id`, `endorser` (standardized name), `endorser_state`, `id_source` (`"bioguide"` or `"generated"`) | not started |
+| `endorser_ids.csv` | endorser | `endorser_id` | `endorser_id`, `endorser` (standardized name), `endorser_state`, `id_source` (`"bioguide"`, `"generated"` or `"unattributed"`) | not started |
 | `officeholders.csv` | person × office × term | `endorser_id` + `office` + `start_date` | see `officeholders.csv` columns below | done (14,668 rows: Congress and governors, 1969–2024) |
+| `unattributed_endorsers.csv` | unattributed endorser × source row | `endorser_id` + `source_row_key` | `endorser_id`, `source_row_key`, `endorser_type`, `state`, `contest_id`, `note` | done (6 rows: U00001–U00003 for `party_decides:2487` and `fivethirtyeight:1229`) |
 | `state_codes.csv` | way of writing a state | `state_raw` | `state_raw`, `state_code`, `state_name`, `note` | done (56 postal codes + source variants) |
 
 `candidates.csv` columns:
@@ -148,7 +149,8 @@ Relationships to the final dataset:
 - Every `endorsee` + `contest_id` exists in `candidates.csv`.
 - Every `endorser_id` exists in `endorser_ids.csv`, and each ID has exactly one standardized name.
 - Every endorser in the final dataset is in office on the endorsement date according to
-  `officeholders.csv`. The roster lists every governor, U.S. senator, U.S. representative and
+  `officeholders.csv`, in the row's state. Unattributed endorsers (`U#####`) are the
+  exception: their office and state come from `unattributed_endorsers.csv`. The roster lists every governor, U.S. senator, U.S. representative and
   non-voting delegate in office from 1969 to 2024, so it also identifies officeholders who did not
   endorse.
 - `post_primary` is derived from `contests.settlement_date`; `home_state_endorsement`
