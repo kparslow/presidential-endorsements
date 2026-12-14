@@ -7,8 +7,9 @@ inspected, and cleaned.
 
 **Endorser scope.** Version 1 of the final dataset covers endorsements by
 sitting governors, U.S. senators and U.S. representatives (including non-voting
-delegates), classified by the office held on the date of the endorsement (see
-`docs/final_schema.md`, Endorser scope). Several sources also record other
+delegates), classified by the office held on the date of the endorsement; officeholders-elect
+are included between the November general election they won and taking office
+(see `docs/final_schema.md`, Endorser scope). Several sources also record other
 endorsers. Those rows are kept in the raw and reviewed files and removed during
 cleaning. Each source below notes what its scope means for version 1.
 
@@ -98,9 +99,10 @@ states ("IN, KY"; "NJ, PA, DE, MD") and get `endorser_state = NA`, with the orig
       can be joined on `Endorsement number` if an analysis needs it
 - [ ] Decide on treatment of the ~61-62% missingness in ideology-related
       columns (analysis decision; values are carried over as given)
-- [ ] Keep only in-scope rows for version 1 (sitting governors, U.S. senators,
-      U.S. representatives, by `Description` at the time of endorsement);
-      record the number of rows kept and removed
+- [x] Keep only in-scope rows for version 1 (`scripts/04_scope/`): 1,372 rows kept
+- [x] Apply source corrections (`corrections_source1_party_decides.csv`, 21 rows): 1,368 rows
+- [x] Match endorsers to the officeholder roster (`scripts/06_match/`): 1,370
+      rows with `endorser_id` and `endorser_type` (see Endorser Matching)
       
 ### Join Key(s)
 
@@ -247,6 +249,10 @@ contests from 1972 to 2012
     (codebook Appendix B, via `data/lookups/crosswalks/tpd_weights.csv`), using `description`
 - [X] Drop empty `url` column
 - [X] Rename columns to match final schema naming convention
+- [x] Keep only in-scope rows for version 1 (`scripts/04_scope/`): 3,416 rows kept
+- [x] Apply source corrections (`corrections_source2_fivethirtyeight.csv`, 62 rows): 3,398 rows
+- [x] Match endorsers to the officeholder roster (`scripts/06_match/`): 3,400
+      rows with `endorser_id` and `endorser_type` (see Endorser Matching)
 - [ ] **Merge with Source 1 for 1980-2004** using the Source Precedence rule in
     `docs/final_schema.md`: match on a composite key (see Join Keys); for matched pairs keep
     the more detailed row and list the other source in `also_in_sources`; keep Source 2 rows
@@ -256,7 +262,9 @@ contests from 1972 to 2012
 
 - No pre-built numeric ID (unlike Source 1's `Endorsement number`/`Endorser number`).
 Matching to Source 1 will likely require a composite key — candidate/contest/endorser name/date —
-with attention to name-formatting differences between sources.
+with attention to name-formatting differences between sources. Since the Match stage, every
+row carries `endorser_id`, so the merge compares `endorser_id` + `endorsee` + `contest_id`
+(Source Precedence in `docs/final_schema.md`) rather than names.
 
 ### Notes
 
@@ -460,20 +468,25 @@ Extracted row counts include rows flagged for review (`parsed_ok = FALSE`, e.g.
       rows keyed by `src_row_key` (`<file>:<row_id>`)
 - [X] Keep `switch_direction` / `switch_candidate` as `src_` columns for
       `previous_endorsee` and `switch_type`, derived after merging
-- [ ] Apply `corrections_source3_dia.csv` (CD states, date typo, ...)
+- [x] Apply `corrections_source3_dia.csv` (13 rows: CD states, date typo,
+      a missing state, a reversed name, ...)
 - [ ] Parse month-only dates (precision `"month"`); decide rows 46 and 159
 - [ ] Resolve relative `evidence_url` links once each page's URL is recorded
 - [ ] Post-primary indicator from dates and `contests.csv` after merging; the
       page flags are kept as `src_post_primary`
-- [ ] Keep only in-scope rows for version 1: the officials files, governors,
-      U.S. senators and U.S. representatives only
+- [x] Keep only in-scope rows for version 1 (`scripts/04_scope/`): the officials
+      files, governors, U.S. senators and U.S. representatives only; 754 rows kept
+- [x] Match endorsers to the officeholder roster (`scripts/06_match/`): 754 rows
+      with `endorser_id` and `endorser_type` (see Endorser Matching)
       
 ### Join Key(s)
  
 - No IDs in the source. Matching to Sources 1 and 2 (2004D, 2008D/R, 2012R) will
   need a composite key — `contest_id` + standardized `endorsee` + standardized
   endorser name (+ `state`/`district` for officials) — with attention to name
-  formats (e.g. "Rep. Mike Rogers (AL-3)" vs. Source 1/2 formats).
+  formats (e.g. "Rep. Mike Rogers (AL-3)" vs. Source 1/2 formats). Since the Match
+  stage, rows carry `endorser_id`, so the merge compares `endorser_id` + `endorsee` +
+  `contest_id` rather than names.
   
 ### Notes
  
@@ -636,25 +649,30 @@ All three pages are UTF-8. No rows are flagged `parsed_ok = FALSE`.
 - [ ] Fill blank states from other tables or files after merging (not in review)
 - [ ] Set `post_primary` from `page_section`, `stage` and `date` (after merging; page
       labels kept as `src_page_section` and `src_stage`)
-- [ ] Identify which endorsers in the 2024 general tables (613 rows) and the
+- [x] Identify which endorsers in the 2024 general tables (613 rows) and the
       master table are sitting governors, U.S. senators or U.S.
-      representatives (matching to other tables, other sources or the
-      officeholder roster); full descriptions for other endorsers are left
-      for later versions.
+      representatives: done at Define scope and Match, against the
+      officeholder roster (see Endorser Matching); full descriptions for
+      other endorsers are left for later versions.
 - [ ] Clean `evidence_url`: strip HTML markup; recode "source not available" and
       "N/A" to `NA`
 - [ ] Match master-table rows to the 2020 and 2024 pages, then to other sources, using
       the Source Precedence rule in `docs/final_schema.md`
-- [ ] Keep only in-scope rows for version 1; other officeholders (e.g. mayors,
+- [x] Keep only in-scope rows for version 1; other officeholders (e.g. mayors,
       state legislators), former officeholders and individuals in the
-      cross-party lists are out of scope
+      cross-party lists are out of scope (`scripts/04_scope/`; 2,352 rows kept)
+- [x] Apply source corrections (`corrections_source4_ballotpedia.csv`, 12 rows):
+      2,348 rows
+- [x] Match endorsers to the officeholder roster (`scripts/06_match/`): 2,348 rows
+      with `endorser_id` and `endorser_type` (see Endorser Matching)
       
 ### Join Key(s)
  
 - Between Ballotpedia files: `endorser_url` + `endorsee` + `contest_id`.
 - With other sources: a composite key of `contest_id` + standardized `endorsee` +
   standardized endorser name (+ `state` for officials). No district numbers are
-  available to help match House members.
+  available to help match House members. Since the Match stage, rows carry
+  `endorser_id`, so the merge compares `endorser_id` + `endorsee` + `contest_id`.
   
 ### Notes
  
@@ -750,6 +768,78 @@ counted.
   same-name relatives (e.g. Bob Casey Sr., Larry Hogan and Tom Kean are not
   their congressional namesakes) and a governor who served in Congress for
   another state (Mitt Romney).
+- William Lacy Clay Sr. (C000488, MO-1, 1969–2001) and his son Wm. Lacy Clay
+  (C001049, 2001–2021) checked before matching (2026-12-14): terms are
+  correct and do not overlap. The son's first name is listed as "Wm.", so
+  sources' "William Lacy Clay" rows from 2001 on are settled in review.
+
+## Endorser Matching
+
+**Scripts:** `scripts/06_match/match_<source>.R`, one per source, each calling
+`match_to_roster()` (`scripts/functions/match_to_roster.R`; its header comment
+gives the full rules).
+**Output:** `data/07_matched/<source>_matched.csv`, the corrected rows with
+`endorser_id`, `endorser_type` and the working field `match_method`
+(`"auto"` or `"review"`, dropped at final clean).
+**Status:** complete for all four sources (2026-12-14); every row has an
+`endorser_id`.
+
+**How rows are matched.**
+- A row's name is reduced to its first and last word without suffixes, with
+  nicknames mapped through `data/lookups/crosswalks/nicknames.csv`, and
+  compared with the roster's names within the row's state (nationwide when the
+  row has no state).
+- A row is matched automatically when exactly one person with that name held
+  exactly one version 1 office on the endorsement date.
+- An undated row is tested against a window: January 1 two years before the
+  contest year to the end of the contest year, narrowed to the endorsee's
+  candidacy (`entry_date` to `exit_date` in `candidates.csv`) where known. It
+  is matched automatically when exactly one person with that name held exactly
+  one office during the window and held it to the window's end.
+- Source 4 rows without a date use a date read from a tweet or a dated URL in
+  the evidence link (`src_link_date`, found at Define scope) for matching only;
+  the `date` column is not changed.
+- All other rows are settled by hand in `data/lookups/crosswalks/match_<source>_review.csv`
+  (Excel; one line per endorser and state, with the possible roster matches and
+  their terms). A decision is applied only to rows on which that person held
+  office on the date (or in the window), in the row's state. This keeps
+  same-name relatives apart (William Lacy Clay Sr. and Jr.) and catches wrong
+  states in the sources (Herschler, WV for WY) and IDs pasted into the wrong
+  line of a review file.
+- Decisions are reused across sources: lines without a decision are filled
+  from the other sources' review files and from Source 4's scope identity
+  review when those agree (column `copied_from`). A row without a state takes a
+  decision made for the same name in any state.
+- Officeholders-elect: a decided person who held no office on the endorsement
+  date is matched when the date falls between the November general election
+  and the January start of the term won in it; `endorser_type` is the office
+  won (five Source 4 rows, November 2022). Winners of special elections are
+  not covered.
+- Rows that record several unnamed endorsers are split into one row per
+  `U#####` ID (see Source Corrections, Unattributed endorsers).
+
+**Results.**
+
+| Source | Corrected rows | Matched rows | Automatic | By review | Review lines |
+| --- | --- | --- | --- | --- | --- |
+| 1. The Party Decides | 1,368 | 1,370 | 1,298 | 72 | 62 |
+| 2. FiveThirtyEight | 3,398 | 3,400 | 3,283 | 117 | 85 |
+| 3. Democracy in Action | 754 | 754 | 729 | 25 | 36 |
+| 4. Ballotpedia | 2,348 | 2,348 | 2,291 | 57 | 48 |
+
+Sources 1 and 2 have two more matched than corrected rows because their row
+for three unnamed North Carolina representatives is split into three.
+
+**Source errors found by matching** were added to the corrections files and
+the corrections re-run: wrong or missing states (Sheffield, AL for AK;
+Herschler, WV for WY; McConnell, blank), a reversed name ("Scott Austin" for
+Austin Scott), descriptions naming an office held later or earlier (Roemer,
+Wicker), endorsements made before taking or after leaving office (Campbell,
+Anaya, Paterson, Edwards, Trone, Bonior) or by someone who never held a
+version 1 office (Mendoza), and wrong or missing dates (Cazayoux, Kim,
+Ricketts, Budd, Armstrong). For Cazayoux (2008-06-12) and Armstrong
+(2024-06-08) no report of the day was found; the date is that of a report
+of the endorsement or support, as their correction reasons state.
 
 ## Source Corrections
 

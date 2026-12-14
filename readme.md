@@ -13,9 +13,10 @@ the purpose of understanding who they endorse and when they endorse.
 ## Project Status
 
 *In progress — data compilation phase.* Raw data from all four sources
-has been acquired and extracted. Manual review is complete. All four
-sources have a rough clean (standardized intermediate files); source
-corrections and merging are next.
+has been acquired, extracted and reviewed. For all four sources the
+in-scope rows have been selected, source errors corrected, and every
+endorser matched to the officeholder roster (`endorser_id`,
+`endorser_type`). The final clean of each source and the merge are next.
 
 ## Overview
 
@@ -57,9 +58,11 @@ The scope is applied with these rules:
   example, from the House to the Senate) is classified separately for
   each endorsement.
 - Non-voting delegates to the U.S. House are included.
-- Former officeholders, officeholders-elect who have not yet taken
-  office, and party officials (for example, national or state party
-  chairs) are excluded.
+- Officeholders-elect are included between the November general election
+  they won and taking office the next January, classified by the office
+  won.
+- Former officeholders, candidates who have not yet won, and party
+  officials (for example, national or state party chairs) are excluded.
 - Endorsements by other types of endorsers that appear in the sources
   remain in the raw and reviewed source files, so later versions can
   build on them.
@@ -89,11 +92,33 @@ The scope is applied with these rules:
     │   │   ├── source2_fivethirtyeight_standardized.csv
     │   │   ├── source3_dia_standardized.csv
     │   │   └── source4_ballotpedia_standardized.csv
+    │   ├── 05_scoped
+    │   │   ├── source1_party_decides_excluded.csv
+    │   │   ├── source1_party_decides_scoped.csv
+    │   │   ├── source2_fivethirtyeight_excluded.csv
+    │   │   ├── source2_fivethirtyeight_scoped.csv
+    │   │   ├── source3_dia_excluded.csv
+    │   │   ├── source3_dia_scoped.csv
+    │   │   ├── source4_ballotpedia_excluded.csv
+    │   │   └── source4_ballotpedia_scoped.csv
+    │   ├── 06_corrected
+    │   │   ├── source1_party_decides_corrected.csv
+    │   │   ├── source2_fivethirtyeight_corrected.csv
+    │   │   ├── source3_dia_corrected.csv
+    │   │   └── source4_ballotpedia_corrected.csv
+    │   ├── 07_matched
+    │   │   ├── source1_party_decides_matched.csv
+    │   │   ├── source2_fivethirtyeight_matched.csv
+    │   │   ├── source3_dia_matched.csv
+    │   │   └── source4_ballotpedia_matched.csv
     │   ├── lookups
     │   │   ├── crosswalks
     │   │   └── reference
     │   └── scratch
-    │       └── pass1_options.csv
+    │       ├── exploration
+    │       ├── pass1_options.csv
+    │       ├── roster
+    │       └── source4_old.csv
     ├── docs
     │   ├── data_sources.md
     │   ├── final_schema.md
@@ -125,11 +150,30 @@ The scope is applied with these rules:
         │   ├── standardize_source2_fivethirtyeight.R
         │   ├── standardize_source3_dia.R
         │   └── standardize_source4_ballotpedia.R
+        ├── 04_scope
+        │   ├── scope_source1_party_decides.R
+        │   ├── scope_source2_fivethirtyeight.R
+        │   ├── scope_source3_dia.R
+        │   └── scope_source4_ballotpedia.R
+        ├── 05_correct
+        │   ├── correct_source1_party_decides.R
+        │   ├── correct_source2_fivethirtyeight.R
+        │   ├── correct_source3_dia.R
+        │   └── correct_source4_ballotpedia.R
+        ├── 06_match
+        │   ├── match_source1_party_decides.R
+        │   ├── match_source2_fivethirtyeight.R
+        │   ├── match_source3_dia.R
+        │   └── match_source4_ballotpedia.R
         ├── functions
+        │   ├── apply_corrections.R
         │   ├── endorser_key.R
+        │   ├── match_to_roster.R
         │   ├── parse_dates.R
         │   ├── paths.R
-        │   └── standardize_state.R
+        │   ├── roster_match.R
+        │   ├── standardize_state.R
+        │   └── standardized_columns.R
         ├── lookups
         │   ├── make_candidate_names.R
         │   ├── make_candidates.R
@@ -148,10 +192,16 @@ The scope is applied with these rules:
   change log
 - `data/04_standardized/` — one standardized file per source, in the
   final-schema columns
+- `data/05_scoped/` — in-scope rows per source (`*_scoped.csv`) and the
+  rows left out (`*_excluded.csv`)
+- `data/06_corrected/` — scoped rows with source corrections applied
+- `data/07_matched/` — corrected rows with `endorser_id` and
+  `endorser_type` from the officeholder roster
 - `data/lookups/reference/` — reference tables released with the data
-  (candidates, states)
+  (candidates, officeholders, states, unattributed endorsers)
 - `data/lookups/crosswalks/` — tables that translate source values into
-  standard ones (candidate and endorser names, source corrections)
+  standard ones (candidate names, nicknames, source corrections) and the
+  Excel review files for scope and matching decisions
 - `docs/` — data source documentation (`data_sources.md`), the final
   dataset schema (`final_schema.md`) and the manual review protocol
   (`review_protocol.md`)
@@ -160,9 +210,15 @@ The scope is applied with these rules:
 - `scripts/02_review/` — creates the Excel review copies and exports the
   reviews
 - `scripts/03_standardize/` — one standardizing script per source
+- `scripts/04_scope/` — one script per source keeping the in-scope rows
+- `scripts/05_correct/` — one script per source applying its corrections
+  file
+- `scripts/06_match/` — one script per source matching endorsers to the
+  officeholder roster
 - `scripts/lookups/` — builds and checks the lookup tables
-- `scripts/functions/` — shared functions (e.g. `standardize_state()`)
-  and the folder paths used by every script (`paths.R`)
+- `scripts/functions/` — shared functions (e.g. `standardize_state()`,
+  `apply_corrections()`, `match_to_roster()`) and the folder paths used
+  by every script (`paths.R`)
 
 ## Data Sources
 
@@ -181,16 +237,19 @@ issues, and cleaning steps for each):
 4.  **Ballotpedia** — presidential endorsement pages; 2012–2024 contests
 
 The FiveThirtyEight raw file was shared through personal correspondence
-and is not included in this repository. Its standardized intermediate
-file is likewise excluded; the cleaning script stops with a message if
-the raw file is absent. Its rows are included in the final dataset; the
-raw file is available on request from FiveThirtyEight.
+and is not included in this repository. Its intermediate files
+(standardized, scoped, corrected and matched) are likewise excluded; the
+cleaning script stops with a message if the raw file is absent. Its rows
+are included in the final dataset; the raw file is available on request
+from FiveThirtyEight.
 
 ## Reproducing the Pipeline
 
 Scripts are organized by stage in `scripts/` (extraction, review,
-lookups, standardizing). A single script to run the full pipeline in
-order will be added once the cleaning and merging stages are written.
+lookups, standardizing, scope, corrections, matching), and are run from
+the repository root in that order. A single script to run the full
+pipeline in order will be added once the cleaning and merging stages are
+written.
 
 ## Requirements
 

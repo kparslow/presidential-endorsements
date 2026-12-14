@@ -13,7 +13,7 @@ of political insiders for the purpose of understanding who they endorse and when
 
 ## Project Status
 
-*In progress — data compilation phase.* Raw data from all four sources has been acquired and extracted. Manual review is complete. All four sources have a rough clean (standardized intermediate files); source corrections and merging are next.
+*In progress — data compilation phase.* Raw data from all four sources has been acquired, extracted and reviewed. For all four sources the in-scope rows have been selected, source errors corrected, and every endorser matched to the officeholder roster (`endorser_id`, `endorser_type`). The final clean of each source and the merge are next.
 
 ## Overview
 
@@ -45,8 +45,10 @@ The scope is applied with these rules:
   An endorser who changes office during a contest (for example, from the House
   to the Senate) is classified separately for each endorsement.
 - Non-voting delegates to the U.S. House are included.
-- Former officeholders, officeholders-elect who have not yet taken office, and
-  party officials (for example, national or state party chairs) are excluded.
+- Officeholders-elect are included between the November general election they
+  won and taking office the next January, classified by the office won.
+- Former officeholders, candidates who have not yet won, and party officials
+  (for example, national or state party chairs) are excluded.
 - Endorsements by other types of endorsers that appear in the sources remain in
   the raw and reviewed source files, so later versions can build on them.
 
@@ -62,17 +64,26 @@ fs::dir_tree(path = ".", recurse = 2, regexp = "\\.git|\\.Rproj|\\.user|renv", i
 - `data/02_review/` — Excel review copies, the only files edited by hand
 - `data/03_reviewed/` — reviewed files exported to CSV, each with a change log
 - `data/04_standardized/` — one standardized file per source, in the final-schema columns
-- `data/lookups/reference/` — reference tables released with the data (candidates, states)
+- `data/05_scoped/` — in-scope rows per source (`*_scoped.csv`) and the rows left out (`*_excluded.csv`)
+- `data/06_corrected/` — scoped rows with source corrections applied
+- `data/07_matched/` — corrected rows with `endorser_id` and `endorser_type` from the officeholder roster
+- `data/lookups/reference/` — reference tables released with the data (candidates,
+  officeholders, states, unattributed endorsers)
 - `data/lookups/crosswalks/` — tables that translate source values into standard
-  ones (candidate and endorser names, source corrections)
+  ones (candidate names, nicknames, source corrections) and the Excel review files
+  for scope and matching decisions
 - `docs/` — data source documentation (`data_sources.md`), the final dataset
   schema (`final_schema.md`) and the manual review protocol (`review_protocol.md`)
 - `scripts/01_extraction/` — one script per HTML page, extracting endorsements to CSV
 - `scripts/02_review/` — creates the Excel review copies and exports the reviews
 - `scripts/03_standardize/` — one standardizing script per source
+- `scripts/04_scope/` — one script per source keeping the in-scope rows
+- `scripts/05_correct/` — one script per source applying its corrections file
+- `scripts/06_match/` — one script per source matching endorsers to the officeholder roster
 - `scripts/lookups/` — builds and checks the lookup tables
-- `scripts/functions/` — shared functions (e.g. `standardize_state()`) and the
-  folder paths used by every script (`paths.R`)
+- `scripts/functions/` — shared functions (e.g. `standardize_state()`,
+  `apply_corrections()`, `match_to_roster()`) and the folder paths used by every
+  script (`paths.R`)
 
 ## Data Sources
 
@@ -85,11 +96,11 @@ This project compiles data from the following sources (see `docs/data_sources.md
 4. **Ballotpedia** — presidential endorsement pages; 2012–2024 contests
 
 The FiveThirtyEight raw file was shared through personal correspondence and is not
-included in this repository. Its standardized intermediate file is likewise excluded; the cleaning script stops with a message if the raw file is absent. Its rows are included in the final dataset; the raw file is available on request from FiveThirtyEight.
+included in this repository. Its intermediate files (standardized, scoped, corrected and matched) are likewise excluded; the cleaning script stops with a message if the raw file is absent. Its rows are included in the final dataset; the raw file is available on request from FiveThirtyEight.
 
 ## Reproducing the Pipeline
 
-Scripts are organized by stage in `scripts/` (extraction, review, lookups, standardizing). A single script
+Scripts are organized by stage in `scripts/` (extraction, review, lookups, standardizing, scope, corrections, matching), and are run from the repository root in that order. A single script
 to run the full pipeline in order will be added once the cleaning and merging stages are
 written.
 

@@ -24,7 +24,7 @@ stages, and each stage adds the fields it can fill:
 | Define scope | `data/05_scoped/` | No new fields; keeps in-scope rows (the rest go to `<source>_excluded.csv`) |
 | Corrections | `data/06_corrected/` | No new fields; values corrected from `corrections_<source>.csv` |
 | Match | `data/07_matched/` | `endorser_id`, `endorser_type`, and the working field `match_method` (`"auto"` or `"review"`); a row recording several unnamed endorsers is split into one row per `U#####` ID |
-| Final clean | `data/08_source_final/` | In-scope rows only; every core field the source can supply |
+| Final clean | `data/08_source_final/` | In-scope rows only; every core field the source can supply; `match_method` dropped, and every row has an `endorser_id` |
 | Merge | `data/09_merged/` | `also_in_sources` |
 
 Intermediate files carry only the fields their stage has filled, not empty
@@ -118,8 +118,8 @@ final dataset and documented in `docs/codebook.md`.
 a term is split where the person changed party during it):
 - `endorser_id`: Bioguide ID for anyone who has served in Congress, including
   governors who served there before or after; a generated `E#####` ID for
-  other governors. These generated IDs replace the provisional IDs in
-  `endorser_names.csv` when endorsers are matched to the roster.
+  other governors. Source rows get these IDs at Match (`scripts/06_match/`);
+  the provisional IDs in `endorser_names.csv` are not used.
 - `full_name`, `first_name`, `middle_name`, `last_name`, `suffix`, `nickname`:
   name parts used for matching endorsers to the roster.
 - `office`: `governor`, `us_senator` or `us_representative`.
@@ -162,8 +162,9 @@ postal codes (50 states, DC and five territories) with their names, plus the
 other ways sources write a state (e.g. `GUAM`, `USVI`). Cleaning scripts check
 every source's states against it and stop on a value it does not list.
 
-The pipeline's working lookups (`candidate_names.csv`, `tpd_weights.csv`,
-`match_decisions.csv`, `corrections_<source>.csv`) are stored in `data/lookups/crosswalks/`. They translate
+The pipeline's working lookups (`candidate_names.csv`, `nicknames.csv`, `tpd_weights.csv`,
+`corrections_<source>.csv`, and the review files `scope_<source>_*_review.csv` and
+`match_<source>_review.csv`) are stored in `data/lookups/crosswalks/`. They translate
 source values into standard ones, and are not reference tables.
 ---
 
@@ -312,6 +313,10 @@ tracked here so they don't get lost:
         `E#####` ID for all others, assigned through
         `data/lookups/reference/endorser_ids.csv`. Matching in de-duplication and
         `previous_endorsee` uses `endorser_id`, not the name.
+      - **Update (2026-12-14):** IDs are assigned at Match from
+        `officeholders.csv`; `endorser_ids.csv` is built later from the IDs
+        assigned. Endorsers a source records without naming get `U#####` IDs
+        (`unattributed_endorsers.csv`).
 - [x] **Officeholder roster design**
       - **Decision (2026-12-11):** One row per person × office × term with
         start and end dates, rather than one row per officeholder × contest,
@@ -321,6 +326,18 @@ tracked here so they don't get lost:
         excludes territorial governors. Governors who never served in
         Congress get new `E#####` IDs; the IDs in `endorser_names.csv` are
         provisional and are replaced by the roster's.
+- [x] **Endorser matching** (Match stage, `scripts/06_match/`)
+      - **Decision (2026-12-14):** Its own stage after corrections, writing
+        `data/07_matched/`; final clean and merge move to `08_source_final`
+        and `09_merged`. Adds `endorser_id`, `endorser_type` and the working
+        field `match_method`. Shared function `match_to_roster()`; one
+        Excel review file per source (one line per endorser and state),
+        with decisions reused across sources. A decision applies only where
+        the person held office on the date (or in the window), in the row's
+        state. Undated rows are tested against the contest window narrowed
+        to the endorsee's candidacy. Source errors found while matching go
+        to the corrections files. See `docs/data_sources.md`, Endorser
+        Matching.
 - [x] **Row identifiers and which stage fills each field**
       - **Decision (2026-12-11):** `endorsement_id` is assigned last, in
         the final dataset only. Before that, rows are identified by
