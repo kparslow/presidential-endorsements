@@ -55,7 +55,12 @@
 #      as one span (roster_spans()). Auto matches are made first, also for
 #      names that have a review decision.
 #   4. Review decision: everything else is settled in the review file; an
-#      undated row is tested against the same window.
+#      undated row is tested against the same window. A dated row whose
+#      decided person held no office on the date is matched as an
+#      officeholder-elect when the date falls between a November general
+#      election and the start of the term won in it (January of the next
+#      year); endorser_type is the office won. These rows are listed in the
+#      Console.
 #
 # Review file (Excel; save as CSV; re-run). One row per endorser + state.
 #   possible_matches lists roster people with the same name key or the same
@@ -274,20 +279,60 @@ match_to_roster <- function(corrected, review_path, roster, nicknames,
   # The decided person must have held office on the date (or in the window)
   # and, when the row has a state, in that state
   person_states <- dplyr::distinct(roster, endorser_id, state)
-  by_review <- rows |>
+  decided_rows <- rows |>
     dplyr::filter(!is.na(decided_id), decided_id != "none",
                   !source_row_key %in% by_auto$source_row_key) |>
-    dplyr::transmute(source_row_key, endorser_id = decided_id) |>
+    dplyr::transmute(source_row_key, endorser_id = decided_id)
+  state_ok <- function(h) {
+    h |>
+      dplyr::left_join(dplyr::select(rows, source_row_key, match_state),
+                       by = "source_row_key") |>
+      dplyr::filter(is.na(match_state) |
+                      paste(endorser_id, match_state) %in%
+                      paste(person_states$endorser_id, person_states$state))
+  }
+  by_review <- decided_rows |>
     in_office() |>
-    dplyr::left_join(dplyr::select(rows, source_row_key, match_state),
-                     by = "source_row_key") |>
-    dplyr::filter(is.na(match_state) |
-                    paste(endorser_id, match_state) %in%
-                    paste(person_states$endorser_id, person_states$state)) |>
+    state_ok() |>
     dplyr::add_count(source_row_key, name = "n_types") |>
     dplyr::filter(n_types == 1) |>
     dplyr::transmute(source_row_key, endorser_id, endorser_type,
                      match_method = "review")
+
+  # Officeholders-elect: a dated row whose decided person held no office on
+  # the date but had won a November general election for a term starting the
+  # next January. endorser_type is the office they were elected to.
+  election_day <- function(year) {
+    nov1 <- as.Date(sprintf("%d-11-01", year))   # sprintf keeps length 0
+    first_monday <- nov1 + (8 - as.integer(format(nov1, "%u"))) %% 7
+    first_monday + 1
+  }
+  elect <- decided_rows |>
+    dplyr::filter(!source_row_key %in% by_review$source_row_key) |>
+    dplyr::anti_join(in_office(decided_rows), by = "source_row_key") |>
+    dplyr::inner_join(dplyr::select(rows, source_row_key, test_date),
+                      by = "source_row_key") |>
+    dplyr::filter(!is.na(test_date)) |>
+    dplyr::inner_join(dplyr::select(spans, endorser_id, endorser_type, start),
+                      by = "endorser_id", relationship = "many-to-many") |>
+    dplyr::filter(format(start, "%m") == "01",
+                  test_date >= election_day(as.integer(format(start, "%Y")) - 1),
+                  test_date < start) |>
+    state_ok() |>
+    dplyr::distinct(source_row_key, endorser_id, endorser_type) |>
+    dplyr::add_count(source_row_key, name = "n_types") |>
+    dplyr::filter(n_types == 1) |>
+    dplyr::transmute(source_row_key, endorser_id, endorser_type,
+                     match_method = "review")
+  if (nrow(elect) > 0) {
+    cat("\n=== Matched as officeholders-elect (elected, not yet sworn in) ===\n")
+    print(dplyr::left_join(elect, dplyr::select(rows, source_row_key, endorser,
+                                                date),
+                           by = "source_row_key") |>
+            dplyr::select(source_row_key, endorser, date, endorser_id,
+                          endorser_type), n = Inf)
+  }
+  by_review <- dplyr::bind_rows(by_review, elect)
 
   matched <- dplyr::bind_rows(by_auto, by_review, by_unattributed)
   stopifnot(!anyDuplicated(matched$source_row_key))
