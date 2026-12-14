@@ -2,3 +2,6 @@ endorser_id,source_row_key,endorser_type,state,contest_id,note
 U00001,party_decides:2487,us_representative,NC,1996R,"One of three unnamed North Carolina U.S. representatives coded as endorsing Dole on 1995-06-02 (Source 1 endorser ""Unknown"", count 3). The sources found do not name them; the evidence for the group endorsement is recorded on the Source 2 copy of this row (fivethirtyeight:1229). Possible members (NC House Republicans in office with no other Dole row): Funderburk, Jones, Heineman, Myrick, Ballenger, Taylor"
 U00002,party_decides:2487,us_representative,NC,1996R,"Second of the three unnamed North Carolina U.S. representatives in party_decides:2487; see U00001"
 U00003,party_decides:2487,us_representative,NC,1996R,"Third of the three unnamed North Carolina U.S. representatives in party_decides:2487; see U00001"
+U00001,fivethirtyeight:1229,us_representative,NC,1996R,"Source 2 copy of party_decides:2487; see U00001 above"
+U00002,fivethirtyeight:1229,us_representative,NC,1996R,"Source 2 copy of party_decides:2487; see U00002 above"
+U00003,fivethirtyeight:1229,us_representative,NC,1996R,"Source 2 copy of party_decides:2487; see U00003 above"
