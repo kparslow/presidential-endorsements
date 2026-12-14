@@ -514,7 +514,7 @@ contest_id,year,party,endorsee,endorser,endorser_description,endorser_state,date
 1988R,1988,R,Jack Kemp,Connie Mack,U.S. rep.,FL,1988-01-30,day,1988-01-30,0.4,endorsement,Cohen et al. 2008,party_decides:1942,1,South,0.6036798740000002,0.2036798740000002,FALSE,5,2,5189,Kemp,FL,0,0
 1988R,1988,R,George H.W. Bush,Curt Weldon,U.S. rep.,PA,1988-01-30,day,1988-01-30,0.4,endorsement,Cohen et al. 2008,party_decides:1943,1,Northeast,-0.4018854160000001,0.4018854160000001,FALSE,5,2,5196,Bush,PA,0,1
 1988R,1988,R,Jack Kemp,Dan Burton,U.S. rep.,IN,1988-01-30,day,1988-01-30,0.4,endorsement,Cohen et al. 2008,party_decides:1944,1,Midwest,0.7902195219999999,0.3902195219999998,FALSE,5,2,5200,Kemp,IN,0,0
-1988R,1988,R,George H.W. Bush,Dan Coats,U.S. rep.,IN,,none,1988-01-30,0.4,endorsement,Cohen et al. 2008,party_decides:1945,1,Midwest,-0.046294211999999946,0.046294211999999946,FALSE,5,2,5201,Bush,IN,0,1
+1988R,1988,R,George H.W. Bush,Dan Coats,U.S. rep.,IN,1988-03-10,day,1988-01-30,0.4,endorsement,Cohen et al. 2008,party_decides:1945,1,Midwest,-0.046294211999999946,0.046294211999999946,FALSE,5,2,5201,Bush,IN,0,1
 1988R,1988,R,Jack Kemp,Dan Coats,U.S. rep.,IN,1988-01-30,day,1988-01-30,0.4,endorsement,Cohen et al. 2008,party_decides:1946,1,Midwest,-0.046294211999999946,0.446294212,FALSE,5,2,5201,Kemp,IN,0,0
 1988R,1988,R,Bob Dole,Dan Schaefer,U.S. rep.,CO,1988-01-30,day,1988-01-30,0.4,endorsement,Cohen et al. 2008,party_decides:1947,1,West/Plains,0.396737452,0.196737452,FALSE,5,2,5207,Dole,CO,0,0
 1988R,1988,R,George H.W. Bush,David Dreier,U.S. rep.,CA,1988-01-30,day,1988-01-30,0.4,endorsement,Cohen et al. 2008,party_decides:1948,1,West,0.6678028779999998,0.6678028779999998,FALSE,5,2,5217,Bush,CA,0,1
