@@ -1,4 +1,4 @@
-﻿endorser,match_state,n_rows,contests,dates,possible_matches,endorser_id,copied_from
+endorser,match_state,n_rows,contests,dates,possible_matches,endorser_id,copied_from
 L. Roybal-Allard,CA,1,2020D,12/13/19,R000486 Lucille Roybal-Allard (CA): us_representative 1993-01-05 to 2023-01-03,R000486,
 Lou Correa,CA,1,2020D,8/22/19,C001110 J. Luis Correa (CA): us_representative 2017-01-03 to 2025-01-03,C001110,
 Mary Bono,CA,1,2008R,1/24/07,B001228 Mary Bono Mack (CA): us_representative 1998-04-21 to 2013-01-03,B001228,source1_party_decides; source2_fivethirtyeight
@@ -8,7 +8,7 @@ Chris Murphy,CT,2,2008D,2007-01-12; 2008-01-31,M001169 Christopher Murphy (CT): 
 Joe Courtney,CT,1,2008D,no date,C001069 Joe Courtney (CT): us_representative 2007-01-04 to 2025-01-03,C001069,
 Chris Coons,DE,1,2020D,4/25/19,C001088 Christopher A. Coons (DE): us_senator 2010-11-15 to 2027-01-03,C001088,
 David Rivera,FL,1,2012R,no date,R000590 David Rivera (FL): us_representative 2011-01-05 to 2013-01-03,R000590,
-Scott Austin,GA,1,2012R,no date,,,
+Austin Scott,GA,1,2012R,no date,S001157 David Scott (GA): us_representative 2003-01-07 to 2025-01-03 | S001189 Austin Scott (GA): us_representative 2011-01-05 to 2025-01-03,S001189,
 Cindy Axne,IA,1,2020D,1/25/20,A000378 Cynthia Axne (IA): us_representative 2019-01-03 to 2023-01-03,A000378,
 Dan Manzullo,IL,1,2008R,5/15/07,M001138 Donald A. Manzullo (IL): us_representative 1993-01-05 to 2013-01-03,M001138,source2_fivethirtyeight
 Phil Hare,IL,1,2008D,no date,H001040 Phil Hare (IL): us_representative 2007-01-04 to 2011-01-03,H001040,
