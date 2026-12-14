@@ -15,6 +15,14 @@
 #   desc_office   function turning endorser_description into the office it
 #                 names ("governor", "us_senator", "us_representative" or NA);
 #                 used only for the cross-check printed at the end
+#   candidates    data/lookups/reference/candidates.csv (entry and exit dates
+#                 narrow the window of undated rows)
+#   match_date    optional: the date to match on, one per row, when it is not
+#                 the date column (e.g. a date read from the evidence link);
+#                 the date column itself is not changed
+#   extra_review_paths  optional: other decision files with the review
+#                 file's endorser, match_state and endorser_id columns (e.g.
+#                 Source 4's scope identity review)
 #
 # Returns the corrected rows with three columns added:
 #   endorser_id    roster ID (Bioguide or E#####) of the person, or a U##### ID
@@ -40,11 +48,12 @@
 #   3. Auto: exactly one roster person with that key held office on the
 #      endorsement date, in exactly one office. An undated row is tested
 #      against a window, January 1 two years before the contest year to the
-#      end of the contest year: exactly one person with that key held office
-#      during it, in exactly one office, and held that office for the whole
-#      window. Consecutive terms in one office count as one span
-#      (roster_spans()). Auto matches are made first, also for names that have
-#      a review decision.
+#      end of the contest year, narrowed to the endorsee's candidacy (entry
+#      to exit date in candidates.csv) where known: exactly one person with
+#      that key held office during it, in exactly one office, and held that
+#      office to the end of the window. Consecutive terms in one office count
+#      as one span (roster_spans()). Auto matches are made first, also for
+#      names that have a review decision.
 #   4. Review decision: everything else is settled in the review file; an
 #      undated row is tested against the same window.
 #
@@ -61,19 +70,28 @@
 #   state is corrected rather than carried through; other rows are listed in
 #   the Console.
 #   Decisions from the other sources' review files (match_*_review.csv in the
-#   same folder) fill in lines that have none, when those files agree; the
-#   copied_from column names the source. Decisions in the file are never
+#   same folder, and any extra_review_paths) fill in lines that have none,
+#   when those files agree; the copied_from column names the source. A row
+#   without a state takes a decision made for the same name in any state,
+#   when those decisions agree. Decisions in the file are never
 #   overwritten, and keys no longer flagged stay in the file.
 # ==============================================================================
 
 match_to_roster <- function(corrected, review_path, roster, nicknames,
-                            unattributed, desc_office) {
+                            unattributed, desc_office, candidates,
+                            match_date = NULL,
+                            extra_review_paths = character()) {
 
   read_text <- function(path) {
     readr::read_csv(path, col_types = readr::cols(.default = readr::col_character()),
                     na = "")
   }
   stopifnot(!anyDuplicated(corrected$source_row_key))
+  # Date used for matching: the endorsement date unless the source script
+  # passes another (e.g. a date read from the evidence link)
+  if (is.null(match_date)) match_date <- corrected$date
+  stopifnot(length(match_date) == nrow(corrected))
+  corrected$match_date <- match_date
 
   # ---- 1. Unattributed endorsers: one row per U##### ID ---------------------
   stopifnot(all(stringr::str_detect(unattributed$endorser_id, "^U\\d{5}$")),
@@ -114,14 +132,30 @@ match_to_roster <- function(corrected, review_path, roster, nicknames,
   rnames <- roster_names(roster, nicknames)
 
   # ---- Keys, dates and windows ----------------------------------------------
+  # Window for undated rows: January 1 two years before the contest year to
+  # the end of the contest year, narrowed to the endorsee's candidacy (entry
+  # to exit date in candidates.csv) where those dates are known. End is
+  # exclusive, so the exit date is the window's last day.
+  candidacy <- candidates |>
+    dplyr::transmute(contest_id, endorsee = candidate,
+                     entry = as.Date(entry_date),
+                     exit_next = as.Date(exit_date) + 1)
   rows <- corrected |>
+    dplyr::left_join(candidacy, by = c("contest_id", "endorsee"),
+                     relationship = "many-to-one") |>
     dplyr::mutate(
       name_key    = first_last_key(endorser_key(endorser, nicknames)),
       surname     = key_surname(endorser_key(endorser, nicknames)),
       match_state = endorser_state,
-      test_date   = as.Date(date),
+      test_date   = as.Date(match_date),
       win_start   = as.Date(paste0(as.integer(year) - 2, "-01-01")),
-      win_end     = as.Date(paste0(as.integer(year) + 1, "-01-01"))) |>
+      win_end     = as.Date(paste0(as.integer(year) + 1, "-01-01")),
+      n_start     = pmax(win_start, entry, na.rm = TRUE),
+      n_end       = pmin(win_end, exit_next, na.rm = TRUE),
+      # keep the full window if the candidacy dates leave nothing of it
+      ok          = n_start < n_end,
+      win_start   = dplyr::if_else(ok, n_start, win_start),
+      win_end     = dplyr::if_else(ok, n_end, win_end)) |>
     dplyr::select(source_row_key, endorser, match_state, contest_id, date,
                   name_key, surname, test_date, win_start, win_end) |>
     dplyr::filter(!source_row_key %in% by_unattributed$source_row_key)
@@ -156,15 +190,15 @@ match_to_roster <- function(corrected, review_path, roster, nicknames,
     dplyr::filter(!is.na(endorser_id)) |>
     dplyr::select(endorser, match_state, own_id = endorser_id)
 
-  other_paths <- setdiff(
+  other_paths <- c(setdiff(
     list.files(dirname(review_path), "^match_.*_review\\.csv$", full.names = TRUE),
-    review_path)
+    review_path), extra_review_paths)
   prior <- purrr::map(other_paths, \(p) read_text(p) |>
                         dplyr::filter(!is.na(endorser_id)) |>
                         dplyr::transmute(endorser, match_state, endorser_id,
-                                         from = stringr::str_match(
+                                         from = stringr::str_remove_all(
                                            basename(p),
-                                           "^match_(.*)_review\\.csv$")[, 2])) |>
+                                           "^match_|_review\\.csv$|\\.csv$"))) |>
     dplyr::bind_rows(tibble::tibble(endorser = character(),
                                     match_state = character(),
                                     endorser_id = character(),
@@ -176,10 +210,28 @@ match_to_roster <- function(corrected, review_path, roster, nicknames,
                      .groups = "drop")
   stopifnot(all(ok_id(prior$prior_id)))
 
+  # For a row without a state, a decision made for the same name in any
+  # state, when those decisions agree
+  prior_any_state <- prior |>
+    dplyr::filter(prior_id != "none") |>
+    dplyr::group_by(endorser) |>
+    dplyr::filter(dplyr::n_distinct(prior_id) == 1) |>
+    dplyr::summarise(prior_id_ns = dplyr::first(prior_id),
+                     prior_from_ns = paste(sort(unique(prior_from)),
+                                           collapse = "; "),
+                     .groups = "drop")
+
   rows <- rows |>
     dplyr::left_join(own, by = c("endorser", "match_state")) |>
     dplyr::left_join(prior, by = c("endorser", "match_state")) |>
-    dplyr::mutate(decided_id = dplyr::coalesce(own_id, prior_id))
+    dplyr::left_join(prior_any_state, by = "endorser") |>
+    dplyr::mutate(
+      prior_id   = dplyr::if_else(is.na(match_state) & is.na(prior_id),
+                                  prior_id_ns, prior_id),
+      prior_from = dplyr::if_else(is.na(match_state) & is.na(prior_from),
+                                  prior_from_ns, prior_from),
+      decided_id = dplyr::coalesce(own_id, prior_id)) |>
+    dplyr::select(-prior_id_ns, -prior_from_ns)
 
   # ---- 3. Auto: name match --------------------------------------------------
   # Within the state; nationwide for rows without a state
@@ -200,7 +252,7 @@ match_to_roster <- function(corrected, review_path, roster, nicknames,
     dplyr::group_by(source_row_key) |>
     dplyr::filter(dplyr::n_distinct(endorser_id) == 1, dplyr::n() == 1) |>
     dplyr::ungroup()
-  # Undated rows: only when that office was held for the whole window
+  # Undated rows: only when that office was held to the end of the window
   whole_window <- one_hit |>
     dplyr::inner_join(dplyr::filter(rows, is.na(test_date)) |>
                         dplyr::select(source_row_key, win_start, win_end),
@@ -209,7 +261,7 @@ match_to_roster <- function(corrected, review_path, roster, nicknames,
                                     start, end),
                       by = c("endorser_id", "endorser_type"),
                       relationship = "many-to-many") |>
-    dplyr::filter(start <= win_start, end >= win_end) |>
+    dplyr::filter(end >= win_end) |>
     dplyr::distinct(source_row_key)
   by_auto <- one_hit |>
     dplyr::filter(source_row_key %in%
@@ -351,7 +403,8 @@ match_to_roster <- function(corrected, review_path, roster, nicknames,
   }
 
   # ---- Result ---------------------------------------------------------------
-  out <- dplyr::left_join(corrected, matched, by = "source_row_key")
+  out <- dplyr::left_join(dplyr::select(corrected, -match_date), matched,
+                          by = "source_row_key")
   stopifnot(nrow(out) == nrow(corrected))
 
   cat("\n=== Rows by match_method ===\n")

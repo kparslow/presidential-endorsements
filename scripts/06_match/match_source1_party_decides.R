@@ -9,6 +9,7 @@
 # Input:  data/06_corrected/source1_party_decides_corrected.csv
 #         data/lookups/reference/officeholders.csv (roster)
 #         data/lookups/reference/unattributed_endorsers.csv
+#         data/lookups/reference/candidates.csv
 #         data/lookups/crosswalks/nicknames.csv
 #         data/lookups/crosswalks/match_source1_party_decides_review.csv
 #         (written by match_to_roster() and edited in Excel)
@@ -43,6 +44,7 @@ stopifnot(nrow(corrected) == 1368)
 roster       <- read_text(file.path(dir_reference, "officeholders.csv"))
 unattributed <- read_text(file.path(dir_reference, "unattributed_endorsers.csv"))
 nicknames    <- read_text(file.path(dir_crosswalk, "nicknames.csv"))
+candidates   <- read_text(file.path(dir_reference, "candidates.csv"))
 
 # Office named in Source 1's descriptions ("U.S. rep.", "U.S. Senator, chair
 # DLC", "Governor, former U.S. rep.", "Non-voting delegate to Congress")
@@ -54,7 +56,7 @@ desc_office <- function(d) {
 
 # ---- Match ------------------------------------------------------------------
 matched <- match_to_roster(corrected, review_path, roster, nicknames,
-                           unattributed, desc_office)
+                           unattributed, desc_office, candidates)
 
 # ---- Write ------------------------------------------------------------------
 write_csv(matched, out_path, na = "")
