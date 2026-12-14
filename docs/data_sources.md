@@ -733,6 +733,20 @@ counted.
    no governor recorded for 170 state-years (e.g. North Carolina 2017–2020,
    Utah 2010–2020). The file is not stored in the repository.
 
+**Standardized names (2026-12-14).** `standardized_name` gives the name each
+person is known by, from `data/lookups/crosswalks/standardized_names.csv`
+(`basis` column): for members of Congress the title of their Wikipedia
+article, as recorded in congress-legislators' `id.wikipedia` at the pinned
+commit (2,734 people), and for governors who never served in Congress the name
+on Wikipedia's list of governors, which is also the article title (379
+people). Wikipedia titles follow the name most commonly used in reliable sources,
+so they keep a middle initial where that is usual ("Robert D. Ray") and use
+nicknames where those are ("Sonny Callahan"). Suffixes are kept where the name
+uses them; sons known by another name than their father carry none ("Al Gore",
+"Jimmy Duncan", "Lacy Clay", "Jay Rhodes", "Rob Menendez", "Mike Collins").
+Unrelated people who share a name (e.g. two "Mike Rogers") keep it; their
+`endorser_id`s tell them apart.
+
 ### Known Issues
 
 1. **Imprecise House dates before 1989 (144 rows, `dates_exact = FALSE`).**
@@ -768,6 +782,10 @@ counted.
   same-name relatives (e.g. Bob Casey Sr., Larry Hogan and Tom Kean are not
   their congressional namesakes) and a governor who served in Congress for
   another state (Mitt Romney).
+- Michelle Lujan Grisham's governor row (from 2019) had a generated ID,
+  `E00245`, instead of her Bioguide ID; corrected to `L000580` with last name
+  "Lujan Grisham" (2026-12-14). No other governor who served in Congress has a
+  generated ID (checked by name and state).
 - William Lacy Clay Sr. (C000488, MO-1, 1969–2001) and his son Wm. Lacy Clay
   (C001049, 2001–2021) checked before matching (2026-12-14): terms are
   correct and do not overlap. The son's first name is listed as "Wm.", so

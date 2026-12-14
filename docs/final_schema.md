@@ -120,6 +120,14 @@ a term is split where the person changed party during it):
   governors who served there before or after; a generated `E#####` ID for
   other governors. Source rows get these IDs at Match (`scripts/06_match/`);
   the provisional IDs in `endorser_names.csv` are not used.
+- `standardized_name`: the name the person is known by (e.g. "Newt Gingrich",
+  not "Newton Leroy Gingrich"), the same on every row of a person. Members of
+  Congress: the title of their Wikipedia article (congress-legislators
+  `id.wikipedia`), without disambiguators; governors who never served in
+  Congress: the name on Wikipedia's list of governors of the state. Accents are
+  kept; a suffix is kept where the name uses it, so a father and son with the
+  same name stay apart. Set by `scripts/lookups/add_standardized_names.R` from
+  `data/lookups/crosswalks/standardized_names.csv`.
 - `full_name`, `first_name`, `middle_name`, `last_name`, `suffix`, `nickname`:
   name parts used for matching endorsers to the roster.
 - `office`: `governor`, `us_senator` or `us_representative`.
