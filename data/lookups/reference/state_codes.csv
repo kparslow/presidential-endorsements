@@ -8,7 +8,7 @@ AZ,AZ,Arizona,Southwest,postal code
 CA,CA,California,West,postal code
 CO,CO,Colorado,West,postal code
 CT,CT,Connecticut,Northeast,postal code
-DC,DC,District of Columbia,,postal code
+DC,DC,District of Columbia,Own,postal code
 DE,DE,Delaware,Northeast,postal code
 FL,FL,Florida,South,postal code
 GA,GA,Georgia,South,postal code
@@ -39,7 +39,7 @@ ND,ND,North Dakota,Plains,postal code
 NE,NE,Nebraska,Plains,postal code
 NH,NH,New Hampshire,Northeast,postal code
 NJ,NJ,New Jersey,Northeast,postal code
-NM,NM,New Mexico,South,postal code
+NM,NM,New Mexico,Southwest,postal code
 NV,NV,Nevada,West,postal code
 NY,NY,New York,Northeast,postal code
 OH,OH,Ohio,Midwest,postal code
