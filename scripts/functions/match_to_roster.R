@@ -32,17 +32,21 @@
 #   1. Unattributed endorsers: a row that records several unnamed endorsers is
 #      listed in unattributed_endorsers.csv with one U##### ID per endorser.
 #      It is replaced by one row per ID, with source_row_key "<key>-1",
-#      "<key>-2", ..., count 1, and the endorser_type from that file.
+#      "<key>-2", ..., count 1 (when the source has a count column), and the
+#      endorser_type from that file.
 #   2. Name key: first and last word of the name, without suffixes
 #      (first_last_key()), compared within the row's endorser_state
 #      (nationwide when the row has no state).
 #   3. Auto: exactly one roster person with that key held office on the
-#      endorsement date, in exactly one office. Consecutive terms in one office
-#      count as one span (roster_spans()). Auto matches are made first, also
-#      for names that have a review decision.
-#   4. Review decision: everything else is settled in the review file. Undated
-#      rows are tested against a window: January 1 two years before the
-#      contest year to the end of the contest year.
+#      endorsement date, in exactly one office. An undated row is tested
+#      against a window, January 1 two years before the contest year to the
+#      end of the contest year: exactly one person with that key held office
+#      during it, in exactly one office, and held that office for the whole
+#      window. Consecutive terms in one office count as one span
+#      (roster_spans()). Auto matches are made first, also for names that have
+#      a review decision.
+#   4. Review decision: everything else is settled in the review file; an
+#      undated row is tested against the same window.
 #
 # Review file (Excel; save as CSV; re-run). One row per endorser + state.
 #   possible_matches lists roster people with the same name key or the same
