@@ -52,8 +52,10 @@
 #   is not in the roster (that row is then a source error: add it to the
 #   corrections file).
 #   A decision is applied only to rows on which that person held office, so a
-#   father and son with the same name and state are kept apart; other rows
-#   with that name are listed in the Console.
+#   father and son with the same name and state are kept apart, and only when
+#   the person held office in the row's state (if it has one), so a wrong
+#   state is corrected rather than carried through; other rows are listed in
+#   the Console.
 #   Decisions from the other sources' review files (match_*_review.csv in the
 #   same folder) fill in lines that have none, when those files agree; the
 #   copied_from column names the source. Decisions in the file are never
@@ -76,10 +78,14 @@ match_to_roster <- function(corrected, review_path, roster, nicknames,
                   c("governor", "us_senator", "us_representative")))
   unattr <- unattributed |>
     dplyr::filter(source_row_key %in% corrected$source_row_key) |>
+    dplyr::left_join(dplyr::select(corrected, source_row_key,
+                                   row_state = endorser_state),
+                     by = "source_row_key") |>
     dplyr::arrange(source_row_key, endorser_id) |>
     dplyr::group_by(source_row_key) |>
     dplyr::mutate(new_key = paste0(source_row_key, "-", dplyr::row_number())) |>
     dplyr::ungroup()
+  stopifnot(all(is.na(unattr$row_state) | unattr$state == unattr$row_state))
 
   # left_join() keeps the row order and repeats a row once per matching ID
   corrected <- corrected |>
@@ -195,11 +201,19 @@ match_to_roster <- function(corrected, review_path, roster, nicknames,
                      match_method = "auto")
 
   # ---- 4. Rows with a review decision (rows not matched automatically) ------
+  # The decided person must have held office on the date (or in the window)
+  # and, when the row has a state, in that state
+  person_states <- dplyr::distinct(roster, endorser_id, state)
   by_review <- rows |>
     dplyr::filter(!is.na(decided_id), decided_id != "none",
                   !source_row_key %in% by_auto$source_row_key) |>
     dplyr::transmute(source_row_key, endorser_id = decided_id) |>
     in_office() |>
+    dplyr::left_join(dplyr::select(rows, source_row_key, match_state),
+                     by = "source_row_key") |>
+    dplyr::filter(is.na(match_state) |
+                    paste(endorser_id, match_state) %in%
+                    paste(person_states$endorser_id, person_states$state)) |>
     dplyr::add_count(source_row_key, name = "n_types") |>
     dplyr::filter(n_types == 1) |>
     dplyr::transmute(source_row_key, endorser_id, endorser_type,
@@ -301,7 +315,8 @@ match_to_roster <- function(corrected, review_path, roster, nicknames,
   if (nrow(not_applied) > 0) {
     cat("\n=== Rows whose review decision did not apply ===\n",
         "(\"none\": add a correction; an ID: that person was not in office on",
-        "the date (or in the window of an undated row), or held two offices)\n")
+        "the date (or in the window of an undated row), held two offices, or",
+        "held office in another state than the row's: correct the state)\n")
     print(dplyr::select(not_applied, source_row_key, endorser, match_state,
                         date, decided_id), n = Inf)
   }
