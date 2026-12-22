@@ -5,10 +5,11 @@ presidential-endorsements
 
 The project compiles and cleans data from presidential primary contests
 to create a history of endorsements by political insiders. Version 1
-covers endorsements by governors, U.S. senators and U.S. representatives
-(see Scope of Version 1). The purpose of the dataset is to document and
-analyze patterns in the endorsement behavior of political insiders for
-the purpose of understanding who they endorse and when they endorse.
+covers endorsements by governors, U.S. senators, U.S. representatives,
+non-voting delegates and officeholders-elect (see Scope of Version 1).
+The purpose of the dataset is to document and analyze patterns in the
+endorsement behavior of political insiders for the purpose of
+understanding who they endorse and when they endorse.
 
 ## Project Status
 
@@ -16,12 +17,13 @@ the purpose of understanding who they endorse and when they endorse.
 has been acquired, extracted and reviewed. For all four sources the
 in-scope rows have been selected, source errors corrected, and every
 endorser matched to the officeholder roster (`endorser_id`,
-`endorser_type`). The final clean of each source and the merge are next.
+`endorser_type`). The final clean is complete for Source 1 (The Party
+Decides); the final clean of Sources 2–4 and the merge are next.
 
 ## Overview
 
-Endorsements act as a strategic tool for political insiders and elite to
-transmit information about candidates and influence voter beliefs and
+Endorsements act as a strategic tool for political insiders and elites
+to transmit information about candidates and influence voter beliefs and
 behavior. Other data sets tracking endorsement-level activity have
 limited scope and are often disjointed by individual election contests.
 Earlier more comprehensive endorsement data sets, e.g. Cohen et
@@ -60,7 +62,8 @@ The scope is applied with these rules:
 - Non-voting delegates to the U.S. House are included.
 - Officeholders-elect are included between the November general election
   they won and taking office the next January, classified by the office
-  won.
+  won. Winners of special elections are not included before they take
+  office.
 - Former officeholders, candidates who have not yet won, and party
   officials (for example, national or state party chairs) are excluded.
 - Endorsements by other types of endorsers that appear in the sources
@@ -70,117 +73,29 @@ The scope is applied with these rules:
 ## Repository Structure
 
     .
-    ├── README.Rmd
-    ├── README.md
     ├── data
     │   ├── 00_raw
-    │   │   ├── ballotpedia
-    │   │   ├── dia
-    │   │   ├── fivethirtyeight
-    │   │   └── party_decides
     │   ├── 01_extracted
-    │   │   ├── ballotpedia
-    │   │   └── dia
     │   ├── 02_review
-    │   │   ├── ballotpedia
-    │   │   └── dia
     │   ├── 03_reviewed
-    │   │   ├── ballotpedia
-    │   │   └── dia
     │   ├── 04_standardized
-    │   │   ├── source1_party_decides_standardized.csv
-    │   │   ├── source2_fivethirtyeight_standardized.csv
-    │   │   ├── source3_dia_standardized.csv
-    │   │   └── source4_ballotpedia_standardized.csv
     │   ├── 05_scoped
-    │   │   ├── source1_party_decides_excluded.csv
-    │   │   ├── source1_party_decides_scoped.csv
-    │   │   ├── source2_fivethirtyeight_excluded.csv
-    │   │   ├── source2_fivethirtyeight_scoped.csv
-    │   │   ├── source3_dia_excluded.csv
-    │   │   ├── source3_dia_scoped.csv
-    │   │   ├── source4_ballotpedia_excluded.csv
-    │   │   └── source4_ballotpedia_scoped.csv
     │   ├── 06_corrected
-    │   │   ├── source1_party_decides_corrected.csv
-    │   │   ├── source2_fivethirtyeight_corrected.csv
-    │   │   ├── source3_dia_corrected.csv
-    │   │   └── source4_ballotpedia_corrected.csv
     │   ├── 07_matched
-    │   │   ├── source1_party_decides_matched.csv
-    │   │   ├── source2_fivethirtyeight_matched.csv
-    │   │   ├── source3_dia_matched.csv
-    │   │   └── source4_ballotpedia_matched.csv
-    │   ├── lookups
-    │   │   ├── crosswalks
-    │   │   └── reference
-    │   └── scratch
-    │       ├── exploration
-    │       ├── pass1_options.csv
-    │       ├── roster
-    │       └── source4_old.csv
+    │   ├── 08_source_final
+    │   └── lookups
     ├── docs
-    │   ├── data_sources.md
-    │   ├── final_schema.md
-    │   ├── hidden
-    │   │   └── review_log.csv
-    │   └── review_protocol.md
     ├── output
     └── scripts
         ├── 01_extraction
-        │   ├── extract_bp_2020_crossparty.R
-        │   ├── extract_bp_2024_endorsements.R
-        │   ├── extract_bp_master_endorsements.R
-        │   ├── extract_dia_2004_labor.R
-        │   ├── extract_dia_2008_labor.R
-        │   ├── extract_dia_2008_newspapers.R
-        │   ├── extract_dia_2008_officials.R
-        │   ├── extract_dia_2008_organizations.R
-        │   ├── extract_dia_2012_newspapers.R
-        │   ├── extract_dia_2012_officials.R
-        │   ├── extract_dia_2012_organizations.R
-        │   ├── extract_dia_2016_officials.R
-        │   ├── extract_dia_2016_organizations.R
-        │   └── extract_dia_2020_officials.R
         ├── 02_review
-        │   ├── make_review_copies.R
-        │   └── read_reviewed.R
         ├── 03_standardize
-        │   ├── standardize_source1_party_decides.R
-        │   ├── standardize_source2_fivethirtyeight.R
-        │   ├── standardize_source3_dia.R
-        │   └── standardize_source4_ballotpedia.R
         ├── 04_scope
-        │   ├── scope_source1_party_decides.R
-        │   ├── scope_source2_fivethirtyeight.R
-        │   ├── scope_source3_dia.R
-        │   └── scope_source4_ballotpedia.R
         ├── 05_correct
-        │   ├── correct_source1_party_decides.R
-        │   ├── correct_source2_fivethirtyeight.R
-        │   ├── correct_source3_dia.R
-        │   └── correct_source4_ballotpedia.R
         ├── 06_match
-        │   ├── match_source1_party_decides.R
-        │   ├── match_source2_fivethirtyeight.R
-        │   ├── match_source3_dia.R
-        │   └── match_source4_ballotpedia.R
+        ├── 07_final_clean
         ├── functions
-        │   ├── apply_corrections.R
-        │   ├── endorser_key.R
-        │   ├── match_to_roster.R
-        │   ├── parse_dates.R
-        │   ├── paths.R
-        │   ├── roster_match.R
-        │   ├── standardize_state.R
-        │   └── standardized_columns.R
-        ├── lookups
-        │   ├── make_candidate_names.R
-        │   ├── make_candidates.R
-        │   ├── make_endorser_names.R
-        │   └── make_state_codes.R
-        └── scratch
-            └── scratch.R
+        └── lookups
 
 - `data/00_raw/` — source files as acquired, one folder per source
   (`party_decides/`, `fivethirtyeight/`, `dia/`, `ballotpedia/`); never
@@ -197,11 +112,15 @@ The scope is applied with these rules:
 - `data/06_corrected/` — scoped rows with source corrections applied
 - `data/07_matched/` — corrected rows with `endorser_id` and
   `endorser_type` from the officeholder roster
+- `data/08_source_final/` — one final file per source: in-scope rows
+  with standardized names and fields filled or recoded from the
+  reference tables
 - `data/lookups/reference/` — reference tables released with the data
   (candidates, officeholders, states, unattributed endorsers)
 - `data/lookups/crosswalks/` — tables that translate source values into
-  standard ones (candidate names, nicknames, source corrections) and the
-  Excel review files for scope and matching decisions
+  standard ones (candidate names, nicknames, standardized endorser
+  names, source corrections) and the Excel review files for scope and
+  matching decisions
 - `docs/` — data source documentation (`data_sources.md`), the final
   dataset schema (`final_schema.md`) and the manual review protocol
   (`review_protocol.md`)
@@ -215,6 +134,7 @@ The scope is applied with these rules:
   file
 - `scripts/06_match/` — one script per source matching endorsers to the
   officeholder roster
+- `scripts/07_final_clean/` — one final-clean script per source
 - `scripts/lookups/` — builds and checks the lookup tables
 - `scripts/functions/` — shared functions (e.g. `standardize_state()`,
   `apply_corrections()`, `match_to_roster()`) and the folder paths used
@@ -246,17 +166,17 @@ from FiveThirtyEight.
 ## Reproducing the Pipeline
 
 Scripts are organized by stage in `scripts/` (extraction, review,
-lookups, standardizing, scope, corrections, matching), and are run from
-the repository root in that order. A single script to run the full
-pipeline in order will be added once the cleaning and merging stages are
-written.
+lookups, standardizing, scope, corrections, matching, final clean), and
+are run from the repository root in that order. A single script to run
+the full pipeline in order will be added once the cleaning and merging
+stages are written.
 
 ## Requirements
 
-- R version \[output of `R.version.string`\]
-- Key packages: `readxl`, `lubridate`, `tidyr`, `rvest`, `xml2`,
-  `stringr`, `dplyr`, `purrr`, `tibble` (extraction); `readr`,
-  `openxlsx` (review copies); `fs` (this README)
+- R version 4.5.2 (2025-10-31)
+- Key packages: `dplyr`, `readr`, `stringr`, `purrr`, `tibble`, `tidyr`,
+  `lubridate`, `stringi` (all stages); `rvest`, `xml2`, `readxl`
+  (extraction); `openxlsx` (review copies); `fs` (this README)
 
 ## Data Editing Notes
 

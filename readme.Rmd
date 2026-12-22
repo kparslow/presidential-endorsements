@@ -7,17 +7,17 @@ output: github_document
 
 The project compiles and cleans data from presidential primary contests to create
 a history of endorsements by political insiders. Version 1 covers endorsements by
-governors, U.S. senators and U.S. representatives (see Scope of Version 1). The
+governors, U.S. senators, U.S. representatives, non-voting delegates and officeholders-elect (see Scope of Version 1). The
 purpose of the dataset is to document and analyze patterns in the endorsement behavior
 of political insiders for the purpose of understanding who they endorse and when they endorse.
 
 ## Project Status
 
-*In progress — data compilation phase.* Raw data from all four sources has been acquired, extracted and reviewed. For all four sources the in-scope rows have been selected, source errors corrected, and every endorser matched to the officeholder roster (`endorser_id`, `endorser_type`). The final clean of each source and the merge are next.
+*In progress — data compilation phase.* Raw data from all four sources has been acquired, extracted and reviewed. For all four sources the in-scope rows have been selected, source errors corrected, and every endorser matched to the officeholder roster (`endorser_id`, `endorser_type`). The final clean is complete for Source 1 (The Party Decides); the final clean of Sources 2–4 and the merge are next.
 
 ## Overview
 
-Endorsements act as a strategic tool for political insiders and elite to transmit information
+Endorsements act as a strategic tool for political insiders and elites to transmit information
 about candidates and influence voter beliefs and behavior. Other data sets tracking endorsement-level activity have limited scope and are often disjointed by individual election contests. Earlier more comprehensive endorsement data sets, e.g. Cohen et al. (2008), have not maintained data from elections over the past two decades. This project builds on the comprehensive data set built by Cohen et al. to create an up-to-date database of endorsements beginning in 1972 up to the 2024 presidential primary.
 
 ## Scope of Version 1
@@ -47,6 +47,7 @@ The scope is applied with these rules:
 - Non-voting delegates to the U.S. House are included.
 - Officeholders-elect are included between the November general election they
   won and taking office the next January, classified by the office won.
+  Winners of special elections are not included before they take office.
 - Former officeholders, candidates who have not yet won, and party officials
   (for example, national or state party chairs) are excluded.
 - Endorsements by other types of endorsers that appear in the sources remain in
@@ -55,7 +56,7 @@ The scope is applied with these rules:
 ## Repository Structure
 
 ```{r dir-tree, echo=FALSE, comment=""}
-fs::dir_tree(path = ".", recurse = 2, regexp = "\\.git|\\.Rproj|\\.user|renv", invert = TRUE)
+fs::dir_tree(path = ".", recurse = 1, type = "directory", regexp = "\\.git|\\.Rproj|\\.user|renv|scratch|hidden", invert = TRUE)
 ```
 
 - `data/00_raw/` — source files as acquired, one folder per source
@@ -67,10 +68,11 @@ fs::dir_tree(path = ".", recurse = 2, regexp = "\\.git|\\.Rproj|\\.user|renv", i
 - `data/05_scoped/` — in-scope rows per source (`*_scoped.csv`) and the rows left out (`*_excluded.csv`)
 - `data/06_corrected/` — scoped rows with source corrections applied
 - `data/07_matched/` — corrected rows with `endorser_id` and `endorser_type` from the officeholder roster
+- `data/08_source_final/` — one final file per source: in-scope rows with standardized names and fields filled or recoded from the reference tables
 - `data/lookups/reference/` — reference tables released with the data (candidates,
   officeholders, states, unattributed endorsers)
 - `data/lookups/crosswalks/` — tables that translate source values into standard
-  ones (candidate names, nicknames, source corrections) and the Excel review files
+  ones (candidate names, nicknames, standardized endorser names, source corrections) and the Excel review files
   for scope and matching decisions
 - `docs/` — data source documentation (`data_sources.md`), the final dataset
   schema (`final_schema.md`) and the manual review protocol (`review_protocol.md`)
@@ -80,6 +82,7 @@ fs::dir_tree(path = ".", recurse = 2, regexp = "\\.git|\\.Rproj|\\.user|renv", i
 - `scripts/04_scope/` — one script per source keeping the in-scope rows
 - `scripts/05_correct/` — one script per source applying its corrections file
 - `scripts/06_match/` — one script per source matching endorsers to the officeholder roster
+- `scripts/07_final_clean/` — one final-clean script per source
 - `scripts/lookups/` — builds and checks the lookup tables
 - `scripts/functions/` — shared functions (e.g. `standardize_state()`,
   `apply_corrections()`, `match_to_roster()`) and the folder paths used by every
@@ -100,14 +103,14 @@ included in this repository. Its intermediate files (standardized, scoped, corre
 
 ## Reproducing the Pipeline
 
-Scripts are organized by stage in `scripts/` (extraction, review, lookups, standardizing, scope, corrections, matching), and are run from the repository root in that order. A single script
+Scripts are organized by stage in `scripts/` (extraction, review, lookups, standardizing, scope, corrections, matching, final clean), and are run from the repository root in that order. A single script
 to run the full pipeline in order will be added once the cleaning and merging stages are
 written.
 
 ## Requirements
 
-- R version [output of `R.version.string`]
-- Key packages: `readxl`, `lubridate`, `tidyr`, `rvest`, `xml2`, `stringr`, `dplyr`, `purrr`, `tibble` (extraction); `readr`, `openxlsx` (review copies); `fs` (this README)
+- `r R.version.string`
+- Key packages: `dplyr`, `readr`, `stringr`, `purrr`, `tibble`, `tidyr`, `lubridate`, `stringi` (all stages); `rvest`, `xml2`, `readxl` (extraction); `openxlsx` (review copies); `fs` (this README)
 
 ## Data Editing Notes
 
