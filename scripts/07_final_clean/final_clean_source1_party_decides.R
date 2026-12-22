@@ -42,6 +42,22 @@
 #   5. endorsement_evidence is added as NA: Source 1 gives no per-row
 #      evidence.
 #   6. match_method, a working field of the Match stage, is dropped.
+#   7. Switches. previous_endorsee and switch_type for each endorsement, from
+#      the endorser's rows (same endorser_id, same contest) in order:
+#        - row a comes before row r when a's date is earlier; on the same
+#          day, when a's candidate left the race first (exit_date in
+#          candidates.csv; the nominee, with no exit date, leaves last);
+#        - previous_endorsee is the candidate of the latest earlier row, NA
+#          for the endorser's first endorsement or when the latest earlier
+#          row names r's own candidate;
+#        - switch_type is "after_exit" when r is dated on or after the
+#          previous endorsee's exit_date, or when the previous endorsee never
+#          entered the race (declared = FALSE in candidates.csv: William
+#          Armstrong, 1988R; Dave McCurdy, 1992D); otherwise "defection".
+#          Source 1 has no withdrawals, so "after_withdrawal" does not occur.
+#      Unattributed endorsers (U#####) are each a different person and get
+#      no switches. Every endorser with more than one endorsement in a
+#      contest is printed with the coding, for checking.
 # =============================================================================
 
 library(readr)
@@ -197,6 +213,61 @@ final <- final |>
   select(-standardized_name, -term_state, -term_district, -delegate,
          -filled_state, -filled_desc, -match_method, -region_ref, -home_state)
 stopifnot(nrow(final) == nrow(matched))
+
+# ---- 7. Switches -------------------------------------------------------------
+exits <- candidates |>
+  transmute(contest_id, endorsee = candidate, exit = as.Date(exit_date),
+            declared = declared == "TRUE")
+
+ordered <- final |>
+  filter(!str_detect(endorser_id, "^U\\d{5}$")) |>
+  select(source_row_key, endorser_id, contest_id, endorsee, date) |>
+  left_join(exits, by = c("contest_id", "endorsee"),
+            relationship = "many-to-one") |>
+  # A nominee has no exit date and counts as leaving last
+  mutate(exit_order = coalesce(exit, as.Date("9999-12-31"))) |>
+  group_by(endorser_id, contest_id) |>
+  arrange(as.Date(date), exit_order, .by_group = TRUE) |>
+  mutate(
+    n_endorsements = n(),
+    order = row_number(),
+    previous = lag(endorsee),
+    previous_exit = lag(exit),
+    previous_declared = lag(declared),
+    # Two rows on the same day for the same candidate cannot be ordered
+    tied = as.Date(date) == lag(as.Date(date)) &
+      exit_order == lag(exit_order)) |>
+  ungroup() |>
+  mutate(
+    previous_endorsee = if_else(previous == endorsee | coalesce(tied, FALSE),
+                                NA_character_, previous),
+    switch_type = case_when(
+      is.na(previous_endorsee) ~ NA_character_,
+      !previous_declared ~ "after_exit",
+      !is.na(previous_exit) & as.Date(date) >= previous_exit ~ "after_exit",
+      .default = "defection"))
+stopifnot(!anyNA(final$date[!str_detect(final$endorser_id, "^U\\d{5}$")]))
+
+final <- final |>
+  left_join(select(ordered, source_row_key, previous_endorsee, switch_type),
+            by = "source_row_key", relationship = "one-to-one") |>
+  relocate(previous_endorsee, switch_type, .after = record_type)
+
+cat("\n=== Switches coded:", sum(!is.na(final$switch_type)),
+    "| after_exit:", sum(final$switch_type == "after_exit", na.rm = TRUE),
+    "| defection:", sum(final$switch_type == "defection", na.rm = TRUE),
+    "===\n")
+
+cat("\n=== Endorsers with more than one endorsement in a contest",
+    "(rows in order) ===\n")
+ordered |>
+  filter(n_endorsements > 1) |>
+  left_join(select(final, source_row_key, endorser), by = "source_row_key") |>
+  arrange(contest_id, endorser, order) |>
+  transmute(contest_id, endorser, order, endorsee, date,
+            exit = if_else(declared, as.character(exit), "never ran"),
+            previous_endorsee, switch_type) |>
+  print(n = Inf, width = Inf)
 
 # ---- Write ------------------------------------------------------------------
 write_csv(final, out_path, na = "")
