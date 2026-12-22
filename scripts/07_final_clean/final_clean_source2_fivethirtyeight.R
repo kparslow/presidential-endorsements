@@ -40,9 +40,33 @@
 #        endorser_region         region of endorser_state in state_codes.csv
 #        home_state_endorsement  TRUE when endorser_state is the endorsee's
 #                                home_state in candidates.csv
-#   5. All 400 withdrawal rows are kept. They are classified after the
-#      sources are merged (docs/final_schema.md, Withdrawals and switches).
-#   6. match_method, a working field of the Match stage, is dropped.
+#   5. match_method, a working field of the Match stage, is dropped.
+#   6. Withdrawals (rows with count = -1). A withdrawal dated the same day as
+#      the same endorser's endorsement of another candidate records a switch:
+#      the switch is coded on that endorsement (step 7) and the withdrawal
+#      row is dropped. A withdrawal dated on or after the candidate's exit
+#      (a lapse) is dropped. Any other withdrawal is kept as a reported
+#      withdrawal (Johanns-Quayle, fivethirtyeight:1377).
+#   7. Switches. previous_endorsee and switch_type for each endorsement, from
+#      the endorser's endorsements (same endorser_id, same contest) in order:
+#        - row a comes before row r when a's date is earlier; on the same
+#          day, when a's candidate left the race first (exit_date in
+#          candidates.csv; the nominee, with no exit date, leaves last);
+#        - previous_endorsee is the candidate of the latest earlier row, NA
+#          for the endorser's first endorsement or when the latest earlier
+#          row names r's own candidate;
+#        - switch_type is "after_withdrawal" when a kept withdrawal of the
+#          previous endorsee by the same endorser falls between the two
+#          endorsements; otherwise "after_exit" when r is dated on or after
+#          the previous endorsee's exit_date, or the previous endorsee never
+#          entered the race (declared = FALSE in candidates.csv); otherwise
+#          "defection".
+#      Unattributed endorsers (U#####) are each a different person and get
+#      no switches. The script checks that each dropped switch withdrawal
+#      names the candidate coded as previous_endorsee on the same day, and
+#      writes every endorser with more than one endorsement in a contest,
+#      with the coding, to data/scratch/switches_source2_fivethirtyeight.csv
+#      (gitignored) for checking.
 # =============================================================================
 
 library(readr)
@@ -198,6 +222,136 @@ final <- final |>
   select(-standardized_name, -term_state, -term_district, -delegate,
          -filled_state, -filled_desc, -match_method, -home_state)
 stopifnot(nrow(final) == nrow(matched))
+
+# ---- 6. Withdrawals ------------------------------------------------------------
+exits <- candidates |>
+  transmute(contest_id, endorsee = candidate, exit = as.Date(exit_date),
+            declared = declared == "TRUE")
+
+withdrawals <- final |>
+  filter(record_type == "withdrawal") |>
+  select(source_row_key, endorser, endorser_id, contest_id, endorsee, date) |>
+  left_join(select(exits, contest_id, endorsee, exit),
+            by = c("contest_id", "endorsee"), relationship = "many-to-one")
+
+# Same-day endorsements of another candidate by the same endorser
+switch_records <- withdrawals |>
+  inner_join(final |>
+               filter(record_type == "endorsement") |>
+               select(endorser_id, contest_id, date,
+                      new_row = source_row_key, new_endorsee = endorsee),
+             by = c("endorser_id", "contest_id", "date"),
+             relationship = "many-to-many") |>
+  filter(new_endorsee != endorsee)
+
+lapses <- withdrawals |>
+  filter(!source_row_key %in% switch_records$source_row_key,
+         !is.na(exit), as.Date(date) >= exit)
+kept_withdrawals <- withdrawals |>
+  filter(!source_row_key %in% c(switch_records$source_row_key,
+                                lapses$source_row_key))
+
+final <- final |>
+  filter(!source_row_key %in% c(switch_records$source_row_key,
+                                lapses$source_row_key))
+
+cat("\n=== Withdrawals:", nrow(withdrawals),
+    "| switch records dropped:", n_distinct(switch_records$source_row_key),
+    "| lapses dropped:", nrow(lapses),
+    "| kept:", nrow(kept_withdrawals), "===\n")
+cat("\n=== Withdrawals dropped as lapses and withdrawals kept ===\n")
+bind_rows(mutate(lapses, handling = "lapse, dropped"),
+          mutate(kept_withdrawals, handling = "kept")) |>
+  transmute(source_row_key, contest_id, endorser, endorsee, date,
+            exit = as.character(exit), handling) |>
+  print(n = Inf, width = Inf)
+
+# ---- 7. Switches ---------------------------------------------------------------
+ordered <- final |>
+  filter(record_type == "endorsement",
+         !str_detect(endorser_id, "^U\\d{5}$")) |>
+  select(source_row_key, endorser_id, contest_id, endorsee, date) |>
+  left_join(exits, by = c("contest_id", "endorsee"),
+            relationship = "many-to-one") |>
+  # A nominee has no exit date and counts as leaving last
+  mutate(exit_order = coalesce(exit, as.Date("9999-12-31"))) |>
+  group_by(endorser_id, contest_id) |>
+  arrange(as.Date(date), exit_order, .by_group = TRUE) |>
+  mutate(
+    n_endorsements = n(),
+    order = row_number(),
+    previous = lag(endorsee),
+    previous_date = lag(date),
+    previous_exit = lag(exit),
+    previous_declared = lag(declared),
+    # Two rows on the same day for the same candidate cannot be ordered
+    tied = as.Date(date) == lag(as.Date(date)) &
+      exit_order == lag(exit_order)) |>
+  ungroup() |>
+  mutate(previous_endorsee = if_else(previous == endorsee |
+                                       coalesce(tied, FALSE),
+                                     NA_character_, previous))
+stopifnot(!anyNA(ordered$date))
+
+# A kept withdrawal of the previous endorsee between the two endorsements
+after_withdrawal <- ordered |>
+  filter(!is.na(previous_endorsee)) |>
+  inner_join(select(kept_withdrawals, endorser_id, contest_id,
+                    previous_endorsee = endorsee, w_date = date),
+             by = c("endorser_id", "contest_id", "previous_endorsee"),
+             relationship = "many-to-many") |>
+  filter(w_date >= previous_date, w_date <= date) |>
+  distinct(source_row_key)
+
+ordered <- ordered |>
+  mutate(switch_type = case_when(
+    is.na(previous_endorsee) ~ NA_character_,
+    source_row_key %in% after_withdrawal$source_row_key ~ "after_withdrawal",
+    !previous_declared ~ "after_exit",
+    !is.na(previous_exit) & as.Date(date) >= previous_exit ~ "after_exit",
+    .default = "defection"))
+
+final <- final |>
+  left_join(select(ordered, source_row_key, previous_endorsee, switch_type),
+            by = "source_row_key", relationship = "one-to-one") |>
+  relocate(previous_endorsee, switch_type, .after = record_type)
+
+cat("\n=== Switches coded:", sum(!is.na(final$switch_type)),
+    "| after_exit:", sum(final$switch_type == "after_exit", na.rm = TRUE),
+    "| defection:", sum(final$switch_type == "defection", na.rm = TRUE),
+    "| after_withdrawal:",
+    sum(final$switch_type == "after_withdrawal", na.rm = TRUE), "===\n")
+
+# Each dropped switch withdrawal should name the candidate coded as the
+# same-day endorsement's previous_endorsee
+switch_check <- switch_records |>
+  left_join(select(ordered, new_row = source_row_key, previous_endorsee),
+            by = "new_row", relationship = "many-to-one") |>
+  filter(is.na(previous_endorsee) | previous_endorsee != endorsee)
+cat("\n=== Switch withdrawals not matching the coded previous_endorsee:",
+    nrow(switch_check), "===\n")
+if (nrow(switch_check) > 0) {
+  print(select(switch_check, source_row_key, endorser, date,
+               withdrawn = endorsee, new_endorsee, previous_endorsee),
+        n = Inf, width = Inf)
+}
+
+# Endorsers with more than one endorsement in a contest, rows in order, for
+# checking in Excel (data/scratch/ is gitignored, as the data are private)
+switch_list <- ordered |>
+  filter(n_endorsements > 1) |>
+  left_join(select(final, source_row_key, endorser), by = "source_row_key") |>
+  arrange(contest_id, endorser, order) |>
+  transmute(contest_id, endorser, order, endorsee, date,
+            exit = if_else(declared, as.character(exit), "never ran"),
+            previous_endorsee, switch_type, source_row_key)
+switch_list_path <- "data/scratch/switches_source2_fivethirtyeight.csv"
+dir.create(dirname(switch_list_path), showWarnings = FALSE)
+write_csv(switch_list, switch_list_path, na = "")
+cat("\n=== Endorsers with more than one endorsement in a contest:",
+    n_distinct(paste(switch_list$endorser, switch_list$contest_id)),
+    "endorser-contests,", nrow(switch_list), "rows, written to",
+    switch_list_path, "===\n")
 
 # ---- Write ------------------------------------------------------------------
 write_csv(final, out_path, na = "")
