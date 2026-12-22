@@ -103,6 +103,8 @@ states ("IN, KY"; "NJ, PA, DE, MD") and get `endorser_state = NA`, with the orig
 - [x] Apply source corrections (`corrections_source1_party_decides.csv`, 18 rows): 1,368 rows
 - [x] Match endorsers to the officeholder roster (`scripts/06_match/`): 1,370
       rows with `endorser_id` and `endorser_type` (see Endorser Matching)
+- [x] Final clean (`scripts/07_final_clean/`): 1,370 rows in
+      `data/08_source_final/` (see Final Clean)
       
 ### Join Key(s)
 
@@ -253,6 +255,9 @@ contests from 1972 to 2012
 - [x] Apply source corrections (`corrections_source2_fivethirtyeight.csv`, 59 rows): 3,398 rows
 - [x] Match endorsers to the officeholder roster (`scripts/06_match/`): 3,400
       rows with `endorser_id` and `endorser_type` (see Endorser Matching)
+- [x] Final clean (`scripts/07_final_clean/`): 3,400 rows (3,000
+      endorsements, 400 withdrawals kept for classification after merging)
+      in `data/08_source_final/` (gitignored; see Final Clean)
 - [ ] **Merge with Source 1 for 1980-2004** using the Source Precedence rule in
     `docs/final_schema.md`: match on a composite key (see Join Keys); for matched pairs keep
     the more detailed row and list the other source in `also_in_sources`; keep Source 2 rows
@@ -470,14 +475,22 @@ Extracted row counts include rows flagged for review (`parsed_ok = FALSE`, e.g.
       `previous_endorsee` and `switch_type`, derived after merging
 - [x] Apply `corrections_source3_dia.csv` (13 rows: CD states, date typo,
       a missing state, a reversed name, ...)
-- [ ] Parse month-only dates (precision `"month"`); decide rows 46 and 159
-- [ ] Resolve relative `evidence_url` links once each page's URL is recorded
+- [x] Date 21 undated rows at final clean (table in the script): "from the
+      start" rows take the candidate's entry date; row 168 is month-only
+      (`"month"`); rows 46 and 159 and the rest from Nexis Uni or the article
+      cited. Lantos (row 206) and 56 rows with no date stay undated
+- [x] Resolve relative evidence links at final clean against each year's
+      site (p2012.org, p2016.org, democracyinaction.us/2020), taken from the
+      source's own absolute links (62 rows)
 - [ ] Post-primary indicator from dates and `contests.csv` after merging; the
       page flags are kept as `src_post_primary`
 - [x] Keep only in-scope rows for version 1 (`scripts/04_scope/`): the officials
       files, governors, U.S. senators and U.S. representatives only; 754 rows kept
 - [x] Match endorsers to the officeholder roster (`scripts/06_match/`): 754 rows
       with `endorser_id` and `endorser_type` (see Endorser Matching)
+- [x] Final clean (`scripts/07_final_clean/`): 754 rows in
+      `data/08_source_final/`; districts from the roster (10 differed from
+      the source, which is kept in `src_district_raw`; see Final Clean)
       
 ### Join Key(s)
  
@@ -645,8 +658,12 @@ All three pages are UTF-8. No rows are flagged `parsed_ok = FALSE`.
       `date_precision = "source"` where the page gives no date (115 rows)
 - [X] Rename columns to the final schema; `source_dataset = "Ballotpedia"`, rows
       keyed by `src_row_key`; `endorser_url` kept as `src_endorser_url`
-- [ ] Keep one copy of each `duplicate_in_page` group (2024)
-- [ ] Fill blank states from other tables or files after merging (not in review)
+- [x] Keep one copy of each endorsement within Source 4 (`duplicate_in_page`
+      groups and master-table rows repeating the 2020 and 2024 pages): done at
+      final clean by the Source Precedence rule; 1,019 rows dropped, keys in
+      `src_duplicate_rows`
+- [x] Fill blank states, descriptions and districts from the officeholder
+      roster at final clean
 - [ ] Set `post_primary` from `page_section`, `stage` and `date` (after merging; page
       labels kept as `src_page_section` and `src_stage`)
 - [x] Identify which endorsers in the 2024 general tables (613 rows) and the
@@ -654,10 +671,11 @@ All three pages are UTF-8. No rows are flagged `parsed_ok = FALSE`.
       representatives: done at Define scope and Match, against the
       officeholder roster (see Endorser Matching); full descriptions for
       other endorsers are left for later versions.
-- [ ] Clean `evidence_url`: strip HTML markup; recode "source not available" and
-      "N/A" to `NA`
-- [ ] Match master-table rows to the 2020 and 2024 pages, then to other sources, using
-      the Source Precedence rule in `docs/final_schema.md`
+- [x] Clean `evidence_url`: no markup, "source not available" or "N/A" is left in
+      the in-scope rows; at final clean, links separated by spaces are separated
+      by "; " (14 rows) and a link starting "www." gets "https://"
+- [ ] Match Source 4 rows to other sources at the merge, using the Source
+      Precedence rule in `docs/final_schema.md`
 - [x] Keep only in-scope rows for version 1; other officeholders (e.g. mayors,
       state legislators), former officeholders and individuals in the
       cross-party lists are out of scope (`scripts/04_scope/`; 2,352 rows kept)
@@ -665,6 +683,8 @@ All three pages are UTF-8. No rows are flagged `parsed_ok = FALSE`.
       2,348 rows
 - [x] Match endorsers to the officeholder roster (`scripts/06_match/`): 2,348 rows
       with `endorser_id` and `endorser_type` (see Endorser Matching)
+- [x] Final clean (`scripts/07_final_clean/`): 1,329 rows in
+      `data/08_source_final/` (see Final Clean)
       
 ### Join Key(s)
  
@@ -858,6 +878,51 @@ version 1 office (Mendoza), and wrong or missing dates (Cazayoux, Kim,
 Ricketts, Budd, Armstrong). For Cazayoux (2008-06-12) and Armstrong
 (2024-06-08) no report of the day was found; the date is that of a report
 of the endorsement or support, as their correction reasons state.
+
+## Final Clean
+
+**Scripts:** `scripts/07_final_clean/final_clean_<source>.R`, one per source
+(no shared function; each script's header comment gives its steps).
+**Output:** `data/08_source_final/<source>_final.csv` (Source 2's is gitignored).
+**Status:** complete for all four sources (2026-12-22).
+
+**Steps common to all sources.**
+- Each row is tied to one roster term of its `endorser_id` in its
+  `endorser_type`: the term covering the endorsement date; for an
+  officeholder-elect, the term won; for an undated row, the terms overlapping
+  the contest window used at Match, used where they agree. In Source 4, when no
+  term overlaps the window narrowed to the endorsee's candidacy (Andrews and
+  Bishop, reported in January 2014), the whole contest window is used, and a
+  district is filled only where the terms agree (Gimenez, renumbered from FL-26
+  to FL-28, gets no district).
+- `endorser` becomes the roster's `standardized_name`; the source's spelling
+  is kept in `src_endorser_raw`.
+- `district` comes from the roster term for representatives and delegates
+  (delegates are `0`); blank `endorser_state` and `endorser_description` are
+  filled from it.
+- `endorser_region` comes from `state_codes.csv` and `home_state_endorsement`
+  from `candidates.csv`; Source 1's own values are kept as `src_` columns.
+- `match_method` is dropped.
+
+| Source | Rows in | Rows out | Names changed | Filled from the roster |
+| --- | --- | --- | --- | --- |
+| 1. The Party Decides | 1,370 | 1,370 | 324 | 1,017 districts |
+| 2. FiveThirtyEight | 3,400 | 3,400 | 821 | 2,463 districts |
+| 3. Democracy in Action | 754 | 754 | 80 | 8 districts; 10 replaced |
+| 4. Ballotpedia | 2,348 | 1,329 | 172 | 626 states, 859 descriptions, 1,004 districts |
+
+**Source-specific steps.**
+- Source 1: `endorsement_evidence` added as `NA`. Regions recoded in 206 rows
+  and home-state flags in 2.
+- Source 2: all 400 withdrawals kept; they are classified after merging.
+- Source 3: 21 undated rows dated, relative evidence links made absolute (see
+  Source 3 checklist).
+- Source 4: duplicates removed by the Source Precedence rule, applied within
+  the source (date precision, then endorser detail, then page before master
+  table). Where duplicates disagree on the date, the page's date is kept: Kim
+  2024-07-22, Ricketts 2024-03-06, Armstrong 2024-02-06. The master-table
+  dates corrected at Match (Kim, Ricketts, Armstrong 2024-06-08) are on rows
+  dropped here.
 
 ## Source Corrections
 

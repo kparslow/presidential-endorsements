@@ -12,7 +12,7 @@ representatives, including non-voting delegates to the U.S. House. An endorser i
 the office held on the date of the endorsement. Officeholders-elect who won a November general
 election and endorsed before taking office the next January are included, classified by the office
 they won. Former officeholders, candidates who have not yet won, and party officials are excluded. Rows for other endorsers remain in the raw
-and reviewed source files and are removed in the final clean of each source; later versions will extend the scope.
+and reviewed source files and are removed when each source is scoped (`data/05_scoped/`, with the rows left out in `<source>_excluded.csv`); later versions will extend the scope.
 See Open Harmonization Decisions (Endorser scope) for the rules and the reasons.
 
 This schema is the structure of the final dataset. Each source reaches it in
@@ -24,7 +24,7 @@ stages, and each stage adds the fields it can fill:
 | Define scope | `data/05_scoped/` | No new fields; keeps in-scope rows (the rest go to `<source>_excluded.csv`) |
 | Corrections | `data/06_corrected/` | No new fields; values corrected from `corrections_<source>.csv` |
 | Match | `data/07_matched/` | `endorser_id`, `endorser_type`, and the working field `match_method` (`"auto"` or `"review"`); a row recording several unnamed endorsers is split into one row per `U#####` ID |
-| Final clean | `data/08_source_final/` | In-scope rows only; every core field the source can supply; `match_method` dropped, and every row has an `endorser_id` |
+| Final clean | `data/08_source_final/` | `endorser` set to the roster's standardized name (source name in `src_endorser_raw`); `district` from the roster term; blank `endorser_state` and `endorser_description` filled from it; `endorser_region` and `home_state_endorsement` from the reference tables (a source's own values kept as `src_` columns); one row per endorsement within a source (Source 4; dropped rows listed in `src_duplicate_rows`); `match_method` dropped |
 | Merge | `data/09_merged/` | `also_in_sources` |
 
 Intermediate files carry only the fields their stage has filled, not empty
@@ -76,10 +76,10 @@ means the dataset doesn't force other sources to fabricate values they don't hav
 | Field | Type | Description | Notes |
 | --- | --- | --- | --- |
 | `count` | numeric | Raw count measure | Source 1 (`Count`/`Adjusted count`), Source 2 (`count`) |
-| `endorser_region` | string | Census region of endorser's state | Source 1 (`Region`) |
+| `endorser_region` | string | Region of endorser's state | From the `region` column of `state_codes.csv`, set at final clean for every source; Source 1's own `Region` is kept in `src_endorser_region` |
 | `endorser_ideology` | numeric | Ideology score of endorser | Difficult to measure for non-elected officials |
 | `ideological_distance` | numeric | Distance between endorser and endorsee ideology | |
-| `home_state_endorsement` | boolean | Whether endorser is from endorsee's home state | |
+| `home_state_endorsement` | boolean | Whether endorser is from endorsee's home state | `TRUE` when `endorser_state` is the endorsee's `home_state` in `candidates.csv`; set at final clean for every source; Source 1's own value is kept in `src_home_state_endorsement` |
 | `date_raw` | string | Date as written in the source, before parsing | Real dates as `YYYY-MM-DD`; text kept as written (e.g. Source 1 "pre-October 22nd") |
 
 ---
@@ -163,7 +163,7 @@ Relationships to the final dataset:
   non-voting delegate in office from 1969 to 2024, so it also identifies officeholders who did not
   endorse.
 - `post_primary` is derived from `contests.settlement_date`; `home_state_endorsement`
-  can be derived from `candidates.home_state`.
+  is derived from `candidates.home_state` at final clean.
 
 `state_codes.csv` is a reference table independent of the sources: the 56
 postal codes (50 states, DC and five territories) with their names, plus the
@@ -346,6 +346,21 @@ tracked here so they don't get lost:
         to the endorsee's candidacy. Source errors found while matching go
         to the corrections files. See `docs/data_sources.md`, Endorser
         Matching.
+- [x] **Final clean** (`scripts/07_final_clean/`)
+      - **Decision (2026-12-22):** One script per source, no shared
+        function. Each row is tied to one roster term (the term covering
+        the date; for an officeholder-elect, the term won; for an undated
+        row, the terms overlapping the contest window). `endorser` becomes
+        the roster's `standardized_name`. `district` comes from the
+        roster term, replacing a source's district (kept in
+        `src_district_raw`). Blank states and descriptions are filled
+        from the term; values the source gives are kept.
+        `endorser_region` and `home_state_endorsement` come from
+        `state_codes.csv` and `candidates.csv`. Source 4's duplicates
+        within the source are removed by the Source Precedence rule,
+        with the page row preferred to the master table when tied.
+        Source 2's withdrawals are all kept for classification after
+        merging. See `docs/data_sources.md`, Final Clean.
 - [x] **Row identifiers and which stage fills each field**
       - **Decision (2026-12-11):** `endorsement_id` is assigned last, in
         the final dataset only. Before that, rows are identified by
