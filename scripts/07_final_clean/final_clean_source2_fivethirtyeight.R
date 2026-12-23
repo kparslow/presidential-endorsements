@@ -47,6 +47,10 @@
 #      row is dropped. A withdrawal dated on or after the candidate's exit
 #      (a lapse) is dropped. Any other withdrawal is kept as a reported
 #      withdrawal (Johanns-Quayle, fivethirtyeight:1377).
+#   6b. Repeated endorsements. Where the same endorser endorses the same
+#      candidate twice in a contest (O'Brien and Cellucci, each once copied
+#      from Source 1 and once reported later), the earlier row is kept and
+#      the later row is dropped, its key kept in src_duplicate_rows.
 #   7. Switches. previous_endorsee and switch_type for each endorsement, from
 #      the endorser's endorsements (same endorser_id, same contest) in order:
 #        - row a comes before row r when a's date is earlier; on the same
@@ -265,6 +269,34 @@ bind_rows(mutate(lapses, handling = "lapse, dropped"),
   transmute(source_row_key, contest_id, endorser, endorsee, date,
             exit = as.character(exit), handling) |>
   print(n = Inf, width = Inf)
+
+# ---- 6b. Repeated endorsements -------------------------------------------------
+# The same endorser endorsing the same candidate twice in one contest: keep
+# the earlier row (then the earlier row in the file)
+repeats <- final |>
+  filter(record_type == "endorsement",
+         !str_detect(endorser_id, "^U\\d{5}$")) |>
+  mutate(row_number_in_file = as.integer(str_extract(source_row_key,
+                                                     "\\d+$"))) |>
+  group_by(endorser_id, contest_id, endorsee) |>
+  filter(n() > 1) |>
+  arrange(as.Date(date), row_number_in_file, .by_group = TRUE) |>
+  mutate(keep = row_number() == 1,
+         src_duplicate_rows = paste(source_row_key[-1], collapse = "; ")) |>
+  ungroup()
+
+cat("\n=== Repeated endorsements dropped:", sum(!repeats$keep), "===\n")
+repeats |>
+  transmute(source_row_key, endorser, endorsee, date,
+            evidence = str_trunc(endorsement_evidence, 40),
+            handling = if_else(keep, "kept", "dropped")) |>
+  print(n = Inf, width = Inf)
+
+final <- final |>
+  filter(!source_row_key %in% repeats$source_row_key[!repeats$keep]) |>
+  left_join(filter(repeats, keep) |> select(source_row_key, src_duplicate_rows),
+            by = "source_row_key", relationship = "one-to-one") |>
+  relocate(src_duplicate_rows, .after = source_row_key)
 
 # ---- 7. Switches ---------------------------------------------------------------
 ordered <- final |>
