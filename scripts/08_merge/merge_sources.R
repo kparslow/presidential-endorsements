@@ -235,7 +235,8 @@ review_out <- review_lines |>
          endorsement_evidence_s3, endorsement_evidence_s4,
          source_row_key_s1, source_row_key_s2, source_row_key_s3,
          source_row_key_s4)
-write_csv(review_out, review_path, na = "")
+# Byte-order mark so Excel reads the file as UTF-8 (e.g. "Raúl Grijalva")
+write_excel_csv(review_out, review_path, na = "")
 
 decided <- review_out |>
   filter(!is.na(keep_source)) |>
