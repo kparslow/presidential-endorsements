@@ -9,6 +9,7 @@
 #         data/08_source_final/source3_dia_final.csv
 #         data/08_source_final/source4_ballotpedia_final.csv
 #         data/lookups/crosswalks/merge_date_review.csv (decisions; Excel)
+#         data/lookups/crosswalks/merge_notes.csv (source footnotes)
 #         data/lookups/reference/candidates.csv
 # Output: data/09_merged/merged_endorsements.csv
 #         data/lookups/crosswalks/merge_date_review.csv (rewritten with the
@@ -42,6 +43,14 @@
 #   5. Blank fields of the kept row filled from the other rows, in source
 #      order: endorsement_evidence, weight, endorser_ideology,
 #      ideological_distance. The kept row's own values are not replaced.
+#   5b. notes: details the merged row does not otherwise keep, separated by
+#      " | ": first any source footnote for the endorsement from
+#      merge_notes.csv (source_row_key of a row of the endorsement in any
+#      source, note), then, for each row dropped as a duplicate, its date
+#      and evidence link where they differ from the kept row's (an undated
+#      dropped row adds no date), as "<source> (<source_row_key>): date ...;
+#      evidence ...". Dropped rows that add nothing are recorded only in
+#      also_in_sources.
 #   6. Switches in the merged file. Each endorser's rows in the merged file
 #      (same endorser_id, same contest) are ordered as at final clean (by
 #      date; on the same day, or when a row is undated, the candidate who
@@ -313,6 +322,57 @@ cat("\n=== Kept rows by source:",
     "| evidence filled from another source:", sum(merged$evidence_filled),
     "===\n")
 
+# ---- 5b. Notes --------------------------------------------------------------
+# Dropped rows: only the date and evidence that differ from the kept row
+kept_values <- merged |>
+  select(all_of(key_cols), kept_date = date,
+         kept_evidence = endorsement_evidence)
+
+dropped_notes <- ranked |>
+  filter(!keep) |>
+  inner_join(kept_values, by = key_cols, relationship = "many-to-one") |>
+  mutate(other_date = !is.na(date) & date != coalesce(kept_date, ""),
+         other_evidence = !is.na(endorsement_evidence) &
+           endorsement_evidence != coalesce(kept_evidence, "")) |>
+  filter(other_date | other_evidence) |>
+  mutate(note = paste0(
+    source_dataset, " (", source_row_key, "): ",
+    case_when(
+      other_date & other_evidence ~
+        paste0("date ", date, "; evidence ", endorsement_evidence),
+      other_date ~ paste0("date ", date),
+      .default = paste0("evidence ", endorsement_evidence)))) |>
+  arrange(source_number) |>
+  group_by(across(all_of(key_cols))) |>
+  summarise(dropped_note = paste(note, collapse = " | "), .groups = "drop")
+
+# Source footnotes, attached to the endorsement whatever row is kept
+footnotes <- read_text(file.path(dir_crosswalk, "merge_notes.csv"))
+missing_notes <- setdiff(footnotes$source_row_key, ranked$source_row_key)
+if (length(missing_notes) > 0) {
+  stop("merge_notes.csv names rows not in the final files: ",
+       paste(missing_notes, collapse = ", "))
+}
+footnote_notes <- ranked |>
+  inner_join(footnotes, by = "source_row_key",
+             relationship = "one-to-one") |>
+  group_by(across(all_of(key_cols))) |>
+  summarise(footnote = paste(note, collapse = " | "), .groups = "drop")
+
+merged <- merged |>
+  left_join(footnote_notes, by = key_cols, relationship = "one-to-one") |>
+  left_join(dropped_notes, by = key_cols, relationship = "one-to-one") |>
+  mutate(notes = case_when(
+    !is.na(footnote) & !is.na(dropped_note) ~
+      paste(footnote, dropped_note, sep = " | "),
+    .default = coalesce(footnote, dropped_note))) |>
+  select(-footnote, -dropped_note)
+
+cat("\n=== Notes: rows with notes:", sum(!is.na(merged$notes)),
+    "| source footnotes:", nrow(footnotes),
+    "| rows with a dropped row's other date or evidence:",
+    nrow(dropped_notes), "===\n")
+
 # ---- 6. Switches split across sources ---------------------------------------
 cand <- read_text(file.path(dir_reference, "candidates.csv")) |>
   transmute(contest_id, endorsee = candidate, exit = as.Date(exit_date),
@@ -441,6 +501,7 @@ merged <- merged |>
          date, date_precision, date_raw, weight, record_type,
          previous_endorsee, switch_type, source_dataset, source_row_key,
          also_in_sources, endorsement_evidence, count, endorser_region,
-         endorser_ideology, ideological_distance, home_state_endorsement)
+         endorser_ideology, ideological_distance, home_state_endorsement,
+         notes)
 
 write_csv(merged, out_path, na = "")
