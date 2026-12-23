@@ -28,8 +28,16 @@
 #                  on or before it (an upper bound, not a date)
 #      "tweet" and "url" dates are used when date is blank.
 #   2. Description. Rows with an endorser_description are in if it names a
-#      current in-scope office (list below) and out otherwise.
-#   3. Borrowed description. A blank-description row takes the scope status
+#      current in-scope office (list below) and out otherwise. Not used for
+#      the 2016 page (bp_2016_endorsements), whose descriptions are not the
+#      office held on the date: on the endorsement tables they are the
+#      table's title ("U.S. Representative" for every member listed, sitting
+#      or not; "Former presidential candidate" for sitting senators such as
+#      Lindsey Graham), and on the candidate tables they are the person's
+#      office when the page was last edited (Mike Pence is "Vice President of
+#      the United States" for a May 2016 endorsement made as governor). These
+#      rows go to steps 3 and 4, which test the office held on the date.
+#   3. Borrowed description. A row not settled by step 2 takes the scope status
 #      of the same endorser (first and last name) in the same contest in
 #      Sources 1-3, when those rows agree.
 #   4. Roster. The rest are matched to the roster by first and last name,
@@ -89,7 +97,7 @@ read_text <- function(path) {
 
 # ---- Read -------------------------------------------------------------------
 std <- read_text(in_path)
-stopifnot(nrow(std) == 4051, !anyDuplicated(std$source_row_key))
+stopifnot(nrow(std) == 4735, !anyDuplicated(std$source_row_key))
 std_names <- names(std)
 
 roster    <- read_text(file.path(dir_reference, "officeholders.csv"))
@@ -141,12 +149,17 @@ in_scope_descriptions <- c(
   "Vermont Gov."
 )
 
+no_description_step <- "bp_2016_endorsements"   # see step 2 in the header
+
 std <- std |>
-  mutate(step = if_else(is.na(endorser_description), NA, "description"),
+  mutate(use_description = !is.na(endorser_description) &
+                           !src_file %in% no_description_step,
+         step = if_else(use_description, "description", NA),
          scope_status = case_when(
-           is.na(endorser_description) ~ NA,
+           !use_description ~ NA,
            endorser_description %in% in_scope_descriptions ~ "in",
-           .default = "out"))
+           .default = "out")) |>
+  select(-use_description)
 
 cat("\n=== Step 2: descriptions classified out ===\n")
 print(count(filter(std, step == "description", scope_status == "out"),
