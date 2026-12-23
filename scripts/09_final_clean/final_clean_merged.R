@@ -42,6 +42,10 @@
 #      used. Undated rows: the source's label (Source 3 src_post_primary;
 #      Source 4 src_stage, or src_page_section "General endorsements ..." /
 #      "... primary endorsements"): general TRUE, primary FALSE, none NA.
+#      A month-only date in the month of the settlement_date cannot place
+#      the row before or after it (the 1st of May 2016 is before 2016R's
+#      settlement on May 4), so it is treated as undated: the label decides,
+#      else NA (decision 2026-12-23).
 #   3. endorsement_id: 1, 2, ... after sorting by contest_id, date (undated
 #      last), endorsee, endorser and source_row_key, so the IDs are the same
 #      on every run while the data do not change.
@@ -82,7 +86,7 @@ s4_labels    <- read_text(file.path(dir_source_final,
                                     "source4_ballotpedia_final.csv")) |>
   select(source_row_key, src_stage, src_page_section)
 
-stopifnot(nrow(merged) == 4321, !anyDuplicated(merged$source_row_key),
+stopifnot(nrow(merged) == 4330, !anyDuplicated(merged$source_row_key),
           all(merged$contest_id %in% contests$contest_id))
 
 # ---- 1. Weights -------------------------------------------------------------
@@ -199,8 +203,11 @@ final <- final |>
       str_detect(coalesce(src_page_section, ""), "^General"),
     label_primary = src_post_primary %in% "FALSE" | src_stage %in% "Primary" |
       str_detect(coalesce(src_page_section, ""), "primary endorsements$"),
+    settlement_month = date_precision %in% "month" &
+      substr(date, 1, 7) == substr(settlement_date, 1, 7),
     post_primary = case_when(
-      !is.na(date)  ~ if_else(date > settlement_date, "TRUE", "FALSE"),
+      !is.na(date) & !settlement_month ~
+        if_else(date > settlement_date, "TRUE", "FALSE"),
       label_general ~ "TRUE",
       label_primary ~ "FALSE",
       .default      = NA_character_))
@@ -210,7 +217,10 @@ cat("\n=== post_primary: TRUE", sum(final$post_primary %in% "TRUE"),
     "| FALSE", sum(final$post_primary %in% "FALSE"),
     "| NA", sum(is.na(final$post_primary)),
     "| undated rows set from source labels:",
-    sum(is.na(final$date) & !is.na(final$post_primary)), "===\n")
+    sum(is.na(final$date) & !is.na(final$post_primary)),
+    "| month dates in the settlement month:", sum(final$settlement_month),
+    "(set from labels:",
+    sum(final$settlement_month & !is.na(final$post_primary)), ") ===\n")
 final |>
   count(contest_id, settlement_date, post_primary) |>
   pivot_wider(names_from = post_primary, values_from = n, values_fill = 0,
@@ -232,7 +242,7 @@ final <- final |>
          endorsement_evidence, count, endorser_region, endorser_ideology,
          ideological_distance, home_state_endorsement, date_raw, notes)
 
-stopifnot(nrow(final) == 4321, !anyDuplicated(final$endorsement_id),
+stopifnot(nrow(final) == 4330, !anyDuplicated(final$endorsement_id),
           !anyNA(select(final, endorsement_id, contest_id, year, party,
                         endorsee, endorser, endorser_id, endorser_description,
                         endorser_type, endorser_state, date_precision,
