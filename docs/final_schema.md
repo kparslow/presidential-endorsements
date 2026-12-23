@@ -49,7 +49,7 @@ be usable in the final dataset.
 | `endorsee` | string | Candidate being endorsed | Standardize name format (e.g., full name, consistent capitalization) across sources |
 | `endorser` | string | Name of the person or group making the endorsement | Standardize name format. Each standardized name (with `endorser_state`, to separate people who share a name) maps to one `endorser_id` |
 | `endorser_id` | string | Stable identifier for the endorser, the same across sources and contests | Bioguide ID (e.g. `S000148`) for anyone who has ever served in Congress, even when they endorsed as a governor or private citizen; a pipeline-generated ID (`E00001`, `E00002`, ...) for everyone else, including organizations and newspapers; a `U#####` ID (`U00001`, ...) for each endorser a source records without naming, listed in `data/lookups/reference/unattributed_endorsers.csv`. Assigned at Match from the officeholder roster (`officeholders.csv`); `data/lookups/reference/endorser_ids.csv` (one row per ID) is built later from the IDs assigned. Never `NA` |
-| `endorser_description` | string | Describes the endorser's office or role on the date of the endorsement. An endorser whose office changes later in the contest keeps the description, and the weight, that applied when they endorsed; the change creates no new row. | Maps directly from `description`. Not every endorser holds elected office. Categorized in `endorser_type` |
+| `endorser_description` | string | Describes the endorser's office or role on the date of the endorsement. An endorser whose office changes later in the contest keeps the description, and the weight, that applied when they endorsed; the change creates no new row. | Version 1 values: `"Governor"`, `"U.S. Senator"`, `"U.S. Representative"`, `"Delegate to Congress"`, set at final clean from `endorser_type` and the roster (Source 1's own text, which names leadership roles used for `weight_category`, is kept in `src_endorser_description`). Not every endorser holds elected office in later versions. Categorized in `endorser_type` |
 | `endorser_type` | string | Office held by the endorser on the date of the endorsement | Assigned at Match from the officeholder roster; `endorser_description` serves as a cross-check. Version 1 values: `"governor"`, `"us_senator"`, `"us_representative"` (non-voting delegates are coded `"us_representative"`; `endorser_description` records that they are delegates). Reserved for later versions: `"other_official"`, `"organization"`, `"labor_union"`, `"newspaper"`, `"other"` |
 | `endorser_state` | string | State associated with the endorser | Standardize to uppercase 2-letter postal code |
 | `district` | numeric | District of the endorser | At-large districts coded as `0` |
@@ -370,7 +370,11 @@ tracked here so they don't get lost:
         the roster's `standardized_name`. `district` comes from the
         roster term, replacing a source's district (kept in
         `src_district_raw`). Blank states and descriptions are filled
-        from the term; values the source gives are kept.
+        from the term; values the source gives are kept, except Source
+        1's free-text descriptions, which are recoded to the common
+        labels (kept in `src_endorser_description`). Repeated endorsements
+        of one candidate by one endorser within a source are reduced to
+        the earlier row (Source 2: O'Brien, Cellucci).
         `endorser_region` and `home_state_endorsement` come from
         `state_codes.csv` and `candidates.csv`. Source 4's duplicates
         within the source are removed by the Source Precedence rule,

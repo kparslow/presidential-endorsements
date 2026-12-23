@@ -261,10 +261,10 @@ contests from 1972 to 2012
 - [x] Apply source corrections (`corrections_source2_fivethirtyeight.csv`, 59 rows): 3,398 rows
 - [x] Match endorsers to the officeholder roster (`scripts/06_match/`): 3,400
       rows with `endorser_id` and `endorser_type` (see Endorser Matching)
-- [x] Final clean (`scripts/07_final_clean/`): 3,001 rows (3,000
+- [x] Final clean (`scripts/07_final_clean/`): 2,999 rows (2,998
       endorsements, 1 withdrawal) in `data/08_source_final/` (gitignored);
-      398 switch-record withdrawals and 1 lapse dropped; 403 switches coded
-      (see Final Clean)
+      398 switch-record withdrawals, 1 lapse and 2 repeated endorsements
+      dropped; 403 switches coded (see Final Clean)
 - [ ] **Merge with Source 1 for 1980-2004** using the Source Precedence rule in
     `docs/final_schema.md`: match on a composite key (see Join Keys); for matched pairs keep
     the more detailed row and list the other source in `also_in_sources`; keep Source 2 rows
@@ -915,7 +915,8 @@ of the endorsement or support, as their correction reasons state.
   is kept in `src_endorser_raw`.
 - `district` comes from the roster term for representatives and delegates
   (delegates are `0`); blank `endorser_state` and `endorser_description` are
-  filled from it.
+  filled from it. Every source ends with the same four descriptions:
+  Governor, U.S. Senator, U.S. Representative, Delegate to Congress.
 - `endorser_region` comes from `state_codes.csv` and `home_state_endorsement`
   from `candidates.csv`; Source 1's own values are kept as `src_` columns.
 - `match_method` is dropped.
@@ -928,7 +929,7 @@ of the endorsement or support, as their correction reasons state.
 | Source | Rows in | Rows out | Names changed | Filled from the roster |
 | --- | --- | --- | --- | --- |
 | 1. The Party Decides | 1,370 | 1,370 | 324 | 1,017 districts |
-| 2. FiveThirtyEight | 3,400 | 3,001 | 821 | 2,463 districts |
+| 2. FiveThirtyEight | 3,400 | 2,999 | 821 | 2,463 districts |
 | 3. Democracy in Action | 754 | 754 | 80 | 8 districts; 10 replaced |
 | 4. Ballotpedia | 2,348 | 1,329 | 172 | 626 states, 859 descriptions, 1,004 districts |
 
@@ -941,10 +942,20 @@ of the endorsement or support, as their correction reasons state.
 
 **Source-specific steps.**
 - Source 1: `endorsement_evidence` added as `NA`. Regions recoded in 206 rows
-  and home-state flags in 2.
+  and home-state flags in 2. `endorser_description` (29 free-text values) is
+  recoded to the four common labels in 1,027 rows; the source's text is kept
+  in `src_endorser_description`, as it names the leadership roles used for
+  Appendix B weights. Eleanor Holmes Norton (`party_decides:3001`, DC, 1999)
+  is "U.S. rep." in the source and "Delegate to Congress" from the roster; her
+  `weight` stays 0.4 as Source 1 gives it, where Appendix B gives delegates
+  0.2 (to settle with the Appendix B weights).
 - Source 2: of 400 withdrawals, 398 that record a switch are dropped, the
   Wicker–Thompson lapse is dropped and Johanns–Quayle is kept; Johanns's
-  later Bush endorsement is `"after_withdrawal"`.
+  later Bush endorsement is `"after_withdrawal"`. Two repeated endorsements
+  are reduced to the earlier row, the later key kept in `src_duplicate_rows`:
+  O'Brien–Bush 1980R (`fivethirtyeight:193` kept, `:206` dropped) and
+  Cellucci–Bush 2000R (`:1378` kept, `:1389` dropped); in each pair the kept
+  row is the copy of Source 1's row.
 - Source 3: undated rows are ordered by exit date (Minner, Eshoo, Paulsen,
   Conaway, Carter).
 - Source 4: 66 endorsers have an undated row (58 in 2024D, Biden before
