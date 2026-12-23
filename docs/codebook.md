@@ -1,7 +1,7 @@
 # Codebook: Presidential Primary Endorsements by Officeholders, Version 1
 
 **File:** `data/10_final/endorsements.csv` (UTF-8, comma-separated; 4,330 rows,
-30 columns). Companion file: `data/lookups/reference/endorser_ids.csv`, one row
+31 columns). Companion file: `data/lookups/reference/endorser_ids.csv`, one row
 per endorser.
 
 **Unit of observation:** one endorsement, or one public withdrawal of an
@@ -41,6 +41,7 @@ cell means for each variable.
 | `endorser_id` | string | Stable identifier for the endorser, the same across contests | Bioguide ID (e.g. `"S000148"`) for anyone who has served in Congress, even when endorsing as a governor; `"E#####"` for governors who never served in Congress; `"U#####"` for three North Carolina representatives a source counts without naming (1996R). 1,946 endorsers. Never missing |
 | `endorser_description` | string | Endorser's office as the source describes it | `"U.S. Representative"` (3,104), `"U.S. Senator"` (745), `"Governor"` (427), `"Delegate to Congress"` (24). 30 rows from Ballotpedia's 2016 page keep the page's text, which may name a later office (e.g. "Vice President of the United States" for Mike Pence's May 2016 endorsement, made as governor of Indiana); use `endorser_type` for the office held on the date. Never missing |
 | `endorser_type` | string | Office held on the date of the endorsement | `"us_representative"` (3,140, including non-voting delegates), `"us_senator"` (753), `"governor"` (437). From the officeholder roster. Never missing |
+| `endorser_party` | string | Endorser's party on the date of the endorsement | `"Democrat"` (2,414), `"Republican"` (1,902), `"Independent"` (11). From the officeholder roster term in force on the date, so an endorser who changed party has the party of each endorsement's date (e.g. Joe Lieberman: Democrat in 2000, Independent in 2008). Puerto Rico's delegates (Popular Democrat, New Progressive) and New York's Democrat-Liberal line are coded Democrat. Empty for the 3 unattributed endorsers |
 | `endorser_state` | string | State or territory the endorser represented or governed | Two-letter postal code; includes DC, PR, GU, VI, AS and MP. Never missing |
 | `district` | integer | House district | Representatives and delegates only; at-large seats and delegates are `0`. Empty for senators and governors, and for 4 representatives whose district could not be determined |
 | `date` | date | Date of the endorsement | `YYYY-MM-DD`, 1971-02-07 to 2024-09-26. How exact it is is in `date_precision`. Empty for 108 undated rows |

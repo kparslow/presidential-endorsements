@@ -1110,7 +1110,7 @@ withdrawal), 1,946 endorsers, 21 contests.
 gives the steps).
 **Output:** `data/10_final/endorsements.csv` (the final dataset) and
 `data/lookups/reference/endorser_ids.csv`.
-**Status:** complete (2026-12-23): 4,330 rows, 30 columns in the schema's
+**Status:** complete (2026-12-23): 4,330 rows, 31 columns in the schema's
 order.
 
 - **Weights** (Appendix B, the same rule for every source): Members of
@@ -1126,6 +1126,13 @@ order.
   label, the other 21 are NA.
 - **endorsement_id**: 1 to 4,330 after sorting by `contest_id`, `date`
   (undated last), `endorsee`, `endorser` and `source_row_key`.
+- **endorser_party** (added 2026-12-23): the party of the roster term on the
+  endorsement date (the term won for officeholders-elect; for undated rows,
+  the evidence link's date or the term during the endorsee's candidacy).
+  Democrat 2,414, Republican 1,902, Independent 11, NA 3 (unattributed). Four
+  rows are recoded to Democrat: Puerto Rico's Popular Democrat and New
+  Progressive delegates (Acevedo Vilá, Corrada del Río) and Scheuer's
+  Democrat-Liberal term (New York).
 - **endorser_ids.csv**: 1,946 endorsers (1,707 Bioguide IDs, 236 generated,
   3 unattributed).
 
