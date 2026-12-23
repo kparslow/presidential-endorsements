@@ -124,16 +124,18 @@ history for full change log of data edits.
 
 ## Citation
 
-If you use this dataset, please cite the version you used. Each version is a tagged release on GitHub (`v1.0`, `v1.1`, ...).
+If you use this dataset, please cite the version you used. Each version is a tagged release on GitHub (`v1.0`, `v1.1`, ...); releases from `v1.1.1` on are archived on Zenodo with a DOI.
 
-> Parslow, Katherine. 2026. *Presidential Primary Endorsements by Officeholders, 1972–2024*. Version 1.1 [dataset]. https://github.com/kparslow/presidential-endorsements.
+> Parslow, Katherine. 2026. *Presidential Primary Endorsements by Officeholders, 1972–2024*. Version 1.1.1 [dataset]. Zenodo. https://doi.org/10.5281/zenodo.25582263.
 
 ```bibtex
 @misc{parslow2026endorsements,
   author       = {Parslow, Katherine},
   title        = {Presidential Primary Endorsements by Officeholders, 1972--2024},
   year         = {2026},
-  version      = {1.1},
+  version      = {1.1.1},
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.25582263},
   note         = {Dataset},
   howpublished = {\url{https://github.com/kparslow/presidential-endorsements}}
 }
