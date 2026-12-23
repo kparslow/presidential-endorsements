@@ -31,7 +31,11 @@
 #      detail (endorser_state, district, endorser_description), then source
 #      order (1, 2, 3, 4).
 #   3. Date conflicts. Overlaps whose sources give different dates are
-#      listed in merge_date_review.csv, one line each, with every source's
+#      listed in merge_date_review.csv. A month-only date (date_precision
+#      "month", coded as the 1st) agrees with any date in the same month,
+#      so it is not a conflict (Ballotpedia's "June 2015" and Democracy in
+#      Action's 2015-06-12; decision 2026-12-23). Conflicts are listed one
+#      line each, with every source's
 #      date and evidence and the row the rule keeps. A source number in
 #      keep_source (1-4) keeps that source's row instead; blank keeps the
 #      rule's row. The file is rewritten on every run with the current
@@ -48,7 +52,8 @@
 #      merge_notes.csv (source_row_key of a row of the endorsement in any
 #      source, note), then, for each row dropped as a duplicate, its date
 #      and evidence link where they differ from the kept row's (an undated
-#      dropped row adds no date), as "<source> (<source_row_key>): date ...;
+#      dropped row adds no date, nor does a month-only date in the kept
+#      date's month, or any date in a month-only kept date's month), as "<source> (<source_row_key>): date ...;
 #      evidence ...". Dropped rows that add nothing are recorded only in
 #      also_in_sources.
 #   6. Switches in the merged file. Each endorser's rows in the merged file
@@ -57,7 +62,8 @@
 #      left the race first comes first); previous_endorsee is the candidate
 #      of the latest earlier row, and switch_type follows the final-clean
 #      rules ("after_withdrawal" when a withdrawal of the previous endorsee
-#      falls between the two endorsements, then "after_exit", then
+#      falls between the two endorsements, then "after_exit", including a
+#      month-only date in the month of the previous endorsee's exit, then
 #      "defection"). The merged order, which draws on all four sources,
 #      replaces a source's coding where they differ (Johanns: a withdrawal
 #      from Source 2 on a row kept from Source 1; Blackburn: a second Romney
@@ -193,9 +199,22 @@ stopifnot(!anyNA(ranked$precision_rank))
 stopifnot(!anyDuplicated(select(ranked, all_of(key_cols), source_number)))
 
 # ---- 3. Date conflicts and review decisions ---------------------------------
+# TRUE when two of the dates disagree. A month-only date agrees with any
+# date in its month (see the header, step 3).
+dates_disagree <- function(date, precision) {
+  keep <- !is.na(date)
+  d <- date[keep]; p <- precision[keep]
+  if (n_distinct(d) < 2) return(FALSE)
+  pairs <- combn(length(d), 2)
+  i <- pairs[1, ]; j <- pairs[2, ]
+  any(d[i] != d[j] &
+        !((p[i] == "month" | p[j] == "month") &
+            substr(d[i], 1, 7) == substr(d[j], 1, 7)))
+}
+
 conflicts <- ranked |>
   group_by(across(all_of(key_cols))) |>
-  filter(n_distinct(date, na.rm = TRUE) > 1) |>
+  filter(dates_disagree(date, date_precision)) |>
   ungroup()
 
 review_lines <- conflicts |>
@@ -325,13 +344,17 @@ cat("\n=== Kept rows by source:",
 # ---- 5b. Notes --------------------------------------------------------------
 # Dropped rows: only the date and evidence that differ from the kept row
 kept_values <- merged |>
-  select(all_of(key_cols), kept_date = date,
+  select(all_of(key_cols), kept_date = date, kept_precision = date_precision,
          kept_evidence = endorsement_evidence)
 
 dropped_notes <- ranked |>
   filter(!keep) |>
   inner_join(kept_values, by = key_cols, relationship = "many-to-one") |>
-  mutate(other_date = !is.na(date) & date != coalesce(kept_date, ""),
+  mutate(same_month = !is.na(kept_date) & !is.na(date) &
+           substr(date, 1, 7) == substr(kept_date, 1, 7) &
+           (date_precision == "month" | kept_precision == "month"),
+         other_date = !is.na(date) & date != coalesce(kept_date, "") &
+           !same_month,
          other_evidence = !is.na(endorsement_evidence) &
            endorsement_evidence != coalesce(kept_evidence, "")) |>
   filter(other_date | other_evidence) |>
@@ -382,7 +405,7 @@ rows_sw <- merged |>
   filter(record_type == "endorsement",
          !str_detect(endorser_id, "^U\\d{5}$")) |>
   transmute(source_row_key, endorser_id, contest_id, endorsee,
-            day = as.Date(date)) |>
+            day = as.Date(date), date_precision) |>
   left_join(cand, by = c("contest_id", "endorsee"),
             relationship = "many-to-one") |>
   mutate(exit_order = coalesce(exit, as.Date("9999-12-31")))
@@ -448,6 +471,9 @@ recoded <- rows_sw |>
       is.na(first(day))                  ~ "after_exit",
       !is.na(first(previous_exit)) &
         first(day) >= first(previous_exit) ~ "after_exit",
+      !is.na(first(previous_exit)) & first(date_precision) == "month" &
+        format(first(day), "%Y-%m") ==
+          format(first(previous_exit), "%Y-%m") ~ "after_exit",
       .default                           = "defection"),
     .groups = "drop")
 
