@@ -27,7 +27,7 @@ dir.create(dir_corrected, showWarnings = FALSE)
 
 # ---- Read -------------------------------------------------------------------
 scoped <- read_csv(in_path, col_types = cols(.default = col_character()), na = "")
-stopifnot(nrow(scoped) == 2357)
+stopifnot(nrow(scoped) == 2356)
 
 corrections <- read_csv(corrections_path,
                         col_types = cols(.default = col_character()), na = "")

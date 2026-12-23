@@ -8,3 +8,4 @@
 "bp_master_endorsements:1643","in","Sitting U.S. representative: Sandy (Sander) Levin represented MI-9 on 2014-01-28 (link date) [officeholders.csv]; the roster name match missed the nickname"
 "bp_master_endorsements:1666","in","Sitting governor: Terry McAuliffe was governor of Virginia on 2015-04-19 (link date) [officeholders.csv, E00343]; endorser_names.csv gives DC"
 "bp_master_endorsements:1963","in","Sitting U.S. representative: Lacy Clay represented MO-1 throughout the 2016 contest window [officeholders.csv, C001049]; the roster lists his first name as ""Wm."""
+"bp_master_endorsements:1347","out","Not yet in office: Doug Burgum became governor of North Dakota on 2016-12-15 [officeholders.csv, E00209], after the 2016 primaries; the endorsement (Grand Forks Herald) was made as a candidate for governor"

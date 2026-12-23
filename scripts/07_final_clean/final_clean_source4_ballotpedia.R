@@ -38,7 +38,9 @@
 #      source writes it moves to src_endorser_raw.
 #   4. Blanks filled from the term: endorser_state, district (representatives
 #      and delegates only; Ballotpedia gives no districts) and
-#      endorser_description. Values the source gives are not changed.
+#      endorser_description. Values the source gives are not changed, except
+#      that every roster delegate's description becomes "Delegate to
+#      Congress" (Ballotpedia calls some of them "U.S. Representative").
 #   5. Added from reference tables (Source 4 gives neither):
 #        endorser_region         region of endorser_state in state_codes.csv
 #        home_state_endorsement  TRUE when endorser_state is the endorsee's
@@ -90,7 +92,7 @@ read_text <- function(path) {
 
 # ---- Read -------------------------------------------------------------------
 matched <- read_text(in_path)
-stopifnot(nrow(matched) == 2353, !anyDuplicated(matched$source_row_key),
+stopifnot(nrow(matched) == 2352, !anyDuplicated(matched$source_row_key),
           !anyNA(matched$endorser_id), !anyNA(matched$endorser_type))
 
 roster      <- read_text(file.path(dir_reference, "officeholders.csv"))
@@ -217,6 +219,11 @@ final <- deduped |>
       endorser_type == "us_senator" ~ "U.S. Senator",
       delegate                      ~ "Delegate to Congress",
       .default                      = "U.S. Representative")),
+    relabeled_delegate = delegate %in% TRUE &
+      endorser_description != "Delegate to Congress",
+    endorser_description = if_else(delegate %in% TRUE,
+                                   "Delegate to Congress",
+                                   endorser_description),
     several_links = str_detect(coalesce(endorsement_evidence, ""), "\\s"),
     endorsement_evidence = endorsement_evidence |>
       str_squish() |>
@@ -240,6 +247,7 @@ cat("\n=== Rows read:", nrow(matched),
 cat("\n=== Names changed:", sum(final$endorser != final$src_endorser_raw),
     "| states filled:", sum(final$filled_state),
     "| descriptions filled:", sum(final$filled_desc),
+    "| delegates relabeled:", sum(final$relabeled_delegate),
     "| districts filled:", sum(!is.na(final$district)), "===\n")
 cat("\n=== Cells with several links:", sum(final$several_links),
     "| home-state endorsements:",
@@ -247,8 +255,8 @@ cat("\n=== Cells with several links:", sum(final$several_links),
 
 final <- final |>
   select(-standardized_name, -term_state, -term_district, -delegate,
-         -filled_state, -filled_desc, -several_links, -match_method,
-         -home_state)
+         -filled_state, -filled_desc, -relabeled_delegate, -several_links,
+         -match_method, -home_state)
 stopifnot(!anyDuplicated(select(final, contest_id, endorsee, endorser_id)))
 
 # ---- 8. Switches ---------------------------------------------------------------
