@@ -46,6 +46,16 @@
 #      the row before or after it (the 1st of May 2016 is before 2016R's
 #      settlement on May 4), so it is treated as undated: the label decides,
 #      else NA (decision 2026-12-23).
+#   2b. endorser_party: the party of the roster term (officeholders.csv,
+#      same endorser_id and office) in force on the endorsement date, or on
+#      the date in the evidence link for an undated row (as in step 1); for
+#      an officeholder-elect, the term won (the first starting after the
+#      date); for an undated row without a link date, the terms overlapping
+#      the endorsee's candidacy within the contest window, when they agree.
+#      Coded Democrat, Republican or Independent (decision 2026-12-23):
+#      Democrat-Liberal (New York fusion) and Puerto Rico's Popular
+#      Democrat and New Progressive delegates, who caucused with House
+#      Democrats, are Democrat. NA for unattributed endorsers (U#####).
 #   3. endorsement_id: 1, 2, ... after sorting by contest_id, date (undated
 #      last), endorsee, endorser and source_row_key, so the IDs are the same
 #      on every run while the data do not change.
@@ -227,6 +237,61 @@ final |>
               names_prefix = "post_primary_") |>
   print(n = Inf, width = Inf)
 
+# ---- 2b. endorser_party -----------------------------------------------------
+party_map <- c("Democrat" = "Democrat", "Democrat-Liberal" = "Democrat",
+               "Popular Democrat" = "Democrat", "New Progressive" = "Democrat",
+               "Republican" = "Republican", "Independent" = "Independent")
+
+party_terms <- officeholder |>
+  transmute(endorser_id, endorser_type = office, start_date,
+            end_date = coalesce(end_date, "9999-12-31"), roster_party = party)
+
+# One roster party per row (see the header, step 2b); NA if the terms disagree
+row_party <- final |>
+  select(source_row_key, endorser_id, endorser_type) |>
+  inner_join(windows, by = "source_row_key", relationship = "one-to-one") |>
+  inner_join(party_terms, by = c("endorser_id", "endorser_type"),
+             relationship = "many-to-many") |>
+  mutate(cover   = !is.na(lookup_date) & start_date <= lookup_date &
+                     lookup_date < end_date,
+         later   = !is.na(lookup_date) & start_date > lookup_date,
+         overlap = is.na(lookup_date) & start_date <= win_end &
+                     end_date > win_start) |>
+  group_by(source_row_key) |>
+  summarise(roster_party = {
+    p <- if (any(cover)) roster_party[cover]
+         else if (any(later)) roster_party[later][order(start_date[later])][1]
+         else roster_party[overlap]
+    p <- unique(p)
+    if (length(p) == 1) p else NA_character_
+  }, .groups = "drop")
+
+unmapped <- setdiff(na.omit(row_party$roster_party), names(party_map))
+if (length(unmapped) > 0) {
+  stop("Roster party values with no endorser_party code: ",
+       paste(unmapped, collapse = ", "))
+}
+
+final <- final |>
+  left_join(row_party, by = "source_row_key", relationship = "one-to-one") |>
+  mutate(endorser_party = unname(party_map[roster_party]))
+
+no_party <- filter(final, is.na(endorser_party),
+                   !str_detect(endorser_id, "^U\\d{5}$"))
+if (nrow(no_party) > 0) {
+  print(select(no_party, source_row_key, endorser, endorser_id, contest_id,
+               date), n = Inf, width = Inf)
+  stop("Named endorsers without an endorser_party (above)")
+}
+
+cat("\n=== endorser_party:",
+    paste(names(table(final$endorser_party)), table(final$endorser_party),
+          sep = " ", collapse = " | "),
+    "| NA (unattributed):", sum(is.na(final$endorser_party)),
+    "| recoded to Democrat:",
+    sum(final$roster_party %in% c("Democrat-Liberal", "Popular Democrat",
+                                  "New Progressive")), "===\n")
+
 # ---- 3. endorsement_id ------------------------------------------------------
 final <- final |>
   arrange(contest_id, is.na(date), date, endorsee, endorser, source_row_key) |>
@@ -235,7 +300,8 @@ final <- final |>
 # ---- 4. Columns in the schema's order ---------------------------------------
 final <- final |>
   select(endorsement_id, contest_id, year, party, endorsee, endorser,
-         endorser_id, endorser_description, endorser_type, endorser_state,
+         endorser_id, endorser_description, endorser_type, endorser_party,
+         endorser_state,
          district, date, date_precision, post_primary, weight,
          weight_category, record_type, previous_endorsee, switch_type,
          source_dataset, source_row_key, also_in_sources,
