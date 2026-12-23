@@ -35,7 +35,9 @@
 #      only; Source 2 gives no districts) and endorser_description
 #      ("Governor", "U.S. Senator", "U.S. Representative", or "Delegate to
 #      Congress" for non-voting delegates). Values the source gives are not
-#      changed (Source 2 gives every state and description).
+#      changed (Source 2 gives every state and description), except that
+#      every roster delegate's description becomes "Delegate to Congress"
+#      (Source 2 calls them "U.S. Representative").
 #   4. Added from reference tables (Source 2 gives neither):
 #        endorser_region         region of endorser_state in state_codes.csv
 #        home_state_endorsement  TRUE when endorser_state is the endorsee's
@@ -200,7 +202,12 @@ final <- matched |>
       endorser_type == "governor"   ~ "Governor",
       endorser_type == "us_senator" ~ "U.S. Senator",
       delegate                      ~ "Delegate to Congress",
-      .default                      = "U.S. Representative"))) |>
+      .default                      = "U.S. Representative")),
+    relabeled_delegate = delegate %in% TRUE &
+      endorser_description != "Delegate to Congress",
+    endorser_description = if_else(delegate %in% TRUE,
+                                   "Delegate to Congress",
+                                   endorser_description)) |>
   relocate(src_endorser_raw, .after = endorser) |>
   relocate(district, .after = endorser_state) |>
   left_join(regions, by = "endorser_state", relationship = "many-to-one") |>
@@ -220,11 +227,13 @@ cat("\n=== Records:", sum(final$record_type == "endorsement"),
 cat("\n=== Names changed:", sum(final$endorser != final$src_endorser_raw),
     "| states filled:", sum(final$filled_state),
     "| descriptions filled:", sum(final$filled_desc),
+    "| delegates relabeled:", sum(final$relabeled_delegate),
     "| districts filled:", sum(!is.na(final$district)), "===\n")
 
 final <- final |>
   select(-standardized_name, -term_state, -term_district, -delegate,
-         -filled_state, -filled_desc, -match_method, -home_state)
+         -filled_state, -filled_desc, -relabeled_delegate, -match_method,
+         -home_state)
 stopifnot(nrow(final) == nrow(matched))
 
 # ---- 6. Withdrawals ------------------------------------------------------------

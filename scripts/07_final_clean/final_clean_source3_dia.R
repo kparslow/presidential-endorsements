@@ -37,7 +37,8 @@
 #      (delegates are 0 in the roster), replacing the source's district,
 #      which stays in src_district_raw; blank endorser_state and
 #      endorser_description are filled, and the values the source gives for
-#      them are not changed.
+#      them are not changed, except that every roster delegate's description
+#      becomes "Delegate to Congress".
 #   5. Added from reference tables (Source 3 gives neither):
 #        endorser_region         region of endorser_state in state_codes.csv
 #        home_state_endorsement  TRUE when endorser_state is the endorsee's
@@ -242,6 +243,11 @@ final <- matched |>
       endorser_type == "us_senator" ~ "U.S. Senator",
       delegate                      ~ "Delegate to Congress",
       .default                      = "U.S. Representative")),
+    relabeled_delegate = delegate %in% TRUE &
+      endorser_description != "Delegate to Congress",
+    endorser_description = if_else(delegate %in% TRUE,
+                                   "Delegate to Congress",
+                                   endorser_description),
     relative_link = !is.na(endorsement_evidence) &
       str_detect(endorsement_evidence, "(^|; )(?!https?://)"),
     endorsement_evidence = map2_chr(endorsement_evidence, src_file,
@@ -261,6 +267,7 @@ cat("\n=== Dates added:", nrow(new_dates),
 cat("\n=== Names changed:", sum(final$endorser != final$src_endorser_raw),
     "| states filled:", sum(final$filled_state),
     "| descriptions filled:", sum(final$filled_desc),
+    "| delegates relabeled:", sum(final$relabeled_delegate),
     "| districts filled:", sum(final$filled_district),
     "| districts replaced from the roster:",
     sum(final$district_differs), "===\n")
@@ -270,7 +277,8 @@ cat("\n=== Relative links made absolute:", sum(final$relative_link),
 
 final <- final |>
   select(-standardized_name, -term_state, -term_district, -delegate,
-         -filled_state, -filled_desc, -filled_district, -district_differs,
+         -filled_state, -filled_desc, -relabeled_delegate, -filled_district,
+         -district_differs,
          -relative_link, -match_method, -home_state)
 stopifnot(nrow(final) == nrow(matched))
 
