@@ -2,12 +2,13 @@
 # scope_source1_party_decides.R
 #
 # Purpose: Keep the Source 1 rows whose endorser is in scope for version 1: a
-#          sitting governor (states only; territorial governors are out), U.S. senator, U.S.
+#          sitting governor (states and territories), U.S. senator, U.S.
 #          representative or non-voting delegate to Congress.
 #
 # Input:  data/04_standardized/source1_party_decides_standardized.csv
 #         data/lookups/crosswalks/scope_source1_review.csv (review decisions;
 #         written by this script, edited in Excel)
+#         data/lookups/crosswalks/scope_overrides.csv (see Overrides below)
 # Output: data/05_scoped/source1_party_decides_scoped.csv   (in-scope rows)
 #         data/05_scoped/source1_party_decides_excluded.csv (out and review
 #         rows, with scope_status)
@@ -35,6 +36,11 @@
 # Excel, enter "in" or "out" in scope_decision, save as CSV, re-run this
 # script. Decisions already entered are never overwritten. Rows that the rule
 # no longer flags stay in the file and are listed in the Console.
+#
+# Overrides: data/lookups/crosswalks/scope_overrides.csv (source_row_key,
+# scope_decision "in"/"out", reason) is applied after every rule and review
+# decision, for rows the rules classify wrongly (e.g. a description naming an
+# earlier office). Edit it in the RStudio text editor and re-run.
 # =============================================================================
 
 library(readr)
@@ -78,15 +84,11 @@ lowest_office_weight <- map_dbl(roles, \(r) {
 })
 
 # ---- Rule -------------------------------------------------------------------
-territories <- c("PR", "GU", "AS", "MP", "VI")
-
 std <- std |>
   mutate(
     office_weight = lowest_office_weight,
     weight_num    = as.numeric(weight),
     scope_rule = case_when(
-      str_detect(str_to_lower(endorser_description), "^governors?\\b(?!')") &
-        endorser_state %in% territories                   ~ "out",
       !is.na(office_weight) & weight_num >= office_weight ~ "in",
       !is.na(office_weight)                               ~ "review",
       weight_num %in% c(0.6, 0.8)                         ~ "review",
@@ -130,6 +132,19 @@ std <- std |>
   left_join(select(review_now, source_row_key, scope_decision),
             by = "source_row_key") |>
   mutate(scope_status = coalesce(scope_decision, scope_rule))
+
+# ---- Overrides --------------------------------------------------------------
+overrides <- read_csv(file.path(dir_crosswalk, "scope_overrides.csv"),
+                      col_types = cols(.default = col_character()), na = "") |>
+  filter(str_starts(source_row_key, "party_decides:"))
+stopifnot(all(overrides$scope_decision %in% c("in", "out")),
+          all(overrides$source_row_key %in% std$source_row_key))
+std <- std |>
+  left_join(select(overrides, source_row_key, override = scope_decision),
+            by = "source_row_key", relationship = "one-to-one") |>
+  mutate(scope_status = coalesce(override, scope_status)) |>
+  select(-override)
+cat("\n=== Scope overrides applied:", nrow(overrides), "===\n")
 
 cat("\n=== Final scope status ===\n")
 print(count(std, scope_status))

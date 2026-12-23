@@ -10,9 +10,8 @@
 #         scope_status)
 #
 # Rule: endorser_description names the endorser's office.
-#   - In: "U.S. Representative", "U.S. Senator", "Governor" (states only;
-#     territorial governors are out) and "Delegate to Congress" (non-voting
-#     House delegates).
+#   - In: "U.S. Representative", "U.S. Senator", "Governor" (states and
+#     territories) and "Delegate to Congress" (non-voting House delegates).
 #   - Out: every other statewide office (lieutenant governor, attorney
 #     general, secretary of state, treasurer, auditor, ...).
 # Both lists are written out in full. The script stops if a description is in
@@ -55,11 +54,8 @@ if (length(unclassified) > 0) {
        paste(unclassified, collapse = "; "))
 }
 
-territories <- c("PR", "GU", "AS", "MP", "VI")
-
 std <- std |>
   mutate(scope_status = case_when(
-    endorser_description == "Governor" & endorser_state %in% territories ~ "out",
     endorser_description %in% in_scope_descriptions ~ "in",
     .default = "out"))
 

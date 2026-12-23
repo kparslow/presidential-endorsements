@@ -10,9 +10,9 @@
 #
 # Rule: endorser_description has only three values in this source: "U.S.
 # Representative", "U.S. Senator" and "Governor". All three are in-scope
-# offices, so every row is "in", except territorial governors (PR, GU, AS,
-# MP, VI), which are out. The script stops if any other value appears, so a
-# changed input cannot pass through unchecked.
+# offices (governors of states and territories), so every row is "in". The
+# script stops if any other value appears, so a changed input cannot pass
+# through unchecked.
 #
 # Not in the public repo: both outputs are gitignored, like the raw and
 # standardized files.
@@ -37,11 +37,8 @@ std_names <- names(std)
 # ---- Rule -------------------------------------------------------------------
 in_scope_descriptions <- c("U.S. Representative", "U.S. Senator", "Governor")
 
-territories <- c("PR", "GU", "AS", "MP", "VI")
-
 std <- std |>
   mutate(scope_status = case_when(
-    endorser_description == "Governor" & endorser_state %in% territories ~ "out",
     endorser_description %in% in_scope_descriptions ~ "in"))
 
 cat("\n=== Scope status by description ===\n")

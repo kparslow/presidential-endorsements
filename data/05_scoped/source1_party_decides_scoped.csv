@@ -879,6 +879,7 @@ contest_id,year,party,endorsee,endorser,endorser_description,endorser_state,date
 2000D,2000,D,Al Gore,Ruben Hinojosa,U.S. rep.,TX,1999-09-14,day,1999-09-14,0.4,endorsement,Cohen et al. 2008,party_decides:3372,1,South/Southwest,-0.09584380599999996,0.295843806,FALSE,8,1,3922,Gore,TX,0,1
 2000D,2000,D,Al Gore,Silvestre Reyes,U.S. rep.,TX,1999-09-14,day,1999-09-14,0.4,endorsement,Cohen et al. 2008,party_decides:3373,1,South/Southwest,-0.19494299400000004,0.3949429940000001,FALSE,8,1,5793,Gore,TX,0,1
 2000D,2000,D,Al Gore,Solomon Ortiz,U.S. rep.,TX,1999-09-14,day,1999-09-14,0.4,endorsement,Cohen et al. 2008,party_decides:3374,1,South/Southwest,-0.46600842,0.66600842,FALSE,8,1,5795,Gore,TX,0,1
+2000D,2000,D,Al Gore,Pedro Rossello,Governor,PR,1999-09-14,day,1999-09-14,0.8,endorsement,Cohen et al. 2008,party_decides:3375,1,Other,,,FALSE,8,1,3485,Gore,PR,0,1
 2000D,2000,D,Al Gore,Darlene Hooley,U.S. rep.,OR,1999-09-15,day,1999-09-15,0.4,endorsement,Cohen et al. 2008,party_decides:3377,1,West,-0.07835571399999997,0.278355714,FALSE,8,1,904,Gore,OR,0,1
 2000D,2000,D,Al Gore,Peter DeFazio,U.S. rep.,OR,1999-09-15,day,1999-09-15,0.4,endorsement,Cohen et al. 2008,party_decides:3378,1,West,0.734840564,0.534840564,FALSE,8,1,3507,Gore,OR,0,1
 2000D,2000,D,Al Gore,Robert Menendez,U.S. rep.,NJ,1999-09-15,day,1999-09-15,0.4,endorsement,Cohen et al. 2008,party_decides:3379,1,Northeast,0.09943988800000005,0.10056011199999998,FALSE,8,1,3803,Gore,NJ,0,1
@@ -1040,6 +1041,8 @@ contest_id,year,party,endorsee,endorser,endorser_description,endorser_state,date
 2000R,2000,R,George W. Bush,Jack Quinn,U.S. rep.,NY,1999-05-17,day,1999-05-17,0.4,endorsement,Cohen et al. 2008,party_decides:4380,1,Northeast,-0.3610798679999999,0.6610798679999998,FALSE,9,2,5391,Bush,NY,0,1
 2000R,2000,R,George W. Bush,George Pataki,Governor,NY,1999-05-24,day,1999-05-24,0.8,endorsement,Cohen et al. 2008,party_decides:4387,1,Northeast,-1,1.3,FALSE,9,2,5332,Bush,NY,0,1
 2000R,2000,R,George W. Bush,Strom Thurmond,U.S. Senator,SC,1999-05-25,day,1999-05-25,0.6,endorsement,Cohen et al. 2008,party_decides:4388,1,South,0.15481884600000018,0.1451811539999998,FALSE,9,2,5823,Bush,SC,0,1
+2000R,2000,R,George W. Bush,Thomas Reynolds,Former state house minority leader,NY,1999-05-26,day,1999-05-26,0.2,endorsement,Cohen et al. 2008,party_decides:4389,1,Northeast,,,FALSE,9,2,4324,Bush,NY,0,1
+2000R,2000,R,John Kasich,James Walsh,State rep.,NY,1999-05-26,day,1999-05-26,0.2,endorsement,Cohen et al. 2008,party_decides:4392,1,Northeast,-0.42228819000000006,0.72228819,FALSE,9,2,5408,Kasich,NY,0,0
 2000R,2000,R,George W. Bush,Jo Ann Emerson,U.S. rep.,MO,1999-05-26,day,1999-05-26,0.4,endorsement,Cohen et al. 2008,party_decides:4393,1,Plains,-0.025891437999999933,0.3258914379999999,FALSE,9,2,2206,Bush,MO,0,1
 2000R,2000,R,George W. Bush,John McHugh,U.S. rep.,NY,1999-05-26,day,1999-05-26,0.4,endorsement,Cohen et al. 2008,party_decides:4394,1,Northeast,-0.113331898,0.413331898,FALSE,9,2,5483,Bush,NY,0,1
 2000R,2000,R,George W. Bush,John Sweeney,U.S. rep.,NY,1999-05-26,day,1999-05-26,0.4,endorsement,Cohen et al. 2008,party_decides:4395,1,Northeast,-0.09001444199999997,0.390014442,FALSE,9,2,2445,Bush,NY,0,1
@@ -1218,10 +1221,12 @@ contest_id,year,party,endorsee,endorser,endorser_description,endorser_state,date
 2000R,2000,R,Elizabeth Dole,Connie Morella,U.S. rep.,MD,,none,pre-October 20th,0.4,endorsement,Cohen et al. 2008,party_decides:5346,1,Northeast,-1.019798,1.219798,FALSE,9,2,820,Dole,MD,1,0
 2004D,2004,D,Richard Gephardt,Howard Berman,U.S. rep.,CA,2002-01-25,day,2002-01-25,0.4,endorsement,Cohen et al. 2008,party_decides:5355,1,West,0.195624394,0.004375606000000032,FALSE,10,1,5372,Gephardt,CA,0,0
 2004D,2004,D,Richard Gephardt,James Langevin,U.S. rep.,RI,2002-09-11,day,2002-09-11,0.4,endorsement,Cohen et al. 2008,party_decides:5362,1,Northeast,0.07612243200000002,0.123877568,FALSE,10,1,5399,Gephardt,RI,0,0
+2004D,2004,D,Wesley Clark,Jim Hodges,Former governor,SC,2002-11-06,day,2002-11-06,0.3,endorsement,Cohen et al. 2008,party_decides:5368,1,South,,,FALSE,10,1,2150,Clark,SC,0,0
 2004D,2004,D,John Kerry,Juanita Millender-McDonald,U.S. rep.,CA,2002-11-07,day,2002-11-07,0.4,endorsement,Cohen et al. 2008,party_decides:5369,1,West,0.253918034,0.046081965999999974,FALSE,10,1,5507,Kerry,CA,0,1
 2004D,2004,D,Richard Gephardt,John Tanner,"U.S. rep., House Senior Minority Whip",TN,2002-11-07,day,2002-11-07,0.6,endorsement,Cohen et al. 2008,party_decides:5370,1,South,-0.518472696,0.7184726960000001,FALSE,10,1,5497,Gephardt,TN,0,0
 2004D,2004,D,Howard Dean,Jim McGreevey,Governor,NJ,2002-11-16,day,2002-11-16,0.8,endorsement,Cohen et al. 2008,party_decides:5371,1,Northeast,,,FALSE,10,1,2171,Dean,NJ,0,0
 2004D,2004,D,Howard Dean,Jim Jeffords,U.S. Senator,VT,2002-12-08,day,2002-12-08,0.6,endorsement,Cohen et al. 2008,party_decides:5373,1,Northeast,-0.043379529999999944,0.5433795299999999,TRUE,10,1,5436,Dean,VT,0,0
+2004D,2004,D,John Edwards,Roy Barnes,Former governor,GA,2003-01-02,day,2003-01-02,0.3,endorsement,Cohen et al. 2008,party_decides:5381,1,South,-1,1,FALSE,10,1,5763,Edwards,GA,0,0
 2004D,2004,D,Richard Gephardt,Bob Holden,Governor,MO,2003-01-03,day,2003-01-03,0.8,endorsement,Cohen et al. 2008,party_decides:5390,1,Plains,,,TRUE,10,1,448,Gephardt,MO,0,0
 2004D,2004,D,Richard Gephardt,Ted Strickland,U.S. rep.,OH,2003-01-04,day,2003-01-04,0.4,endorsement,Cohen et al. 2008,party_decides:5394,1,Midwest,0.2451739879999999,0.04517398799999989,FALSE,10,1,4268,Gephardt,OH,0,0
 2004D,2004,D,Richard Gephardt,Patrick Kennedy,U.S. rep.,RI,2003-01-05,day,2003-01-05,0.4,endorsement,Cohen et al. 2008,party_decides:5399,1,Northeast,0.21894185,0.018941849999999982,FALSE,10,1,5652,Gephardt,RI,0,0

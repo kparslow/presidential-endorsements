@@ -1,4 +1,4 @@
-"endorser_id","contest_id","endorser","n_rows","window_start","window_end","terms","scope_decision"
+﻿"endorser_id","contest_id","endorser","n_rows","window_start","window_end","terms","scope_decision"
 "B001270","2024D","Karen Bass","1","2022-01-01","2024-12-31","B001270 Karen Bass (CA): us_representative 2011-01-05 to 2023-01-03","out"
 "B001304","2024D","Anthony Brown","1","2022-01-01","2024-12-31","B001304 Anthony G. Brown (MD): us_representative 2017-01-03 to 2023-01-03","out"
 "E00209","2024R","Doug Burgum","1","2022-01-01","2024-12-31","E00209 Doug Burgum (ND): governor 2016-12-15 to 2024-12-15","in"

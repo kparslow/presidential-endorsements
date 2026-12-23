@@ -2,7 +2,7 @@
 # scope_source4_ballotpedia.R
 #
 # Purpose: Keep the Source 4 (Ballotpedia) rows whose endorser is in scope for
-#          version 1: a sitting governor (states only), U.S. senator, U.S.
+#          version 1: a sitting governor (states and territories), U.S. senator, U.S.
 #          representative or non-voting delegate to Congress.
 #
 # Input:  data/04_standardized/source4_ballotpedia_standardized.csv
@@ -10,6 +10,7 @@
 #         data/lookups/reference/officeholders.csv (roster)
 #         data/lookups/crosswalks/endorser_names.csv (id_state only)
 #         data/lookups/crosswalks/nicknames.csv
+#         data/lookups/crosswalks/scope_overrides.csv (see Overrides below)
 #         data/lookups/crosswalks/scope_source4_identity_review.csv
 #         data/lookups/crosswalks/scope_source4_contest_review.csv
 #         (both review files are written by this script and edited in Excel)
@@ -27,8 +28,7 @@
 #                  on or before it (an upper bound, not a date)
 #      "tweet" and "url" dates are used when date is blank.
 #   2. Description. Rows with an endorser_description are in if it names a
-#      current in-scope office (list below) and out otherwise. Territorial
-#      governors are out.
+#      current in-scope office (list below) and out otherwise.
 #   3. Borrowed description. A blank-description row takes the scope status
 #      of the same endorser (first and last name) in the same contest in
 #      Sources 1-3, when those rows agree.
@@ -58,6 +58,11 @@
 #     applies the date test or the window to that person.
 #   scope_source4_contest_review.csv, one row per roster person + contest:
 #     enter "in" or "out" in scope_decision.
+#
+# Overrides: data/lookups/crosswalks/scope_overrides.csv (source_row_key,
+# scope_decision "in"/"out", reason) is applied after every rule and review
+# decision, for rows the rules classify wrongly (e.g. a description naming an
+# earlier office). Edit it in the RStudio text editor and re-run.
 # =============================================================================
 
 library(readr)
@@ -81,8 +86,6 @@ dir.create(dir_scoped, showWarnings = FALSE)
 read_text <- function(path) {
   read_csv(path, col_types = cols(.default = col_character()), na = "")
 }
-
-territories <- c("PR", "GU", "AS", "MP", "VI")
 
 # ---- Read -------------------------------------------------------------------
 std <- read_text(in_path)
@@ -137,14 +140,11 @@ in_scope_descriptions <- c(
   "Governor", "Gov.", "Indiana Governor", "Iowa Gov.", "New Hampshire Gov.",
   "Vermont Gov."
 )
-governor_descriptions <- str_subset(in_scope_descriptions, "Gov")
 
 std <- std |>
   mutate(step = if_else(is.na(endorser_description), NA, "description"),
          scope_status = case_when(
            is.na(endorser_description) ~ NA,
-           endorser_description %in% governor_descriptions &
-             endorser_state %in% territories ~ "out",
            endorser_description %in% in_scope_descriptions ~ "in",
            .default = "out"))
 
@@ -160,10 +160,7 @@ other <- map(other_files, \(f) bind_rows(
   read_text(file.path(dir_scoped, paste0(f, "_excluded.csv"))))) |>
   bind_rows() |>
   filter(scope_status %in% c("in", "out")) |>
-  mutate(scope_status = if_else(str_detect(endorser_description, "^Governor") &
-                                  endorser_state %in% territories,
-                                "out", scope_status),
-         name_key = first_last_key(endorser_key(endorser, nicknames))) |>
+  mutate(name_key = first_last_key(endorser_key(endorser, nicknames))) |>
   filter(!is.na(name_key)) |>
   group_by(name_key, contest_id) |>
   summarise(borrowed = if (n_distinct(scope_status) == 1) first(scope_status)
@@ -374,6 +371,19 @@ std <- std |>
          scope_status = coalesce(scope_status, roster_status),
          scope_status = if_else(str_starts(scope_status, "review"),
                                 "review", scope_status))
+
+# ---- Overrides --------------------------------------------------------------
+overrides <- read_text(file.path(dir_crosswalk, "scope_overrides.csv")) |>
+  filter(str_starts(source_row_key, "bp_"))
+stopifnot(all(overrides$scope_decision %in% c("in", "out")),
+          all(overrides$source_row_key %in% std$source_row_key))
+std <- std |>
+  left_join(select(overrides, source_row_key, override = scope_decision),
+            by = "source_row_key", relationship = "one-to-one") |>
+  mutate(step = if_else(!is.na(override), "override", step),
+         scope_status = coalesce(override, scope_status)) |>
+  select(-override)
+cat("\n=== Scope overrides applied:", nrow(overrides), "===\n")
 
 cat("\n=== Scope status by step ===\n")
 print(count(std, step, scope_status))

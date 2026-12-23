@@ -2493,7 +2493,6 @@ contest_id,year,party,endorsee,endorser,endorser_description,endorser_state,date
 2000D,2000,D,Al Gore,Rebecca Vigil-Giron,Secretary of State,NM,1999-09-14,day,1999-09-14,0.2,endorsement,Cohen et al. 2008,party_decides:3363,1,West/Southwest,,,FALSE,8,1,3638,Gore,NM,0,1,out
 2000D,2000,D,Al Gore,Ken Salazar,State attorney general,CO,1999-09-14,day,1999-09-14,0.2,endorsement,Cohen et al. 2008,party_decides:3364,1,West/Plains,-0.11041721599999998,0.310417216,FALSE,8,1,5515,Gore,CO,0,1,out
 2000D,2000,D,Al Gore,Patricia Madrid,State attorney general,NM,1999-09-14,day,1999-09-14,0.2,endorsement,Cohen et al. 2008,party_decides:3365,1,West/Southwest,,,FALSE,8,1,5650,Gore,NM,0,1,out
-2000D,2000,D,Al Gore,Pedro Rossello,Governor,PR,1999-09-14,day,1999-09-14,0.8,endorsement,Cohen et al. 2008,party_decides:3375,1,Other,,,FALSE,8,1,3485,Gore,PR,0,1,out
 2000D,2000,D,Al Gore,Vera Katz,Mayor of Portland,OR,1999-09-15,day,1999-09-15,0.4,endorsement,Cohen et al. 2008,party_decides:3376,1,West,,,FALSE,8,1,4850,Gore,OR,0,1,out
 2000D,2000,D,Bill Bradley,Samuel L. Jackson,Actor,CA,1999-09-17,day,1999-09-17,0.1,endorsement,Cohen et al. 2008,party_decides:3392,1,West,,,FALSE,8,1,3977,Bradley,CA,0,0,out
 2000D,2000,D,Bill Bradley,Roger Wilkins,Civil rights leader,VA,1999-09-17,day,1999-09-17,0.1,endorsement,Cohen et al. 2008,party_decides:3393,1,South,1,0.7,FALSE,8,1,3864,Bradley,VA,0,0,out
@@ -3346,10 +3345,8 @@ contest_id,year,party,endorsee,endorser,endorser_description,endorser_state,date
 2000R,2000,R,George W. Bush,Unknown,State house majority leader,PA,1999-05-20,day,1999-05-20,0.4,endorsement,Cohen et al. 2008,party_decides:4384,1,Northeast,,,FALSE,9,2,4701,Bush,PA,0,1,out
 2000R,2000,R,George W. Bush,Robert Jubelirer,State senate president protempore,PA,1999-05-20,day,1999-05-20,0.4,endorsement,Cohen et al. 2008,party_decides:4385,1,Northeast,,,FALSE,9,2,3795,Bush,PA,0,1,out
 2000R,2000,R,Steve Forbes,Alveda King,"Proponent of school vouchers, niece of the Rev. Martin Luther King Jr.",GA,1999-05-24,day,1999-05-24,0.1,endorsement,Cohen et al. 2008,party_decides:4386,1,South,1,0.4,FALSE,9,2,87,Forbes,GA,0,0,out
-2000R,2000,R,George W. Bush,Thomas Reynolds,Former state house minority leader,NY,1999-05-26,day,1999-05-26,0.2,endorsement,Cohen et al. 2008,party_decides:4389,1,Northeast,,,FALSE,9,2,4324,Bush,NY,0,1,out
 2000R,2000,R,George W. Bush,Bill Paxon,Former U.S. rep.,NY,1999-05-26,day,1999-05-26,0.2,endorsement,Cohen et al. 2008,party_decides:4390,1,Northeast,0.48126323000000015,0.18126323000000016,FALSE,9,2,5115,Bush,NY,0,1,out
 2000R,2000,R,Steve Forbes,Bret Schundler,Mayor of Jersey City,NJ,1999-05-26,day,1999-05-26,0.2,endorsement,Cohen et al. 2008,party_decides:4391,1,Northeast,,,TRUE,9,2,518,Forbes,NJ,0,0,out
-2000R,2000,R,John Kasich,James Walsh,State rep.,NY,1999-05-26,day,1999-05-26,0.2,endorsement,Cohen et al. 2008,party_decides:4392,1,Northeast,-0.42228819000000006,0.72228819,FALSE,9,2,5408,Kasich,NY,0,0,out
 2000R,2000,R,Steve Forbes,Kenneth Blackwell,Secretary of State,OH,1999-05-27,day,1999-05-27,0.2,endorsement,Cohen et al. 2008,party_decides:4401,1,Midwest,1,0.4,FALSE,9,2,5517,Forbes,OH,0,0,out
 2000R,2000,R,John Kasich,Jim Petro,State auditor,OH,1999-05-28,day,1999-05-28,0.2,endorsement,Cohen et al. 2008,party_decides:4403,1,Midwest,0,0.3,TRUE,9,2,5442,Kasich,OH,0,0,out
 2000R,2000,R,George W. Bush,Unknown,State legislators,WV,1999-05-28,day,1999-05-28,0.2,endorsement,Cohen et al. 2008,party_decides:4404,,Midwest,,,FALSE,9,2,4704,Bush,WV,0,1,out
@@ -4147,7 +4144,6 @@ contest_id,year,party,endorsee,endorser,endorser_description,endorser_state,date
 2004D,2004,D,John Kerry,John Norris,Former chief of staff for Tom Vilsack,IA,2002-11-03,day,2002-11-03,0.1,endorsement,Cohen et al. 2008,party_decides:5365,1,Plains,,,FALSE,10,1,2407,Kerry,IA,0,1,out
 2004D,2004,D,John Kerry,Clay Constantinou,State finance chairman for Bill Clinton in '92,NJ,2002-11-03,day,2002-11-03,0.1,endorsement,Cohen et al. 2008,party_decides:5366,1,Northeast,,,FALSE,10,1,793,Kerry,NJ,0,1,out
 2004D,2004,D,Howard Dean,Gloria Butler,State senator,GA,2002-11-04,day,2002-11-04,0.2,endorsement,Cohen et al. 2008,party_decides:5367,1,South,,,FALSE,10,1,1611,Dean,GA,0,0,out
-2004D,2004,D,Wesley Clark,Jim Hodges,Former governor,SC,2002-11-06,day,2002-11-06,0.3,endorsement,Cohen et al. 2008,party_decides:5368,1,South,,,FALSE,10,1,2150,Clark,SC,0,0,out
 2004D,2004,D,Howard Dean,John Noel,State rep.,GA,2002-12-08,day,2002-12-08,0.2,endorsement,Cohen et al. 2008,party_decides:5372,1,South,,,FALSE,10,1,2405,Dean,GA,0,0,out
 2004D,2004,D,Dennis Kucinich,Grace Paley,"Activist (peace), author",NY,2002-12-15,day,2002-12-15,0.1,endorsement,Cohen et al. 2008,party_decides:5374,1,Northeast,1,0.7,FALSE,10,1,1627,Kucinich,NY,0,0,out
 2004D,2004,D,Dennis Kucinich,Hector Elizondo,Actor,CA,2002-12-24,day,2002-12-24,0.1,endorsement,Cohen et al. 2008,party_decides:5375,1,West,,,FALSE,10,1,1709,Kucinich,CA,0,0,out
@@ -4156,7 +4152,6 @@ contest_id,year,party,endorsee,endorser,endorser_description,endorser_state,date
 2004D,2004,D,John Edwards,Robert Brown,State rep.,SC,2003-01-01,day,2003-01-01,0.2,endorsement,Cohen et al. 2008,party_decides:5378,1,South,,,FALSE,10,1,3764,Edwards,SC,0,0,out
 2004D,2004,D,John Edwards,Walter Dellinger,Former U.S. Solicitor General,NC,2003-01-01,day,2003-01-01,0.2,endorsement,Cohen et al. 2008,party_decides:5379,1,South,,,TRUE,10,1,4894,Edwards,NC,0,0,out
 2004D,2004,D,John Kerry,R. Creigh Deeds,State senator,VA,2003-01-02,day,2003-01-02,0.2,endorsement,Cohen et al. 2008,party_decides:5380,1,South,,,FALSE,10,1,3580,Kerry,VA,0,1,out
-2004D,2004,D,John Edwards,Roy Barnes,Former governor,GA,2003-01-02,day,2003-01-02,0.3,endorsement,Cohen et al. 2008,party_decides:5381,1,South,-1,1,FALSE,10,1,5763,Edwards,GA,0,0,out
 2004D,2004,D,Richard Gephardt,Gordon Fox,State house majority leader,RI,2003-01-02,day,2003-01-02,0.4,endorsement,Cohen et al. 2008,party_decides:5382,1,Northeast,,,FALSE,10,1,1621,Gephardt,RI,0,0,out
 2004D,2004,D,John Edwards,Caroline McCarley,"Activist, former state senator",NH,2003-01-02,day,2003-01-02,0.1,endorsement,Cohen et al. 2008,party_decides:5383,1,Northeast,,,FALSE,10,1,5166,Edwards,NH,0,0,out
 2004D,2004,D,John Edwards,Rufus Edminsten,"Former secretary of state, former secretary of agriculture",NC,2003-01-02,day,2003-01-02,0.1,endorsement,Cohen et al. 2008,party_decides:5384,1,South,-1,1,TRUE,10,1,5765,Edwards,NC,0,0,out
