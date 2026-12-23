@@ -1,0 +1,138 @@
+# Codebook: Presidential Primary Endorsements by Officeholders, Version 1
+
+**File:** `data/10_final/endorsements.csv` (UTF-8, comma-separated; 4,330 rows,
+30 columns). Companion file: `data/lookups/reference/endorser_ids.csv`, one row
+per endorser.
+
+**Unit of observation:** one endorsement, or one public withdrawal of an
+endorsement, by one endorser of one candidate in one presidential nomination
+contest.
+
+**Coverage:** 21 Democratic and Republican nomination contests, 1972 to 2024
+(Table 1). Endorsers are sitting governors (including governors of U.S.
+territories), U.S. senators, U.S. representatives and non-voting delegates to
+the U.S. House, classified by the office they held on the date of the
+endorsement. Officeholders-elect are included between the November general
+election they won and taking office the next January, classified by the
+office won. Former officeholders, candidates, party officials and other
+endorsers are not included.
+
+**Sources:** each row comes from one of four sources: Cohen, Karol, Noel and
+Zaller's *The Party Decides* data (1980–2004), FiveThirtyEight's presidential
+primary endorsement data (1972–2012), Democracy in Action (2004–2020) and
+Ballotpedia (2012–2024). Where several sources list the same endorsement, one
+row is kept and the others are named in `also_in_sources`.
+
+**Missing values** are empty cells. The Values column below says what an empty
+cell means for each variable.
+
+---
+
+## Variable Dictionary
+
+| Variable | Type | Description | Values; missing |
+| --- | --- | --- | --- |
+| `endorsement_id` | integer | Row identifier | 1 to 4,330, assigned after sorting by `contest_id`, `date` (undated rows last), `endorsee`, `endorser` and `source_row_key`. Never missing. IDs may change between versions of the dataset; use `source_row_key` to follow a row across versions |
+| `contest_id` | string | Nomination contest: election year and party | e.g. `"2016R"`. 21 contests (Table 1). Never missing |
+| `year` | integer | Election year of the contest | 1972–2024. Never missing |
+| `party` | string | Party of the contest (the endorsee's party) | `"D"` or `"R"`. Never missing |
+| `endorsee` | string | Candidate endorsed | Full name, the same spelling in every source (e.g. "George H.W. Bush"). 144 candidate–contest pairs. Never missing |
+| `endorser` | string | Endorser's name | The name the person is commonly known by, the same on every row of one person (e.g. "Newt Gingrich"). Two people can share a name; use `endorser_id` to identify a person. Never missing |
+| `endorser_id` | string | Stable identifier for the endorser, the same across contests | Bioguide ID (e.g. `"S000148"`) for anyone who has served in Congress, even when endorsing as a governor; `"E#####"` for governors who never served in Congress; `"U#####"` for three North Carolina representatives a source counts without naming (1996R). 1,946 endorsers. Never missing |
+| `endorser_description` | string | Endorser's office as the source describes it | `"U.S. Representative"` (3,104), `"U.S. Senator"` (745), `"Governor"` (427), `"Delegate to Congress"` (24). 30 rows from Ballotpedia's 2016 page keep the page's text, which may name a later office (e.g. "Vice President of the United States" for Mike Pence's May 2016 endorsement, made as governor of Indiana); use `endorser_type` for the office held on the date. Never missing |
+| `endorser_type` | string | Office held on the date of the endorsement | `"us_representative"` (3,140, including non-voting delegates), `"us_senator"` (753), `"governor"` (437). From the officeholder roster. Never missing |
+| `endorser_state` | string | State or territory the endorser represented or governed | Two-letter postal code; includes DC, PR, GU, VI, AS and MP. Never missing |
+| `district` | integer | House district | Representatives and delegates only; at-large seats and delegates are `0`. Empty for senators and governors, and for 4 representatives whose district could not be determined |
+| `date` | date | Date of the endorsement | `YYYY-MM-DD`, 1971-02-07 to 2024-09-26. How exact it is is in `date_precision`. Empty for 108 undated rows |
+| `date_precision` | string | How exact `date` is | `"day"` (3,922): the day of the endorsement. `"month"` (215): only the month is known; `date` is the 1st. `"source"` (85): `date` is the publication date of the article cited as evidence, used where the source gives no exact endorsement date. `"none"` (108): no date. Never missing |
+| `post_primary` | boolean | Whether the endorsement came after the nomination was settled | `TRUE` (480) or `FALSE` (3,827). The settlement date is the earlier of the day the nominee won a delegate majority and the day the last rival left the race (Table 1). Dated rows are compared with it. Undated rows use the source's label as a general- or primary-election endorsement. Empty (23) when a row has no date and no label, or a month date in the settlement month and no label |
+| `weight` | numeric | Endorsement weight, Party Decides weighting system (Cohen et al. codebook, Appendix B) | 0.8, 0.6, 0.4 or 0.2, by `weight_category`. Never missing |
+| `weight_category` | string | Appendix B category behind `weight` | `"Governor"` 0.8 (437); `"Senate leader"` 0.8 (26): party floor leader or whip; `"Senator"` 0.6 (727); `"House leader"` 0.6 (65): Speaker, party floor leader or whip, DCCC or NRCC chair, CBC chair; `"Members of Congress"` 0.4 (3,051); `"Non-voting delegate to Congress"` 0.2 (24). Leadership posts are by the post held on the date. Never missing |
+| `record_type` | string | What the row records | `"endorsement"` (4,329) or `"withdrawal"` (1: Mike Johanns withdrawing his endorsement of Dan Quayle, 1999). Support that lapses because a candidate leaves the race is not a row. Never missing |
+| `previous_endorsee` | string | Candidate the same endorser endorsed most recently before this endorsement, in the same contest | Filled for 566 switches. Rows are ordered by date; undated rows, and rows on the same day, are ordered by the date each candidate left the race. Empty for an endorser's first endorsement in a contest |
+| `switch_type` | string | How the endorser came to switch | `"after_exit"` (499): this endorsement is dated on or after the previous endorsee left the race (or in the same month, for a month date), is undated, or the previous endorsee never entered the race. `"defection"` (66): the previous endorsee was still in the race. `"after_withdrawal"` (1): the endorser had publicly withdrawn the earlier endorsement. Empty when `previous_endorsee` is empty |
+| `source_dataset` | string | Source of the row kept | `"FiveThirtyEight"` (1,634), `"Cohen et al. 2008"` (1,375), `"Ballotpedia"` (1,093), `"Democracy in Action"` (228). Where sources overlap, the row with the most exact date is kept, then the one with more endorser detail, then the source listed first here in source order (Cohen et al., FiveThirtyEight, Democracy in Action, Ballotpedia); some date conflicts were decided from the evidence. Never missing |
+| `source_row_key` | string | The row's identifier in its source file | `"<source or file>:<row>"`, e.g. `"party_decides:4372"`, `"dia_2008_officials:46"`, `"bp_2016_endorsements:93"`. A source row recording several unnamed endorsers is split, with `"-1"`, `"-2"`, ... added. Never missing |
+| `also_in_sources` | string | Other sources that list the same endorsement | Source names separated by `"; "`. Filled for 2,095 rows (2,034 in two sources, 61 in three). Empty when only one source lists it |
+| `endorsement_evidence` | string | Link to or citation of public evidence of the endorsement (news article, press release, post) | URLs separated by `"; "` where there are several. FiveThirtyEight's citations sometimes name a dataset rather than an article. Empty for 80 rows |
+| `count` | integer | Source's count of the endorsement | `1`, or `-1` for the withdrawal. Cohen et al. and FiveThirtyEight rows only; empty for Democracy in Action and Ballotpedia rows |
+| `endorser_region` | string | Region of `endorser_state` | Party Decides regions: `"South"`, `"Northeast"`, `"West"`, `"Midwest"`, `"Plains"`, `"Southwest"`; `"Own"` for Alaska, Hawaii and DC, each its own region; `"Other"` for the territories. Never missing |
+| `endorser_ideology` | numeric | Endorser's ideology score | From Cohen et al. (about −1.0 to 1.4). Filled for 1,332 Cohen et al. rows only; empty otherwise |
+| `ideological_distance` | numeric | Distance between endorser and endorsee ideology | From Cohen et al. (0 to about 1.5). Filled for 1,331 Cohen et al. rows only; empty otherwise |
+| `home_state_endorsement` | boolean | Whether `endorser_state` is the endorsee's home state | `TRUE` (536) or `FALSE` (3,794). Never missing |
+| `date_raw` | string | The date as the source wrote it | Dates as `YYYY-MM-DD`; text as written (e.g. "June 2016", "Dec. 6, 2011", "pre-October 20th"). Where `date` was set from other evidence, `date_raw` keeps the source's text. Empty where the source gives no date |
+| `notes` | string | Details from other sources that the row does not otherwise carry | Parts separated by `" \| "`: source footnotes; the date and evidence of an overlapping row from another source that was not kept, where they differ (`"<source> (<source_row_key>): date YYYY-MM-DD; evidence <link>"`); Cohen et al.'s own weight where it differs from `weight`. Filled for 310 rows |
+
+---
+
+## Coverage Tables
+
+**Table 1. Rows by contest**
+
+Settlement date: the date after which `post_primary` is `TRUE`. Candidates:
+the number endorsed in the dataset. Source columns count the row kept, by
+`source_dataset`; "In 2+ sources" counts rows with `also_in_sources` filled.
+
+| Contest | Nominee | Settlement date | Candidates | Rows | Governors | Senators | Representatives | Cohen et al. | FiveThirtyEight | Democracy in Action | Ballotpedia | In 2+ sources | Switches |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1972D | George McGovern | 1972-07-12 | 4 | 32 | 6 | 14 | 12 | 0 | 32 | 0 | 0 | 0 | 0 |
+| 1976D | Jimmy Carter | 1976-06-09 | 7 | 36 | 4 | 4 | 28 | 0 | 36 | 0 | 0 | 0 | 0 |
+| 1976R | Gerald Ford | 1976-08-18 | 2 | 36 | 13 | 11 | 12 | 0 | 36 | 0 | 0 | 0 | 0 |
+| 1980D | Jimmy Carter | 1980-06-03 | 2 | 52 | 22 | 14 | 16 | 52 | 0 | 0 | 0 | 50 | 0 |
+| 1980R | Ronald Reagan | 1980-05-24 | 8 | 162 | 15 | 35 | 112 | 68 | 94 | 0 | 0 | 68 | 22 |
+| 1984D | Walter Mondale | 1984-06-06 | 7 | 212 | 26 | 21 | 165 | 158 | 54 | 0 | 0 | 155 | 11 |
+| 1988D | Michael Dukakis | 1988-06-07 | 10 | 229 | 22 | 36 | 171 | 142 | 87 | 0 | 0 | 140 | 20 |
+| 1988R | George H.W. Bush | 1988-04-26 | 7 | 175 | 17 | 29 | 129 | 160 | 15 | 0 | 0 | 159 | 8 |
+| 1992D | Bill Clinton | 1992-06-02 | 6 | 142 | 23 | 37 | 82 | 65 | 77 | 0 | 0 | 65 | 6 |
+| 1996R | Bob Dole | 1996-03-19 | 9 | 203 | 30 | 52 | 121 | 163 | 40 | 0 | 0 | 163 | 12 |
+| 2000D | Al Gore | 2000-03-14 | 2 | 194 | 16 | 41 | 137 | 156 | 38 | 0 | 0 | 156 | 8 |
+| 2000R | George W. Bush | 2000-03-14 | 9 | 283 | 35 | 56 | 192 | 254 | 29 | 0 | 0 | 252 | 31 |
+| 2004D | John Kerry | 2004-03-13 | 10 | 274 | 14 | 34 | 226 | 157 | 117 | 0 | 0 | 153 | 60 |
+| 2008D | Barack Obama | 2008-06-03 | 6 | 437 | 34 | 64 | 339 | 0 | 427 | 10 | 0 | 196 | 130 |
+| 2008R | John McCain | 2008-03-04 | 7 | 338 | 20 | 61 | 257 | 0 | 333 | 5 | 0 | 161 | 92 |
+| 2012R | Mitt Romney | 2012-05-29 | 7 | 222 | 29 | 36 | 157 | 0 | 219 | 2 | 1 | 160 | 11 |
+| 2016D | Hillary Clinton | 2016-06-06 | 3 | 239 | 15 | 45 | 179 | 0 | 0 | 0 | 239 | 0 | 1 |
+| 2016R | Donald Trump | 2016-05-04 | 14 | 206 | 21 | 30 | 155 | 0 | 0 | 108 | 98 | 90 | 32 |
+| 2020D | Joe Biden | 2020-04-08 | 16 | 242 | 10 | 22 | 210 | 0 | 0 | 103 | 139 | 127 | 50 |
+| 2024D | Kamala Harris | 2024-07-22 | 2 | 335 | 37 | 64 | 234 | 0 | 0 | 0 | 335 | 0 | 58 |
+| 2024R | Donald Trump | 2024-03-06 | 6 | 281 | 28 | 47 | 206 | 0 | 0 | 0 | 281 | 0 | 14 |
+| **Total** | | | 144 | 4,330 | 437 | 753 | 3,140 | 1,375 | 1,634 | 228 | 1,093 | 2,095 | 566 |
+
+Representatives include non-voting delegates (24 rows). The 1972R, 1984R,
+1992R, 1996D, 2004R, 2012D and 2020R contests, in which a sitting president
+sought renomination, are not covered by any source and are not in the
+dataset. The two contests with an incumbent that are covered are 1976R (Ford)
+and 1980D (Carter).
+
+**Table 2. Date precision and post-primary flag by contest**
+
+| Contest | day | month | source | none | `post_primary` TRUE | FALSE | empty |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1972D | 32 | 0 | 0 | 0 | 0 | 32 | 0 |
+| 1976D | 36 | 0 | 0 | 0 | 0 | 36 | 0 |
+| 1976R | 36 | 0 | 0 | 0 | 0 | 36 | 0 |
+| 1980D | 52 | 0 | 0 | 0 | 0 | 52 | 0 |
+| 1980R | 162 | 0 | 0 | 0 | 25 | 137 | 0 |
+| 1984D | 212 | 0 | 0 | 0 | 9 | 203 | 0 |
+| 1988D | 229 | 0 | 0 | 0 | 8 | 221 | 0 |
+| 1988R | 175 | 0 | 0 | 0 | 3 | 172 | 0 |
+| 1992D | 142 | 0 | 0 | 0 | 6 | 136 | 0 |
+| 1996R | 203 | 0 | 0 | 0 | 8 | 195 | 0 |
+| 2000D | 194 | 0 | 0 | 0 | 3 | 191 | 0 |
+| 2000R | 283 | 0 | 0 | 0 | 3 | 280 | 0 |
+| 2004D | 274 | 0 | 0 | 0 | 25 | 249 | 0 |
+| 2008D | 436 | 0 | 0 | 1 | 143 | 293 | 1 |
+| 2008R | 338 | 0 | 0 | 0 | 139 | 199 | 0 |
+| 2012R | 220 | 0 | 0 | 2 | 33 | 189 | 0 |
+| 2016D | 0 | 149 | 66 | 24 | 4 | 232 | 3 |
+| 2016R | 107 | 66 | 19 | 14 | 17 | 170 | 19 |
+| 2020D | 242 | 0 | 0 | 0 | 1 | 241 | 0 |
+| 2024D | 271 | 0 | 0 | 64 | 15 | 320 | 0 |
+| 2024R | 278 | 0 | 0 | 3 | 38 | 243 | 0 |
+| **Total** | 3,922 | 215 | 85 | 108 | 480 | 3,827 | 23 |
+
+Dates are least exact for 2016, where Ballotpedia gives months and article
+dates, and for 2024D, where 64 endorsements are undated (59 of Joe Biden, 5 of
+Kamala Harris). 21 of the 23 empty `post_primary` values are 2016
+endorsements of the nominee dated only to the month in which the contest was
+settled (18 of Donald Trump in May 2016, 3 of Hillary Clinton in June 2016).

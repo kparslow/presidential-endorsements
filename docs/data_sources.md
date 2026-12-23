@@ -977,7 +977,10 @@ of the endorsement or support, as their correction reasons state.
   filled from it, and a roster delegate's description becomes "Delegate to
   Congress" where the source gives "U.S. Representative" (13 rows in
   Sources 2–4). Every source ends with the same four descriptions:
-  Governor, U.S. Senator, U.S. Representative, Delegate to Congress.
+  Governor, U.S. Senator, U.S. Representative, Delegate to Congress, except
+  30 rows from Ballotpedia's 2016 page, which keep the page's job title or
+  table title (Decision 2026-12-23; see final_schema.md,
+  `endorser_description`).
 - `endorser_region` comes from `state_codes.csv` and `home_state_endorsement`
   from `candidates.csv`; Source 1's own values are kept as `src_` columns.
 - `match_method` is dropped.

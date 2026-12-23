@@ -50,7 +50,7 @@ be usable in the final dataset.
 | `endorsee` | string | Candidate being endorsed | Standardize name format (e.g., full name, consistent capitalization) across sources |
 | `endorser` | string | Name of the person or group making the endorsement | Standardize name format. Each standardized name (with `endorser_state`, to separate people who share a name) maps to one `endorser_id` |
 | `endorser_id` | string | Stable identifier for the endorser, the same across sources and contests | Bioguide ID (e.g. `S000148`) for anyone who has ever served in Congress, even when they endorsed as a governor or private citizen; a pipeline-generated ID (`E00001`, `E00002`, ...) for everyone else, including organizations and newspapers; a `U#####` ID (`U00001`, ...) for each endorser a source records without naming, listed in `data/lookups/reference/unattributed_endorsers.csv`. Assigned at Match from the officeholder roster (`officeholders.csv`); `data/lookups/reference/endorser_ids.csv` (one row per ID) is built later from the IDs assigned. Never `NA` |
-| `endorser_description` | string | Describes the endorser's office or role on the date of the endorsement. An endorser whose office changes later in the contest keeps the description, and the weight, that applied when they endorsed; the change creates no new row. | Version 1 values: `"Governor"`, `"U.S. Senator"`, `"U.S. Representative"`, `"Delegate to Congress"`, set at final clean: Source 1's text is recoded from `endorser_type` and the roster (its own text, which names leadership roles used for `weight_category`, is kept in `src_endorser_description`); Sources 2–4 keep the description they give, with blanks filled from the roster; in every source, roster delegates are "Delegate to Congress". Not every endorser holds elected office in later versions. Categorized in `endorser_type` |
+| `endorser_description` | string | Describes the endorser's office or role on the date of the endorsement. An endorser whose office changes later in the contest keeps the description, and the weight, that applied when they endorsed; the change creates no new row. | Version 1 values: `"Governor"`, `"U.S. Senator"`, `"U.S. Representative"`, `"Delegate to Congress"`, set at final clean: Source 1's text is recoded from `endorser_type` and the roster (its own text, which names leadership roles used for `weight_category`, is kept in `src_endorser_description`); Sources 2–4 keep the description they give, with blanks filled from the roster; in every source, roster delegates are "Delegate to Congress". Exception (Decision 2026-12-23): 30 rows from Ballotpedia's 2016 page keep the page's job title or table title (e.g. "Governor of Maine", "Former presidential candidate", and "Vice President of the United States" for Mike Pence's May 2016 endorsement as governor); `endorser_type` gives the office held on the date. Not every endorser holds elected office in later versions. Categorized in `endorser_type` |
 | `endorser_type` | string | Office held by the endorser on the date of the endorsement | Assigned at Match from the officeholder roster; `endorser_description` serves as a cross-check. Version 1 values: `"governor"`, `"us_senator"`, `"us_representative"` (non-voting delegates are coded `"us_representative"`; `endorser_description` records that they are delegates). Reserved for later versions: `"other_official"`, `"organization"`, `"labor_union"`, `"newspaper"`, `"other"` |
 | `endorser_state` | string | State associated with the endorser | Standardize to uppercase 2-letter postal code |
 | `district` | numeric | District of the endorser | At-large districts coded as `0` |
@@ -488,9 +488,14 @@ tracked here so they don't get lost:
         numeric party code, stays in `src_` columns. `endorser_type` comes
         from the officeholder roster, and `weight_category` is a separate,
         finer field recording the Appendix B category behind each weight.
-- [ ] **Text dates that give a bound** (Source 1: "pre-October 22nd",
+- [x] **Text dates that give a bound** (Source 1: "pre-October 22nd",
       "post-October 6th"; 11 rows): keep as `NA`, record a range
       (`date_earliest`/`date_latest`), or add researched dates through a
       hand-entered lookup with citations. Check Source 2 for matches first.
+      - **Resolved (2026-12-23):** Three of the 11 rows are in scope, and
+        none is undated in the final dataset: Bilbray (`party_decides:5345`)
+        and Leavitt (`:4644`) are dated by corrections from contemporary
+        reports, and Morella (`:5346`) is dropped as not an endorsement.
+        The other eight are out of scope. `date_raw` keeps the text.
 
 ---
