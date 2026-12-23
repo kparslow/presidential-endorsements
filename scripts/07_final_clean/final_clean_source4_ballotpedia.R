@@ -56,9 +56,10 @@
 #          candidate left the race first (exit_date in candidates.csv; the
 #          nominee, with no exit date, leaves last);
 #        - either is undated: a's candidate left the race first (the
-#          nominee leaves last). In every Source 4 case the undated row is
-#          for a candidate who left (Biden in 2024D; the 2016 master-table
-#          rows) and the other row is for the eventual nominee.
+#          nominee leaves last). The undated rows are Biden in 2024D, the
+#          2016 master-table rows, and the primary halves of the 2016 page's
+#          two-candidate cells ("Ted Cruz (primary) Donald Trump
+#          (general)").
 #      When both candidates have the same exit date (or both are nominees)
 #      and a row is undated, the order of the two rows is unknown.
 #        - previous_endorsee is the candidate of the latest earlier row (the
@@ -66,11 +67,18 @@
 #          endorser's first endorsement, when the latest earlier rows name
 #          more than one candidate, or when they name r's own candidate;
 #        - switch_type is "after_exit" when r is dated on or after the
-#          previous endorsee's exit_date, when r is undated (ordered after
+#          previous endorsee's exit_date, when r has a month-only date
+#          (date_precision "month") in the month of that exit_date (the
+#          first of the month cannot show that r came before the exit;
+#          decision 2026-12-23), when r is undated (ordered after
 #          the previous endorsee by exit), or when the previous endorsee
 #          never entered the race (declared = FALSE in candidates.csv);
-#          otherwise "defection". Source 4 has no withdrawals and states no
-#          switches.
+#          otherwise "defection". Source 4 has no withdrawals. The 2016
+#          page names the earlier candidate of its two-candidate cells
+#          (src_switch_candidate); it is kept but not used, and agrees with
+#          previous_endorsee except for Labrador, whose page cell names
+#          Kasich (the primary row was dropped as a source error at Correct;
+#          he endorsed Cruz).
 #      Every endorser with more than one endorsement in a contest is printed
 #      with the coding, for checking.
 # =============================================================================
@@ -92,7 +100,7 @@ read_text <- function(path) {
 
 # ---- Read -------------------------------------------------------------------
 matched <- read_text(in_path)
-stopifnot(nrow(matched) == 2352, !anyDuplicated(matched$source_row_key),
+stopifnot(nrow(matched) == 2774, !anyDuplicated(matched$source_row_key),
           !anyNA(matched$endorser_id), !anyNA(matched$endorser_type))
 
 roster      <- read_text(file.path(dir_reference, "officeholders.csv"))
@@ -266,7 +274,7 @@ cand <- candidates |>
 
 rows_sw <- final |>
   transmute(source_row_key, endorser_id, contest_id, endorsee,
-            day = as.Date(date)) |>
+            day = as.Date(date), date_precision) |>
   left_join(cand, by = c("contest_id", "endorsee"),
             relationship = "many-to-one") |>
   mutate(exit_order = coalesce(exit, as.Date("9999-12-31")))
@@ -317,6 +325,8 @@ coded <- rows_sw |>
     !previous_declared ~ "after_exit",
     is.na(day) ~ "after_exit",
     !is.na(previous_exit) & day >= previous_exit ~ "after_exit",
+    !is.na(previous_exit) & date_precision == "month" &
+      format(day, "%Y-%m") == format(previous_exit, "%Y-%m") ~ "after_exit",
     .default = "defection"))
 
 final <- final |>
