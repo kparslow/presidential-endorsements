@@ -1,0 +1,149 @@
+endorser_id,name,chamber,post,start_date,end_date,source
+M000113,Mike Mansfield,senate,Democratic leader,1961-01-03,1977-01-03,https://www.senate.gov/senators/majority-minority-leaders.htm
+B001210,Robert Byrd,senate,Democratic leader,1977-01-03,1989-01-03,https://www.senate.gov/senators/majority-minority-leaders.htm
+M000811,George J. Mitchell,senate,Democratic leader,1989-01-03,1995-01-03,https://www.senate.gov/senators/majority-minority-leaders.htm
+D000064,Tom Daschle,senate,Democratic leader,1995-01-03,2005-01-03,https://www.senate.gov/senators/majority-minority-leaders.htm
+R000146,Harry Reid,senate,Democratic leader,2005-01-03,2017-01-03,https://www.senate.gov/senators/majority-minority-leaders.htm
+S000148,Chuck Schumer,senate,Democratic leader,2017-01-03,2025-01-03,https://www.senate.gov/senators/majority-minority-leaders.htm
+D000360,Everett Dirksen,senate,Republican leader,1959-01-03,1969-09-07,https://www.senate.gov/senators/majority-minority-leaders.htm
+S000174,Hugh Scott,senate,Republican leader,1969-09-24,1977-01-03,https://www.senate.gov/senators/majority-minority-leaders.htm
+B000063,Howard Baker,senate,Republican leader,1977-01-03,1985-01-03,https://www.senate.gov/senators/majority-minority-leaders.htm
+D000401,Bob Dole,senate,Republican leader,1985-01-03,1996-06-11,https://www.senate.gov/senators/majority-minority-leaders.htm
+L000447,Trent Lott,senate,Republican leader,1996-06-12,2003-01-03,https://www.senate.gov/senators/majority-minority-leaders.htm
+F000439,Bill Frist,senate,Republican leader,2003-01-03,2007-01-03,https://www.senate.gov/senators/majority-minority-leaders.htm
+M000355,Mitch McConnell,senate,Republican leader,2007-01-03,2025-01-03,https://www.senate.gov/senators/majority-minority-leaders.htm
+K000105,Ted Kennedy,senate,Democratic whip,1969-01-03,1971-01-03,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_Senate
+B001210,Robert Byrd,senate,Democratic whip,1971-01-03,1977-01-03,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_Senate
+C000877,Alan Cranston,senate,Democratic whip,1977-01-03,1991-01-03,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_Senate
+F000268,Wendell Ford,senate,Democratic whip,1991-01-03,1999-01-03,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_Senate
+R000146,Harry Reid,senate,Democratic whip,1999-01-03,2005-01-03,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_Senate
+D000563,Dick Durbin,senate,Democratic whip,2005-01-03,2025-01-03,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_Senate
+S000174,Hugh Scott,senate,Republican whip,1969-01-03,1969-09-24,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_Senate
+G000465,Robert P. Griffin,senate,Republican whip,1969-09-24,1977-01-03,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_Senate
+S000888,Ted Stevens,senate,Republican whip,1977-01-03,1985-01-03,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_Senate
+S000429,Alan Simpson,senate,Republican whip,1985-01-03,1995-01-03,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_Senate
+L000447,Trent Lott,senate,Republican whip,1995-01-03,1996-06-12,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_Senate
+N000102,Don Nickles,senate,Republican whip,1996-06-12,2003-01-03,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_Senate
+M000355,Mitch McConnell,senate,Republican whip,2003-01-03,2007-01-03,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_Senate
+L000447,Trent Lott,senate,Republican whip,2007-01-04,2007-12-18,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_Senate
+K000352,Jon Kyl,senate,Republican whip,2007-12-19,2013-01-03,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_Senate
+C001056,John Cornyn,senate,Republican whip,2013-01-03,2019-01-03,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_Senate
+T000250,John Thune,senate,Republican whip,2019-01-03,2025-01-03,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_Senate
+M000364,John W. McCormack,house,Speaker,1962-01-10,1971-01-03,https://en.wikipedia.org/wiki/Speaker_of_the_United_States_House_of_Representatives
+A000073,Carl Albert,house,Speaker,1971-01-21,1977-01-03,https://en.wikipedia.org/wiki/Speaker_of_the_United_States_House_of_Representatives
+O000098,Tip O'Neill,house,Speaker,1977-01-04,1987-01-03,https://en.wikipedia.org/wiki/Speaker_of_the_United_States_House_of_Representatives
+W000763,Jim Wright,house,Speaker,1987-01-06,1989-06-06,https://en.wikipedia.org/wiki/Speaker_of_the_United_States_House_of_Representatives
+F000239,Tom Foley,house,Speaker,1989-06-06,1995-01-03,https://en.wikipedia.org/wiki/Speaker_of_the_United_States_House_of_Representatives
+G000225,Newt Gingrich,house,Speaker,1995-01-04,1999-01-03,https://en.wikipedia.org/wiki/Speaker_of_the_United_States_House_of_Representatives
+H000323,Dennis Hastert,house,Speaker,1999-01-06,2007-01-04,https://en.wikipedia.org/wiki/Speaker_of_the_United_States_House_of_Representatives
+P000197,Nancy Pelosi,house,Speaker,2007-01-04,2011-01-05,https://en.wikipedia.org/wiki/Speaker_of_the_United_States_House_of_Representatives
+B000589,John Boehner,house,Speaker,2011-01-05,2015-10-29,https://en.wikipedia.org/wiki/Speaker_of_the_United_States_House_of_Representatives
+R000570,Paul Ryan,house,Speaker,2015-10-29,2019-01-03,https://en.wikipedia.org/wiki/Speaker_of_the_United_States_House_of_Representatives
+P000197,Nancy Pelosi,house,Speaker,2019-01-03,2023-01-03,https://en.wikipedia.org/wiki/Speaker_of_the_United_States_House_of_Representatives
+M001165,Kevin McCarthy,house,Speaker,2023-01-07,2023-10-03,https://en.wikipedia.org/wiki/Speaker_of_the_United_States_House_of_Representatives
+J000299,Mike Johnson,house,Speaker,2023-10-25,2025-01-03,https://en.wikipedia.org/wiki/Speaker_of_the_United_States_House_of_Representatives
+A000073,Carl Albert,house,Democratic leader,1962-01-10,1971-01-03,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_House_of_Representatives
+B000594,Hale Boggs,house,Democratic leader,1971-01-03,1973-01-03,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_House_of_Representatives
+O000098,Tip O'Neill,house,Democratic leader,1973-01-03,1977-01-03,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_House_of_Representatives
+W000763,Jim Wright,house,Democratic leader,1977-01-04,1987-01-06,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_House_of_Representatives
+F000239,Tom Foley,house,Democratic leader,1987-01-06,1989-06-06,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_House_of_Representatives
+G000132,Dick Gephardt,house,Democratic leader,1989-06-14,2003-01-03,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_House_of_Representatives
+P000197,Nancy Pelosi,house,Democratic leader,2003-01-07,2007-01-04,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_House_of_Representatives
+H000874,Steny Hoyer,house,Democratic leader,2007-01-04,2011-01-05,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_House_of_Representatives
+P000197,Nancy Pelosi,house,Democratic leader,2011-01-05,2019-01-03,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_House_of_Representatives
+H000874,Steny Hoyer,house,Democratic leader,2019-01-03,2023-01-03,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_House_of_Representatives
+J000294,Hakeem Jeffries,house,Democratic leader,2023-01-03,2025-01-03,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_House_of_Representatives
+F000260,Gerald Ford,house,Republican leader,1965-01-04,1973-12-06,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_House_of_Representatives
+R000188,John Jacob Rhodes,house,Republican leader,1973-12-07,1981-01-03,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_House_of_Representatives
+M000692,Robert H. Michel,house,Republican leader,1981-01-05,1995-01-03,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_House_of_Representatives
+A000217,Dick Armey,house,Republican leader,1995-01-04,2003-01-03,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_House_of_Representatives
+D000217,Tom DeLay,house,Republican leader,2003-01-07,2005-09-28,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_House_of_Representatives
+B000575,Roy Blunt,house,Republican leader,2005-09-28,2006-02-02,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_House_of_Representatives
+B000589,John Boehner,house,Republican leader,2006-02-02,2011-01-05,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_House_of_Representatives
+C001046,Eric Cantor,house,Republican leader,2011-01-05,2014-07-31,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_House_of_Representatives
+M001165,Kevin McCarthy,house,Republican leader,2014-08-01,2023-01-07,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_House_of_Representatives
+S001176,Steve Scalise,house,Republican leader,2023-01-03,2025-01-03,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_House_of_Representatives
+B000594,Hale Boggs,house,Democratic whip,1962-01-10,1971-01-03,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_House_of_Representatives
+O000098,Tip O'Neill,house,Democratic whip,1971-01-03,1973-01-03,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_House_of_Representatives
+M000436,John J. McFall,house,Democratic whip,1973-01-03,1977-01-03,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_House_of_Representatives
+B000736,John Brademas,house,Democratic whip,1977-01-04,1981-01-03,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_House_of_Representatives
+F000239,Tom Foley,house,Democratic whip,1981-01-05,1987-01-06,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_House_of_Representatives
+C000581,Tony Coelho,house,Democratic whip,1987-01-06,1989-06-15,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_House_of_Representatives
+G000402,William H. Gray III,house,Democratic whip,1989-06-14,1991-09-11,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_House_of_Representatives
+B000619,David Bonior,house,Democratic whip,1991-09-11,2002-01-15,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_House_of_Representatives
+P000197,Nancy Pelosi,house,Democratic whip,2002-01-15,2003-01-03,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_House_of_Representatives
+H000874,Steny Hoyer,house,Democratic whip,2003-01-07,2007-01-04,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_House_of_Representatives
+C000537,Jim Clyburn,house,Democratic whip,2007-01-04,2011-01-05,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_House_of_Representatives
+H000874,Steny Hoyer,house,Democratic whip,2011-01-05,2019-01-03,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_House_of_Representatives
+C000537,Jim Clyburn,house,Democratic whip,2019-01-03,2023-01-03,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_House_of_Representatives
+C001101,Katherine Clark,house,Democratic whip,2023-01-03,2025-01-03,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_House_of_Representatives
+A000216,Leslie C. Arends,house,Republican whip,1943-01-03,1975-01-03,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_House_of_Representatives
+M000692,Robert H. Michel,house,Republican whip,1975-01-14,1981-01-03,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_House_of_Representatives
+L000447,Trent Lott,house,Republican whip,1981-01-05,1989-01-03,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_House_of_Representatives
+C000344,Dick Cheney,house,Republican whip,1989-01-03,1989-03-17,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_House_of_Representatives
+G000225,Newt Gingrich,house,Republican whip,1989-03-22,1995-01-03,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_House_of_Representatives
+D000217,Tom DeLay,house,Republican whip,1995-01-04,2003-01-03,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_House_of_Representatives
+B000575,Roy Blunt,house,Republican whip,2003-01-07,2009-01-03,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_House_of_Representatives
+C001046,Eric Cantor,house,Republican whip,2009-01-06,2011-01-05,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_House_of_Representatives
+M001165,Kevin McCarthy,house,Republican whip,2011-01-05,2014-07-31,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_House_of_Representatives
+S001176,Steve Scalise,house,Republican whip,2014-08-01,2023-01-03,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_House_of_Representatives
+E000294,Tom Emmer,house,Republican whip,2023-01-03,2025-01-03,https://en.wikipedia.org/wiki/Party_leaders_of_the_United_States_House_of_Representatives
+F000060,Michael A. Feighan,house,DCCC chair,1969-01-03,1971-01-03,https://en.wikipedia.org/wiki/Democratic_Congressional_Campaign_Committee
+O000098,Tip O'Neill,house,DCCC chair,1971-01-03,1973-01-03,https://en.wikipedia.org/wiki/Democratic_Congressional_Campaign_Committee
+H000408,Wayne Hays,house,DCCC chair,1973-01-03,1976-06-18,https://en.wikipedia.org/wiki/Democratic_Congressional_Campaign_Committee
+C000780,James C. Corman,house,DCCC chair,1976-06-18,1981-01-03,https://en.wikipedia.org/wiki/Democratic_Congressional_Campaign_Committee
+C000581,Tony Coelho,house,DCCC chair,1981-01-03,1987-01-03,https://en.wikipedia.org/wiki/Democratic_Congressional_Campaign_Committee
+A000213,Beryl Anthony Jr.,house,DCCC chair,1987-01-03,1991-01-03,https://en.wikipedia.org/wiki/Democratic_Congressional_Campaign_Committee
+F000053,Vic Fazio,house,DCCC chair,1991-01-03,1995-01-03,https://en.wikipedia.org/wiki/Democratic_Congressional_Campaign_Committee
+F000392,Martin Frost,house,DCCC chair,1995-01-03,1999-01-03,https://en.wikipedia.org/wiki/Democratic_Congressional_Campaign_Committee
+K000113,Patrick J. Kennedy,house,DCCC chair,1999-01-03,2001-01-03,https://en.wikipedia.org/wiki/Democratic_Congressional_Campaign_Committee
+L000480,Nita Lowey,house,DCCC chair,2001-01-03,2003-01-03,https://en.wikipedia.org/wiki/Democratic_Congressional_Campaign_Committee
+M000249,Bob Matsui,house,DCCC chair,2003-01-03,2005-01-01,https://en.wikipedia.org/wiki/Democratic_Congressional_Campaign_Committee
+E000287,Rahm Emanuel,house,DCCC chair,2005-01-03,2007-01-03,https://en.wikipedia.org/wiki/Democratic_Congressional_Campaign_Committee
+V000128,Chris Van Hollen,house,DCCC chair,2007-01-03,2011-01-03,https://en.wikipedia.org/wiki/Democratic_Congressional_Campaign_Committee
+I000057,Steve Israel,house,DCCC chair,2011-01-03,2015-01-03,https://en.wikipedia.org/wiki/Democratic_Congressional_Campaign_Committee
+L000570,Ben Ray Luján,house,DCCC chair,2015-01-03,2019-01-03,https://en.wikipedia.org/wiki/Democratic_Congressional_Campaign_Committee
+B001286,Cheri Bustos,house,DCCC chair,2019-01-03,2021-01-03,https://en.wikipedia.org/wiki/Democratic_Congressional_Campaign_Committee
+M001185,Sean Patrick Maloney,house,DCCC chair,2021-01-03,2023-01-03,https://en.wikipedia.org/wiki/Democratic_Congressional_Campaign_Committee
+D000617,Suzan DelBene,house,DCCC chair,2023-01-03,2025-01-03,https://en.wikipedia.org/wiki/Democratic_Congressional_Campaign_Committee
+W000610,Bob Wilson,house,NRCC chair,1961-01-03,1973-01-03,https://en.wikipedia.org/wiki/National_Republican_Congressional_Committee
+M000692,Robert H. Michel,house,NRCC chair,1973-01-03,1975-01-03,https://en.wikipedia.org/wiki/National_Republican_Congressional_Committee
+V000027,Guy Vander Jagt,house,NRCC chair,1975-01-03,1993-01-03,https://en.wikipedia.org/wiki/National_Republican_Congressional_Committee
+P000148,Bill Paxon,house,NRCC chair,1993-01-03,1997-01-03,https://en.wikipedia.org/wiki/National_Republican_Congressional_Committee
+L000321,John Linder,house,NRCC chair,1997-01-03,1999-01-03,https://en.wikipedia.org/wiki/National_Republican_Congressional_Committee
+D000136,Tom Davis,house,NRCC chair,1999-01-03,2003-01-03,https://en.wikipedia.org/wiki/National_Republican_Congressional_Committee
+R000569,Thomas M. Reynolds,house,NRCC chair,2003-01-03,2007-01-03,https://en.wikipedia.org/wiki/National_Republican_Congressional_Committee
+C001053,Tom Cole,house,NRCC chair,2007-01-03,2009-01-03,https://en.wikipedia.org/wiki/National_Republican_Congressional_Committee
+S000250,Pete Sessions,house,NRCC chair,2009-01-03,2013-01-03,https://en.wikipedia.org/wiki/National_Republican_Congressional_Committee
+W000791,Greg Walden,house,NRCC chair,2013-01-03,2017-01-03,https://en.wikipedia.org/wiki/National_Republican_Congressional_Committee
+S001187,Steve Stivers,house,NRCC chair,2017-01-03,2019-01-03,https://en.wikipedia.org/wiki/National_Republican_Congressional_Committee
+E000294,Tom Emmer,house,NRCC chair,2019-01-03,2023-01-03,https://en.wikipedia.org/wiki/National_Republican_Congressional_Committee
+H001067,Richard Hudson,house,NRCC chair,2023-01-03,2025-01-03,https://en.wikipedia.org/wiki/National_Republican_Congressional_Committee
+D000344,Charles Diggs,house,CBC chair,1969-01-04,1972-01-18,https://en.wikipedia.org/wiki/Congressional_Black_Caucus
+S000948,Louis Stokes,house,CBC chair,1972-01-18,1974-01-21,https://en.wikipedia.org/wiki/Congressional_Black_Caucus
+R000053,Charles Rangel,house,CBC chair,1974-01-21,1976-01-19,https://en.wikipedia.org/wiki/Congressional_Black_Caucus
+B001102,Yvonne Brathwaite Burke,house,CBC chair,1976-01-19,1977-01-03,https://en.wikipedia.org/wiki/Congressional_Black_Caucus
+M000826,Parren Mitchell,house,CBC chair,1977-01-03,1979-01-03,https://en.wikipedia.org/wiki/Congressional_Black_Caucus
+C000634,Cardiss Collins,house,CBC chair,1979-01-03,1981-01-03,https://en.wikipedia.org/wiki/Congressional_Black_Caucus
+F000046,Walter Fauntroy,house,CBC chair,1981-01-03,1983-01-03,https://en.wikipedia.org/wiki/Congressional_Black_Caucus
+D000373,Julian Dixon,house,CBC chair,1983-01-03,1985-01-03,https://en.wikipedia.org/wiki/Congressional_Black_Caucus
+L000237,Mickey Leland,house,CBC chair,1985-01-03,1987-01-03,https://en.wikipedia.org/wiki/Congressional_Black_Caucus
+D000592,Mervyn Dymally,house,CBC chair,1987-01-03,1989-01-03,https://en.wikipedia.org/wiki/Congressional_Black_Caucus
+D000222,Ron Dellums,house,CBC chair,1989-01-03,1991-01-03,https://en.wikipedia.org/wiki/Congressional_Black_Caucus
+T000326,Edolphus Towns,house,CBC chair,1991-01-03,1993-01-03,https://en.wikipedia.org/wiki/Congressional_Black_Caucus
+M000687,Kweisi Mfume,house,CBC chair,1993-01-03,1995-01-03,https://en.wikipedia.org/wiki/Congressional_Black_Caucus
+P000149,Donald M. Payne,house,CBC chair,1995-01-03,1997-01-03,https://en.wikipedia.org/wiki/Congressional_Black_Caucus
+W000187,Maxine Waters,house,CBC chair,1997-01-03,1999-01-03,https://en.wikipedia.org/wiki/Congressional_Black_Caucus
+C000537,Jim Clyburn,house,CBC chair,1999-01-03,2001-01-03,https://en.wikipedia.org/wiki/Congressional_Black_Caucus
+J000126,Eddie Bernice Johnson,house,CBC chair,2001-01-03,2003-01-03,https://en.wikipedia.org/wiki/Congressional_Black_Caucus
+C000984,Elijah Cummings,house,CBC chair,2003-01-03,2005-01-03,https://en.wikipedia.org/wiki/Congressional_Black_Caucus
+W000207,Mel Watt,house,CBC chair,2005-01-03,2007-01-03,https://en.wikipedia.org/wiki/Congressional_Black_Caucus
+K000180,Carolyn Cheeks Kilpatrick,house,CBC chair,2007-01-03,2009-01-03,https://en.wikipedia.org/wiki/Congressional_Black_Caucus
+L000551,Barbara Lee,house,CBC chair,2009-01-03,2011-01-03,https://en.wikipedia.org/wiki/Congressional_Black_Caucus
+C001061,Emanuel Cleaver,house,CBC chair,2011-01-03,2013-01-03,https://en.wikipedia.org/wiki/Congressional_Black_Caucus
+F000455,Marcia Fudge,house,CBC chair,2013-01-03,2015-01-03,https://en.wikipedia.org/wiki/Congressional_Black_Caucus
+B001251,G. K. Butterfield,house,CBC chair,2015-01-03,2017-01-03,https://en.wikipedia.org/wiki/Congressional_Black_Caucus
+R000588,Cedric Richmond,house,CBC chair,2017-01-03,2019-01-03,https://en.wikipedia.org/wiki/Congressional_Black_Caucus
+B001270,Karen Bass,house,CBC chair,2019-01-03,2021-01-03,https://en.wikipedia.org/wiki/Congressional_Black_Caucus
+B001281,Joyce Beatty,house,CBC chair,2021-01-03,2023-01-03,https://en.wikipedia.org/wiki/Congressional_Black_Caucus
+H001066,Steven Horsford,house,CBC chair,2023-01-03,2025-01-03,https://en.wikipedia.org/wiki/Congressional_Black_Caucus
