@@ -13,7 +13,7 @@ of political insiders for the purpose of understanding who they endorse and when
 
 ## Project Status
 
-*In progress — data compilation phase.* Raw data from all four sources has been acquired, extracted and reviewed, including Ballotpedia's 2016 endorsements page (added 2026-12-23), which dates the 2016 endorsements. For all four sources the in-scope rows have been selected, source errors corrected, every endorser matched to the officeholder roster (`endorser_id`, `endorser_type`) and the final clean done. The sources are merged, and the merged file's final clean adds the weights, the post-primary flag and the endorsement IDs. The final dataset is `data/10_final/endorsements.csv` (4,330 rows, 1,946 endorsers, 21 contests); its endorsers are listed in `data/lookups/reference/endorser_ids.csv`. Next: the codebook (`docs/codebook.md`).
+*Version 1.0.* The final dataset is `data/10_final/endorsements.csv`: 4,330 endorsements by governors, U.S. senators, U.S. representatives and non-voting delegates in 21 Democratic and Republican nomination contests, 1972–2024, with 1,946 endorsers listed in `data/lookups/reference/endorser_ids.csv`. Its variables and coverage are described in `docs/codebook.md`; how it was built from the four sources is documented in `docs/data_sources.md` and `docs/final_schema.md`.
 
 ## Overview
 
@@ -121,6 +121,10 @@ Scripts are organized by stage in `scripts/` (extraction, review, lookups, stand
 
 Manual data entry/edits are made in Excel and documented via Git commit messages. See commit
 history for full change log of data edits.
+
+## License
+
+The dataset and documentation are licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0; see `LICENSE-DATA.md`). The code in `scripts/` is licensed under the MIT License (see `LICENSE`). The raw source files remain subject to their providers' terms (see `LICENSE-DATA.md`).
 
 ## Author
 
