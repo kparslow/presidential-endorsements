@@ -13,10 +13,11 @@ understanding who they endorse and when they endorse.
 
 ## Project Status
 
-*Version 1.0.* The final dataset is `data/10_final/endorsements.csv`:
-4,330 endorsements by governors, U.S. senators, U.S. representatives and
-non-voting delegates in 21 Democratic and Republican nomination
-contests, 1972–2024, with 1,946 endorsers listed in
+*Version 1.1* (adds the endorser’s party, `endorser_party`, to version
+1.0). The final dataset is `data/10_final/endorsements.csv`: 4,330 rows
+(4,329 endorsements and 1 withdrawal) by governors, U.S. senators, U.S.
+representatives and non-voting delegates in 21 Democratic and Republican
+nomination contests, 1972–2024, with 1,946 endorsers listed in
 `data/lookups/reference/endorser_ids.csv`. Its variables and coverage
 are described in `docs/codebook.md`; how it was built from the four
 sources is documented in `docs/data_sources.md` and
