@@ -1,0 +1,375 @@
+# =============================================================================
+# merge_sources.R
+#
+# Purpose: Merge the four sources' final files into one row per endorsement
+#          (or withdrawal), keeping one row where sources overlap.
+#
+# Input:  data/08_source_final/source1_party_decides_final.csv
+#         data/08_source_final/source2_fivethirtyeight_final.csv (gitignored)
+#         data/08_source_final/source3_dia_final.csv
+#         data/08_source_final/source4_ballotpedia_final.csv
+#         data/lookups/crosswalks/merge_date_review.csv (decisions; Excel)
+#         data/lookups/reference/candidates.csv
+# Output: data/09_merged/merged_endorsements.csv
+#         data/lookups/crosswalks/merge_date_review.csv (rewritten with the
+#         current date conflicts; decisions already made are kept)
+#
+# Steps:
+#   1. Read the four files, keeping the core and supplementary fields; src_
+#      columns stay in data/08_source_final/ (later steps join back by
+#      source_row_key when they need one).
+#   2. Overlaps. Rows with the same endorser_id, endorsee, contest_id and
+#      record_type are one endorsement. One row is kept by the Source
+#      Precedence rule (docs/final_schema.md): the most exact date
+#      (date_precision day > month > source > none), then the most endorser
+#      detail (endorser_state, district, endorser_description), then source
+#      order (1, 2, 3, 4).
+#   3. Date conflicts. Overlaps whose sources give different dates are
+#      listed in merge_date_review.csv, one line each, with every source's
+#      date and evidence and the row the rule keeps. A source number in
+#      keep_source (1-4) keeps that source's row instead; blank keeps the
+#      rule's row. The file is rewritten on every run with the current
+#      conflicts; decisions are carried over by endorser_id, contest_id and
+#      endorsee, and decisions for overlaps that no longer conflict are
+#      printed.
+#   4. also_in_sources: the other sources listing the endorsement, in source
+#      order, separated by "; ".
+#   5. Blank fields of the kept row filled from the other rows, in source
+#      order: endorsement_evidence, weight, endorser_ideology,
+#      ideological_distance. The kept row's own values are not replaced.
+#   6. Switches split across sources. Where an endorsement has no
+#      previous_endorsee, the endorser's rows in the merged file (same
+#      endorser_id, same contest) are ordered as at final clean (by date; on
+#      the same day, or when a row is undated, the candidate who left the
+#      race first comes first) and previous_endorsee is the candidate of the
+#      latest earlier row. switch_type follows the final-clean rules
+#      ("after_withdrawal", "after_exit", "defection"). Coding from the
+#      sources is not changed; rows where it disagrees with the merged order
+#      are printed.
+# =============================================================================
+
+library(readr)
+library(dplyr)
+library(stringr)
+library(tidyr)
+
+source("scripts/functions/paths.R")
+
+files <- c(
+  `1` = file.path(dir_source_final, "source1_party_decides_final.csv"),
+  `2` = file.path(dir_source_final, "source2_fivethirtyeight_final.csv"),
+  `3` = file.path(dir_source_final, "source3_dia_final.csv"),
+  `4` = file.path(dir_source_final, "source4_ballotpedia_final.csv"))
+review_path <- file.path(dir_crosswalk, "merge_date_review.csv")
+out_path    <- file.path(dir_merged, "merged_endorsements.csv")
+
+missing_files <- files[!file.exists(files)]
+if (length(missing_files) > 0) {
+  stop("Source final file(s) not found: ",
+       paste(missing_files, collapse = ", "),
+       " (run the scripts in scripts/07_final_clean/ first)")
+}
+dir.create(dir_merged, showWarnings = FALSE)
+
+read_text <- function(path) {
+  read_csv(path, col_types = cols(.default = col_character()), na = "")
+}
+
+# ---- 1. Read ----------------------------------------------------------------
+fields <- c("contest_id", "year", "party", "endorsee", "endorser",
+            "endorser_id", "endorser_type", "endorser_description",
+            "endorser_state", "district", "date", "date_precision",
+            "date_raw", "weight", "record_type", "previous_endorsee",
+            "switch_type", "source_dataset", "source_row_key",
+            "endorsement_evidence", "count", "endorser_region",
+            "endorser_ideology", "ideological_distance",
+            "home_state_endorsement")
+
+all_rows <- bind_rows(lapply(names(files), function(n) {
+  read_text(files[[n]]) |>
+    select(any_of(fields)) |>
+    mutate(source_number = as.integer(n))
+}))
+stopifnot(!anyDuplicated(all_rows$source_row_key),
+          !anyNA(all_rows$endorser_id))
+
+cat("\n=== Rows read by source:",
+    paste(names(table(all_rows$source_number)), table(all_rows$source_number),
+          sep = ": ", collapse = " | "), "===\n")
+
+source_names <- all_rows |>
+  distinct(source_number, source_dataset) |>
+  arrange(source_number)
+stopifnot(!anyDuplicated(source_names$source_number))
+
+# ---- 2. Overlaps: rule ------------------------------------------------------
+key_cols <- c("endorser_id", "contest_id", "endorsee", "record_type")
+
+ranked <- all_rows |>
+  mutate(precision_rank = match(date_precision,
+                                c("day", "month", "source", "none")),
+         detail = (!is.na(endorser_state)) + (!is.na(district)) +
+           (!is.na(endorser_description))) |>
+  group_by(across(all_of(key_cols))) |>
+  arrange(precision_rank, desc(detail), source_number, .by_group = TRUE) |>
+  mutate(rule_keep = row_number() == 1,
+         n_sources = n_distinct(source_number)) |>
+  ungroup()
+stopifnot(!anyNA(ranked$precision_rank))
+
+# Within a source each endorsement appears once (settled at final clean)
+stopifnot(!anyDuplicated(select(ranked, all_of(key_cols), source_number)))
+
+# ---- 3. Date conflicts and review decisions ---------------------------------
+conflicts <- ranked |>
+  group_by(across(all_of(key_cols))) |>
+  filter(n_distinct(date, na.rm = TRUE) > 1) |>
+  ungroup()
+
+review_lines <- conflicts |>
+  group_by(endorser_id, contest_id, endorsee) |>
+  summarise(endorser = first(endorser),
+            rule_source = source_number[rule_keep],
+            rule_date = date[rule_keep],
+            .groups = "drop") |>
+  left_join(conflicts |>
+              select(endorser_id, contest_id, endorsee, source_number, date,
+                     endorsement_evidence, source_row_key) |>
+              pivot_wider(names_from = source_number,
+                          values_from = c(date, endorsement_evidence,
+                                          source_row_key),
+                          names_glue = "{.value}_s{source_number}"),
+            by = c("endorser_id", "contest_id", "endorsee"))
+for (col in paste0(rep(c("date", "endorsement_evidence", "source_row_key"),
+                       each = 4), "_s", 1:4)) {
+  if (!col %in% names(review_lines)) review_lines[[col]] <- NA_character_
+}
+
+decisions <- if (file.exists(review_path)) {
+  read_text(review_path) |>
+    select(endorser_id, contest_id, endorsee, keep_source, note)
+} else {
+  tibble(endorser_id = character(), contest_id = character(),
+         endorsee = character(), keep_source = character(),
+         note = character())
+}
+
+stale <- anti_join(filter(decisions, !is.na(keep_source) | !is.na(note)),
+                   review_lines,
+                   by = c("endorser_id", "contest_id", "endorsee"))
+if (nrow(stale) > 0) {
+  cat("\n=== Review decisions for overlaps that no longer conflict",
+      "(not applied; removed from the review file) ===\n")
+  print(stale, n = Inf, width = Inf)
+}
+
+review_out <- review_lines |>
+  left_join(decisions, by = c("endorser_id", "contest_id", "endorsee"),
+            relationship = "one-to-one") |>
+  arrange(contest_id, endorser, endorsee) |>
+  select(contest_id, endorser, endorsee, endorser_id, rule_source,
+         rule_date, keep_source, note,
+         date_s1, date_s2, date_s3, date_s4,
+         endorsement_evidence_s1, endorsement_evidence_s2,
+         endorsement_evidence_s3, endorsement_evidence_s4,
+         source_row_key_s1, source_row_key_s2, source_row_key_s3,
+         source_row_key_s4)
+write_csv(review_out, review_path, na = "")
+
+decided <- review_out |>
+  filter(!is.na(keep_source)) |>
+  transmute(endorser_id, contest_id, endorsee,
+            keep_source = as.integer(keep_source))
+stopifnot(!anyNA(decided$keep_source), all(decided$keep_source %in% 1:4))
+
+cat("\n=== Date conflicts:", nrow(review_out),
+    "| decided in the review file:", nrow(decided),
+    "| kept by the rule:", nrow(review_out) - nrow(decided),
+    "| file:", review_path, "===\n")
+
+# A decision must name a source that lists the endorsement
+ranked <- ranked |>
+  left_join(decided, by = c("endorser_id", "contest_id", "endorsee"),
+            relationship = "many-to-one") |>
+  group_by(across(all_of(key_cols))) |>
+  mutate(keep = if (!is.na(first(keep_source)))
+                  source_number == first(keep_source) else rule_keep) |>
+  ungroup()
+bad_decisions <- ranked |>
+  group_by(across(all_of(key_cols))) |>
+  filter(sum(keep) != 1) |>
+  ungroup()
+if (nrow(bad_decisions) > 0) {
+  print(distinct(bad_decisions, endorser, contest_id, endorsee, keep_source))
+  stop("keep_source names a source that does not list the endorsement")
+}
+
+# ---- 4-5. One row per endorsement, other sources, blank fields --------------
+fill_cols <- c("endorsement_evidence", "weight", "endorser_ideology",
+               "ideological_distance")
+
+others <- ranked |>
+  arrange(source_number) |>
+  group_by(across(all_of(key_cols))) |>
+  summarise(
+    also_in_sources = if (sum(!keep) > 0)
+      paste(source_dataset[!keep], collapse = "; ") else NA_character_,
+    across(all_of(fill_cols), ~ first(na.omit(.x)), .names = "any_{.col}"),
+    .groups = "drop")
+
+merged <- ranked |>
+  filter(keep) |>
+  left_join(others, by = key_cols, relationship = "one-to-one") |>
+  mutate(evidence_filled = is.na(endorsement_evidence) &
+           !is.na(any_endorsement_evidence),
+         endorsement_evidence = coalesce(endorsement_evidence,
+                                         any_endorsement_evidence),
+         weight = coalesce(weight, any_weight),
+         endorser_ideology = coalesce(endorser_ideology,
+                                      any_endorser_ideology),
+         ideological_distance = coalesce(ideological_distance,
+                                         any_ideological_distance)) |>
+  select(-starts_with("any_"))
+
+cat("\n=== Merged rows:", nrow(merged),
+    "| in one source:", sum(merged$n_sources == 1),
+    "| in two:", sum(merged$n_sources == 2),
+    "| in three:", sum(merged$n_sources == 3),
+    "| in four:", sum(merged$n_sources == 4), "===\n")
+cat("\n=== Kept rows by source:",
+    paste(names(table(merged$source_number)), table(merged$source_number),
+          sep = ": ", collapse = " | "),
+    "| evidence filled from another source:", sum(merged$evidence_filled),
+    "===\n")
+
+# ---- 6. Switches split across sources ---------------------------------------
+cand <- read_text(file.path(dir_reference, "candidates.csv")) |>
+  transmute(contest_id, endorsee = candidate, exit = as.Date(exit_date),
+            declared = declared == "TRUE")
+
+rows_sw <- merged |>
+  filter(record_type == "endorsement",
+         !str_detect(endorser_id, "^U\\d{5}$")) |>
+  transmute(source_row_key, endorser_id, contest_id, endorsee,
+            day = as.Date(date)) |>
+  left_join(cand, by = c("contest_id", "endorsee"),
+            relationship = "many-to-one") |>
+  mutate(exit_order = coalesce(exit, as.Date("9999-12-31")))
+
+# TRUE when row x comes before row y
+comes_before <- function(day_x, exit_order_x, day_y, exit_order_y) {
+  if_else(!is.na(day_x) & !is.na(day_y),
+          day_x < day_y | (day_x == day_y & exit_order_x < exit_order_y),
+          exit_order_x < exit_order_y)
+}
+
+earlier <- inner_join(rows_sw, rows_sw, by = c("endorser_id", "contest_id"),
+                      suffix = c("_x", "_y"),
+                      relationship = "many-to-many") |>
+  filter(source_row_key_x != source_row_key_y) |>
+  filter(comes_before(day_x, exit_order_x, day_y, exit_order_y))
+
+superseded <- earlier |>
+  select(source_row_key_y, source_row_key_x, day_x, exit_order_x) |>
+  inner_join(earlier |>
+               select(source_row_key_y, source_row_key_z = source_row_key_x,
+                      day_z = day_x, exit_order_z = exit_order_x),
+             by = "source_row_key_y", relationship = "many-to-many") |>
+  filter(comes_before(day_x, exit_order_x, day_z, exit_order_z)) |>
+  distinct(source_row_key_y, source_row_key_x)
+
+merged_order <- earlier |>
+  anti_join(superseded, by = c("source_row_key_y", "source_row_key_x")) |>
+  group_by(source_row_key = source_row_key_y) |>
+  summarise(previous = if (n_distinct(endorsee_x) == 1) first(endorsee_x)
+                       else NA_character_,
+            own = first(endorsee_y),
+            previous_day = max(day_x),
+            .groups = "drop") |>
+  mutate(merged_previous = if_else(previous == own, NA_character_,
+                                   previous)) |>
+  select(source_row_key, merged_previous, previous_day)
+
+withdrawals <- merged |>
+  filter(record_type == "withdrawal") |>
+  transmute(endorser_id, contest_id, merged_previous = endorsee,
+            w_day = as.Date(date))
+
+filled <- rows_sw |>
+  inner_join(merged_order, by = "source_row_key",
+             relationship = "one-to-one") |>
+  inner_join(merged |>
+               filter(is.na(previous_endorsee)) |>
+               select(source_row_key),
+             by = "source_row_key") |>
+  filter(!is.na(merged_previous)) |>
+  left_join(select(cand, contest_id, merged_previous = endorsee,
+                   previous_exit = exit, previous_declared = declared),
+            by = c("contest_id", "merged_previous"),
+            relationship = "many-to-one") |>
+  left_join(withdrawals, by = c("endorser_id", "contest_id",
+                                "merged_previous"),
+            relationship = "many-to-many") |>
+  group_by(source_row_key) |>
+  summarise(
+    merged_previous = first(merged_previous),
+    merged_switch = case_when(
+      any(!is.na(w_day) & !is.na(first(day)) & w_day <= first(day) &
+            (is.na(first(previous_day)) | w_day >= first(previous_day)))
+                                         ~ "after_withdrawal",
+      !first(previous_declared)          ~ "after_exit",
+      is.na(first(day))                  ~ "after_exit",
+      !is.na(first(previous_exit)) &
+        first(day) >= first(previous_exit) ~ "after_exit",
+      .default                           = "defection"),
+    .groups = "drop")
+
+merged <- merged |>
+  left_join(filled, by = "source_row_key", relationship = "one-to-one") |>
+  mutate(switch_filled = !is.na(merged_previous),
+         previous_endorsee = coalesce(previous_endorsee, merged_previous),
+         switch_type = coalesce(switch_type, merged_switch))
+
+cat("\n=== Switches added across sources:", sum(merged$switch_filled),
+    "===\n")
+merged |>
+  filter(switch_filled) |>
+  transmute(contest_id, endorser, endorsee, date, previous_endorsee,
+            switch_type, kept_from = source_dataset) |>
+  arrange(contest_id, endorser) |>
+  print(n = Inf, width = Inf)
+
+disagree <- merged |>
+  inner_join(merged_order, by = "source_row_key",
+             relationship = "one-to-one", suffix = c("", ".m")) |>
+  filter(!switch_filled, !is.na(previous_endorsee),
+         is.na(merged_previous.m) | merged_previous.m != previous_endorsee)
+cat("\n=== Source-coded switches that differ from the merged order",
+    "(source coding kept):", nrow(disagree), "===\n")
+if (nrow(disagree) > 0) {
+  disagree |>
+    transmute(contest_id, endorser, endorsee, date,
+              source_previous = previous_endorsee,
+              merged_previous = merged_previous.m,
+              kept_from = source_dataset) |>
+    print(n = Inf, width = Inf)
+}
+
+cat("\n=== Switches in the merged file:", sum(!is.na(merged$switch_type)),
+    "| after_exit:", sum(merged$switch_type == "after_exit", na.rm = TRUE),
+    "| defection:", sum(merged$switch_type == "defection", na.rm = TRUE),
+    "| after_withdrawal:",
+    sum(merged$switch_type == "after_withdrawal", na.rm = TRUE), "===\n")
+
+# ---- Write ------------------------------------------------------------------
+merged <- merged |>
+  arrange(contest_id, date, endorsee, endorser) |>
+  select(contest_id, year, party, endorsee, endorser, endorser_id,
+         endorser_type, endorser_description, endorser_state, district,
+         date, date_precision, date_raw, weight, record_type,
+         previous_endorsee, switch_type, source_dataset, source_row_key,
+         also_in_sources, endorsement_evidence, count, endorser_region,
+         endorser_ideology, ideological_distance, home_state_endorsement)
+stopifnot(!anyDuplicated(select(merged, all_of(key_cols))))
+
+write_csv(merged, out_path, na = "")
