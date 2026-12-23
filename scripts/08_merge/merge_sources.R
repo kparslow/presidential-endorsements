@@ -19,7 +19,12 @@
 #      columns stay in data/08_source_final/ (later steps join back by
 #      source_row_key when they need one).
 #   2. Overlaps. Rows with the same endorser_id, endorsee, contest_id and
-#      record_type are one endorsement. One row is kept by the Source
+#      record_type are one endorsement, unless the same endorser has an
+#      endorsement of another candidate (in any source) dated between them:
+#      then they are separate endorsements (Blackburn: Romney 2007-01-05,
+#      Thompson 2007-05-25, Romney again 2008-01-28). Undated rows stay with
+#      the latest dated endorsement of the candidate. One row is kept by the
+#      Source
 #      Precedence rule (docs/final_schema.md): the most exact date
 #      (date_precision day > month > source > none), then the most endorser
 #      detail (endorser_state, district, endorser_description), then source
@@ -103,7 +108,60 @@ source_names <- all_rows |>
 stopifnot(!anyDuplicated(source_names$source_number))
 
 # ---- 2. Overlaps: rule ------------------------------------------------------
-key_cols <- c("endorser_id", "contest_id", "endorsee", "record_type")
+# Endorsements of another candidate by the same endorser, from any source
+other_dates <- all_rows |>
+  filter(record_type == "endorsement", !is.na(date)) |>
+  distinct(endorser_id, contest_id, other = endorsee,
+           other_day = as.Date(date))
+
+# Rows of one endorser, candidate and contest start a new endorsement (event)
+# when another candidate's endorsement falls between them and the previous
+# dated row
+breaks <- all_rows |>
+  filter(!is.na(date)) |>
+  distinct(endorser_id, contest_id, endorsee, record_type,
+           day = as.Date(date)) |>
+  group_by(endorser_id, contest_id, endorsee, record_type) |>
+  arrange(day, .by_group = TRUE) |>
+  mutate(previous_day = lag(day)) |>
+  ungroup() |>
+  left_join(other_dates, by = c("endorser_id", "contest_id"),
+            relationship = "many-to-many") |>
+  group_by(endorser_id, contest_id, endorsee, record_type, day) |>
+  summarise(new_event = any(record_type == "endorsement" &
+                              other != endorsee & other_day > previous_day &
+                              other_day < day, na.rm = TRUE),
+            .groups = "drop") |>
+  group_by(endorser_id, contest_id, endorsee, record_type) |>
+  arrange(day, .by_group = TRUE) |>
+  mutate(event = 1L + cumsum(new_event)) |>
+  ungroup() |>
+  select(-new_event)
+
+all_rows <- all_rows |>
+  left_join(breaks |> mutate(date = as.character(day)) |> select(-day),
+            by = c("endorser_id", "contest_id", "endorsee", "record_type",
+                   "date"),
+            relationship = "many-to-one") |>
+  group_by(endorser_id, contest_id, endorsee, record_type) |>
+  mutate(event = coalesce(event, max(c(event, 1L), na.rm = TRUE))) |>
+  ungroup()
+
+split_rows <- all_rows |>
+  group_by(endorser_id, contest_id, endorsee, record_type) |>
+  filter(n_distinct(event) > 1) |>
+  ungroup()
+cat("\n=== Endorsements kept apart (another candidate endorsed in between):",
+    n_distinct(paste(split_rows$endorser_id, split_rows$contest_id,
+                     split_rows$endorsee)), "===\n")
+if (nrow(split_rows) > 0) {
+  split_rows |>
+    transmute(contest_id, endorser, endorsee, date, event, source_dataset) |>
+    arrange(contest_id, endorser, date) |>
+    print(n = Inf, width = Inf)
+}
+
+key_cols <- c("endorser_id", "contest_id", "endorsee", "record_type", "event")
 
 ranked <- all_rows |>
   mutate(precision_rank = match(date_precision,
@@ -127,19 +185,21 @@ conflicts <- ranked |>
   ungroup()
 
 review_lines <- conflicts |>
-  group_by(endorser_id, contest_id, endorsee) |>
+  group_by(endorser_id, contest_id, endorsee, event) |>
   summarise(endorser = first(endorser),
             rule_source = source_number[rule_keep],
             rule_date = date[rule_keep],
             .groups = "drop") |>
   left_join(conflicts |>
-              select(endorser_id, contest_id, endorsee, source_number, date,
-                     endorsement_evidence, source_row_key) |>
+              select(endorser_id, contest_id, endorsee, event, source_number,
+                     date, endorsement_evidence, source_row_key) |>
               pivot_wider(names_from = source_number,
                           values_from = c(date, endorsement_evidence,
                                           source_row_key),
                           names_glue = "{.value}_s{source_number}"),
-            by = c("endorser_id", "contest_id", "endorsee"))
+            by = c("endorser_id", "contest_id", "endorsee", "event"))
+stopifnot(!anyDuplicated(select(review_lines, endorser_id, contest_id,
+                                endorsee)))
 for (col in paste0(rep(c("date", "endorsement_evidence", "source_row_key"),
                        each = 4), "_s", 1:4)) {
   if (!col %in% names(review_lines)) review_lines[[col]] <- NA_character_
@@ -167,6 +227,7 @@ review_out <- review_lines |>
   left_join(decisions, by = c("endorser_id", "contest_id", "endorsee"),
             relationship = "one-to-one") |>
   arrange(contest_id, endorser, endorsee) |>
+  select(-event) |>
   select(contest_id, endorser, endorsee, endorser_id, rule_source,
          rule_date, keep_source, note,
          date_s1, date_s2, date_s3, date_s4,
@@ -179,7 +240,9 @@ write_csv(review_out, review_path, na = "")
 decided <- review_out |>
   filter(!is.na(keep_source)) |>
   transmute(endorser_id, contest_id, endorsee,
-            keep_source = as.integer(keep_source))
+            keep_source = as.integer(keep_source)) |>
+  inner_join(distinct(review_lines, endorser_id, contest_id, endorsee, event),
+             by = c("endorser_id", "contest_id", "endorsee"))
 stopifnot(!anyNA(decided$keep_source), all(decided$keep_source %in% 1:4))
 
 cat("\n=== Date conflicts:", nrow(review_out),
@@ -189,7 +252,8 @@ cat("\n=== Date conflicts:", nrow(review_out),
 
 # A decision must name a source that lists the endorsement
 ranked <- ranked |>
-  left_join(decided, by = c("endorser_id", "contest_id", "endorsee"),
+  left_join(decided, by = c("endorser_id", "contest_id", "endorsee",
+                            "event"),
             relationship = "many-to-one") |>
   group_by(across(all_of(key_cols))) |>
   mutate(keep = if (!is.na(first(keep_source)))
@@ -203,6 +267,7 @@ if (nrow(bad_decisions) > 0) {
   print(distinct(bad_decisions, endorser, contest_id, endorsee, keep_source))
   stop("keep_source names a source that does not list the endorsement")
 }
+ranked <- ranked |> select(-keep_source)
 
 # ---- 4-5. One row per endorsement, other sources, blank fields --------------
 fill_cols <- c("endorsement_evidence", "weight", "endorser_ideology",
@@ -362,6 +427,7 @@ cat("\n=== Switches in the merged file:", sum(!is.na(merged$switch_type)),
     sum(merged$switch_type == "after_withdrawal", na.rm = TRUE), "===\n")
 
 # ---- Write ------------------------------------------------------------------
+stopifnot(!anyDuplicated(select(merged, all_of(key_cols))))
 merged <- merged |>
   arrange(contest_id, date, endorsee, endorser) |>
   select(contest_id, year, party, endorsee, endorser, endorser_id,
@@ -370,6 +436,5 @@ merged <- merged |>
          previous_endorsee, switch_type, source_dataset, source_row_key,
          also_in_sources, endorsement_evidence, count, endorser_region,
          endorser_ideology, ideological_distance, home_state_endorsement)
-stopifnot(!anyDuplicated(select(merged, all_of(key_cols))))
 
 write_csv(merged, out_path, na = "")
