@@ -16,3 +16,4 @@
 "bp_master_endorsements:1643","endorser_state","","MI","State blank in the master table; Sandy (Sander) Levin represented MI-9 [officeholders.csv]"
 "bp_master_endorsements:1666","endorser_state","","VA","State blank in the master table; Terry McAuliffe was governor of Virginia [officeholders.csv, E00343]"
 "bp_master_endorsements:1963","endorser_state","","MO","State blank in the master table; Lacy Clay represented MO-1 [officeholders.csv, C001049]"
+"bp_2016_endorsements:206","row","","drop","Source error: the 2016 page names John Kasich as Raúl Labrador's primary candidate. Labrador endorsed Ted Cruz on 2016-02-17, after Rand Paul left the race [Cruz campaign press release, 2016-02-17]; the master table (bp_master_endorsements) and Ballotpedia's Endorsements by Raúl Labrador page give Cruz and Trump only. His general-election row (Trump, bp_2016_endorsements:207) is kept"

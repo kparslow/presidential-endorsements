@@ -40,7 +40,7 @@ read_text <- function(path) {
 
 # ---- Read -------------------------------------------------------------------
 corrected <- read_text(in_path)
-stopifnot(nrow(corrected) == 2775)
+stopifnot(nrow(corrected) == 2774)
 
 roster       <- read_text(file.path(dir_reference, "officeholders.csv"))
 unattributed <- read_text(file.path(dir_reference, "unattributed_endorsers.csv"))
