@@ -266,7 +266,7 @@ df <- df %>%
 # Expected from manual inspection: 690 table rows (10 x 6 candidate tables,
 # Stein 1, qualified support 4, and 30 + 5 + 3 + 64 + 285 + 28 + 14 + 34 +
 # 65 + 40 + 57 by endorser type), plus 19 extra rows from two-candidate
-# cells (11 representatives, 1 former candidate, 7 organizations), of which
+# cells (11 representatives, 1 senator, 7 organizations), of which
 # 17 are switches (the other two name Clinton twice); 104 rows are flagged
 # duplicate_in_page.
 
