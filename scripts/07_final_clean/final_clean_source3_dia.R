@@ -51,6 +51,31 @@
 #      candidate's folder, named by the letters before the first digit.
 #      Several links in one cell stay separated by "; ".
 #   7. match_method, a working field of the Match stage, is dropped.
+#   8. Switches. previous_endorsee and switch_type for each endorsement, from
+#      the endorser's rows (same endorser_id, same contest). Row a comes
+#      before row r when
+#        - both are dated: a's date is earlier; on the same day, a's
+#          candidate left the race first (exit_date in candidates.csv; the
+#          nominee, with no exit date, leaves last);
+#        - either is undated: a's candidate left the race first (the
+#          nominee, with no exit date, leaves last). In every Source 3 case
+#          the undated row is for a candidate who left and the dated row is
+#          for the eventual nominee.
+#      When both candidates have the same exit date (or both are nominees)
+#      and a row is undated, the order of the two rows is unknown.
+#        - previous_endorsee is the candidate of the latest earlier row (the
+#          earlier row with no other earlier row after it); NA for the
+#          endorser's first endorsement, when the latest earlier rows name
+#          more than one candidate, or when they name r's own candidate;
+#        - switch_type is "after_exit" when r is dated on or after the
+#          previous endorsee's exit_date, when r is undated (ordered after
+#          the previous endorsee by exit), or when the previous endorsee
+#          never entered the race (declared = FALSE in candidates.csv);
+#          otherwise "defection". Source 3's officials pages have no withdrawals.
+#      Switches the source states (src_switch_direction "from"/"to") are
+#      compared with this order; those it does not give are printed, and the
+#      date order is kept. Every endorser with more than one endorsement in a
+#      contest is printed with the coding, for checking.
 # =============================================================================
 
 library(readr)
@@ -248,6 +273,117 @@ final <- final |>
          -filled_state, -filled_desc, -filled_district, -district_differs,
          -relative_link, -match_method, -home_state)
 stopifnot(nrow(final) == nrow(matched))
+
+# ---- 8. Switches ---------------------------------------------------------------
+cand <- candidates |>
+  transmute(contest_id, endorsee = candidate,
+            exit = as.Date(exit_date), declared = declared == "TRUE")
+
+rows_sw <- final |>
+  transmute(source_row_key, endorser_id, contest_id, endorsee,
+            day = as.Date(date)) |>
+  left_join(cand, by = c("contest_id", "endorsee"),
+            relationship = "many-to-one") |>
+  mutate(exit_order = coalesce(exit, as.Date("9999-12-31")))
+
+# TRUE when row x comes before row y (see the header, step 8)
+comes_before <- function(day_x, exit_order_x, day_y, exit_order_y) {
+  if_else(!is.na(day_x) & !is.na(day_y),
+          day_x < day_y | (day_x == day_y & exit_order_x < exit_order_y),
+          exit_order_x < exit_order_y)
+}
+
+# All pairs of rows by the same endorser in the same contest
+pairs <- inner_join(rows_sw, rows_sw, by = c("endorser_id", "contest_id"),
+                    suffix = c("_x", "_y"), relationship = "many-to-many") |>
+  filter(source_row_key_x != source_row_key_y)
+
+earlier <- pairs |>
+  filter(comes_before(day_x, exit_order_x, day_y, exit_order_y))
+
+# Earlier rows (x) that another earlier row (z) comes after
+superseded <- earlier |>
+  select(source_row_key_y, source_row_key_x, day_x, exit_order_x) |>
+  inner_join(earlier |>
+               select(source_row_key_y, source_row_key_z = source_row_key_x,
+                      day_z = day_x, exit_order_z = exit_order_x),
+             by = "source_row_key_y", relationship = "many-to-many") |>
+  filter(comes_before(day_x, exit_order_x, day_z, exit_order_z)) |>
+  distinct(source_row_key_y, source_row_key_x)
+
+latest <- earlier |>
+  anti_join(superseded, by = c("source_row_key_y", "source_row_key_x")) |>
+  group_by(source_row_key = source_row_key_y) |>
+  summarise(previous = if (n_distinct(endorsee_x) == 1) first(endorsee_x)
+                       else NA_character_,
+            own = first(endorsee_y), .groups = "drop") |>
+  mutate(previous_endorsee = if_else(previous == own, NA_character_,
+                                     previous)) |>
+  select(source_row_key, previous_endorsee)
+
+coded <- rows_sw |>
+  left_join(latest, by = "source_row_key", relationship = "one-to-one") |>
+  left_join(select(cand, contest_id, previous_endorsee = endorsee,
+                   previous_exit = exit, previous_declared = declared),
+            by = c("contest_id", "previous_endorsee"),
+            relationship = "many-to-one") |>
+  mutate(switch_type = case_when(
+    is.na(previous_endorsee) ~ NA_character_,
+    !previous_declared ~ "after_exit",
+    is.na(day) ~ "after_exit",
+    !is.na(previous_exit) & day >= previous_exit ~ "after_exit",
+    .default = "defection"))
+
+final <- final |>
+  left_join(select(coded, source_row_key, previous_endorsee, switch_type),
+            by = "source_row_key", relationship = "one-to-one") |>
+  relocate(previous_endorsee, switch_type, .after = record_type)
+
+cat("\n=== Switches coded:", sum(!is.na(final$switch_type)),
+    "| after_exit:", sum(final$switch_type == "after_exit", na.rm = TRUE),
+    "| defection:", sum(final$switch_type == "defection", na.rm = TRUE),
+    "===\n")
+
+# Switches the source states that the date order does not give
+last_name <- function(x) str_to_lower(word(x, -1))
+stated_from <- final |>
+  filter(src_switch_direction == "from",
+         is.na(previous_endorsee) |
+           last_name(previous_endorsee) != last_name(src_switch_candidate))
+stated_to <- final |>
+  filter(src_switch_direction == "to") |>
+  left_join(final |>
+              filter(!is.na(previous_endorsee)) |>
+              select(endorser_id, contest_id, endorsee = previous_endorsee,
+                     later = endorsee),
+            by = c("endorser_id", "contest_id", "endorsee"),
+            relationship = "many-to-many") |>
+  filter(is.na(later) |
+           last_name(later) != last_name(src_switch_candidate))
+cat("\n=== Stated switches not given by the date order:",
+    nrow(stated_from) + nrow(stated_to), "===\n")
+bind_rows(stated_from, stated_to) |>
+  transmute(source_row_key, endorser, endorsee, date,
+            stated = paste(src_switch_direction, src_switch_candidate),
+            previous_endorsee) |>
+  print(n = Inf, width = Inf)
+
+cat("\n=== Endorsers with more than one endorsement in a contest",
+    "(rows in order) ===\n")
+final |>
+  group_by(endorser_id, contest_id) |>
+  filter(n() > 1) |>
+  ungroup() |>
+  left_join(select(cand, contest_id, endorsee, exit, declared),
+            by = c("contest_id", "endorsee"), relationship = "many-to-one") |>
+  arrange(contest_id, endorser, !is.na(previous_endorsee), date) |>
+  transmute(contest_id, endorser, endorsee, date,
+            exit = if_else(declared, as.character(exit), "never ran"),
+            previous_endorsee, switch_type,
+            stated = if_else(is.na(src_switch_direction), NA_character_,
+                             paste(src_switch_direction,
+                                   src_switch_candidate))) |>
+  print(n = Inf, width = Inf)
 
 # ---- Write ------------------------------------------------------------------
 write_csv(final, out_path, na = "")
