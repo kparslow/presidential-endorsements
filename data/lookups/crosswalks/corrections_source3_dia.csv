@@ -12,3 +12,4 @@
 "dia_2012_officials:47","endorser","Brian Bibray","Brian Bilbray","Page misspells the name; Brian Bilbray represented California's 50th district"
 "dia_2012_officials:119","endorser","Scott Austin","Austin Scott","Name reversed: the page writes ""Rep. Scott Austin (GA-8)""; GA-8's representative was Austin Scott, in office from 2011-01-05 [officeholders.csv, S001189]. The 2016 page writes ""Rep. Austin Scott (GA-8)"" (dia_2016_officials:114)"
 "dia_2016_officials:98","endorser_state","","KY","Page gives no state (""Sen. Maj. Leader Mitch McConnell""); McConnell has been U.S. senator from Kentucky since 1985-01-03 [officeholders.csv, M000355]"
+"dia_2020_officials:81","row","","drop","Not in office: the same 2017 endorsement of Delaney as bp_2020_crossparty:173 (dropped in corrections_source4_ballotpedia.csv); Trone took office as MD-6's representative on 2019-01-03 [officeholders.csv, T000483]"
