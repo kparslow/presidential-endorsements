@@ -26,6 +26,7 @@ stages, and each stage adds the fields it can fill:
 | Match | `data/07_matched/` | `endorser_id`, `endorser_type`, and the working field `match_method` (`"auto"` or `"review"`); a row recording several unnamed endorsers is split into one row per `U#####` ID |
 | Final clean | `data/08_source_final/` | `endorser` set to the roster's standardized name (source name in `src_endorser_raw`); `district` from the roster term; blank `endorser_state` and `endorser_description` filled from it; `endorser_region` and `home_state_endorsement` from the reference tables (a source's own values kept as `src_` columns); roster delegates' `endorser_description` set to "Delegate to Congress"; one row per endorsement within a source (Sources 2 and 4; dropped rows listed in `src_duplicate_rows`); `previous_endorsee` and `switch_type` coded; `match_method` dropped |
 | Merge | `data/09_merged/` | `also_in_sources` and `notes`; blank `endorsement_evidence`, `weight`, `endorser_ideology` and `ideological_distance` filled from the rows not kept; `previous_endorsee` and `switch_type` recoded from the merged rows; `src_` columns dropped |
+| Merged final clean | `data/10_final/` | `weight` and `weight_category` (Appendix B, the same rule for every source); `post_primary`; `endorsement_id`; columns in the schema's order; `data/lookups/reference/endorser_ids.csv` written |
 
 Intermediate files carry only the fields their stage has filled, not empty
 placeholders for later ones. Columns prefixed `src_` keep source-specific
@@ -42,7 +43,7 @@ be usable in the final dataset.
 
 | Field | Type | Description | Notes |
 | --- | --- | --- | --- |
-| `endorsement_id` | integer | Unique ID for each row in the final dataset | Assigned last, after a fixed sort (`contest_id`, `date`, `endorsee`, `endorser`), so IDs are reproducible when the pipeline is re-run. Not present in intermediate files, which identify rows by `source_row_key` |
+| `endorsement_id` | integer | Unique ID for each row in the final dataset | Assigned last, at the merged final clean, after a fixed sort (`contest_id`, `date` with undated rows last, `endorsee`, `endorser`, `source_row_key`), so IDs are reproducible when the pipeline is re-run. Not present in intermediate files, which identify rows by `source_row_key` |
 | `contest_id` | string | Standardized contest code, e.g. `"2004D"` | Source 1 & 2 already use this format; confirm new sources match. Only `D` and `R` contests are kept |
 | `year` | integer | Election year | Derive from `contest_id` if not given directly |
 | `party` | string | `"D"` or `"R"` | Derive from `contest_id` if not given directly. Rows for other parties (e.g. Ballotpedia's `2012L`, `2016L`) are dropped. Kept as a string code rather than a number, so it needs no lookup and matches `contest_id`; Source 1's numeric party code stays in a `src_` column |
@@ -54,13 +55,13 @@ be usable in the final dataset.
 | `endorser_state` | string | State associated with the endorser | Standardize to uppercase 2-letter postal code |
 | `district` | numeric | District of the endorser | At-large districts coded as `0` |
 | `date` | date | Date of the endorsement | Standardize to ISO format (`YYYY-MM-DD`). Month-only dates are coded as the first of the month; dates that cannot be determined are `NA`. See `date_precision` |
-| `date_precision` | string | How exact `date` is | Allowed values: `"day"` (exact date), `"month"` (month known, day set to 1), `"source"` (no endorsement date; `date` is the publication date of the cited evidence, e.g. Ballotpedia's `source_date`), `"none"` (`date` is `NA`) |
-| `post_primary` | boolean, nullable | Whether the endorsement was made after the contest's nomination was settled | `TRUE` if `date` is after the settlement date for the contest, or if the source labels it a general-election endorsement (e.g. Ballotpedia cross-party lists, `stage = "General"`). `NA` when neither the date nor the source settles it |
-| `weight` | numeric | Endorsement weight, 0.1–0.9, using the Party Decides weighting system (Cohen et al. codebook, Appendix B) | Taken directly from Source 1's `Weight` column (not `Adjusted weight`). Assigned to rows from all other sources by the same rules: the category weight for the endorser's description and the named-individual exceptions (former officeholders are outside the version 1 scope, so the "Former" weights are not used). Source 2's `points` are not used |
-| `weight_category` | string | The Appendix B category used to assign `weight`, e.g. `"Governor"`, `"Senate leader"` | Records how each weight was chosen, so assignments can be checked and corrected. Finer than `endorser_type`: it also distinguishes leadership positions and named-individual exceptions (e.g. a Senate Majority Leader has `endorser_type = "us_senator"` and `weight_category = "Senate leader"`). Taken from Source 1's `Description` where it matches an Appendix B category |
+| `date_precision` | string | How exact `date` is | Allowed values: `"day"` (exact date), `"month"` (month known, day set to 1), `"source"` (no exact endorsement date; `date` is the publication date of the cited evidence, e.g. Ballotpedia's `source_date`; on Ballotpedia's 2016 page it is used in place of the page's month), `"none"` (`date` is `NA`). A month-only date agrees with any date in its month when sources are merged |
+| `post_primary` | boolean, nullable | Whether the endorsement was made after the contest's nomination was settled | Set at the merged final clean from `settlement_date` in `contests.csv`. Dated rows: `TRUE` if `date` is after the settlement date, `FALSE` otherwise; source labels are not used. Undated rows, and month-only dates in the month of the settlement date: the source's label (Democracy in Action's post-primary flag; Ballotpedia's `stage`, or a "General endorsements" or "primary endorsements" section) gives `TRUE` (general) or `FALSE` (primary); `NA` when there is no label |
+| `weight` | numeric | Endorsement weight, 0.1–0.9, using the Party Decides weighting system (Cohen et al. codebook, Appendix B) | Assigned at the merged final clean by the same rule for every source, Source 1 included: Governor 0.8, Senate leader 0.8, Senator 0.6, House leader 0.6, Members of Congress 0.4, Non-voting delegate to Congress 0.2. A leader post counts when `congressional_leaders.csv` has the endorser in it on the endorsement date. Where Source 1's own `Weight` differs, it is recorded in `notes` (22 rows). Named-individual exceptions and "Former" weights are not used (former officeholders are outside version 1); Source 1's `Adjusted weight` and Source 2's `points` are not used |
+| `weight_category` | string | The Appendix B category used to assign `weight`, e.g. `"Governor"`, `"Senate leader"` | Records how each weight was chosen, so assignments can be checked and corrected. Finer than `endorser_type`: it also distinguishes leadership positions (e.g. a Senate Majority Leader has `endorser_type = "us_senator"` and `weight_category = "Senate leader"`). Values, in Appendix B's names: `"Governor"`, `"Senate leader"`, `"Senator"`, `"House leader"`, `"Members of Congress"`, `"Non-voting delegate to Congress"` |
 | `record_type` | string | `"endorsement"` or `"withdrawal"` | Each row records something an endorser did. `"endorsement"`: a public declaration of support. `"withdrawal"`: a public withdrawal of support reported by a source (e.g. AFSCME withdrawing its endorsement of Dean, 2004-02-07, while he was still running). Support that lapses because a candidate leaves the race is not a row; switches are recorded on the new endorsement (`previous_endorsee`, `switch_type`). Source 2's negative-count rows are classified at its final clean (see Open Decisions); one is kept as a withdrawal (Johanns–Quayle, 1999-05-07) |
 | `previous_endorsee` | string, nullable | For an `"endorsement"` row, the candidate the same endorser endorsed most recently before it in the same contest | Coded at each source's final clean from the endorser's endorsements (same `endorser_id`, same `contest_id`) in order: by date; on the same day, the candidate who left the race first comes first (`exit_date` in `candidates.csv`; the nominee leaves last); when a row is undated, by exit date alone. Switches a source states (Source 3 `src_switch_direction`) are checked against this order, not used in its place. `NA` for an endorser's first endorsement in a contest, when the latest earlier row names the same candidate, and for unattributed endorsers (`U#####`). After the merge, every switch is recoded from the merged rows in the same order (see Withdrawals and switches, Update 2026-12-23) |
-| `switch_type` | string, nullable | How the endorser came to switch, for rows with a `previous_endorsee` | Checked in this order: `"after_withdrawal"` if a kept `"withdrawal"` row by the same endorser for the previous endorsee falls between the two endorsements; `"after_exit"` if this endorsement is dated on or after the previous endorsee's `exit_date` (`candidates.csv`), is undated (ordered after the previous endorsee by exit date), or the previous endorsee never entered the race (`declared = FALSE`); `"defection"` otherwise, including a switch away from the eventual nominee. `NA` when there is no `previous_endorsee` |
+| `switch_type` | string, nullable | How the endorser came to switch, for rows with a `previous_endorsee` | Checked in this order: `"after_withdrawal"` if a kept `"withdrawal"` row by the same endorser for the previous endorsee falls between the two endorsements; `"after_exit"` if this endorsement is dated on or after the previous endorsee's `exit_date` (`candidates.csv`), has a month-only date in the month of that exit, is undated (ordered after the previous endorsee by exit date), or the previous endorsee never entered the race (`declared = FALSE`); `"defection"` otherwise, including a switch away from the eventual nominee. `NA` when there is no `previous_endorsee` |
 | `source_dataset` | string | Which raw source this row originated from (e.g., `"Cohen et al. 2008"`, `"FiveThirtyEight"`) | Essential for provenance. When an endorsement appears in several sources, this is the source of the row kept (see Source Precedence) |
 | `source_row_key` | string | Identifies the row in its source file, as `"<source or file>:<row>"`, e.g. `"party_decides:4372"`, `"fivethirtyeight:1200"`, `"dia_2008_officials:46"` | Assigned at standardizing and kept in the final dataset for provenance. A row split at Match into unattributed endorsers gets one key per endorser, `"<key>-1"`, `"<key>-2"`, ... (e.g. `"party_decides:2487-1"`). When duplicates are merged, it is the key of the row kept. The per-source corrections files (`corrections_<source>.csv`) identify rows by this key (their `source_row_key` column) |
 | `also_in_sources` | string, nullable | Other sources that list the same endorsement, separated by `"; "` | Filled during de-duplication; `NA` if only one source lists it |
@@ -94,12 +95,28 @@ final dataset and documented in `docs/codebook.md`.
 
 | Table | One row per | Key | Fields | Status |
 | --- | --- | --- | --- | --- |
-| `contests.csv` | contest | `contest_id` | `contest_id`, `first_contest_date`, `settlement_date`, `nominee` | not started |
-| `candidates.csv` | candidate × contest | `contest_id` + `candidate` | `contest_id`, `candidate`, `entry_date`, `exit_date`, `home_state`, `declared`, `date_source`, `notes` | in progress (172 rows; entry dates missing for 45 declared candidates) |
-| `endorser_ids.csv` | endorser | `endorser_id` | `endorser_id`, `endorser` (standardized name), `endorser_state`, `id_source` (`"bioguide"`, `"generated"` or `"unattributed"`) | not started |
-| `officeholders.csv` | person × office × term | `endorser_id` + `office` + `start_date` | see `officeholders.csv` columns below | done (14,675 rows: Congress and governors, 1969–2024, and five territorial governors) |
+| `contests.csv` | contest | `contest_id` | `contest_id`, `nominee`, `first_contest_date`, `first_contest`, `delegate_majority_date`, `last_rival`, `last_rival_exit_date`, `settlement_date`, `convention_start`, `convention_end`, `first_contest_source`, `delegate_majority_source`, `rivals_source`, `notes` | done (21 contests) |
+| `candidates.csv` | candidate × contest | `contest_id` + `candidate` | `contest_id`, `candidate`, `entry_date`, `exit_date`, `home_state`, `declared`, `date_source`, `notes` | in progress (173 rows; entry dates missing for 45 declared candidates) |
+| `congressional_leaders.csv` | person × leadership post × term | `endorser_id` + `post` + `start_date` | `endorser_id`, `name`, `chamber`, `post`, `start_date`, `end_date`, `source` | done (148 rows, 112 people) |
+| `endorser_ids.csv` | endorser | `endorser_id` | `endorser_id`, `endorser` (standardized name), `endorser_state`, `id_source` (`"bioguide"`, `"generated"` or `"unattributed"`) | done (1,946: 1,707 Bioguide, 236 generated, 3 unattributed); written by the merged final clean |
+| `officeholders.csv` | person × office × term | `endorser_id` + `office` + `start_date` | see `officeholders.csv` columns below | done (14,676 rows: Congress and governors, 1969–2024, and six territorial governors) |
 | `unattributed_endorsers.csv` | unattributed endorser × source row | `endorser_id` + `source_row_key` | `endorser_id`, `source_row_key`, `endorser_type`, `state`, `contest_id`, `note` | done (6 rows: U00001–U00003 for `party_decides:2487` and `fivethirtyeight:1229`) |
 | `state_codes.csv` | way of writing a state | `state_raw` | `state_raw`, `state_code`, `state_name`, `note` | done (56 postal codes + source variants) |
+
+`contests.csv` columns:
+- `delegate_majority_date`: the date the nominee had a majority of delegates
+  (blank or the nominating vote when no one had one before the convention).
+- `last_rival_exit_date`: exit date of the last declared rival to leave;
+  blank when a rival stayed in until the convention.
+- `settlement_date`: the earlier of `delegate_majority_date` and
+  `last_rival_exit_date`; `post_primary` is `TRUE` after it.
+- `convention_start`, `convention_end`: dates of the party's convention.
+- `*_source`: citations for the dates; `notes`: how each date was chosen.
+
+`congressional_leaders.csv` posts: Senate Democratic and Republican leaders
+and whips; Speaker; House Democratic and Republican leaders and whips; DCCC
+and NRCC chairs; CBC chair. Deputy whips are not included. Dates follow the
+roster's convention (`start_date <= date < end_date`).
 
 `candidates.csv` columns:
 - `declared`: TRUE if the person formally entered the race; FALSE if sources
@@ -152,11 +169,11 @@ a term is split where the person changed party during it):
 Acting governors are included, including those who acted while the governor
 remained in office (e.g. during an impeachment trial or illness), so a state
 can have a governor and an acting governor on the same date. Governors of
-U.S. territories are listed only for the five who endorse in a source (Pedro
-Rosselló and Luis Fortuño, Puerto Rico; Togiola Tulafono, American Samoa;
-Benigno Fitial, Northern Mariana Islands; Eddie Baza Calvo, Guam; added
-2026-12-23), so the roster cannot count territorial governors who did not
-endorse.
+U.S. territories are listed only for the six who endorse in a source (Pedro
+Rosselló, Luis Fortuño and Alejandro García Padilla, Puerto Rico; Togiola
+Tulafono, American Samoa; Benigno Fitial, Northern Mariana Islands; Eddie Baza
+Calvo, Guam; added 2026-12-23), so the roster cannot count territorial
+governors who did not endorse.
 
 Relationships to the final dataset:
 - Every `contest_id` in the final dataset exists in `contests.csv`.
@@ -205,7 +222,10 @@ per conflict, with each source's date and evidence, the row the rule keeps,
 and the decision (`keep_source`, `note`). Decision (2026-12-23): keep the
 date of the source that gives evidence for it; where several do, the date
 the evidence supports (checked in Nexis Uni). Dates and evidence of the
-rows not kept are recorded in `notes`.
+rows not kept are recorded in `notes`. A month-only date agrees with any date
+in its month (e.g. Ballotpedia's "June 2015" and Democracy in Action's
+2015-06-12), so such a pair is not a conflict and adds no note (Decision
+2026-12-23).
 
 ---
 
@@ -259,7 +279,7 @@ tracked here so they don't get lost:
         given; Source 2's `points` are dropped, and Sources 2–4 are weighted
         by the Appendix B rules. `Adjusted weight` is not carried over;
         `count` is kept, so it can be recomputed if needed.
-- [ ] **Applying Appendix B to Sources 2–4**: write the rules for assigning
+- [x] **Applying Appendix B to Sources 2–4**: write the rules for assigning
       weights where Appendix B is silent or ambiguous, in a lookup table
       (e.g. `data/lookups/crosswalks/tpd_weights.csv`, transcribed from Appendix B).
       Cases to cover for version 1: the weight for non-voting delegates to
@@ -272,6 +292,16 @@ tracked here so they don't get lost:
       from its `Description` and comparing. Source 2 rows can receive only the 
       basic category weights (representative, senator, governor); it records no 
       former officeholders or leadership roles.
+      - **Decision (2026-12-23):** One rule for every source, applied at the
+        merged final clean (see `weight` in Core Fields). Delegates get
+        Appendix B's 0.2. Leadership weights apply by the post held on the
+        endorsement date, from `congressional_leaders.csv` (floor leaders,
+        whips, the Speaker, DCCC, NRCC and CBC chairs; not deputy whips);
+        an undated row uses its evidence link's date, else the post must
+        cover the endorsee's whole candidacy in the contest window. Named
+        exceptions are not extended past 2004. Source 1's weights are
+        recomputed by the same rule; its own weight is recorded in `notes`
+        where it differs (22 rows).
 - [x] **1980-2004 merge policy**: Per prior documentation, Source 1 is 
       likely sufficient alone for 1980-2004; confirm this holds once 
       `endorser_description` is populated for Source 1, then decide whether 
@@ -328,13 +358,20 @@ tracked here so they don't get lost:
       after the nomination was settled?
       - **Decision (2026-10-16):** Keep and flag with `post_primary`.
         Rationale: the choice can be reversed at analysis time by filtering.
-- [ ] **Settlement date for each contest**: define the date after which an
+- [x] **Settlement date for each contest**: define the date after which an
       endorsement counts as `post_primary` (e.g. the date the nominee
       clinched a delegate majority, or the last rival's withdrawal), and
       record it per contest in a lookup table.
+      - **Decision (2026-12-23):** The earlier of the date the nominee had a
+        delegate majority and the exit date of the last declared rival
+        (whether or not anyone endorsed the rival), in `contests.csv`.
+        Dated rows are flagged by date alone; undated rows by the source's
+        label. A month-only date in the settlement month is treated as
+        undated (the 1st of May 2016 is before 2016R's settlement on May 4).
 - [x] **Non-major-party contests**: keep or drop Ballotpedia's `2012L` and
       `2016L` rows (13 rows)?
-      - **Decision (2026-10-16):** Drop. `party` stays `"D"` or `"R"`.
+      - **Decision (2026-10-16):** Drop. `party` stays `"D"` or `"R"`. The
+        2016 page adds 21 more (`2016L` 20, `2016G` 1), also dropped.
 - [x] **Cross-party endorsements** (e.g. Republicans endorsing Biden in 2020):
       - **Decision (2026-10-16):** Treated like general-election endorsements:
         kept, flagged with `post_primary = TRUE`.
@@ -344,6 +381,10 @@ tracked here so they don't get lost:
 - [x] **Ballotpedia list items with no endorsement date**: may the cited
       article's date (`source_date`) stand in?
       - **Decision (2026-10-16):** Yes, with `date_precision = "source"`.
+      - **Update (2026-12-23):** On the 2016 page, which gives months only,
+        the article's date (from its URL) is used in place of the page's
+        month wherever there is one, including the six rows where its month
+        differs; the page's month is kept in `date_raw`.
 - [x] **Overlapping sources**: which row is kept when several sources list
       the same endorsement?
       - **Decision (2026-10-16):** Most detailed row; see Source Precedence.
@@ -376,7 +417,8 @@ tracked here so they don't get lost:
       - **Update (2026-12-23):** The five territorial governors who endorse
         in a source are added (seven rows; IDs `E00381`–`E00384`, and
         Fortuño's Bioguide ID `F000452`), consistent with including
-        non-voting delegates. Other territorial governors are not listed.
+        non-voting delegates, and a sixth from the 2016 page, García Padilla
+        (`E00385`). Other territorial governors are not listed.
 - [x] **Endorser matching** (Match stage, `scripts/06_match/`)
       - **Decision (2026-12-14):** Its own stage after corrections, writing
         `data/07_matched/`; final clean and merge move to `08_source_final`
@@ -419,6 +461,23 @@ tracked here so they don't get lost:
         All `src_` columns are dropped (they stay in
         `data/08_source_final/`). Switches are recoded from the merged
         rows. See `docs/data_sources.md`, Merge.
+- [x] **Merged final clean** (`scripts/09_final_clean/`)
+      - **Decision (2026-12-23):** One script on the merged file: `weight`
+        and `weight_category` for every source, `post_primary`,
+        `endorsement_id`, the columns in the schema's order, and
+        `endorser_ids.csv`. Writes `data/10_final/endorsements.csv`. See
+        `docs/data_sources.md`, Merged Final Clean.
+- [x] **Ballotpedia's 2016 page** (`bp_2016_endorsements`)
+      - **Decision (2026-12-23):** Added, because the master table's 2016
+        rows have no dates. All 19 tables are extracted; a cell naming two
+        candidates ("Ted Cruz (primary) Donald Trump (general)") is split
+        into an undated primary row and a dated general row. Its
+        descriptions are not used for scope (they are table titles or the
+        endorser's later office); the roster date test decides. Its rows
+        are kept over their master-table copies within Source 4.
+        Nominees' "qualified support" rows are dropped in review. A
+        month-only switch in the month of the previous endorsee's exit is
+        `"after_exit"`.
 - [x] **Row identifiers and which stage fills each field**
       - **Decision (2026-12-11):** `endorsement_id` is assigned last, in
         the final dataset only. Before that, rows are identified by

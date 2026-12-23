@@ -14,14 +14,17 @@ understanding who they endorse and when they endorse.
 ## Project Status
 
 *In progress — data compilation phase.* Raw data from all four sources
-has been acquired, extracted and reviewed. For all four sources the
-in-scope rows have been selected, source errors corrected, and every
-endorser matched to the officeholder roster (`endorser_id`,
-`endorser_type`). The final clean is complete for all four sources, and
-the sources are merged into one file
-(`data/09_merged/merged_endorsements.csv`, 4,321 rows). Next: weights
-for Sources 2–4, the post-primary flag, and the `contests.csv` and
-`endorser_ids.csv` reference tables.
+has been acquired, extracted and reviewed, including Ballotpedia’s 2016
+endorsements page (added 2026-12-23), which dates the 2016 endorsements.
+For all four sources the in-scope rows have been selected, source errors
+corrected, every endorser matched to the officeholder roster
+(`endorser_id`, `endorser_type`) and the final clean done. The sources
+are merged, and the merged file’s final clean adds the weights, the
+post-primary flag and the endorsement IDs. The final dataset is
+`data/10_final/endorsements.csv` (4,330 rows, 1,946 endorsers, 21
+contests); its endorsers are listed in
+`data/lookups/reference/endorser_ids.csv`. Next: the codebook
+(`docs/codebook.md`).
 
 ## Overview
 
@@ -88,6 +91,7 @@ The scope is applied with these rules:
     │   ├── 07_matched
     │   ├── 08_source_final
     │   ├── 09_merged
+    │   ├── 10_final
     │   └── lookups
     ├── docs
     ├── output
@@ -100,6 +104,7 @@ The scope is applied with these rules:
         ├── 06_match
         ├── 07_final_clean
         ├── 08_merge
+        ├── 09_final_clean
         ├── functions
         └── lookups
 
@@ -121,8 +126,11 @@ The scope is applied with these rules:
 - `data/08_source_final/` — one final file per source: in-scope rows
   with standardized names and fields filled or recoded from the
   reference tables
+- `data/09_merged/` — the four sources merged, one row per endorsement
+- `data/10_final/` — the final dataset (`endorsements.csv`)
 - `data/lookups/reference/` — reference tables released with the data
-  (candidates, officeholders, states, unattributed endorsers)
+  (candidates, contests, congressional leaders, endorser IDs,
+  officeholders, states, unattributed endorsers)
 - `data/lookups/crosswalks/` — tables that translate source values into
   standard ones (candidate names, nicknames, standardized endorser
   names, source corrections) and the Excel review files for scope and
@@ -141,6 +149,9 @@ The scope is applied with these rules:
 - `scripts/06_match/` — one script per source matching endorsers to the
   officeholder roster
 - `scripts/07_final_clean/` — one final-clean script per source
+- `scripts/08_merge/` — merges the four sources’ final files
+- `scripts/09_final_clean/` — final clean of the merged file (weights,
+  post-primary flag, endorsement IDs, endorser ID table)
 - `scripts/lookups/` — builds and checks the lookup tables
 - `scripts/functions/` — shared functions (e.g. `standardize_state()`,
   `apply_corrections()`, `match_to_roster()`) and the folder paths used
@@ -172,10 +183,9 @@ from FiveThirtyEight.
 ## Reproducing the Pipeline
 
 Scripts are organized by stage in `scripts/` (extraction, review,
-lookups, standardizing, scope, corrections, matching, final clean), and
-are run from the repository root in that order. A single script to run
-the full pipeline in order will be added once the cleaning and merging
-stages are written.
+lookups, standardizing, scope, corrections, matching, final clean,
+merge, merged final clean), and are run from the repository root in that
+order.
 
 ## Requirements
 

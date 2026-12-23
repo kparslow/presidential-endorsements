@@ -488,7 +488,8 @@ Extracted row counts include rows flagged for review (`parsed_ok = FALSE`, e.g.
       final clean they are checked against the coded switches (4 stated
       switches, from the endorser's own or a relative's campaign, are not
       rows in the source)
-- [x] Apply `corrections_source3_dia.csv` (14 rows; 757 rows after; Trone–Delaney, 2017, dropped; CD states, date typo,
+- [x] Apply `corrections_source3_dia.csv` (15 rows; 757 rows after; Culberson's
+      Cruz endorsement redated from 2015-05-21 to 2015-04-17, found at the merge; Trone–Delaney, 2017, dropped; CD states, date typo,
       a missing state, a reversed name, ...)
 - [x] Date 21 undated rows at final clean (table in the script): "from the
       start" rows take the candidate's entry date; row 168 is month-only
@@ -539,16 +540,16 @@ Extracted row counts include rows flagged for review (`parsed_ok = FALSE`, e.g.
 ## Source 4: Ballotpedia — Presidential Election Endorsements
  
 **Acquisition Status:** File acquired (HTML pages saved directly from the website)
-**Processing Status:** Final clean complete (2026-12-23;
+**Processing Status:** Final clean complete and merged (2026-12-23;
 `scripts/07_final_clean/final_clean_source4_ballotpedia.R` →
 `data/08_source_final/source4_ballotpedia_final.csv`): standardized, scoped,
 corrected, matched to the officeholder roster (`endorser_id` and `endorser_type`
 assigned at Match), de-duplicated within the source, blank states and
-descriptions filled, and switches coded. Weights (Appendix B) and fields derived
-after merging pending.
+descriptions filled, and switches coded. The 2016 page was added on
+2026-12-23 and taken through every stage.
  
 **Format:** .html (one saved web page per Ballotpedia endorsements page)
-**File name(s):** `data/00_raw/ballotpedia/bp_<cycle>_<page>.html` (3 files; see table below).
+**File name(s):** `data/00_raw/ballotpedia/bp_<cycle>_<page>.html` (4 files; see table below).
 Extracted output: `data/01_extracted/ballotpedia/*_extracted.csv`. Text-safe review
 copies: `data/02_review/ballotpedia/*_review.xlsx`. Reviewed exports and change
 logs: `data/03_reviewed/ballotpedia/`.
@@ -595,11 +596,21 @@ All four pages are UTF-8. No rows are flagged `parsed_ok = FALSE`.
   - "Republican primary endorsements": tables by office (governors 21, U.S. senators
     38, U.S. representatives 171) and one table per withdrawn candidate (DeSantis 17,
     Burgum 3, Haley 13, Pence 4, Ramaswamy 1, Scott 2).
+- **`bp_2016_endorsements.html`**: 19 tables. Candidate tables (Democratic,
+  Republican, third-party and withdrawn candidates) with columns Name | Job
+  title | Status | Candidate | Date | Source; endorser-type tables (members of
+  Congress, state executives, state legislators, mayors, influencers, former
+  presidential candidates) with Name | Candidate | Date | Source. Dates are
+  months ("July 2016"); 690 page rows. A cell naming two candidates ("Ted Cruz
+  (primary) Donald Trump (general)") is split in two, so 709 rows are
+  extracted: the general row gets the date, source and switch, the primary row
+  is undated (17 switches, 19 extra rows). Each row's description is its job
+  title (candidate tables) or the table's title.
 - **`bp_master_endorsements.html`**: Ballotpedia's master table of every presidential
   endorsement it tracks, one sortable table with columns Endorser | Endorsee (+ source
   link and the candidate's party labels) | Election | Stage | Outcome. 2,823 rows:
   2012 (853), 2016 (673), 2020 (495), 2024 (802).
-- **Extracted output columns.** All three CSVs share the 16 core columns used for
+- **Extracted output columns.** All four CSVs share the 16 core columns used for
   Democracy in Action (`contest_id`, `year`, `party`, `endorsee`, `endorser_name`,
   `endorser_description`, `endorser_party_note`, `state`, `district`, `date_raw`,
   `note`, `switch_direction`, `switch_candidate`, `evidence_url`, `parsed_ok`,
@@ -608,6 +619,10 @@ All four pages are UTF-8. No rows are flagged `parsed_ok = FALSE`.
     `source_date`; 2024 also has `duplicate_in_page`.
   - Master table: `endorsee_party_label`, `endorser_url`, `election_raw`, `stage`,
     `outcome`, `multiple_endorsees_same_cycle`.
+  - 2016 page: `page_section`, `source_table`, `endorser_url`, `citation`,
+    `source_date` (the date in the article's URL, `YYYY-MM-DD`, 203 rows),
+    `duplicate_in_page` (104 rows) and `stage` (Primary or General, for split
+    cells).
 - **Conventions** follow the Oct. 2026 Democracy in Action extractions: `party` and
   `contest_id` are the candidate's party; the endorser's party is in
   `endorser_party_note`; candidate names are standardized (page form kept in
@@ -665,6 +680,24 @@ All four pages are UTF-8. No rows are flagged `parsed_ok = FALSE`.
 12. **`stage` and `outcome` describe the candidate, not the endorser.** `outcome` is
     the candidate's result (e.g. "Won General", "Withdrew in Convention"); `stage` is
     "Primary", "General", "Primary, General" or blank.
+13. **The 2016 page's descriptions are not the office held on the date.** On the
+    endorser tables they are the table's title ("U.S. Representative" for every
+    member listed; "Former presidential candidate" for sitting senators such as
+    Lindsey Graham); on the candidate tables they are the endorser's office when the
+    page was last edited (Mike Pence is "Vice President of the United States" for a
+    May 2016 endorsement made as governor). Scope uses the roster date test
+    instead.
+14. **The 2016 page gives months, not days.** The article's URL date is used where
+    there is one (185 in-scope rows); 6 of these are in a different month from the
+    page's (e.g. Hirono, page November 2015, article 2015-02-02). Other rows are
+    month dates (the 1st). Two page dates are wrong: Westmoreland and Salmon
+    (February 2015 for Rubio, who entered in April 2015; their articles are from
+    February 2016) and Wagner (March 2015 for Cruz; corrected to March 2016).
+15. **Other 2016 page issues.** Four "qualified support" rows for the nominees
+    (Aderholt, Barrasso, Bilirakis, Amodei) are not endorsements and are dropped in
+    review. 32 endorsements appear twice on the page (a candidate table and an
+    endorser table). One split cell names the wrong primary candidate: Labrador
+    endorsed Cruz, not Kasich (row dropped at Correct).
     
 ### Cleaning / Transformation Steps Needed
  
@@ -674,20 +707,24 @@ All four pages are UTF-8. No rows are flagged `parsed_ok = FALSE`.
 - [X] Review `bp_master_endorsements_review.xlsx` by sample: check a random sample of
       rows (e.g. 100, fixed seed) plus every row with a blank or unusual value against
       the page; widen the check if the sample turns up extraction errors
-- [X] Drop `2012L` and `2016L` rows (13)
+- [X] Drop `2012L` and `2016L` rows (13), and the 2016 page's `2016L` and `2016G`
+      rows (21)
 - [X] Treat the nine "October 16, 2026" dates as missing
 - [X] Parse `date_raw` with `parse_dates()`; use `source_date` with
       `date_precision = "source"` where the page gives no date (115 rows)
+- [X] 2016 page: use the article's URL date (`source_date`) where there is one,
+      even where its month differs from the page's; otherwise the page's month
+      as the 1st, with `date_precision = "month"`
 - [X] Rename columns to the final schema; `source_dataset = "Ballotpedia"`, rows
       keyed by `src_row_key`; `endorser_url` kept as `src_endorser_url`
 - [x] Keep one copy of each endorsement within Source 4 (`duplicate_in_page`
-      groups and master-table rows repeating the 2020 and 2024 pages): done at
-      final clean by the Source Precedence rule; 1,019 rows dropped, keys in
-      `src_duplicate_rows`
+      groups and master-table rows repeating the 2016, 2020 and 2024 pages):
+      done at final clean by the Source Precedence rule; 1,424 rows dropped,
+      keys in `src_duplicate_rows`
 - [x] Fill blank states, descriptions and districts from the officeholder
       roster at final clean
-- [ ] Set `post_primary` from `page_section`, `stage` and `date` (after merging; page
-      labels kept as `src_page_section` and `src_stage`)
+- [x] Set `post_primary` from `date`, or `page_section` and `stage` for undated
+      rows and month dates in the settlement month (merged final clean)
 - [x] Identify which endorsers in the 2024 general tables (613 rows) and the
       master table are sitting governors, U.S. senators or U.S.
       representatives: done at Define scope and Match, against the
@@ -696,20 +733,24 @@ All four pages are UTF-8. No rows are flagged `parsed_ok = FALSE`.
 - [x] Clean `evidence_url`: no markup, "source not available" or "N/A" is left in
       the in-scope rows; at final clean, links separated by spaces are separated
       by "; " (14 rows) and a link starting "www." gets "https://"
-- [ ] Match Source 4 rows to other sources at the merge, using the Source
+- [x] Match Source 4 rows to other sources at the merge, using the Source
       Precedence rule in `docs/final_schema.md`
 - [x] Keep only in-scope rows for version 1; other officeholders (e.g. mayors,
       state legislators), former officeholders and individuals in the
-      cross-party lists are out of scope (`scripts/04_scope/`; 2,356 rows kept).
-      `scope_overrides.csv` brings in five sitting officeholders the name and
-      state checks missed (Malloy, Murphy, Levin, McAuliffe, Clay) and removes
+      cross-party lists are out of scope (`scripts/04_scope/`; 2,779 rows kept,
+      424 of them from the 2016 page, whose rows are scoped by the roster date
+      test, not by description). `scope_overrides.csv` brings in five sitting
+      officeholders the name and state checks missed (Malloy, Murphy, Levin,
+      McAuliffe, Clay) and the 2016 page's copies of four of them; it removes
       Burgum's 2016 Trump endorsement, which the undated-row window let in
-      although he became governor on 2016-12-15
-- [x] Apply source corrections (`corrections_source4_ballotpedia.csv`, 17 rows,
-      including states for five master-table rows): 2,352 rows
-- [x] Match endorsers to the officeholder roster (`scripts/06_match/`): 2,352 rows
+      although he became governor on 2016-12-15, and the master table's Jindal
+      endorsement of Rubio (2016-02-05, after he left office on 2016-01-11)
+- [x] Apply source corrections (`corrections_source4_ballotpedia.csv`, 20 rows,
+      including states for five master-table rows, Labrador's 2016 page row
+      naming Kasich, and Wagner's year): 2,774 rows
+- [x] Match endorsers to the officeholder roster (`scripts/06_match/`): 2,774 rows
       with `endorser_id` and `endorser_type` (see Endorser Matching)
-- [x] Final clean (`scripts/07_final_clean/`): 1,333 rows in
+- [x] Final clean (`scripts/07_final_clean/`): 1,350 rows in
       `data/08_source_final/` (see Final Clean)
       
 ### Join Key(s)
@@ -727,13 +768,15 @@ All four pages are UTF-8. No rows are flagged `parsed_ok = FALSE`.
   representatives (DiA's 2020 page stops at Jan. 31, 2020), the 2024 Republican
   primary, and 2024 general-election endorsements by officeholders..
 - The master table adds 2012 and 2016 endorsements, but without dates or offices, so
-  its main use for those cycles is as a cross-check on Democracy in Action.
+  its main use for those cycles is as a cross-check on Democracy in Action. The
+  2016 page dates the 2016 endorsements (month or article date); before it was
+  added, every 2016D row in the merged file was undated.
 - Extraction decisions (sections kept, inferred switches, standardized candidate
   names, flags for duplicates and multiple endorsees) are recorded in each script's
   header comment.
 - Citation for this data source:
   > Ballotpedia. "[page title]." https://ballotpedia.org/[page]. Accessed
-  > October 16, 2026.
+  > October 16, 2026 (the 2016 page: December 23, 2026).
   
 
 ## Officeholder Roster (reference table)
@@ -895,7 +938,7 @@ gives the full rules).
 | 1. The Party Decides | 1,373 | 1,375 | 1,303 | 72 | 62 |
 | 2. FiveThirtyEight | 3,404 | 3,406 | 3,288 | 118 | 86 |
 | 3. Democracy in Action | 757 | 757 | 732 | 25 | 36 |
-| 4. Ballotpedia | 2,352 | 2,352 | 2,292 | 60 | 50 |
+| 4. Ballotpedia | 2,774 | 2,774 | 2,709 | 65 | 54 |
 
 Sources 1 and 2 have two more matched than corrected rows because their row
 for three unnamed North Carolina representatives is split into three.
@@ -949,14 +992,14 @@ of the endorsement or support, as their correction reasons state.
 | 1. The Party Decides | 1,375 | 1,375 | 327 | 1,019 districts |
 | 2. FiveThirtyEight | 3,406 | 3,004 | 825 | 2,463 districts; 7 delegate labels |
 | 3. Democracy in Action | 757 | 757 | 82 | 8 districts; 10 replaced; 1 delegate label |
-| 4. Ballotpedia | 2,352 | 1,333 | 175 | 625 states, 863 descriptions, 1,007 districts; 5 delegate labels |
+| 4. Ballotpedia | 2,774 | 1,350 | 164 | 613 states, 489 descriptions, 1,019 districts; 5 delegate labels |
 
 | Source | Switches | after_exit | defection | after_withdrawal |
 | --- | --- | --- | --- | --- |
 | 1. The Party Decides | 42 | 32 | 10 | 0 |
 | 2. FiveThirtyEight | 403 | 340 | 62 | 1 |
 | 3. Democracy in Action | 41 | 36 | 5 | 0 |
-| 4. Ballotpedia | 129 | 129 | 0 | 0 |
+| 4. Ballotpedia | 136 | 135 | 1 | 0 |
 
 **Source-specific steps.**
 - Source 1: `endorsement_evidence` added as `NA`. Regions recoded in 206 rows
@@ -977,14 +1020,19 @@ of the endorsement or support, as their correction reasons state.
   Variety link, `:3331` dropped).
 - Source 3: undated rows are ordered by exit date (Minner, Eshoo, Paulsen,
   Conaway, Carter).
-- Source 4: 66 endorsers have an undated row (58 in 2024D, Biden before
-  Harris; 8 in 2016, from the master table), ordered by exit date; no
-  defections.
+- Source 4: undated rows (Biden in 2024D, before Harris; the 2016 master
+  table; the primary halves of the 2016 page's split cells) are ordered by
+  exit date. A month-only date in the month the previous endorsee left is
+  `after_exit` (Bridenstine and Labrador, Trump in May 2016). One defection:
+  Grijalva, Clinton in June 2016, before Sanders left on 2016-07-26. The 2016
+  page's stated switch candidate (`src_switch_candidate`) agrees with the
+  coding except Labrador's.
 - Source 3: 21 undated rows dated, relative evidence links made absolute (see
   Source 3 checklist).
 - Source 4: duplicates removed by the Source Precedence rule, applied within
   the source (date precision, then endorser detail, then page before master
-  table). Where duplicates disagree on the date, the page's date is kept: Kim
+  table). The 2016 page's rows are kept over their undated master-table copies.
+  Where duplicates disagree on the date, the page's date is kept: Kim
   2024-07-22, Ricketts 2024-03-06, Armstrong 2024-02-06. The master-table
   dates corrected at Match (Kim, Ricketts, Armstrong 2024-06-08) are on rows
   dropped here.
@@ -994,8 +1042,8 @@ of the endorsement or support, as their correction reasons state.
 **Script:** `scripts/08_merge/merge_sources.R` (its header comment gives the
 steps).
 **Output:** `data/09_merged/merged_endorsements.csv`.
-**Status:** complete (2026-12-23): 4,321 rows (4,320 endorsements, 1
-withdrawal), 1,944 endorsers, 21 contests.
+**Status:** complete (2026-12-23): 4,330 rows (4,329 endorsements, 1
+withdrawal), 1,946 endorsers, 21 contests.
 
 **How rows are merged.**
 - Rows with the same `endorser_id`, `endorsee`, `contest_id` and
@@ -1004,18 +1052,23 @@ withdrawal), 1,944 endorsers, 21 contests.
   is kept by the Source Precedence rule (`docs/final_schema.md`); the others
   are named in `also_in_sources`.
 - Date conflicts are decided in `data/lookups/crosswalks/merge_date_review.csv`
-  (Excel): 50 conflicts, all decided. 15 keep the rule's row; 35 keep another
-  source's row (26 Source 4, 12 Source 3, 11 Source 2, 1 Source 1 in all),
-  mostly because that source gives evidence for its date.
+  (Excel): 63 conflicts. 50 are decided: 15 keep the rule's row; 35 keep
+  another source's row (26 Source 4, 12 Source 3, 11 Source 2, 1 Source 1 in
+  all), mostly because that source gives evidence for its date. 13 from the
+  2016 page (2016R) are left to the rule, which keeps Democracy in Action's
+  day date over Ballotpedia's month or article date. A month-only date agrees
+  with any date in its month, so 51 more pairs from the 2016 page are not
+  conflicts.
 - Blank `endorsement_evidence`, `weight`, `endorser_ideology` and
   `ideological_distance` are filled from the rows not kept (evidence filled in
-  1,468 rows).
-- `notes` (291 rows): the date or evidence of a row not kept where it differs
-  from the kept row's (290 rows), and three Democracy in Action footnotes from
+  1,470 rows).
+- `notes` (288 rows): the date or evidence of a row not kept where it differs
+  from the kept row's, and three Democracy in Action footnotes from
   `data/lookups/crosswalks/merge_notes.csv` (Craig, Feinstein, McGovern).
-- Switches are recoded from the merged rows: 561 (495 `after_exit`, 65
-  `defection`, 1 `after_withdrawal`), of which 25 are switches split across
-  sources. Two source codings are replaced: Johanns's Bush endorsement becomes
+- Switches are recoded from the merged rows: 566 (499 `after_exit`, 66
+  `defection`, 1 `after_withdrawal`), including switches split across
+  sources. A month-only date in the month the previous endorsee left is
+  `after_exit`, as at final clean. Two source codings are replaced: Johanns's Bush endorsement becomes
   `after_withdrawal` (the Source 2 withdrawal), and Blackburn's McCain
   endorsement follows her second Romney endorsement.
 
@@ -1023,10 +1076,10 @@ withdrawal), 1,944 endorsers, 21 contests.
 | --- | --- | --- |
 | 1. The Party Decides | 1,375 | 1,375 |
 | 2. FiveThirtyEight | 3,004 | 1,634 |
-| 3. Democracy in Action | 757 | 229 |
-| 4. Ballotpedia | 1,333 | 1,083 |
+| 3. Democracy in Action | 757 | 228 |
+| 4. Ballotpedia | 1,350 | 1,093 |
 
-2,234 rows are in one source, 2,026 in two and 61 in three.
+2,235 rows are in one source, 2,034 in two and 61 in three.
 
 **Checks run (2026-12-23).**
 - Every endorsee is in `candidates.csv` for its contest; each `endorser_id`
@@ -1047,6 +1100,31 @@ withdrawal), 1,944 endorsers, 21 contests.
   file (e.g. `0.5628743260000002`).
 - Joaquín Castro's endorsement of Julián Castro is dated from the roster
   entry date (2019-01-12) and has no `date_raw`.
+
+## Merged Final Clean
+
+**Script:** `scripts/09_final_clean/final_clean_merged.R` (its header comment
+gives the steps).
+**Output:** `data/10_final/endorsements.csv` (the final dataset) and
+`data/lookups/reference/endorser_ids.csv`.
+**Status:** complete (2026-12-23): 4,330 rows, 30 columns in the schema's
+order.
+
+- **Weights** (Appendix B, the same rule for every source): Members of
+  Congress 0.4 (3,051 rows), Senator 0.6 (727), Governor 0.8 (437), House
+  leader 0.6 (65), Senate leader 0.8 (26), Non-voting delegate to Congress
+  0.2 (24). Leader posts come from `congressional_leaders.csv` by date. Where
+  Source 1's own weight differs, it and Source 1's description are added to
+  `notes` (22 rows).
+- **post_primary** (`settlement_date` in `contests.csv`): TRUE 480, FALSE
+  3,827, NA 23. 106 undated rows are set from a source label. 25 rows from the
+  2016 page have a month-only date in the settlement month (May 2016 for
+  2016R, June 2016 for 2016D): 4 are set from the page's general-election
+  label, the other 21 are NA.
+- **endorsement_id**: 1 to 4,330 after sorting by `contest_id`, `date`
+  (undated last), `endorsee`, `endorser` and `source_row_key`.
+- **endorser_ids.csv**: 1,946 endorsers (1,707 Bioguide IDs, 236 generated,
+  3 unattributed).
 
 ## Source Corrections
 
