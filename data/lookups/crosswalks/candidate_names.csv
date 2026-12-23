@@ -115,44 +115,41 @@ contest_id,endorsee_raw,candidate,n_rows,sources
 2004D,Wesley Clark,Wesley Clark,1,dia_2004_labor
 2008D,BIDEN,Joe Biden,3,dia_2008_newspapers
 2008D,Barack Obama,Barack Obama,24,dia_2008_labor
-2008D,Biden,Joe Biden,63,dia_2008_officials; Source 2
+2008D,Biden,Joe Biden,5,dia_2008_officials; Source 2
 2008D,Bill Richardson,Bill Richardson,1,dia_2008_labor
 2008D,CLINTON,Hillary Clinton,45,dia_2008_newspapers
 2008D,Chris Dodd,Chris Dodd,1,dia_2008_labor
-2008D,Clinton,Hillary Clinton,316,dia_2008_officials; dia_2008_organizations; Source 2
-2008D,Dodd,Chris Dodd,26,dia_2008_officials; Source 2
+2008D,Clinton,Hillary Clinton,313,dia_2008_officials; dia_2008_organizations; Source 2
+2008D,Dodd,Chris Dodd,25,dia_2008_officials; Source 2
 2008D,EDWARDS,John Edwards,4,dia_2008_newspapers
-2008D,Edwards,John Edwards,49,dia_2008_officials; dia_2008_organizations; Source 2
+2008D,Edwards,John Edwards,47,dia_2008_officials; dia_2008_organizations; Source 2
 2008D,Hillary Clinton,Hillary Clinton,23,dia_2008_labor
 2008D,Joe Biden,Joe Biden,6,dia_2008_labor
 2008D,John Edwards,John Edwards,18,dia_2008_labor
-2008D,Kucinich,Dennis Kucinich,1,dia_2008_officials
-2008D,OBAMA,Barack Obama,147,dia_2008_newspapers
-2008D,Obama,Barack Obama,305,dia_2008_officials; dia_2008_organizations; Source 2
+2008D,OBAMA,Barack Obama,146,dia_2008_newspapers
+2008D,Obama,Barack Obama,359,dia_2008_officials; dia_2008_organizations; Source 2
 2008D,RICHARDSON,Bill Richardson,2,dia_2008_newspapers
 2008D,Richardson,Bill Richardson,21,dia_2008_officials; Source 2
 2008D,obama,Barack Obama,1,Source 2
 2008R,Brownback,Sam Brownback,5,dia_2008_officials; Source 2
-2008R,F.Thompson,Fred Thompson,21,dia_2008_officials; dia_2008_organizations
+2008R,F.Thompson,Fred Thompson,20,dia_2008_officials; dia_2008_organizations
 2008R,FTHOMPSON,Fred Thompson,2,dia_2008_newspapers
 2008R,GIULIANI,Rudy Giuliani,1,dia_2008_newspapers
-2008R,Giuliani,Rudy Giuliani,46,dia_2008_organizations; Source 2
+2008R,Giuliani,Rudy Giuliani,72,dia_2008_officials; dia_2008_organizations; Source 2
 2008R,HUCKABEE,Mike Huckabee,9,dia_2008_newspapers
 2008R,Huckabee,Mike Huckabee,16,dia_2008_officials; dia_2008_organizations; Source 2
 2008R,Hunter,Duncan Hunter,17,dia_2008_officials; Source 2
-2008R,McCAIN,John McCain,120,dia_2008_newspapers
-2008R,McCain,John McCain,278,dia_2008_officials; dia_2008_organizations; Source 2
+2008R,McCAIN,John McCain,119,dia_2008_newspapers
+2008R,McCain,John McCain,277,dia_2008_officials; dia_2008_organizations; Source 2
 2008R,Mike Huckabee,Mike Huckabee,1,dia_2008_labor
 2008R,PAUL,Ron Paul,3,dia_2008_newspapers
-2008R,Paul,Ron Paul,32,dia_2008_officials
 2008R,ROMNEY,Mitt Romney,14,dia_2008_newspapers
-2008R,Romney,Mitt Romney,152,dia_2008_officials; Source 2
-2008R,Tancredo,Tom Tancredo,1,dia_2008_officials
+2008R,Romney,Mitt Romney,150,dia_2008_officials; Source 2
 2008R,Thompson,Fred Thompson,39,Source 2
 2012D,Barack Obama,Barack Obama,34,dia_2012_organizations
 2012R,Bachmann,Michele Bachmann,2,Source 2
 2012R,Gingrich,Newt Gingrich,14,Source 2
-2012R,Herman Cain,Herman Cain,6,bp_master_endorsements; dia_2012_officials
+2012R,Herman Cain,Herman Cain,4,bp_master_endorsements
 2012R,Jon Huntsman,Jon Huntsman,17,bp_master_endorsements; dia_2012_newspapers
 2012R,Michele Bachmann,Michele Bachmann,7,bp_master_endorsements; dia_2012_officials
 2012R,Mitt Romney,Mitt Romney,708,bp_master_endorsements; dia_2012_newspapers; dia_2012_officials; dia_2012_organizations
@@ -166,34 +163,35 @@ contest_id,endorsee_raw,candidate,n_rows,sources
 2012R,Ron Paul,Ron Paul,61,bp_master_endorsements; dia_2012_newspapers; dia_2012_officials
 2012R,Santorum,Rick Santorum,7,Source 2
 2012R,Tim Pawlenty,Tim Pawlenty,3,dia_2012_officials
-2016D,Bernie Sanders,Bernie Sanders,31,bp_master_endorsements; dia_2016_organizations
-2016D,Hillary Clinton,Hillary Clinton,366,bp_master_endorsements; dia_2016_organizations
-2016D,Martin O'Malley,Martin O'Malley,6,bp_master_endorsements
-2016R,Carly Fiorina,Carly Fiorina,13,bp_master_endorsements; dia_2016_officials
-2016R,Chris Christie,Chris Christie,22,bp_master_endorsements; dia_2016_officials
-2016R,Donald Trump,Donald Trump,80,bp_master_endorsements; dia_2016_organizations
-2016R,Jeb Bush,Jeb Bush,76,bp_master_endorsements; dia_2016_officials
-2016R,John Kasich,John Kasich,32,bp_master_endorsements; dia_2016_officials; dia_2016_organizations
-2016R,Lindsey Graham,Lindsey Graham,1,dia_2016_officials
-2016R,Marco Rubio,Marco Rubio,142,bp_master_endorsements; dia_2016_officials
-2016R,Mike Huckabee,Mike Huckabee,20,bp_master_endorsements; dia_2016_officials
-2016R,Rand Paul,Rand Paul,17,bp_master_endorsements; dia_2016_officials; dia_2016_organizations
+2016D,Bernie Sanders,Bernie Sanders,54,bp_2016_endorsements; bp_master_endorsements; dia_2016_organizations
+2016D,Hillary Clinton,Hillary Clinton,676,bp_2016_endorsements; bp_master_endorsements; dia_2016_organizations
+2016D,Martin O'Malley,Martin O'Malley,12,bp_2016_endorsements; bp_master_endorsements
+2016R,Ben Carson,Ben Carson,1,bp_2016_endorsements
+2016R,Carly Fiorina,Carly Fiorina,20,bp_2016_endorsements; bp_master_endorsements; dia_2016_officials
+2016R,Chris Christie,Chris Christie,35,bp_2016_endorsements; bp_master_endorsements; dia_2016_officials
+2016R,Donald Trump,Donald Trump,157,bp_2016_endorsements; bp_master_endorsements; dia_2016_organizations
+2016R,Jeb Bush,Jeb Bush,116,bp_2016_endorsements; bp_master_endorsements; dia_2016_officials
+2016R,John Kasich,John Kasich,58,bp_2016_endorsements; bp_master_endorsements; dia_2016_officials; dia_2016_organizations
+2016R,Lindsey Graham,Lindsey Graham,2,bp_2016_endorsements; dia_2016_officials
+2016R,Marco Rubio,Marco Rubio,249,bp_2016_endorsements; bp_master_endorsements; dia_2016_officials
+2016R,Mike Huckabee,Mike Huckabee,26,bp_2016_endorsements; bp_master_endorsements; dia_2016_officials
+2016R,Rand Paul,Rand Paul,26,bp_2016_endorsements; bp_master_endorsements; dia_2016_officials; dia_2016_organizations
 2016R,Rick Perry,Rick Perry,1,dia_2016_officials
 2016R,Rick Santorum,Rick Santorum,1,dia_2016_officials
 2016R,Scott Walker,Scott Walker,3,dia_2016_officials
-2016R,Ted Cruz,Ted Cruz,70,bp_master_endorsements; dia_2016_officials; dia_2016_organizations
+2016R,Ted Cruz,Ted Cruz,128,bp_2016_endorsements; bp_master_endorsements; dia_2016_officials; dia_2016_organizations
 2020D,Amy Klobuchar,Amy Klobuchar,31,bp_2020_crossparty; bp_master_endorsements; dia_2020_officials
 2020D,Bernie Sanders,Bernie Sanders,58,bp_2020_crossparty; bp_master_endorsements; dia_2020_officials
 2020D,Beto O'Rourke,Beto O'Rourke,18,bp_2020_crossparty; bp_master_endorsements; dia_2020_officials
-2020D,Cory Booker,Cory Booker,52,bp_2020_crossparty; bp_master_endorsements; dia_2020_officials
-2020D,Elizabeth Warren,Elizabeth Warren,72,bp_2020_crossparty; bp_master_endorsements; dia_2020_officials
+2020D,Cory Booker,Cory Booker,51,bp_2020_crossparty; bp_master_endorsements; dia_2020_officials
+2020D,Elizabeth Warren,Elizabeth Warren,71,bp_2020_crossparty; bp_master_endorsements; dia_2020_officials
 2020D,Eric Swalwell,Eric Swalwell,3,bp_2020_crossparty; bp_master_endorsements; dia_2020_officials
 2020D,Jay Inslee,Jay Inslee,9,bp_2020_crossparty; bp_master_endorsements; dia_2020_officials
-2020D,Joe Biden,Joe Biden,481,bp_2020_crossparty; bp_master_endorsements; dia_2020_officials
+2020D,Joe Biden,Joe Biden,480,bp_2020_crossparty; bp_master_endorsements; dia_2020_officials
 2020D,John Delaney,John Delaney,6,bp_2020_crossparty; bp_master_endorsements; dia_2020_officials
 2020D,John Hickenlooper,John Hickenlooper,1,bp_master_endorsements
-2020D,Julian Castro,Julian Castro,13,bp_2020_crossparty; bp_master_endorsements; dia_2020_officials
-2020D,Kamala Harris,Kamala Harris,77,bp_2020_crossparty; bp_master_endorsements; dia_2020_officials
+2020D,Julian Castro,Julian Castro,12,bp_2020_crossparty; bp_master_endorsements; dia_2020_officials
+2020D,Kamala Harris,Kamala Harris,76,bp_2020_crossparty; bp_master_endorsements; dia_2020_officials
 2020D,Kirsten Gillibrand,Kirsten Gillibrand,3,bp_2020_crossparty; bp_master_endorsements; dia_2020_officials
 2020D,Michael Bennet,Michael Bennet,5,bp_2020_crossparty; bp_master_endorsements
 2020D,Michael Bloomberg,Michael Bloomberg,56,bp_2020_crossparty; bp_master_endorsements; dia_2020_officials

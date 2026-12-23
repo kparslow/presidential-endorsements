@@ -130,6 +130,7 @@ contest_id,candidate,declared,entry_date,exit_date,home_state,date_source,notes
 2016D,Bernie Sanders,TRUE,2015-04-30,2016-07-26,VT,https://en.wikipedia.org/wiki/2016_Democratic_Party_presidential_primaries,
 2016D,Hillary Clinton,TRUE,2015-04-12,,NY,https://en.wikipedia.org/wiki/2016_Democratic_Party_presidential_primaries,
 2016D,Martin O'Malley,TRUE,2015-05-31,2016-02-01,MD,https://en.wikipedia.org/wiki/2016_Democratic_Party_presidential_primaries,
+2016R,Ben Carson,TRUE,2015-05-04,2016-03-04,FL,https://en.wikipedia.org/wiki/2016_Republican_Party_presidential_primaries,
 2016R,Carly Fiorina,TRUE,2015-05-04,2016-02-10,CA,https://en.wikipedia.org/wiki/2016_Republican_Party_presidential_primaries,
 2016R,Chris Christie,TRUE,2015-06-30,2016-02-10,NJ,https://en.wikipedia.org/wiki/2016_Republican_Party_presidential_primaries,
 2016R,Donald Trump,TRUE,2015-06-16,,NY,https://en.wikipedia.org/wiki/2016_Republican_Party_presidential_primaries,
