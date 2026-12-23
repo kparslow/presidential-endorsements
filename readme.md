@@ -17,8 +17,11 @@ understanding who they endorse and when they endorse.
 has been acquired, extracted and reviewed. For all four sources the
 in-scope rows have been selected, source errors corrected, and every
 endorser matched to the officeholder roster (`endorser_id`,
-`endorser_type`). The final clean is complete for Source 1 (The Party
-Decides); the final clean of Sources 2–4 and the merge are next.
+`endorser_type`). The final clean is complete for all four sources, and
+the sources are merged into one file
+(`data/09_merged/merged_endorsements.csv`, 4,321 rows). Next: weights
+for Sources 2–4, the post-primary flag, and the `contests.csv` and
+`endorser_ids.csv` reference tables.
 
 ## Overview
 
@@ -59,7 +62,8 @@ The scope is applied with these rules:
   endorsement. An endorser who changes office during a contest (for
   example, from the House to the Senate) is classified separately for
   each endorsement.
-- Non-voting delegates to the U.S. House are included.
+- Non-voting delegates to the U.S. House and governors of U.S.
+  territories are included.
 - Officeholders-elect are included between the November general election
   they won and taking office the next January, classified by the office
   won. Winners of special elections are not included before they take
@@ -83,6 +87,7 @@ The scope is applied with these rules:
     │   ├── 06_corrected
     │   ├── 07_matched
     │   ├── 08_source_final
+    │   ├── 09_merged
     │   └── lookups
     ├── docs
     ├── output
@@ -94,6 +99,7 @@ The scope is applied with these rules:
         ├── 05_correct
         ├── 06_match
         ├── 07_final_clean
+        ├── 08_merge
         ├── functions
         └── lookups
 

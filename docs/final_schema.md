@@ -8,7 +8,7 @@ contests are dropped during cleaning. Endorsements made after a nomination was s
 (including cross-party endorsements) are kept and flagged with `post_primary`.
 
 **Endorser scope (version 1):** Endorsements by sitting governors, U.S. senators and U.S.
-representatives, including non-voting delegates to the U.S. House. An endorser is classified by
+representatives, including non-voting delegates to the U.S. House and governors of U.S. territories. An endorser is classified by
 the office held on the date of the endorsement. Officeholders-elect who won a November general
 election and endorsed before taking office the next January are included, classified by the office
 they won. Former officeholders, candidates who have not yet won, and party officials are excluded. Rows for other endorsers remain in the raw
@@ -21,11 +21,11 @@ stages, and each stage adds the fields it can fill:
 | Stage | Output | Fields added or filled |
 | --- | --- | --- |
 | Standardize | `data/04_standardized/` | Fields the source supplies, in common formats (`contest_id`, `year`, `party`, `endorsee`, `endorser`, `endorser_description`, `endorser_state`, `district`, `date`, `date_precision`, `record_type`, `source_dataset`, `endorsement_evidence`, supplementary fields; `weight` for Source 1), plus `source_row_key` and `src_` columns |
-| Define scope | `data/05_scoped/` | No new fields; keeps in-scope rows (the rest go to `<source>_excluded.csv`) |
+| Define scope | `data/05_scoped/` | No new fields; keeps in-scope rows (the rest go to `<source>_excluded.csv`); rows the rules classify wrongly are set in `scope_overrides.csv` (Sources 1 and 4) |
 | Corrections | `data/06_corrected/` | No new fields; values corrected from `corrections_<source>.csv` |
 | Match | `data/07_matched/` | `endorser_id`, `endorser_type`, and the working field `match_method` (`"auto"` or `"review"`); a row recording several unnamed endorsers is split into one row per `U#####` ID |
-| Final clean | `data/08_source_final/` | `endorser` set to the roster's standardized name (source name in `src_endorser_raw`); `district` from the roster term; blank `endorser_state` and `endorser_description` filled from it; `endorser_region` and `home_state_endorsement` from the reference tables (a source's own values kept as `src_` columns); one row per endorsement within a source (Source 4; dropped rows listed in `src_duplicate_rows`); `match_method` dropped |
-| Merge | `data/09_merged/` | `also_in_sources` |
+| Final clean | `data/08_source_final/` | `endorser` set to the roster's standardized name (source name in `src_endorser_raw`); `district` from the roster term; blank `endorser_state` and `endorser_description` filled from it; `endorser_region` and `home_state_endorsement` from the reference tables (a source's own values kept as `src_` columns); roster delegates' `endorser_description` set to "Delegate to Congress"; one row per endorsement within a source (Sources 2 and 4; dropped rows listed in `src_duplicate_rows`); `previous_endorsee` and `switch_type` coded; `match_method` dropped |
+| Merge | `data/09_merged/` | `also_in_sources` and `notes`; blank `endorsement_evidence`, `weight`, `endorser_ideology` and `ideological_distance` filled from the rows not kept; `previous_endorsee` and `switch_type` recoded from the merged rows; `src_` columns dropped |
 
 Intermediate files carry only the fields their stage has filled, not empty
 placeholders for later ones. Columns prefixed `src_` keep source-specific
@@ -49,7 +49,7 @@ be usable in the final dataset.
 | `endorsee` | string | Candidate being endorsed | Standardize name format (e.g., full name, consistent capitalization) across sources |
 | `endorser` | string | Name of the person or group making the endorsement | Standardize name format. Each standardized name (with `endorser_state`, to separate people who share a name) maps to one `endorser_id` |
 | `endorser_id` | string | Stable identifier for the endorser, the same across sources and contests | Bioguide ID (e.g. `S000148`) for anyone who has ever served in Congress, even when they endorsed as a governor or private citizen; a pipeline-generated ID (`E00001`, `E00002`, ...) for everyone else, including organizations and newspapers; a `U#####` ID (`U00001`, ...) for each endorser a source records without naming, listed in `data/lookups/reference/unattributed_endorsers.csv`. Assigned at Match from the officeholder roster (`officeholders.csv`); `data/lookups/reference/endorser_ids.csv` (one row per ID) is built later from the IDs assigned. Never `NA` |
-| `endorser_description` | string | Describes the endorser's office or role on the date of the endorsement. An endorser whose office changes later in the contest keeps the description, and the weight, that applied when they endorsed; the change creates no new row. | Version 1 values: `"Governor"`, `"U.S. Senator"`, `"U.S. Representative"`, `"Delegate to Congress"`, set at final clean from `endorser_type` and the roster (Source 1's own text, which names leadership roles used for `weight_category`, is kept in `src_endorser_description`). Not every endorser holds elected office in later versions. Categorized in `endorser_type` |
+| `endorser_description` | string | Describes the endorser's office or role on the date of the endorsement. An endorser whose office changes later in the contest keeps the description, and the weight, that applied when they endorsed; the change creates no new row. | Version 1 values: `"Governor"`, `"U.S. Senator"`, `"U.S. Representative"`, `"Delegate to Congress"`, set at final clean: Source 1's text is recoded from `endorser_type` and the roster (its own text, which names leadership roles used for `weight_category`, is kept in `src_endorser_description`); Sources 2–4 keep the description they give, with blanks filled from the roster; in every source, roster delegates are "Delegate to Congress". Not every endorser holds elected office in later versions. Categorized in `endorser_type` |
 | `endorser_type` | string | Office held by the endorser on the date of the endorsement | Assigned at Match from the officeholder roster; `endorser_description` serves as a cross-check. Version 1 values: `"governor"`, `"us_senator"`, `"us_representative"` (non-voting delegates are coded `"us_representative"`; `endorser_description` records that they are delegates). Reserved for later versions: `"other_official"`, `"organization"`, `"labor_union"`, `"newspaper"`, `"other"` |
 | `endorser_state` | string | State associated with the endorser | Standardize to uppercase 2-letter postal code |
 | `district` | numeric | District of the endorser | At-large districts coded as `0` |
@@ -59,7 +59,7 @@ be usable in the final dataset.
 | `weight` | numeric | Endorsement weight, 0.1–0.9, using the Party Decides weighting system (Cohen et al. codebook, Appendix B) | Taken directly from Source 1's `Weight` column (not `Adjusted weight`). Assigned to rows from all other sources by the same rules: the category weight for the endorser's description and the named-individual exceptions (former officeholders are outside the version 1 scope, so the "Former" weights are not used). Source 2's `points` are not used |
 | `weight_category` | string | The Appendix B category used to assign `weight`, e.g. `"Governor"`, `"Senate leader"` | Records how each weight was chosen, so assignments can be checked and corrected. Finer than `endorser_type`: it also distinguishes leadership positions and named-individual exceptions (e.g. a Senate Majority Leader has `endorser_type = "us_senator"` and `weight_category = "Senate leader"`). Taken from Source 1's `Description` where it matches an Appendix B category |
 | `record_type` | string | `"endorsement"` or `"withdrawal"` | Each row records something an endorser did. `"endorsement"`: a public declaration of support. `"withdrawal"`: a public withdrawal of support reported by a source (e.g. AFSCME withdrawing its endorsement of Dean, 2004-02-07, while he was still running). Support that lapses because a candidate leaves the race is not a row; switches are recorded on the new endorsement (`previous_endorsee`, `switch_type`). Source 2's negative-count rows are classified at its final clean (see Open Decisions); one is kept as a withdrawal (Johanns–Quayle, 1999-05-07) |
-| `previous_endorsee` | string, nullable | For an `"endorsement"` row, the candidate the same endorser endorsed most recently before it in the same contest | Coded at each source's final clean from the endorser's endorsements (same `endorser_id`, same `contest_id`) in order: by date; on the same day, the candidate who left the race first comes first (`exit_date` in `candidates.csv`; the nominee leaves last); when a row is undated, by exit date alone. Switches a source states (Source 3 `src_switch_direction`) are checked against this order, not used in its place. `NA` for an endorser's first endorsement in a contest, when the latest earlier row names the same candidate, and for unattributed endorsers (`U#####`). Switches split across sources are added after the merge |
+| `previous_endorsee` | string, nullable | For an `"endorsement"` row, the candidate the same endorser endorsed most recently before it in the same contest | Coded at each source's final clean from the endorser's endorsements (same `endorser_id`, same `contest_id`) in order: by date; on the same day, the candidate who left the race first comes first (`exit_date` in `candidates.csv`; the nominee leaves last); when a row is undated, by exit date alone. Switches a source states (Source 3 `src_switch_direction`) are checked against this order, not used in its place. `NA` for an endorser's first endorsement in a contest, when the latest earlier row names the same candidate, and for unattributed endorsers (`U#####`). After the merge, every switch is recoded from the merged rows in the same order (see Withdrawals and switches, Update 2026-12-23) |
 | `switch_type` | string, nullable | How the endorser came to switch, for rows with a `previous_endorsee` | Checked in this order: `"after_withdrawal"` if a kept `"withdrawal"` row by the same endorser for the previous endorsee falls between the two endorsements; `"after_exit"` if this endorsement is dated on or after the previous endorsee's `exit_date` (`candidates.csv`), is undated (ordered after the previous endorsee by exit date), or the previous endorsee never entered the race (`declared = FALSE`); `"defection"` otherwise, including a switch away from the eventual nominee. `NA` when there is no `previous_endorsee` |
 | `source_dataset` | string | Which raw source this row originated from (e.g., `"Cohen et al. 2008"`, `"FiveThirtyEight"`) | Essential for provenance. When an endorsement appears in several sources, this is the source of the row kept (see Source Precedence) |
 | `source_row_key` | string | Identifies the row in its source file, as `"<source or file>:<row>"`, e.g. `"party_decides:4372"`, `"fivethirtyeight:1200"`, `"dia_2008_officials:46"` | Assigned at standardizing and kept in the final dataset for provenance. A row split at Match into unattributed endorsers gets one key per endorser, `"<key>-1"`, `"<key>-2"`, ... (e.g. `"party_decides:2487-1"`). When duplicates are merged, it is the key of the row kept. The per-source corrections files (`corrections_<source>.csv`) identify rows by this key (their `source_row_key` column) |
@@ -81,6 +81,7 @@ means the dataset doesn't force other sources to fabricate values they don't hav
 | `ideological_distance` | numeric | Distance between endorser and endorsee ideology | |
 | `home_state_endorsement` | boolean | Whether endorser is from endorsee's home state | `TRUE` when `endorser_state` is the endorsee's `home_state` in `candidates.csv`; set at final clean for every source; Source 1's own value is kept in `src_home_state_endorsement` |
 | `date_raw` | string | Date as written in the source, before parsing | Real dates as `YYYY-MM-DD`; text kept as written (e.g. Source 1 "pre-October 22nd") |
+| `notes` | string, nullable | Details from other sources that the merged row does not otherwise keep | Set at the merge; parts separated by `" \| "`: source footnotes from `data/lookups/crosswalks/merge_notes.csv` (`"<source> footnote: ..."`), then, for each overlapping row not kept, its date and evidence where they differ from the kept row's (`"<source> (<source_row_key>): date YYYY-MM-DD; evidence <link>"`). `NA` when neither applies |
 
 ---
 
@@ -96,7 +97,7 @@ final dataset and documented in `docs/codebook.md`.
 | `contests.csv` | contest | `contest_id` | `contest_id`, `first_contest_date`, `settlement_date`, `nominee` | not started |
 | `candidates.csv` | candidate × contest | `contest_id` + `candidate` | `contest_id`, `candidate`, `entry_date`, `exit_date`, `home_state`, `declared`, `date_source`, `notes` | in progress (172 rows; entry dates missing for 45 declared candidates) |
 | `endorser_ids.csv` | endorser | `endorser_id` | `endorser_id`, `endorser` (standardized name), `endorser_state`, `id_source` (`"bioguide"`, `"generated"` or `"unattributed"`) | not started |
-| `officeholders.csv` | person × office × term | `endorser_id` + `office` + `start_date` | see `officeholders.csv` columns below | done (14,668 rows: Congress and governors, 1969–2024) |
+| `officeholders.csv` | person × office × term | `endorser_id` + `office` + `start_date` | see `officeholders.csv` columns below | done (14,675 rows: Congress and governors, 1969–2024, and five territorial governors) |
 | `unattributed_endorsers.csv` | unattributed endorser × source row | `endorser_id` + `source_row_key` | `endorser_id`, `source_row_key`, `endorser_type`, `state`, `contest_id`, `note` | done (6 rows: U00001–U00003 for `party_decides:2487` and `fivethirtyeight:1229`) |
 | `state_codes.csv` | way of writing a state | `state_raw` | `state_raw`, `state_code`, `state_name`, `note` | done (56 postal codes + source variants) |
 
@@ -150,8 +151,12 @@ a term is split where the person changed party during it):
 
 Acting governors are included, including those who acted while the governor
 remained in office (e.g. during an impeachment trial or illness), so a state
-can have a governor and an acting governor on the same date. Territorial
-governors are not included.
+can have a governor and an acting governor on the same date. Governors of
+U.S. territories are listed only for the five who endorse in a source (Pedro
+Rosselló and Luis Fortuño, Puerto Rico; Togiola Tulafono, American Samoa;
+Benigno Fitial, Northern Mariana Islands; Eddie Baza Calvo, Guam; added
+2026-12-23), so the roster cannot count territorial governors who did not
+endorse.
 
 Relationships to the final dataset:
 - Every `contest_id` in the final dataset exists in `contests.csv`.
@@ -159,7 +164,7 @@ Relationships to the final dataset:
 - Every `endorser_id` exists in `endorser_ids.csv`, and each ID has exactly one standardized name.
 - Every endorser in the final dataset is in office on the endorsement date according to
   `officeholders.csv`, in the row's state. Unattributed endorsers (`U#####`) are the
-  exception: their office and state come from `unattributed_endorsers.csv`. The roster lists every governor, U.S. senator, U.S. representative and
+  exception: their office and state come from `unattributed_endorsers.csv`. The roster lists every state governor, U.S. senator, U.S. representative and
   non-voting delegate in office from 1969 to 2024, so it also identifies officeholders who did not
   endorse.
 - `post_primary` is derived from `contests.settlement_date`; `home_state_endorsement`
@@ -190,6 +195,18 @@ source, one row is kept, chosen in this order:
 The other sources are recorded in `also_in_sources`. This rule also applies to the 1980–2004
 overlap between Sources 1 and 2.
 
+Two rows of one endorser for one candidate are separate endorsements when
+the endorser endorsed another candidate between them (Marsha Blackburn,
+2008R: Romney, then Thompson, then Romney again).
+
+**Date conflicts.** When overlapping rows give different dates, the choice
+is made in `data/lookups/crosswalks/merge_date_review.csv` (Excel): one line
+per conflict, with each source's date and evidence, the row the rule keeps,
+and the decision (`keep_source`, `note`). Decision (2026-12-23): keep the
+date of the source that gives evidence for it; where several do, the date
+the evidence supports (checked in Nexis Uni). Dates and evidence of the
+rows not kept are recorded in `notes`.
+
 ---
 
 ## Open Harmonization Decisions
@@ -217,13 +234,16 @@ tracked here so they don't get lost:
         Wicker, 2008R: endorsed Fred Thompson as a U.S. representative in
         September 2007 and John McCain as a U.S. senator in 2008, after his
         appointment to the Senate on 2007-12-31).
-        (2) Non-voting delegates to the U.S. House are included.
+        (2) Non-voting delegates to the U.S. House and governors of U.S.
+        territories are included (territorial governors: Decision
+        2026-12-23; previously excluded).
         (3) Former officeholders are excluded. (4) Officeholders-elect are
         included from the November general election they won until they
         take office the next January, classified by the office won
         (Decision 2026-12-14; previously excluded). Candidates who have not
         yet won, and winners of special elections before they take office,
-        are excluded. (5) Party officials (e.g.
+        are excluded (e.g. Doug Burgum's 2016 endorsement of Trump, made
+        as a candidate for governor). (5) Party officials (e.g.
         national or state party chairs) are excluded unless they also hold
         one of the three offices.
       - **Out-of-scope rows** stay in the raw and reviewed source files, so
@@ -294,8 +314,11 @@ tracked here so they don't get lost:
         `"after_exit"`. Simultaneous support is not a separate
         `switch_type`; it is `"defection"`. Switches a source states are
         checked against the date order, which is kept. After the merge,
-        `previous_endorsee` is filled where it is still `NA` and an earlier
-        endorsement by the same endorser is in another source.
+        every switch is recoded from the merged rows in the same order.
+        This replaces a source's coding where the merged rows differ
+        (Johanns: a Source 2 withdrawal on a row kept from Source 1;
+        Blackburn: a second Romney endorsement from Source 3) and adds
+        the 25 switches split across sources.
 - [x] **Does Source 1 include retractions at all?**
       - **Decision (2026-12-01):** No. Source 1 has no negative counts and no
         description mentions a withdrawal; every row is coded
@@ -350,6 +373,10 @@ tracked here so they don't get lost:
         excludes territorial governors. Governors who never served in
         Congress get new `E#####` IDs; the IDs in `endorser_names.csv` are
         provisional and are replaced by the roster's.
+      - **Update (2026-12-23):** The five territorial governors who endorse
+        in a source are added (seven rows; IDs `E00381`–`E00384`, and
+        Fortuño's Bioguide ID `F000452`), consistent with including
+        non-voting delegates. Other territorial governors are not listed.
 - [x] **Endorser matching** (Match stage, `scripts/06_match/`)
       - **Decision (2026-12-14):** Its own stage after corrections, writing
         `data/07_matched/`; final clean and merge move to `08_source_final`
@@ -372,15 +399,26 @@ tracked here so they don't get lost:
         `src_district_raw`). Blank states and descriptions are filled
         from the term; values the source gives are kept, except Source
         1's free-text descriptions, which are recoded to the common
-        labels (kept in `src_endorser_description`). Repeated endorsements
+        labels (kept in `src_endorser_description`), and roster delegates,
+        labeled "Delegate to Congress" in every source (2026-12-23). Repeated endorsements
         of one candidate by one endorser within a source are reduced to
-        the earlier row (Source 2: O'Brien, Cellucci).
+        the earlier row (Source 2: O'Brien, Cellucci, Fitial).
         `endorser_region` and `home_state_endorsement` come from
         `state_codes.csv` and `candidates.csv`. Source 4's duplicates
         within the source are removed by the Source Precedence rule,
         with the page row preferred to the master table when tied.
         Switches are coded in each script (see Withdrawals and switches,
         Update 2026-12-23). See `docs/data_sources.md`, Final Clean.
+- [x] **Merge** (`scripts/08_merge/`)
+      - **Decision (2026-12-23):** One script. Overlaps are merged by the
+        Source Precedence rule, with date conflicts decided in
+        `merge_date_review.csv`. Blank evidence, weight and ideology
+        fields of the kept row are filled from the other rows. What the
+        kept row does not carry (other dates and evidence, source
+        footnotes) goes in `notes`; nothing from a dropped row is lost.
+        All `src_` columns are dropped (they stay in
+        `data/08_source_final/`). Switches are recoded from the merged
+        rows. See `docs/data_sources.md`, Merge.
 - [x] **Row identifiers and which stage fills each field**
       - **Decision (2026-12-11):** `endorsement_id` is assigned last, in
         the final dataset only. Before that, rows are identified by
