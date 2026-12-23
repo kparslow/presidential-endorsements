@@ -42,15 +42,20 @@
 #   5. Blank fields of the kept row filled from the other rows, in source
 #      order: endorsement_evidence, weight, endorser_ideology,
 #      ideological_distance. The kept row's own values are not replaced.
-#   6. Switches split across sources. Where an endorsement has no
-#      previous_endorsee, the endorser's rows in the merged file (same
-#      endorser_id, same contest) are ordered as at final clean (by date; on
-#      the same day, or when a row is undated, the candidate who left the
-#      race first comes first) and previous_endorsee is the candidate of the
-#      latest earlier row. switch_type follows the final-clean rules
-#      ("after_withdrawal", "after_exit", "defection"). Coding from the
-#      sources is not changed; rows where it disagrees with the merged order
-#      are printed.
+#   6. Switches in the merged file. Each endorser's rows in the merged file
+#      (same endorser_id, same contest) are ordered as at final clean (by
+#      date; on the same day, or when a row is undated, the candidate who
+#      left the race first comes first); previous_endorsee is the candidate
+#      of the latest earlier row, and switch_type follows the final-clean
+#      rules ("after_withdrawal" when a withdrawal of the previous endorsee
+#      falls between the two endorsements, then "after_exit", then
+#      "defection"). The merged order, which draws on all four sources,
+#      replaces a source's coding where they differ (Johanns: a withdrawal
+#      from Source 2 on a row kept from Source 1; Blackburn: a second Romney
+#      endorsement from Source 3 before a McCain row kept from Source 2) and
+#      fills endorsements a source left without one (switches split across
+#      sources). Where the merged order cannot place a row, the source's
+#      coding is kept. Added and changed switches are printed.
 # =============================================================================
 
 library(readr)
@@ -361,13 +366,9 @@ withdrawals <- merged |>
   transmute(endorser_id, contest_id, merged_previous = endorsee,
             w_day = as.Date(date))
 
-filled <- rows_sw |>
+recoded <- rows_sw |>
   inner_join(merged_order, by = "source_row_key",
              relationship = "one-to-one") |>
-  inner_join(merged |>
-               filter(is.na(previous_endorsee)) |>
-               select(source_row_key),
-             by = "source_row_key") |>
   filter(!is.na(merged_previous)) |>
   left_join(select(cand, contest_id, merged_previous = endorsee,
                    previous_exit = exit, previous_declared = declared),
@@ -391,10 +392,16 @@ filled <- rows_sw |>
     .groups = "drop")
 
 merged <- merged |>
-  left_join(filled, by = "source_row_key", relationship = "one-to-one") |>
-  mutate(switch_filled = !is.na(merged_previous),
-         previous_endorsee = coalesce(previous_endorsee, merged_previous),
-         switch_type = coalesce(switch_type, merged_switch))
+  left_join(recoded, by = "source_row_key", relationship = "one-to-one") |>
+  mutate(source_previous = previous_endorsee,
+         source_switch = switch_type,
+         previous_endorsee = coalesce(merged_previous, previous_endorsee),
+         switch_type = if_else(!is.na(merged_previous), merged_switch,
+                               switch_type),
+         switch_filled = is.na(source_previous) & !is.na(merged_previous),
+         switch_changed = !is.na(source_previous) & !is.na(merged_previous) &
+           (source_previous != merged_previous |
+              coalesce(source_switch, "") != merged_switch))
 
 cat("\n=== Switches added across sources:", sum(merged$switch_filled),
     "===\n")
@@ -405,21 +412,19 @@ merged |>
   arrange(contest_id, endorser) |>
   print(n = Inf, width = Inf)
 
-disagree <- merged |>
-  inner_join(merged_order, by = "source_row_key",
-             relationship = "one-to-one", suffix = c("", ".m")) |>
-  filter(!switch_filled, !is.na(previous_endorsee),
-         is.na(merged_previous.m) | merged_previous.m != previous_endorsee)
-cat("\n=== Source-coded switches that differ from the merged order",
-    "(source coding kept):", nrow(disagree), "===\n")
-if (nrow(disagree) > 0) {
-  disagree |>
-    transmute(contest_id, endorser, endorsee, date,
-              source_previous = previous_endorsee,
-              merged_previous = merged_previous.m,
-              kept_from = source_dataset) |>
-    print(n = Inf, width = Inf)
-}
+cat("\n=== Source-coded switches replaced by the merged order:",
+    sum(merged$switch_changed), "===\n")
+merged |>
+  filter(switch_changed) |>
+  transmute(contest_id, endorser, endorsee, date, source_previous,
+            source_switch, previous_endorsee, switch_type,
+            kept_from = source_dataset) |>
+  arrange(contest_id, endorser) |>
+  print(n = Inf, width = Inf)
+
+cat("\n=== Source-coded switches the merged order cannot place (kept):",
+    sum(!is.na(merged$source_previous) & is.na(merged$merged_previous)),
+    "===\n")
 
 cat("\n=== Switches in the merged file:", sum(!is.na(merged$switch_type)),
     "| after_exit:", sum(merged$switch_type == "after_exit", na.rm = TRUE),
