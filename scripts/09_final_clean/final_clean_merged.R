@@ -2,7 +2,8 @@
 # final_clean_merged.R
 #
 # Purpose: Final clean of the merged file: the fields the schema assigns after
-#          the merge (weight, weight_category, post_primary, endorsement_id),
+#          the merge (weight, weight_category, post_primary, endorser_party,
+#          endorsement_id),
 #          the schema's column order, and the endorser ID table.
 #
 # Input:  data/09_merged/merged_endorsements.csv
@@ -11,7 +12,7 @@
 #         data/08_source_final/source3_dia_final.csv,
 #         data/08_source_final/source4_ballotpedia_final.csv (the sources'
 #           primary/general labels, for undated rows)
-#         data/lookups/reference/officeholders.csv (delegate flag)
+#         data/lookups/reference/officeholders.csv (delegate flag, party)
 #         data/lookups/reference/congressional_leaders.csv
 #         data/lookups/reference/contests.csv (settlement_date)
 #         data/lookups/reference/candidates.csv (candidacy windows)

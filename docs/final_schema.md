@@ -156,7 +156,8 @@ a term is split where the person changed party during it):
   `senate_class` (Senate only).
 - `party`: Congress as written in the source; governors reduced to
   `Democrat`, `Republican`, `Independent` or `Other` (state affiliates such as
-  Minnesota's DFL count as `Democrat`).
+  Minnesota's DFL count as `Democrat`). The final dataset's `endorser_party`
+  is coded from it (`Democrat`, `Republican` or `Independent`).
 - `start_date`, `end_date`: an officeholder is in office on a date when
   `start_date <= date < end_date`, so a changeover date belongs to the
   incoming officeholder. A blank `end_date` (governors only) means still in
@@ -187,6 +188,8 @@ Relationships to the final dataset:
   endorse.
 - `post_primary` is derived from `contests.settlement_date`; `home_state_endorsement`
   is derived from `candidates.home_state` at final clean.
+- `endorser_party` is derived from `officeholders.party`, from the term in force on
+  the endorsement date, at the merged final clean.
 
 `state_codes.csv` is a reference table independent of the sources: the 56
 postal codes (50 states, DC and five territories) with their names, plus the
