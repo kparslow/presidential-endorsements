@@ -197,6 +197,38 @@ order.
 Manual data entry/edits are made in Excel and documented via Git commit
 messages. See commit history for full change log of data edits.
 
+## Citation
+
+If you use this dataset, please cite the version you used. Each version
+is a tagged release on GitHub (`v1.0`, `v1.1`, …).
+
+> Parslow, Katherine. 2026. *Presidential Primary Endorsements by
+> Officeholders, 1972–2024*. Version 1.1 \[dataset\].
+> <https://github.com/kparslow/presidential-endorsements>.
+
+``` bibtex
+@misc{parslow2026endorsements,
+  author       = {Parslow, Katherine},
+  title        = {Presidential Primary Endorsements by Officeholders, 1972--2024},
+  year         = {2026},
+  version      = {1.1},
+  note         = {Dataset},
+  howpublished = {\url{https://github.com/kparslow/presidential-endorsements}}
+}
+```
+
+Please also cite the sources whose rows you rely on (`source_dataset`):
+
+- Cohen, Marty, David Karol, Hans Noel, and John Zaller. 2008. *The
+  Party Decides: Presidential Nominations Before and After Reform*.
+  Chicago: University of Chicago Press.
+- FiveThirtyEight presidential primary endorsement data, 1972–2012,
+  shared by Nathaniel Rakich.
+- Appleman, Eric M. *Democracy in Action* presidential campaign pages.
+- Ballotpedia, presidential endorsement pages.
+
+Full citations for each source are in `docs/data_sources.md`.
+
 ## License
 
 The dataset and documentation are licensed under the Creative Commons

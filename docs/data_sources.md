@@ -136,7 +136,7 @@ states ("IN, KY"; "NJ, PA, DE, MD") and get `endorser_state = NA`, with the orig
 - Citation for this data source:
   > Cohen, Marty, David Karol, Hans Noel, and John Zaller. 2008. *The Party 
   > Decides: Presidential Nominations Before and After Reform.* Chicago: 
-  > Univeristy of Chicago Press.
+  > University of Chicago Press.
 
 --- 
 
