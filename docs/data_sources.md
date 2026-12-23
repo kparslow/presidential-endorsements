@@ -556,10 +556,12 @@ logs: `data/03_reviewed/ballotpedia/`.
 **Provider/origin:** Ballotpedia (ballotpedia.org), an encyclopedia of U.S. politics and
 elections published by the Lucy Burns Institute
 **Date acquired:** October 16, 2026 (pages saved and first committed 2026-10-16, commit
-`fbe281f`)
+`fbe281f`); the 2016 page on December 23, 2026 (downloaded with `download.file()`
+in R)
 **Date range covered:** the 2012–2024 cycles. The 2020 and 2024 pages have endorsement
-dates from 2017-07-28 to 2024-10-08; the master table (2012, 2016, 2020, 2024) has no
-dates.
+dates from 2017-07-28 to 2024-10-08; the 2016 page gives months only (June 2013 to
+November 2016), and each entry links to its source; the master table (2012, 2016,
+2020, 2024) has no dates.
 **Unit of observation:** Endorsement event-level after extraction (one row per
 endorser–candidate pair). The raw pages are curated lists and tables, not datasets.
  
@@ -569,9 +571,10 @@ endorser–candidate pair). The raw pages are curated lists and tables, not data
 | --- | --- | --- | --- | --- | --- | --- |
 | `bp_2020_crossparty.html` | Presidential election endorsements, 2020 | https://ballotpedia.org/Presidential_election_endorsements,_2020 | `extract_bp_2020_crossparty.R` | 283 | 2026-10-16 | complete |
 | `bp_2024_endorsements.html` | Presidential election endorsements, 2024 | https://ballotpedia.org/Presidential_election_endorsements,_2024 | `extract_bp_2024_endorsements.R` | 958 | 2026-10-16 | complete |
+| `bp_2016_endorsements.html` | Presidential endorsements, 2016 | https://ballotpedia.org/Presidential_endorsements,_2016 | `extract_bp_2016_endorsements.R` | 709 | 2026-12-23 | complete |
 | `bp_master_endorsements.html` | Presidential election endorsements | https://ballotpedia.org/Presidential_election_endorsements | `extract_bp_master_endorsements.R` | 2,823 | 2026-10-16 | complete |
  
-All three pages are UTF-8. No rows are flagged `parsed_ok = FALSE`.
+All four pages are UTF-8. No rows are flagged `parsed_ok = FALSE`.
  
 ### Structure
  
