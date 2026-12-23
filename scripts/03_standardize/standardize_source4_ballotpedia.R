@@ -5,11 +5,13 @@
 #          (docs/final_schema.md). Formats only: no scope, corrections, IDs or
 #          de-duplication.
 #
-# Files: all three reviewed files are read.
+# Files: all four reviewed files are read.
 #   - bp_2020_crossparty, bp_2024_endorsements: the dated endorsement pages.
+#   - bp_2016_endorsements: the 2016 page (added 2026-12-23). It gives the
+#     month of each endorsement and links most entries to an article; the
+#     article's date is taken from its URL at extraction (source_date).
 #   - bp_master_endorsements: Ballotpedia's master table (no dates, offices or
-#     states). It is the only Source 4 file for 2012 and 2016, and the only
-#     source of any kind for 2016D officeholder endorsements. Its 2020 and 2024
+#     states). It is the only Source 4 file for 2012. Its 2016, 2020 and 2024
 #     rows mostly repeat the dated pages, but some (e.g. 2024D primary
 #     endorsements) appear only here.
 #   Within-source duplicates are removed in the final clean, not here: repeated
@@ -17,7 +19,7 @@
 #   dated-page row on src_endorser_url + endorsee + contest_id (the page row is
 #   kept, since it has the date).
 #
-# Input:   data/03_reviewed/ballotpedia/*_reviewed.csv (3 files, exported
+# Input:   data/03_reviewed/ballotpedia/*_reviewed.csv (4 files, exported
 #          from the manual review by scripts/02_review/read_reviewed.R)
 #          data/lookups/crosswalks/candidate_names.csv,
 #          data/lookups/reference/state_codes.csv
@@ -31,12 +33,19 @@
 #   - source_dataset = "Ballotpedia" for every row. Rows are identified by
 #     source_row_key = "<file>:<row_id>" (e.g. "bp_2024_endorsements:156");
 #     corrections_source4_ballotpedia.csv uses it as source_row_key.
-#   - 2012L and 2016L rows (13, master table) are dropped: D and R contests
-#     only (docs/final_schema.md).
-#   - Dates: date_raw parsed with parse_dates() (precision "day"). Where the
-#     page gives no endorsement date but cites an article, the article's date
-#     (source_date) is used with date_precision = "source". The master table
-#     has no dates ("none").
+#   - 2012L, 2016L and 2016G rows (34: 13 master table, 21 on the 2016 page)
+#     are dropped: D and R contests only (docs/final_schema.md).
+#   - Dates, in this order:
+#       1. date_raw as a full date, parsed with parse_dates() ("day");
+#       2. else the cited article's date (source_date) ("source");
+#       3. else date_raw as a month ("July 2016", "September, 2015"), coded
+#          as the first of the month ("month");
+#       4. else NA ("none"). The master table has no dates.
+#     Step 2 comes before step 3 (decision 2026-12-23): on the 2016 page the
+#     article's date is used even where its month differs from the page's;
+#     date_raw keeps the page's month. source_date is written as text
+#     ("September 9, 2024") on the 2020 and 2024 pages and as YYYY-MM-DD on
+#     the 2016 page; both are read.
 #   - "October 16, 2026" in date_raw (9 rows, 2024 general tables) is the
 #     date the page was saved, shown where Ballotpedia has no date: treated
 #     as missing (date NA, "none"); date_raw keeps it.
@@ -68,6 +77,7 @@ in_dir   <- file.path(dir_reviewed, "ballotpedia")
 out_path <- file.path(dir_standardized, "source4_ballotpedia_standardized.csv")
 
 explore <- TRUE   # FALSE skips the exploration printout
+n_files <- 4      # reviewed files expected in in_dir
 
 placeholder_date <- "October 16, 2026"   # page save date, not an endorsement date
 no_evidence      <- c("source not available", "N/A", "No footnote")
@@ -77,9 +87,9 @@ source("scripts/functions/parse_dates.R")
 
 # ---- Read and stack ---------------------------------------------------------------
 files <- list.files(in_dir, pattern = "_reviewed\\.csv$", full.names = TRUE)
-if (length(files) != 3) {
-  stop("Expected 3 reviewed files in ", in_dir, ", found ", length(files),
-       call. = FALSE)
+if (length(files) != n_files) {
+  stop("Expected ", n_files, " reviewed files in ", in_dir, ", found ",
+       length(files), call. = FALSE)
 }
 
 stacked <- map(files, \(f) {
@@ -159,12 +169,41 @@ cat("\nRows dropped as non-D/R contests:", nrow(raw) - nrow(kept), "\n")
 std_names <- filter(cand_names, !is.na(candidate)) |>
   select(contest_id, endorsee_raw, candidate)
 
-# Dates: the page's endorsement date, else the cited article's date.
+# Month-only text ("July 2016", "September, 2015") -> first of the month.
+# parse_dates() returns NA for these, so they are read here.
+parse_month <- function(x) {
+  m <- str_match(str_squish(x),
+                 paste0("^(", paste(month.name, collapse = "|"), "),? (\\d{4})$"))
+  as.Date(if_else(is.na(m[, 1]), NA_character_,
+                  sprintf("%s-%02d-01", m[, 3], match(m[, 2], month.name))),
+          format = "%Y-%m-%d")
+}
+
+# source_date: text dates via parse_dates(); YYYY-MM-DD (2016 page) directly.
+parse_source_date <- function(x) {
+  iso <- if_else(str_detect(coalesce(x, ""), "^\\d{4}-\\d{2}-\\d{2}$"), x,
+                 NA_character_)
+  coalesce(parse_dates(x)$date, as.Date(iso, format = "%Y-%m-%d"))
+}
+
+# Dates, in the order set out in the header: day, source, month, none.
 raw_for_parse <- if_else(kept$date_raw %in% placeholder_date, NA_character_,
                          kept$date_raw)
-page_date <- parse_dates(raw_for_parse)
-src_date  <- parse_dates(kept$source_date)
-use_src   <- is.na(page_date$date) & is.na(raw_for_parse) & !is.na(src_date$date)
+day_date   <- parse_dates(raw_for_parse)$date
+src_date   <- parse_source_date(kept$source_date)
+month_date <- parse_month(raw_for_parse)
+
+precision_kept <- case_when(!is.na(day_date)   ~ "day",
+                            !is.na(src_date)   ~ "source",
+                            !is.na(month_date) ~ "month",
+                            TRUE               ~ "none")
+date_kept <- case_when(precision_kept == "day"    ~ day_date,
+                       precision_kept == "source" ~ src_date,
+                       precision_kept == "month"  ~ month_date)
+
+# The page's month for every row, for the checks and report below.
+page_month <- tibble(source_row_key = paste0(kept$src_file, ":", kept$row_id),
+                     month_from_page = month_date)
 
 # Columns mapped to the schema; every other column is kept with an src_ prefix
 # (page_section -> src_page_section, stage -> src_stage, citation ->
@@ -188,10 +227,8 @@ clean <- kept |>
     endorser             = str_squish(endorser_name),
     endorser_description = str_squish(endorser_description),
     endorser_state       = standardize_state(state, state_codes),
-    date                 = if_else(use_src, src_date$date, page_date$date),
-    date_precision       = case_when(use_src                ~ "source",
-                                     !is.na(page_date$date) ~ "day",
-                                     TRUE                   ~ "none"),
+    date                 = date_kept,
+    date_precision       = precision_kept,
     record_type          = coalesce(record_type, "endorsement"),
     source_dataset       = "Ballotpedia",
     endorsement_evidence = str_squish(str_remove_all(evidence_url, "<[^>]+>")),
@@ -212,10 +249,16 @@ problems <- list(
   "source_row_key not unique" =
     filter(clean, duplicated(source_row_key) | duplicated(source_row_key, fromLast = TRUE)) |>
     select(source_row_key),
-  "date_raw given but not parsed (other than the placeholder)" =
-    filter(clean, !is.na(date_raw), !date_raw %in% placeholder_date,
-           date_precision != "day") |>
+  "date_raw given but not read as a day or a month (other than the placeholder)" =
+    left_join(clean, page_month, by = "source_row_key") |>
+    filter(!is.na(date_raw), !date_raw %in% placeholder_date,
+           date_precision == "none" |
+             (date_precision == "source" & is.na(month_from_page))) |>
     select(source_row_key, date_raw),
+  "source_date given but not parsed" =
+    filter(clean, !is.na(src_source_date),
+           is.na(parse_source_date(src_source_date))) |>
+    select(source_row_key, src_source_date),
   "state is not a postal code" =
     filter(clean, !is.na(endorser_state),
            !endorser_state %in% state_codes$state_code[state_codes$note == "postal code"]) |>
@@ -241,6 +284,14 @@ print(count(clean, src_file, contest_id), n = Inf)
 cat("\nRows by file and date_precision:\n")
 print(count(clean, src_file, date_precision) |>
         pivot_wider(names_from = date_precision, values_from = n, values_fill = 0))
+
+cat("\nArticle dates (source) in a different month from the page's month",
+    "(the article date is used):\n")
+print(left_join(clean, page_month, by = "source_row_key") |>
+        filter(date_precision == "source", !is.na(month_from_page),
+               format(date, "%Y-%m") != format(month_from_page, "%Y-%m")) |>
+        select(source_row_key, endorser, endorsee, date_raw, date),
+      n = Inf, width = Inf)
 
 cat("\nendorsement_evidence values that do not start with http:\n")
 print(filter(clean, !is.na(endorsement_evidence),
