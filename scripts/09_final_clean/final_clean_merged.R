@@ -1,0 +1,261 @@
+# =============================================================================
+# final_clean_merged.R
+#
+# Purpose: Final clean of the merged file: the fields the schema assigns after
+#          the merge (weight, weight_category, post_primary, endorsement_id),
+#          the schema's column order, and the endorser ID table.
+#
+# Input:  data/09_merged/merged_endorsements.csv
+#         data/08_source_final/source1_party_decides_final.csv (Source 1's
+#           own description, for the notes on changed weights)
+#         data/08_source_final/source3_dia_final.csv,
+#         data/08_source_final/source4_ballotpedia_final.csv (the sources'
+#           primary/general labels, for undated rows)
+#         data/lookups/reference/officeholders.csv (delegate flag)
+#         data/lookups/reference/congressional_leaders.csv
+#         data/lookups/reference/contests.csv (settlement_date)
+#         data/lookups/reference/candidates.csv (candidacy windows)
+# Output: data/10_final/endorsements.csv
+#         data/lookups/reference/endorser_ids.csv
+#
+# Steps:
+#   1. weight and weight_category, by the Party Decides weighting system
+#      (codebook Appendix B), the same rule for every source:
+#        Governor                          0.8
+#        Senate leader                     0.8  party floor leader or whip
+#        Senator                           0.6
+#        House leader                      0.6  Speaker, party floor leader
+#                                               or whip, DCCC or NRCC chair,
+#                                               CBC chair
+#        Members of Congress               0.4
+#        Non-voting delegate to Congress   0.2  roster delegates
+#      A leader post counts when congressional_leaders.csv has the endorser
+#      in it on the endorsement date (start_date <= date < end_date). An
+#      undated row uses the date in its evidence link (/YYYY/MM/ or
+#      /YYYY/MM/DD/; the 15th when the day is missing); without one, the
+#      post must cover the endorsee's whole candidacy within the contest
+#      window (January 1 two years before the contest year to December 31 of
+#      it). Where this differs from Source 1's own weight, Source 1's weight
+#      and description are added to notes.
+#   2. post_primary. Dated rows: TRUE when date is after the contest's
+#      settlement_date (contests.csv), FALSE otherwise; source labels are not
+#      used. Undated rows: the source's label (Source 3 src_post_primary;
+#      Source 4 src_stage, or src_page_section "General endorsements ..." /
+#      "... primary endorsements"): general TRUE, primary FALSE, none NA.
+#   3. endorsement_id: 1, 2, ... after sorting by contest_id, date (undated
+#      last), endorsee, endorser and source_row_key, so the IDs are the same
+#      on every run while the data do not change.
+#   4. Columns in the schema's order (core fields, then supplementary).
+#   5. endorser_ids.csv: one row per endorser_id with the standardized name,
+#      state and id_source ("bioguide", "generated" or "unattributed").
+# =============================================================================
+
+library(readr)
+library(dplyr)
+library(stringr)
+library(tidyr)
+
+source("scripts/functions/paths.R")
+
+merged_path   <- file.path(dir_merged, "merged_endorsements.csv")
+out_path      <- file.path(dir_final, "endorsements.csv")
+ids_path      <- file.path(dir_reference, "endorser_ids.csv")
+dir.create(dir_final, showWarnings = FALSE)
+
+read_text <- function(path) {
+  read_csv(path, col_types = cols(.default = col_character()), na = "")
+}
+
+merged       <- read_text(merged_path)
+officeholder <- read_text(file.path(dir_reference, "officeholders.csv"))
+leaders      <- read_text(file.path(dir_reference,
+                                    "congressional_leaders.csv"))
+contests     <- read_text(file.path(dir_reference, "contests.csv"))
+candidates   <- read_text(file.path(dir_reference, "candidates.csv"))
+s1_desc      <- read_text(file.path(dir_source_final,
+                                    "source1_party_decides_final.csv")) |>
+  select(source_row_key, src_endorser_description)
+s3_labels    <- read_text(file.path(dir_source_final,
+                                    "source3_dia_final.csv")) |>
+  select(source_row_key, src_post_primary)
+s4_labels    <- read_text(file.path(dir_source_final,
+                                    "source4_ballotpedia_final.csv")) |>
+  select(source_row_key, src_stage, src_page_section)
+
+stopifnot(nrow(merged) == 4321, !anyDuplicated(merged$source_row_key),
+          all(merged$contest_id %in% contests$contest_id))
+
+# ---- 1. Weights -------------------------------------------------------------
+delegates <- officeholder |>
+  filter(delegate == "TRUE") |>
+  distinct(endorser_id) |>
+  pull()
+
+# Date used to look up a leader post: the endorsement date, else a date in
+# the evidence link
+link_date <- function(evidence) {
+  m <- str_match(coalesce(evidence, ""),
+                 "/((?:19|20)\\d{2})/(\\d{2})/(?:(\\d{2})(?=/|$))?")
+  text <- if_else(is.na(m[, 2]), NA_character_,
+                  paste(m[, 2], m[, 3], coalesce(m[, 4], "15"), sep = "-"))
+  # An explicit format gives NA for an impossible date (e.g. month 13)
+  format(as.Date(text, format = "%Y-%m-%d"))
+}
+
+windows <- merged |>
+  left_join(select(candidates, contest_id, endorsee = candidate,
+                   entry_date, exit_date),
+            by = c("contest_id", "endorsee"), relationship = "many-to-one") |>
+  transmute(source_row_key,
+            lookup_date = coalesce(date, link_date(endorsement_evidence)),
+            win_start = pmax(coalesce(entry_date, paste0(as.integer(year) - 2,
+                                                         "-01-01")),
+                             paste0(as.integer(year) - 2, "-01-01")),
+            win_end = pmin(coalesce(exit_date, paste0(year, "-12-31")),
+                           paste0(year, "-12-31")))
+
+leader_rows <- merged |>
+  filter(endorser_type %in% c("us_senator", "us_representative")) |>
+  select(source_row_key, endorser_id, endorser_type) |>
+  inner_join(windows, by = "source_row_key") |>
+  inner_join(leaders |>
+               mutate(endorser_type = if_else(chamber == "senate",
+                                              "us_senator",
+                                              "us_representative")) |>
+               select(endorser_id, endorser_type, post, start_date, end_date),
+             by = c("endorser_id", "endorser_type"),
+             relationship = "many-to-many") |>
+  filter(if_else(!is.na(lookup_date),
+                 start_date <= lookup_date & lookup_date < end_date,
+                 start_date <= win_start & end_date > win_end)) |>
+  group_by(source_row_key) |>
+  summarise(leader_post = paste(sort(unique(post)), collapse = "; "),
+            .groups = "drop")
+
+weights <- tribble(
+  ~weight_category,                  ~new_weight,
+  "Governor",                        "0.8",
+  "Senate leader",                   "0.8",
+  "Senator",                         "0.6",
+  "House leader",                    "0.6",
+  "Members of Congress",             "0.4",
+  "Non-voting delegate to Congress", "0.2")
+
+final <- merged |>
+  left_join(leader_rows, by = "source_row_key") |>
+  mutate(weight_category = case_when(
+    endorser_type == "governor"                     ~ "Governor",
+    endorser_type == "us_senator" & !is.na(leader_post) ~ "Senate leader",
+    endorser_type == "us_senator"                   ~ "Senator",
+    endorser_id %in% delegates                      ~ "Non-voting delegate to Congress",
+    !is.na(leader_post)                             ~ "House leader",
+    .default                                        = "Members of Congress")) |>
+  left_join(weights, by = "weight_category", relationship = "many-to-one") |>
+  left_join(s1_desc, by = "source_row_key", relationship = "one-to-one") |>
+  mutate(weight_changed = !is.na(weight) &
+           as.numeric(weight) != as.numeric(new_weight),
+         weight_note = if_else(
+           weight_changed,
+           paste0(source_dataset, " (", source_row_key, "): weight ", weight,
+                  " (description \"", src_endorser_description, "\")"),
+           NA_character_),
+         notes = case_when(
+           is.na(weight_note) ~ notes,
+           is.na(notes)       ~ weight_note,
+           .default           = paste(notes, weight_note, sep = " | ")),
+         source_weight = weight,
+         weight = new_weight)
+stopifnot(!anyNA(final$weight))
+
+cat("\n=== weight_category ===\n")
+print(count(final, weight_category, weight))
+
+cat("\n=== Rows with a leader post:", sum(!is.na(final$leader_post)),
+    "| on the endorsement date:",
+    sum(!is.na(final$leader_post) & !is.na(final$date)),
+    "| on the evidence link date (undated):",
+    sum(!is.na(final$leader_post) & is.na(final$date) &
+          !is.na(link_date(final$endorsement_evidence))),
+    "| covering the whole candidacy (undated):",
+    sum(!is.na(final$leader_post) & is.na(final$date) &
+          is.na(link_date(final$endorsement_evidence))), "===\n")
+
+cat("\n=== Source 1 weights replaced:", sum(final$weight_changed), "===\n")
+final |>
+  filter(weight_changed) |>
+  transmute(contest_id, endorser, date, src_endorser_description,
+            source_weight, weight, weight_category, leader_post) |>
+  arrange(contest_id, endorser) |>
+  print(n = Inf, width = Inf)
+
+# ---- 2. post_primary --------------------------------------------------------
+final <- final |>
+  left_join(select(contests, contest_id, settlement_date),
+            by = "contest_id", relationship = "many-to-one") |>
+  left_join(s3_labels, by = "source_row_key", relationship = "one-to-one") |>
+  left_join(s4_labels, by = "source_row_key", relationship = "one-to-one") |>
+  mutate(
+    label_general = src_post_primary %in% "TRUE" | src_stage %in% "General" |
+      str_detect(coalesce(src_page_section, ""), "^General"),
+    label_primary = src_post_primary %in% "FALSE" | src_stage %in% "Primary" |
+      str_detect(coalesce(src_page_section, ""), "primary endorsements$"),
+    post_primary = case_when(
+      !is.na(date)  ~ if_else(date > settlement_date, "TRUE", "FALSE"),
+      label_general ~ "TRUE",
+      label_primary ~ "FALSE",
+      .default      = NA_character_))
+stopifnot(!any(final$label_general & final$label_primary))
+
+cat("\n=== post_primary: TRUE", sum(final$post_primary %in% "TRUE"),
+    "| FALSE", sum(final$post_primary %in% "FALSE"),
+    "| NA", sum(is.na(final$post_primary)),
+    "| undated rows set from source labels:",
+    sum(is.na(final$date) & !is.na(final$post_primary)), "===\n")
+final |>
+  count(contest_id, settlement_date, post_primary) |>
+  pivot_wider(names_from = post_primary, values_from = n, values_fill = 0,
+              names_prefix = "post_primary_") |>
+  print(n = Inf, width = Inf)
+
+# ---- 3. endorsement_id ------------------------------------------------------
+final <- final |>
+  arrange(contest_id, is.na(date), date, endorsee, endorser, source_row_key) |>
+  mutate(endorsement_id = as.character(row_number()))
+
+# ---- 4. Columns in the schema's order ---------------------------------------
+final <- final |>
+  select(endorsement_id, contest_id, year, party, endorsee, endorser,
+         endorser_id, endorser_description, endorser_type, endorser_state,
+         district, date, date_precision, post_primary, weight,
+         weight_category, record_type, previous_endorsee, switch_type,
+         source_dataset, source_row_key, also_in_sources,
+         endorsement_evidence, count, endorser_region, endorser_ideology,
+         ideological_distance, home_state_endorsement, date_raw, notes)
+
+stopifnot(nrow(final) == 4321, !anyDuplicated(final$endorsement_id),
+          !anyNA(select(final, endorsement_id, contest_id, year, party,
+                        endorsee, endorser, endorser_id, endorser_description,
+                        endorser_type, endorser_state, date_precision,
+                        weight, weight_category, record_type,
+                        source_dataset, source_row_key)))
+
+# ---- 5. Endorser IDs --------------------------------------------------------
+endorser_ids <- final |>
+  distinct(endorser_id, endorser, endorser_state) |>
+  mutate(id_source = case_when(
+    str_detect(endorser_id, "^[A-Z]\\d{6}$") ~ "bioguide",
+    str_detect(endorser_id, "^E\\d{5}$")     ~ "generated",
+    str_detect(endorser_id, "^U\\d{5}$")     ~ "unattributed")) |>
+  arrange(endorser_id)
+stopifnot(!anyDuplicated(endorser_ids$endorser_id),
+          !anyNA(endorser_ids$id_source))
+
+cat("\n=== Endorser IDs:", nrow(endorser_ids), "|",
+    paste(names(table(endorser_ids$id_source)), table(endorser_ids$id_source),
+          sep = ": ", collapse = " | "), "===\n")
+
+# ---- Write ------------------------------------------------------------------
+write_csv(final, out_path, na = "")
+write_csv(endorser_ids, ids_path, na = "")
+cat("\n=== Written:", out_path, "(", nrow(final), "rows ) and", ids_path,
+    "===\n")
