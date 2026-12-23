@@ -80,7 +80,7 @@ read_text <- function(path) {
 
 # ---- Read -------------------------------------------------------------------
 matched <- read_text(in_path)
-stopifnot(nrow(matched) == 1370, !anyDuplicated(matched$source_row_key),
+stopifnot(nrow(matched) == 1375, !anyDuplicated(matched$source_row_key),
           !anyNA(matched$endorser_id), !anyNA(matched$endorser_type))
 
 roster       <- read_text(file.path(dir_reference, "officeholders.csv"))
