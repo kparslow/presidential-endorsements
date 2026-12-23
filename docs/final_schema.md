@@ -58,9 +58,9 @@ be usable in the final dataset.
 | `post_primary` | boolean, nullable | Whether the endorsement was made after the contest's nomination was settled | `TRUE` if `date` is after the settlement date for the contest, or if the source labels it a general-election endorsement (e.g. Ballotpedia cross-party lists, `stage = "General"`). `NA` when neither the date nor the source settles it |
 | `weight` | numeric | Endorsement weight, 0.1–0.9, using the Party Decides weighting system (Cohen et al. codebook, Appendix B) | Taken directly from Source 1's `Weight` column (not `Adjusted weight`). Assigned to rows from all other sources by the same rules: the category weight for the endorser's description and the named-individual exceptions (former officeholders are outside the version 1 scope, so the "Former" weights are not used). Source 2's `points` are not used |
 | `weight_category` | string | The Appendix B category used to assign `weight`, e.g. `"Governor"`, `"Senate leader"` | Records how each weight was chosen, so assignments can be checked and corrected. Finer than `endorser_type`: it also distinguishes leadership positions and named-individual exceptions (e.g. a Senate Majority Leader has `endorser_type = "us_senator"` and `weight_category = "Senate leader"`). Taken from Source 1's `Description` where it matches an Appendix B category |
-| `record_type` | string | `"endorsement"` or `"withdrawal"` | Each row records something an endorser did. `"endorsement"`: a public declaration of support. `"withdrawal"`: a public withdrawal of support reported by a source (e.g. AFSCME withdrawing its endorsement of Dean, 2004-02-07, while he was still running). Support that lapses because a candidate leaves the race is not a row; switches are recorded on the new endorsement (`previous_endorsee`, `switch_type`). Source 2's negative-count rows are classified after the sources are merged (see Open Decisions) |
-| `previous_endorsee` | string, nullable | For an `"endorsement"` row, the candidate the same endorser endorsed most recently before it in the same contest | Derived from each endorser's endorsements in date order (same `endorser_id`, same `contest_id`), or taken from the source when it states the switch (Source 3 `switch_direction = "from"`). `NA` for an endorser's first endorsement in a contest, and when undated rows make the order unknown |
-| `switch_type` | string, nullable | How the endorser came to switch, for rows with a `previous_endorsee` | Checked in this order: `"after_withdrawal"` if a `"withdrawal"` row by the same endorser for the previous endorsee comes before this endorsement; `"after_exit"` if this endorsement is dated on or after the previous endorsee's `exit_date` (`candidates.csv`); `"defection"` if dated before that exit date. `NA` when there is no `previous_endorsee` or a needed date is missing |
+| `record_type` | string | `"endorsement"` or `"withdrawal"` | Each row records something an endorser did. `"endorsement"`: a public declaration of support. `"withdrawal"`: a public withdrawal of support reported by a source (e.g. AFSCME withdrawing its endorsement of Dean, 2004-02-07, while he was still running). Support that lapses because a candidate leaves the race is not a row; switches are recorded on the new endorsement (`previous_endorsee`, `switch_type`). Source 2's negative-count rows are classified at its final clean (see Open Decisions); one is kept as a withdrawal (Johanns–Quayle, 1999-05-07) |
+| `previous_endorsee` | string, nullable | For an `"endorsement"` row, the candidate the same endorser endorsed most recently before it in the same contest | Coded at each source's final clean from the endorser's endorsements (same `endorser_id`, same `contest_id`) in order: by date; on the same day, the candidate who left the race first comes first (`exit_date` in `candidates.csv`; the nominee leaves last); when a row is undated, by exit date alone. Switches a source states (Source 3 `src_switch_direction`) are checked against this order, not used in its place. `NA` for an endorser's first endorsement in a contest, when the latest earlier row names the same candidate, and for unattributed endorsers (`U#####`). Switches split across sources are added after the merge |
+| `switch_type` | string, nullable | How the endorser came to switch, for rows with a `previous_endorsee` | Checked in this order: `"after_withdrawal"` if a kept `"withdrawal"` row by the same endorser for the previous endorsee falls between the two endorsements; `"after_exit"` if this endorsement is dated on or after the previous endorsee's `exit_date` (`candidates.csv`), is undated (ordered after the previous endorsee by exit date), or the previous endorsee never entered the race (`declared = FALSE`); `"defection"` otherwise, including a switch away from the eventual nominee. `NA` when there is no `previous_endorsee` |
 | `source_dataset` | string | Which raw source this row originated from (e.g., `"Cohen et al. 2008"`, `"FiveThirtyEight"`) | Essential for provenance. When an endorsement appears in several sources, this is the source of the row kept (see Source Precedence) |
 | `source_row_key` | string | Identifies the row in its source file, as `"<source or file>:<row>"`, e.g. `"party_decides:4372"`, `"fivethirtyeight:1200"`, `"dia_2008_officials:46"` | Assigned at standardizing and kept in the final dataset for provenance. A row split at Match into unattributed endorsers gets one key per endorser, `"<key>-1"`, `"<key>-2"`, ... (e.g. `"party_decides:2487-1"`). When duplicates are merged, it is the key of the row kept. The per-source corrections files (`corrections_<source>.csv`) identify rows by this key (their `source_row_key` column) |
 | `also_in_sources` | string, nullable | Other sources that list the same endorsement, separated by `"; "` | Filled during de-duplication; `NA` if only one source lists it |
@@ -280,6 +280,22 @@ tracked here so they don't get lost:
         endorser on or after the same date) are folded into
         `previous_endorsee` and not kept; standalone rows dated before the
         candidate's exit are kept as `"withdrawal"` after checking.
+      - **Update (2026-12-23):** Switches are coded at each source's final
+        clean, one script per source, rather than after the merge. Source
+        2's negative-count rows are classified there: 398 dated the same
+        day as the endorser's endorsement of another candidate are dropped
+        (the switch is on that endorsement), the one dated on the
+        candidate's exit day (Wicker–Thompson) is dropped as a lapse, and
+        Johanns–Quayle (before Quayle's exit) is kept as a withdrawal.
+        Same-day endorsements of two candidates (Leavitt, Ehrlich) are
+        ordered by exit date. Rows with an undated endorsement are ordered
+        by exit date: the candidate who left first was endorsed first.
+        A switch away from a candidate who never entered the race is
+        `"after_exit"`. Simultaneous support is not a separate
+        `switch_type`; it is `"defection"`. Switches a source states are
+        checked against the date order, which is kept. After the merge,
+        `previous_endorsee` is filled where it is still `NA` and an earlier
+        endorsement by the same endorser is in another source.
 - [x] **Does Source 1 include retractions at all?**
       - **Decision (2026-12-01):** No. Source 1 has no negative counts and no
         description mentions a withdrawal; every row is coded
@@ -359,8 +375,8 @@ tracked here so they don't get lost:
         `state_codes.csv` and `candidates.csv`. Source 4's duplicates
         within the source are removed by the Source Precedence rule,
         with the page row preferred to the master table when tied.
-        Source 2's withdrawals are all kept for classification after
-        merging. See `docs/data_sources.md`, Final Clean.
+        Switches are coded in each script (see Withdrawals and switches,
+        Update 2026-12-23). See `docs/data_sources.md`, Final Clean.
 - [x] **Row identifiers and which stage fills each field**
       - **Decision (2026-12-11):** `endorsement_id` is assigned last, in
         the final dataset only. Before that, rows are identified by

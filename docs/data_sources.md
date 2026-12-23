@@ -18,10 +18,12 @@ cleaning. Each source below notes what its scope means for version 1.
 ## Source 1: The Party Decides — Endorsement Data
 
 **Acquisition Status:** File acquired (direct download)
-**Processing Status:** Cleaned to intermediate file (2026-12-01;
-`scripts/03_standardize/standardize_source1_party_decides.R` →
-`data/04_standardized/source1_party_decides_standardized.csv`). Treatment of the 18
-text dates pending; endorser IDs and types are assigned after merging.
+**Processing Status:** Final clean complete (2026-12-23;
+`scripts/07_final_clean/final_clean_source1_party_decides.R` →
+`data/08_source_final/source1_party_decides_final.csv`): standardized, scoped,
+corrected, matched to the officeholder roster (`endorser_id` and `endorser_type`
+assigned at Match) and switches coded. Treatment of the 18 text dates and fields
+derived after merging pending.
 
 **Format:** .xls (Excel 97-2003 format)
 **File name(s):** 
@@ -138,10 +140,13 @@ states ("IN, KY"; "NJ, PA, DE, MD") and get `endorser_state = NA`, with the orig
 ## Source 2: FiveThirtyEight Presidential Primary Endorsements Data
 
 **Acquisition Status:** File acquired (shared directly by source)
-**Processing Status:** Cleaned to intermediate file (2026-12-02;
-`scripts/03_standardize/standardize_source2_fivethirtyeight.R` →
-`data/04_standardized/source2_fivethirtyeight_standardized.csv`, not in the public
-repo, like the raw file). Weights (Appendix B) and switches assigned after merging.
+**Processing Status:** Final clean complete (2026-12-23;
+`scripts/07_final_clean/final_clean_source2_fivethirtyeight.R` →
+`data/08_source_final/source2_fivethirtyeight_final.csv`, not in the public repo,
+like the raw file): standardized, scoped, corrected, matched to the officeholder
+roster (`endorser_id` and `endorser_type` assigned at Match), withdrawals
+classified and switches coded. Weights (Appendix B) and fields derived after
+merging pending.
 
 **Format:** .xlsx
 **File name(s):** `data/00_raw/fivethirtyeight/prez_primary_endorsements_1972-2012.xlsx` (received as `Prez primary endorsements 1972-2012.xlsx`)
@@ -189,9 +194,10 @@ contests from 1972 to 2012
   `"Northern Marina Islands"` (also likely misspelled), alongside the standard abbreviation
   `CNMI` used elsewhere. Needs standardization to a single consistent format.
 4. **Negative `count` values:** 410 rows (12%) have `count = -1`, with `points`
-   of -1, -5 or -10 by office. Coded `record_type = "withdrawal"` provisionally;
-   after merging, most are folded into `previous_endorsee` as switches (see
-   final_schema.md, Withdrawals and switches). Source 1 has no withdrawals.
+   of -1, -5 or -10 by office. Coded `record_type = "withdrawal"`; at final
+   clean, the 398 that record a switch are dropped, one lapse is dropped and
+   one is kept (see final_schema.md, Withdrawals and switches). Source 1 has
+   no withdrawals.
 5. **`url` column is entirely empty** and likely safe to drop.
 6. **48 rows missing `source`** (all in 2008D/2008R)— need to find alternative means of
   verifying provenance of specific endorsements.
@@ -237,15 +243,15 @@ contests from 1972 to 2012
     135 say "superseded", 46 cite Marty Cohen (Source 1, which records no
     withdrawals), 228 cite another source and 1 is blank. The first two groups
     (181 rows, 44%) are FiveThirtyEight's records of a switch, not reported
-    withdrawals; they are folded into `previous_endorsee` after merging (see
-    final_schema.md, Withdrawals and switches).
+    withdrawals; they are dropped at final clean, with the switch coded on
+    the new endorsement (see final_schema.md, Withdrawals and switches).
 
 ### Cleaning / Transformation Steps Needed
 
 - [X] Import only the "Raw data" sheet; discard/ignore "Pivot table"
 - [X] Standardize `state` via `data/lookups/reference/state_codes.csv` (upper-case
       first; "Northern Marina Islands" and `CNMI` → `MP` are listed there)
-- [X] Code rows with negative `points` or `count` as `record_type = "withdrawal"` (provisional; classified after merging)
+- [X] Code rows with negative `points` or `count` as `record_type = "withdrawal"` (classified at final clean)
 - [X] Drop `points` after coding retractions (not carried into the final dataset)
 - [ ] Assign `weight` and `weight_category` from the Party Decides weighting system
     (codebook Appendix B, via `data/lookups/crosswalks/tpd_weights.csv`), using `description`
@@ -255,9 +261,10 @@ contests from 1972 to 2012
 - [x] Apply source corrections (`corrections_source2_fivethirtyeight.csv`, 59 rows): 3,398 rows
 - [x] Match endorsers to the officeholder roster (`scripts/06_match/`): 3,400
       rows with `endorser_id` and `endorser_type` (see Endorser Matching)
-- [x] Final clean (`scripts/07_final_clean/`): 3,400 rows (3,000
-      endorsements, 400 withdrawals kept for classification after merging)
-      in `data/08_source_final/` (gitignored; see Final Clean)
+- [x] Final clean (`scripts/07_final_clean/`): 3,001 rows (3,000
+      endorsements, 1 withdrawal) in `data/08_source_final/` (gitignored);
+      398 switch-record withdrawals and 1 lapse dropped; 403 switches coded
+      (see Final Clean)
 - [ ] **Merge with Source 1 for 1980-2004** using the Source Precedence rule in
     `docs/final_schema.md`: match on a composite key (see Join Keys); for matched pairs keep
     the more detailed row and list the other source in `also_in_sources`; keep Source 2 rows
@@ -311,9 +318,12 @@ row carries `endorser_id`, so the merge compares `endorser_id` + `endorsee` + `c
 ## Source 3: Democracy in Action — Endorsement Pages
  
 **Acquisition Status:** File acquired (HTML pages saved directly from the website)
-**Processing Status:** Rough-cleaned to intermediate file (2026-12-04;
-`scripts/03_standardize/standardize_source3_dia.R` → `data/04_standardized/source3_dia_standardized.csv`).
-Source corrections, rare date formats and fields derived after merging pending.
+**Processing Status:** Final clean complete (2026-12-23;
+`scripts/07_final_clean/final_clean_source3_dia.R` →
+`data/08_source_final/source3_dia_final.csv`): standardized, scoped, corrected,
+matched to the officeholder roster (`endorser_id` and `endorser_type` assigned at
+Match), 21 undated rows dated and switches coded. Weights (Appendix B) and fields
+derived after merging pending.
  
 **Format:** .html (one saved web page per election cycle and endorser type)
 **File name(s):** `data/00_raw/dia/dia_<year>_<type>.html` (11 files;
@@ -471,8 +481,10 @@ Extracted row counts include rows flagged for review (`parsed_ok = FALSE`, e.g.
       inside text); rare formats left `NA` (Known Issue 15)
 - [X] Rename columns to the final schema; `source_dataset = "Democracy in Action"`,
       rows keyed by `src_row_key` (`<file>:<row_id>`)
-- [X] Keep `switch_direction` / `switch_candidate` as `src_` columns for
-      `previous_endorsee` and `switch_type`, derived after merging
+- [X] Keep `switch_direction` / `switch_candidate` as `src_` columns; at
+      final clean they are checked against the coded switches (4 stated
+      switches, from the endorser's own or a relative's campaign, are not
+      rows in the source)
 - [x] Apply `corrections_source3_dia.csv` (13 rows: CD states, date typo,
       a missing state, a reversed name, ...)
 - [x] Date 21 undated rows at final clean (table in the script): "from the
@@ -524,9 +536,13 @@ Extracted row counts include rows flagged for review (`parsed_ok = FALSE`, e.g.
 ## Source 4: Ballotpedia — Presidential Election Endorsements
  
 **Acquisition Status:** File acquired (HTML pages saved directly from the website)
-**Processing Status:** Rough-cleaned to intermediate file (2026-12-04;
-`scripts/03_standardize/standardize_source4_ballotpedia.R` → `data/04_standardized/source4_ballotpedia_standardized.csv`). De-duplication,
-descriptions and fields derived after merging pending.
+**Processing Status:** Final clean complete (2026-12-23;
+`scripts/07_final_clean/final_clean_source4_ballotpedia.R` →
+`data/08_source_final/source4_ballotpedia_final.csv`): standardized, scoped,
+corrected, matched to the officeholder roster (`endorser_id` and `endorser_type`
+assigned at Match), de-duplicated within the source, blank states and
+descriptions filled, and switches coded. Weights (Appendix B) and fields derived
+after merging pending.
  
 **Format:** .html (one saved web page per Ballotpedia endorsements page)
 **File name(s):** `data/00_raw/ballotpedia/bp_<cycle>_<page>.html` (3 files; see table below).
@@ -903,18 +919,37 @@ of the endorsement or support, as their correction reasons state.
 - `endorser_region` comes from `state_codes.csv` and `home_state_endorsement`
   from `candidates.csv`; Source 1's own values are kept as `src_` columns.
 - `match_method` is dropped.
+- Switches: `previous_endorsee` and `switch_type` are coded from the
+  endorser's rows in the source (see final_schema.md, Withdrawals and
+  switches, Update 2026-12-23). Each script prints, or for Source 2 writes to
+  `data/scratch/switches_source2_fivethirtyeight.csv`, every endorser with
+  more than one endorsement in a contest and how the switches are coded.
 
 | Source | Rows in | Rows out | Names changed | Filled from the roster |
 | --- | --- | --- | --- | --- |
 | 1. The Party Decides | 1,370 | 1,370 | 324 | 1,017 districts |
-| 2. FiveThirtyEight | 3,400 | 3,400 | 821 | 2,463 districts |
+| 2. FiveThirtyEight | 3,400 | 3,001 | 821 | 2,463 districts |
 | 3. Democracy in Action | 754 | 754 | 80 | 8 districts; 10 replaced |
 | 4. Ballotpedia | 2,348 | 1,329 | 172 | 626 states, 859 descriptions, 1,004 districts |
+
+| Source | Switches | after_exit | defection | after_withdrawal |
+| --- | --- | --- | --- | --- |
+| 1. The Party Decides | 42 | 32 | 10 | 0 |
+| 2. FiveThirtyEight | 403 | 340 | 62 | 1 |
+| 3. Democracy in Action | 41 | 36 | 5 | 0 |
+| 4. Ballotpedia | 129 | 129 | 0 | 0 |
 
 **Source-specific steps.**
 - Source 1: `endorsement_evidence` added as `NA`. Regions recoded in 206 rows
   and home-state flags in 2.
-- Source 2: all 400 withdrawals kept; they are classified after merging.
+- Source 2: of 400 withdrawals, 398 that record a switch are dropped, the
+  Wicker–Thompson lapse is dropped and Johanns–Quayle is kept; Johanns's
+  later Bush endorsement is `"after_withdrawal"`.
+- Source 3: undated rows are ordered by exit date (Minner, Eshoo, Paulsen,
+  Conaway, Carter).
+- Source 4: 66 endorsers have an undated row (58 in 2024D, Biden before
+  Harris; 8 in 2016, from the master table), ordered by exit date; no
+  defections.
 - Source 3: 21 undated rows dated, relative evidence links made absolute (see
   Source 3 checklist).
 - Source 4: duplicates removed by the Source Precedence rule, applied within
