@@ -135,8 +135,9 @@ The scope is applied with these rules:
   standard ones (candidate names, nicknames, standardized endorser
   names, source corrections) and the Excel review files for scope and
   matching decisions
-- `docs/` — data source documentation (`data_sources.md`), the final
-  dataset schema (`final_schema.md`) and the manual review protocol
+- `docs/` — the codebook for the final dataset (`codebook.md`), data
+  source documentation (`data_sources.md`), the final dataset schema
+  (`final_schema.md`) and the manual review protocol
   (`review_protocol.md`)
 - `scripts/01_extraction/` — one script per HTML page, extracting
   endorsements to CSV

@@ -91,7 +91,7 @@ means the dataset doesn't force other sources to fabricate values they don't hav
 Facts about contests, candidates, endorsers and officeholders that the
 endorsement sources do not provide. Each table is a CSV, so it can be edited
 in Excel and its changes reviewed in Git. These tables are released with the
-final dataset and documented in `docs/codebook.md`.
+final dataset and documented in this section.
 
 | Table | One row per | Key | Fields | Status |
 | --- | --- | --- | --- | --- |

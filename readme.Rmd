@@ -78,8 +78,9 @@ fs::dir_tree(path = ".", recurse = 1, type = "directory", regexp = "\\.git|\\.Rp
 - `data/lookups/crosswalks/` — tables that translate source values into standard
   ones (candidate names, nicknames, standardized endorser names, source corrections) and the Excel review files
   for scope and matching decisions
-- `docs/` — data source documentation (`data_sources.md`), the final dataset
-  schema (`final_schema.md`) and the manual review protocol (`review_protocol.md`)
+- `docs/` — the codebook for the final dataset (`codebook.md`), data source
+  documentation (`data_sources.md`), the final dataset schema
+  (`final_schema.md`) and the manual review protocol (`review_protocol.md`)
 - `scripts/01_extraction/` — one script per HTML page, extracting endorsements to CSV
 - `scripts/02_review/` — creates the Excel review copies and exports the reviews
 - `scripts/03_standardize/` — one standardizing script per source
