@@ -28,10 +28,13 @@
 #   2. Name. endorser becomes the roster's standardized_name; the name as the
 #      source writes it moves to src_endorser_raw. Unattributed endorsers are
 #      named "Unidentified <office> (<state>) <n>".
-#   3. Blanks filled from the term: endorser_state, district (representatives
-#      only) and endorser_description ("Governor", "U.S. Senator",
-#      "U.S. Representative", or "Delegate to Congress" for non-voting
-#      delegates). Values the source gives are not changed.
+#   3. From the term: blank endorser_state filled (the source's states are
+#      not changed) and district for representatives. endorser_description
+#      is recoded to the labels the other sources use ("Governor",
+#      "U.S. Senator", "U.S. Representative", or "Delegate to Congress" for
+#      non-voting delegates); Source 1's own text, which also names
+#      leadership roles (e.g. "U.S. rep., House Majority Whip") used for
+#      Appendix B weights, is kept in src_endorser_description.
 #   4. Recoded from reference tables, with the source's values kept as src_
 #      columns:
 #        endorser_region         region of endorser_state in state_codes.csv
@@ -177,13 +180,16 @@ final <- matched |>
     endorser_state = coalesce(endorser_state, term_state),
     district = if_else(endorser_type == "us_representative", term_district,
                        NA_character_),
-    filled_desc = is.na(endorser_description),
-    endorser_description = coalesce(endorser_description, case_when(
+    src_endorser_description = endorser_description,
+    endorser_description = case_when(
       endorser_type == "governor"   ~ "Governor",
       endorser_type == "us_senator" ~ "U.S. Senator",
       delegate                      ~ "Delegate to Congress",
-      .default                      = "U.S. Representative"))) |>
+      .default                      = "U.S. Representative"),
+    filled_desc = endorser_description != coalesce(src_endorser_description,
+                                                   "")) |>
   relocate(src_endorser_raw, .after = endorser) |>
+  relocate(src_endorser_description, .after = endorser_description) |>
   relocate(district, .after = endorser_state) |>
   left_join(regions, by = "endorser_state", relationship = "many-to-one") |>
   left_join(home_states, by = c("contest_id", "endorsee"),
@@ -196,7 +202,7 @@ final <- matched |>
                                      "TRUE", "FALSE"),
     endorsement_evidence = NA_character_) |>
   relocate(endorsement_evidence, .after = source_row_key)
-stopifnot(!anyNA(final$home_state))
+stopifnot(!anyNA(final$home_state), !anyNA(final$delegate))
 
 cat("\n=== Regions recoded:",
     sum(coalesce(final$endorser_region, "") != final$src_endorser_region),
@@ -206,7 +212,7 @@ cat("\n=== Regions recoded:",
 
 cat("\n=== Names changed:", sum(final$endorser != final$src_endorser_raw),
     "| states filled:", sum(final$filled_state),
-    "| descriptions filled:", sum(final$filled_desc),
+    "| descriptions recoded:", sum(final$filled_desc),
     "| districts filled:", sum(!is.na(final$district)), "===\n")
 
 final <- final |>
