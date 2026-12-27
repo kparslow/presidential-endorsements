@@ -1129,7 +1129,7 @@ order.
 - **endorser_party** (added 2026-12-23): the party of the roster term on the
   endorsement date (the term won for officeholders-elect; for undated rows,
   the evidence link's date or the term during the endorsee's candidacy).
-  Democrat 2,414, Republican 1,902, Independent 11, NA 3 (unattributed). Four
+  Democrat 2,414, Republican 1,905, Independent 11, including 3 unattributed endorsers coded by inference. Four
   rows are recoded to Democrat: Puerto Rico's Popular Democrat and New
   Progressive delegates (Acevedo Vilá, Corrada del Río) and Scheuer's
   Democrat-Liberal term (New York).
@@ -1187,9 +1187,3 @@ candidate-level totals, but endorser-level fields that need a named person
 
 
 
-
-
-- Michael Leavitt (2000R) supported Bush and Hatch at the same time from 1999-06-24 
-until Hatch withdrew on 2000-01-27, and formally endorsed Bush on 2000-02-04. Both 
-endorsements are dated 1999-06-24. Same-day endorsements of two candidates by one 
-endorser need a rule when switches are derived.

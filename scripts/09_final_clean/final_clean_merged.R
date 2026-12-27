@@ -56,7 +56,8 @@
 #      Coded Democrat, Republican or Independent (decision 2026-12-23):
 #      Democrat-Liberal (New York fusion) and Puerto Rico's Popular
 #      Democrat and New Progressive delegates, who caucused with House
-#      Democrats, are Democrat. NA for unattributed endorsers (U#####).
+#      Democrats, are Democrat. Unattributed endorsers (U#####)
+#      have no roster term; their party is from unattributed_endorsers.csv.
 #   3. endorsement_id: 1, 2, ... after sorting by contest_id, date (undated
 #      last), endorsee, endorser and source_row_key, so the IDs are the same
 #      on every run while the data do not change.
@@ -86,6 +87,9 @@ officeholder <- read_text(file.path(dir_reference, "officeholders.csv"))
 leaders      <- read_text(file.path(dir_reference,
                                     "congressional_leaders.csv"))
 contests     <- read_text(file.path(dir_reference, "contests.csv"))
+unattributed <- read_text(file.path(dir_reference,
+                                    "unattributed_endorsers.csv")) |>
+  distinct(endorser_id, unattributed_party = party)
 candidates   <- read_text(file.path(dir_reference, "candidates.csv"))
 s1_desc      <- read_text(file.path(dir_source_final,
                                     "source1_party_decides_final.csv")) |>
@@ -275,10 +279,11 @@ if (length(unmapped) > 0) {
 
 final <- final |>
   left_join(row_party, by = "source_row_key", relationship = "one-to-one") |>
-  mutate(endorser_party = unname(party_map[roster_party]))
+  left_join(unattributed, by = "endorser_id", relationship = "many-to-one") |>
+  mutate(endorser_party = coalesce(unname(party_map[roster_party]),
+                                   unattributed_party))
 
-no_party <- filter(final, is.na(endorser_party),
-                   !str_detect(endorser_id, "^U\\d{5}$"))
+no_party <- filter(final, is.na(endorser_party))
 if (nrow(no_party) > 0) {
   print(select(no_party, source_row_key, endorser, endorser_id, contest_id,
                date), n = Inf, width = Inf)
@@ -288,7 +293,7 @@ if (nrow(no_party) > 0) {
 cat("\n=== endorser_party:",
     paste(names(table(final$endorser_party)), table(final$endorser_party),
           sep = " ", collapse = " | "),
-    "| NA (unattributed):", sum(is.na(final$endorser_party)),
+    "| from unattributed_endorsers.csv:", sum(is.na(final$roster_party)),
     "| recoded to Democrat:",
     sum(final$roster_party %in% c("Democrat-Liberal", "Popular Democrat",
                                   "New Progressive")), "===\n")
