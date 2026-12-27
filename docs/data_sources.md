@@ -737,20 +737,22 @@ All four pages are UTF-8. No rows are flagged `parsed_ok = FALSE`.
       Precedence rule in `docs/final_schema.md`
 - [x] Keep only in-scope rows for version 1; other officeholders (e.g. mayors,
       state legislators), former officeholders and individuals in the
-      cross-party lists are out of scope (`scripts/04_scope/`; 2,779 rows kept,
+      cross-party lists are out of scope (`scripts/04_scope/`; 2,778 rows kept,
       424 of them from the 2016 page, whose rows are scoped by the roster date
       test, not by description). `scope_overrides.csv` brings in five sitting
       officeholders the name and state checks missed (Malloy, Murphy, Levin,
       McAuliffe, Clay) and the 2016 page's copies of four of them; it removes
       Burgum's 2016 Trump endorsement, which the undated-row window let in
-      although he became governor on 2016-12-15, and the master table's Jindal
-      endorsement of Rubio (2016-02-05, after he left office on 2016-01-11)
+      although he became governor on 2016-12-15, the master table's Jindal
+      endorsement of Rubio (2016-02-05, after he left office on 2016-01-11),
+      and the master table's Chris Murphy endorsement of Perry (a South Carolina
+      state representative, not the Connecticut congressman)
 - [x] Apply source corrections (`corrections_source4_ballotpedia.csv`, 20 rows,
       including states for five master-table rows, Labrador's 2016 page row
-      naming Kasich, and Wagner's year): 2,774 rows
-- [x] Match endorsers to the officeholder roster (`scripts/06_match/`): 2,774 rows
+      naming Kasich, and Wagner's year): 2,773 rows
+- [x] Match endorsers to the officeholder roster (`scripts/06_match/`): 2,773 rows
       with `endorser_id` and `endorser_type` (see Endorser Matching)
-- [x] Final clean (`scripts/07_final_clean/`): 1,350 rows in
+- [x] Final clean (`scripts/07_final_clean/`): 1,349 rows in
       `data/08_source_final/` (see Final Clean)
       
 ### Join Key(s)
@@ -938,7 +940,7 @@ gives the full rules).
 | 1. The Party Decides | 1,373 | 1,375 | 1,303 | 72 | 62 |
 | 2. FiveThirtyEight | 3,404 | 3,406 | 3,288 | 118 | 86 |
 | 3. Democracy in Action | 757 | 757 | 732 | 25 | 36 |
-| 4. Ballotpedia | 2,774 | 2,774 | 2,709 | 65 | 54 |
+| 4. Ballotpedia | 2,773 | 2,773 | 2,709 | 64 | 54 |
 
 Sources 1 and 2 have two more matched than corrected rows because their row
 for three unnamed North Carolina representatives is split into three.
@@ -995,7 +997,7 @@ of the endorsement or support, as their correction reasons state.
 | 1. The Party Decides | 1,375 | 1,375 | 327 | 1,019 districts |
 | 2. FiveThirtyEight | 3,406 | 3,004 | 825 | 2,463 districts; 7 delegate labels |
 | 3. Democracy in Action | 757 | 757 | 82 | 8 districts; 10 replaced; 1 delegate label |
-| 4. Ballotpedia | 2,774 | 1,350 | 164 | 613 states, 489 descriptions, 1,019 districts; 5 delegate labels |
+| 4. Ballotpedia | 2,773 | 1,349 | 164 | 612 states, 488 descriptions, 1,018 districts; 5 delegate labels |
 
 | Source | Switches | after_exit | defection | after_withdrawal |
 | --- | --- | --- | --- | --- |
@@ -1045,7 +1047,7 @@ of the endorsement or support, as their correction reasons state.
 **Script:** `scripts/08_merge/merge_sources.R` (its header comment gives the
 steps).
 **Output:** `data/09_merged/merged_endorsements.csv`.
-**Status:** complete (2026-12-23): 4,330 rows (4,329 endorsements, 1
+**Status:** complete (2026-12-23): 4,329 rows (4,328 endorsements, 1
 withdrawal), 1,946 endorsers, 21 contests.
 
 **How rows are merged.**
@@ -1080,9 +1082,9 @@ withdrawal), 1,946 endorsers, 21 contests.
 | 1. The Party Decides | 1,375 | 1,375 |
 | 2. FiveThirtyEight | 3,004 | 1,634 |
 | 3. Democracy in Action | 757 | 228 |
-| 4. Ballotpedia | 1,350 | 1,093 |
+| 4. Ballotpedia | 1,349 | 1,092 |
 
-2,235 rows are in one source, 2,034 in two and 61 in three.
+2,234 rows are in one source, 2,034 in two and 61 in three.
 
 **Checks run (2026-12-23).**
 - Every endorsee is in `candidates.csv` for its contest; each `endorser_id`
@@ -1110,26 +1112,26 @@ withdrawal), 1,946 endorsers, 21 contests.
 gives the steps).
 **Output:** `data/10_final/endorsements.csv` (the final dataset) and
 `data/lookups/reference/endorser_ids.csv`.
-**Status:** complete (2026-12-23): 4,330 rows, 31 columns in the schema's
+**Status:** complete (2026-12-23): 4,329 rows, 31 columns in the schema's
 order.
 
 - **Weights** (Appendix B, the same rule for every source): Members of
-  Congress 0.4 (3,051 rows), Senator 0.6 (727), Governor 0.8 (437), House
+  Congress 0.4 (3,050 rows), Senator 0.6 (727), Governor 0.8 (437), House
   leader 0.6 (65), Senate leader 0.8 (26), Non-voting delegate to Congress
   0.2 (24). Leader posts come from `congressional_leaders.csv` by date. Where
   Source 1's own weight differs, it and Source 1's description are added to
   `notes` (22 rows).
 - **post_primary** (`settlement_date` in `contests.csv`): TRUE 480, FALSE
-  3,827, NA 23. 106 undated rows are set from a source label. 25 rows from the
+  3,826, NA 23. 105 undated rows are set from a source label. 25 rows from the
   2016 page have a month-only date in the settlement month (May 2016 for
   2016R, June 2016 for 2016D): 4 are set from the page's general-election
   label, the other 21 are NA.
-- **endorsement_id**: 1 to 4,330 after sorting by `contest_id`, `date`
+- **endorsement_id**: 1 to 4,329 after sorting by `contest_id`, `date`
   (undated last), `endorsee`, `endorser` and `source_row_key`.
 - **endorser_party** (added 2026-12-23): the party of the roster term on the
   endorsement date (the term won for officeholders-elect; for undated rows,
   the evidence link's date or the term during the endorsee's candidacy).
-  Democrat 2,414, Republican 1,905, Independent 11, including 3 unattributed endorsers coded by inference. Four
+  Democrat 2,413, Republican 1,905, Independent 11, including 3 unattributed endorsers coded by inference. Four
   rows are recoded to Democrat: Puerto Rico's Popular Democrat and New
   Progressive delegates (Acevedo Vilá, Corrada del Río) and Scheuer's
   Democrat-Liberal term (New York).
