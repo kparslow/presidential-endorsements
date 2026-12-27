@@ -261,10 +261,10 @@ contests from 1972 to 2012
 - [X] Drop empty `url` column
 - [X] Rename columns to match final schema naming convention
 - [x] Keep only in-scope rows for version 1 (`scripts/04_scope/`): 3,422 rows kept (all rows)
-- [x] Apply source corrections (`corrections_source2_fivethirtyeight.csv`, 59 rows): 3,404 rows
-- [x] Match endorsers to the officeholder roster (`scripts/06_match/`): 3,406
+- [x] Apply source corrections (`corrections_source2_fivethirtyeight.csv`, 60 rows): 3,403 rows
+- [x] Match endorsers to the officeholder roster (`scripts/06_match/`): 3,405
       rows with `endorser_id` and `endorser_type` (see Endorser Matching)
-- [x] Final clean (`scripts/07_final_clean/`): 3,004 rows (3,003
+- [x] Final clean (`scripts/07_final_clean/`): 3,003 rows (3,002
       endorsements, 1 withdrawal) in `data/08_source_final/` (gitignored);
       398 switch-record withdrawals, 1 lapse and 3 repeated endorsements
       dropped; 403 switches coded (see Final Clean)
@@ -793,8 +793,8 @@ All four pages are UTF-8. No rows are flagged `parsed_ok = FALSE`.
 **File name(s):** `data/03_reviewed/hand_collected/hand_collected_endorsements.csv`
 **Compiled by:** Katherine Parslow, from news reports and campaign press
 releases; each row gives its evidence
-**Contests covered:** 2016R (3 rows: Bryant and Pence endorsing Cruz, Peter
-King endorsing Rubio)
+**Contests covered:** 2008R (1 row: Walden endorsing McCain) and 2016R (3
+rows: Bryant and Pence endorsing Cruz, Peter King endorsing Rubio)
 **Purpose:** Adds in-scope endorsements that Sources 1–4 do not list.
 
 **How rows are entered.**
@@ -814,8 +814,8 @@ King endorsing Rubio)
   `entry_note` are kept as `src_` columns and are not in the final dataset.
 
 **Known issues.**
-- **Not a systematic search.** The three rows were found while dating the same
-  endorsers' later endorsements of Trump, so they are all first endorsements
+- **Not a systematic search.** The rows were found while checking others. The
+  three 2016R rows were found while dating the same endorsers' later endorsements of Trump, so they are all first endorsements
   by endorsers who switched. Adding only such rows overstates how often
   endorsers switch. Other in-scope 2016R endorsements appear to be missing
   from every source (e.g. Phil Roe, John Kline and Adam Kinzinger for Rubio;
@@ -981,7 +981,7 @@ gives the full rules).
 | Source | Corrected rows | Matched rows | Automatic | By review | Review lines |
 | --- | --- | --- | --- | --- | --- |
 | 1. The Party Decides | 1,373 | 1,375 | 1,303 | 72 | 62 |
-| 2. FiveThirtyEight | 3,404 | 3,406 | 3,288 | 118 | 86 |
+| 2. FiveThirtyEight | 3,403 | 3,405 | 3,287 | 118 | 86 |
 | 3. Democracy in Action | 757 | 757 | 732 | 25 | 36 |
 | 4. Ballotpedia | 2,773 | 2,773 | 2,709 | 64 | 54 |
 
@@ -1038,7 +1038,7 @@ Sources 1–4; see Source 5 for its own.
 | Source | Rows in | Rows out | Names changed | Filled from the roster |
 | --- | --- | --- | --- | --- |
 | 1. The Party Decides | 1,375 | 1,375 | 327 | 1,019 districts |
-| 2. FiveThirtyEight | 3,406 | 3,004 | 825 | 2,463 districts; 7 delegate labels |
+| 2. FiveThirtyEight | 3,405 | 3,003 | 825 | 2,462 districts; 7 delegate labels |
 | 3. Democracy in Action | 757 | 757 | 82 | 8 districts; 10 replaced; 1 delegate label |
 | 4. Ballotpedia | 2,773 | 1,349 | 164 | 612 states, 488 descriptions, 1,019 districts; 5 delegate labels |
 
@@ -1126,10 +1126,10 @@ withdrawal), 1,946 endorsers, 21 contests.
 | Source | Rows in | Rows kept |
 | --- | --- | --- |
 | 1. The Party Decides | 1,375 | 1,375 |
-| 2. FiveThirtyEight | 3,004 | 1,634 |
+| 2. FiveThirtyEight | 3,003 | 1,633 |
 | 3. Democracy in Action | 757 | 228 |
 | 4. Ballotpedia | 1,349 | 1,092 |
-| 5. Hand-collected | 3 | 3 |
+| 5. Hand-collected | 4 | 4 |
 
 2,237 rows are in one source, 2,034 in two and 61 in three.
 
@@ -1168,8 +1168,8 @@ order.
   0.2 (24). Leader posts come from `congressional_leaders.csv` by date. Where
   Source 1's own weight differs, it and Source 1's description are added to
   `notes` (22 rows).
-- **post_primary** (`settlement_date` in `contests.csv`): TRUE 491, FALSE
-  3,837, NA 4. 42 undated rows are set from a source label. 6 rows from the
+- **post_primary** (`settlement_date` in `contests.csv`): TRUE 492, FALSE
+  3,836, NA 4. 42 undated rows are set from a source label. 6 rows from the
   2016 page have a month-only date in the settlement month (May 2016 for
   2016R, June 2016 for 2016D): 4 are set from the page's general-election
   label, the other 2 are NA (Blunt, García Padilla). The other 2 NA rows are

@@ -21,11 +21,11 @@ endorsers are not included.
 Zaller's *The Party Decides* data (1980–2004), FiveThirtyEight's presidential
 primary endorsement data (1972–2012), Democracy in Action (2004–2020),
 Ballotpedia (2012–2024), and endorsements missing from those four that were
-collected by hand from news reports and press releases (3 rows, 2016R). Where
+collected by hand from news reports and press releases (4 rows, 2008R and 2016R). Where
 several sources list the same endorsement, one row is kept and the others are
 named in `also_in_sources`. The hand-collected rows were found while checking
-other rows, not by a systematic search, so 2016R may still be missing
-endorsements, including earlier endorsements by endorsers who switched.
+other rows, not by a systematic search, so 2016R in particular may still be
+missing endorsements, including earlier endorsements by endorsers who switched.
 
 **Missing values** are empty cells. The Values column below says what an empty
 cell means for each variable.
@@ -50,13 +50,13 @@ cell means for each variable.
 | `district` | integer | House district | Representatives and delegates only; at-large seats and delegates are `0`. Empty for senators and governors, and for the 3 unattributed representatives |
 | `date` | date | Date of the endorsement | `YYYY-MM-DD`, 1971-02-07 to 2024-09-26. How exact it is is in `date_precision`. Empty for 44 undated rows |
 | `date_precision` | string | How exact `date` is | `"day"` (3,999): the day of the endorsement. `"month"` (196): only the month is known; `date` is the 1st. `"source"` (93): `date` is the publication date of the article cited as evidence, used where the source gives no exact endorsement date. `"none"` (44): no date. Never missing |
-| `post_primary` | boolean | Whether the endorsement came after the nomination was settled | `TRUE` (491) or `FALSE` (3,837). The settlement date is the earlier of the day the nominee won a delegate majority and the day the last rival left the race (Table 1). Dated rows are compared with it; an endorsement on the settlement date itself is `FALSE`. Undated rows use the source's label as a general- or primary-election endorsement. Empty (4) when a row has no date and no label, or a month date in the settlement month and no label |
+| `post_primary` | boolean | Whether the endorsement came after the nomination was settled | `TRUE` (492) or `FALSE` (3,836). The settlement date is the earlier of the day the nominee won a delegate majority and the day the last rival left the race (Table 1). Dated rows are compared with it; an endorsement on the settlement date itself is `FALSE`. Undated rows use the source's label as a general- or primary-election endorsement. Empty (4) when a row has no date and no label, or a month date in the settlement month and no label |
 | `weight` | numeric | Endorsement weight, Party Decides weighting system (Cohen et al. codebook, Appendix B) | 0.8, 0.6, 0.4 or 0.2, by `weight_category`. Never missing |
 | `weight_category` | string | Appendix B category behind `weight` | `"Governor"` 0.8 (439); `"Senate leader"` 0.8 (26): party floor leader or whip; `"Senator"` 0.6 (727); `"House leader"` 0.6 (65): Speaker, party floor leader or whip, DCCC or NRCC chair, CBC chair; `"Members of Congress"` 0.4 (3,051); `"Non-voting delegate to Congress"` 0.2 (24). Leadership posts are by the post held on the date. Never missing |
 | `record_type` | string | What the row records | `"endorsement"` (4,331) or `"withdrawal"` (1: Mike Johanns withdrawing his endorsement of Dan Quayle, 1999). Support that lapses because a candidate leaves the race is not a row. Never missing |
 | `previous_endorsee` | string | Candidate the same endorser endorsed most recently before this endorsement, in the same contest | Filled for 569 switches. Rows are ordered by date; undated rows, and rows on the same day, are ordered by the date each candidate left the race. Empty for an endorser's first endorsement in a contest |
 | `switch_type` | string | How the endorser came to switch | `"after_exit"` (502): this endorsement is dated on or after the previous endorsee left the race (or in the same month, for a month date), is undated, or the previous endorsee never entered the race. `"defection"` (66): the previous endorsee was still in the race. `"after_withdrawal"` (1): the endorser had publicly withdrawn the earlier endorsement. Empty when `previous_endorsee` is empty |
-| `source_dataset` | string | Source of the row kept | `"FiveThirtyEight"` (1,634), `"Cohen et al. 2008"` (1,375), `"Ballotpedia"` (1,092), `"Democracy in Action"` (228), `"Hand-collected"` (3). Where sources overlap, the row with the most exact date is kept, then the one with more endorser detail, then the source listed first here in source order (Cohen et al., FiveThirtyEight, Democracy in Action, Ballotpedia, hand-collected); some date conflicts were decided from the evidence. Never missing |
+| `source_dataset` | string | Source of the row kept | `"FiveThirtyEight"` (1,633), `"Cohen et al. 2008"` (1,375), `"Ballotpedia"` (1,092), `"Democracy in Action"` (228), `"Hand-collected"` (4). Where sources overlap, the row with the most exact date is kept, then the one with more endorser detail, then the source listed first here in source order (Cohen et al., FiveThirtyEight, Democracy in Action, Ballotpedia, hand-collected); some date conflicts were decided from the evidence. Never missing |
 | `source_row_key` | string | The row's identifier in its source file | `"<source or file>:<row>"`, e.g. `"party_decides:4372"`, `"dia_2008_officials:46"`, `"bp_2016_endorsements:93"`, `"hand_collected:1"`. A source row recording several unnamed endorsers is split, with `"-1"`, `"-2"`, ... added. Never missing |
 | `also_in_sources` | string | Other sources that list the same endorsement | Source names separated by `"; "`. Filled for 2,095 rows (2,034 in two sources, 61 in three). Empty when only one source lists it |
 | `endorsement_evidence` | string | Link to or citation of public evidence of the endorsement (news article, press release, post) | URLs separated by `"; "` where there are several. FiveThirtyEight's citations sometimes name a dataset rather than an article. Empty for 77 rows |
@@ -93,15 +93,15 @@ the number endorsed in the dataset. Source columns count the row kept, by
 | 2000D | Al Gore | 2000-03-14 | 2 | 194 | 16 | 41 | 137 | 156 | 38 | 0 | 0 | 0 | 156 | 8 |
 | 2000R | George W. Bush | 2000-03-14 | 9 | 283 | 35 | 56 | 192 | 254 | 29 | 0 | 0 | 0 | 252 | 31 |
 | 2004D | John Kerry | 2004-03-13 | 10 | 274 | 14 | 34 | 226 | 157 | 117 | 0 | 0 | 0 | 153 | 60 |
-| 2008D | Barack Obama | 2008-06-03 | 6 | 437 | 34 | 64 | 339 | 0 | 427 | 10 | 0 | 0 | 196 | 130 |
-| 2008R | John McCain | 2008-03-04 | 7 | 338 | 20 | 61 | 257 | 0 | 333 | 5 | 0 | 0 | 161 | 92 |
+| 2008D | Barack Obama | 2008-06-03 | 6 | 436 | 34 | 64 | 338 | 0 | 426 | 10 | 0 | 0 | 196 | 130 |
+| 2008R | John McCain | 2008-03-04 | 7 | 339 | 20 | 61 | 258 | 0 | 333 | 5 | 0 | 1 | 161 | 92 |
 | 2012R | Mitt Romney | 2012-05-29 | 7 | 221 | 29 | 36 | 156 | 0 | 219 | 2 | 0 | 0 | 160 | 11 |
 | 2016D | Hillary Clinton | 2016-06-06 | 3 | 239 | 15 | 45 | 179 | 0 | 0 | 0 | 239 | 0 | 0 | 1 |
 | 2016R | Donald Trump | 2016-05-04 | 14 | 209 | 23 | 30 | 156 | 0 | 0 | 108 | 98 | 3 | 90 | 35 |
 | 2020D | Joe Biden | 2020-04-08 | 16 | 242 | 10 | 22 | 210 | 0 | 0 | 103 | 139 | 0 | 127 | 50 |
 | 2024D | Kamala Harris | 2024-07-22 | 2 | 335 | 37 | 64 | 234 | 0 | 0 | 0 | 335 | 0 | 0 | 58 |
 | 2024R | Donald Trump | 2024-03-06 | 6 | 281 | 28 | 47 | 206 | 0 | 0 | 0 | 281 | 0 | 0 | 14 |
-| **Total** | | | 144 | 4,332 | 439 | 753 | 3,140 | 1,375 | 1,634 | 228 | 1,092 | 3 | 2,095 | 569 |
+| **Total** | | | 144 | 4,332 | 439 | 753 | 3,140 | 1,375 | 1,633 | 228 | 1,092 | 4 | 2,095 | 569 |
 
 Representatives include non-voting delegates (24 rows). The 1972R, 1984R,
 1992R, 1996D, 2004R, 2012D and 2020R contests, in which a sitting president
@@ -126,15 +126,15 @@ and 1980D (Carter).
 | 2000D | 194 | 0 | 0 | 0 | 3 | 191 | 0 |
 | 2000R | 283 | 0 | 0 | 0 | 3 | 280 | 0 |
 | 2004D | 274 | 0 | 0 | 0 | 25 | 249 | 0 |
-| 2008D | 436 | 0 | 0 | 1 | 143 | 293 | 1 |
-| 2008R | 338 | 0 | 0 | 0 | 139 | 199 | 0 |
+| 2008D | 435 | 0 | 0 | 1 | 143 | 292 | 1 |
+| 2008R | 339 | 0 | 0 | 0 | 140 | 199 | 0 |
 | 2012R | 220 | 0 | 0 | 1 | 33 | 188 | 0 |
 | 2016D | 3 | 147 | 68 | 21 | 9 | 229 | 1 |
 | 2016R | 130 | 49 | 23 | 7 | 28 | 179 | 2 |
 | 2020D | 242 | 0 | 0 | 0 | 1 | 241 | 0 |
 | 2024D | 320 | 0 | 2 | 13 | 12 | 323 | 0 |
 | 2024R | 280 | 0 | 0 | 1 | 36 | 245 | 0 |
-| **Total** | 3,999 | 196 | 93 | 44 | 491 | 3,837 | 4 |
+| **Total** | 3,999 | 196 | 93 | 44 | 492 | 3,836 | 4 |
 
 Dates are least exact for 2016, where Ballotpedia gives months and article
 dates; many have been replaced with exact dates from news reports. In 2024D,
