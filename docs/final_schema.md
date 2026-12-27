@@ -101,7 +101,7 @@ final dataset and documented in this section.
 | `congressional_leaders.csv` | person × leadership post × term | `endorser_id` + `post` + `start_date` | `endorser_id`, `name`, `chamber`, `post`, `start_date`, `end_date`, `source` | done (148 rows, 112 people) |
 | `endorser_ids.csv` | endorser | `endorser_id` | `endorser_id`, `endorser` (standardized name), `endorser_state`, `id_source` (`"bioguide"`, `"generated"` or `"unattributed"`) | done (1,946: 1,707 Bioguide, 236 generated, 3 unattributed); written by the merged final clean |
 | `officeholders.csv` | person × office × term | `endorser_id` + `office` + `start_date` | see `officeholders.csv` columns below | done (14,676 rows: Congress and governors, 1969–2024, and six territorial governors) |
-| `unattributed_endorsers.csv` | unattributed endorser × source row | `endorser_id` + `source_row_key` | `endorser_id`, `source_row_key`, `endorser_type`, `state`, `contest_id`,`endorser_party`, `note` | done (6 rows: U00001–U00003 for `party_decides:2487` and `fivethirtyeight:1229`) |
+| `unattributed_endorsers.csv` | unattributed endorser × source row | `endorser_id` + `source_row_key` | `endorser_id`, `source_row_key`, `endorser_type`, `state`, `party`, `contest_id`, `note` | done (6 rows: U00001–U00003 for `party_decides:2487` and `fivethirtyeight:1229`) |
 | `state_codes.csv` | way of writing a state | `state_raw` | `state_raw`, `state_code`, `state_name`, `note` | done (56 postal codes + source variants) |
 
 `contests.csv` columns:
@@ -183,13 +183,14 @@ Relationships to the final dataset:
 - Every `endorser_id` exists in `endorser_ids.csv`, and each ID has exactly one standardized name.
 - Every endorser in the final dataset is in office on the endorsement date according to
   `officeholders.csv`, in the row's state. Unattributed endorsers (`U#####`) are the
-  exception: their office and state come from `unattributed_endorsers.csv`. The roster lists every state governor, U.S. senator, U.S. representative and
+  exception: their office, state and party come from `unattributed_endorsers.csv`. The roster lists every state governor, U.S. senator, U.S. representative and
   non-voting delegate in office from 1969 to 2024, so it also identifies officeholders who did not
   endorse.
 - `post_primary` is derived from `contests.settlement_date`; `home_state_endorsement`
   is derived from `candidates.home_state` at final clean.
 - `endorser_party` is derived from `officeholders.party`, from the term in force on
-  the endorsement date, at the merged final clean.
+  the endorsement date, at the merged final clean; for unattributed endorsers, from
+  `unattributed_endorsers.party`.
 
 `state_codes.csv` is a reference table independent of the sources: the 56
 postal codes (50 states, DC and five territories) with their names, plus the
