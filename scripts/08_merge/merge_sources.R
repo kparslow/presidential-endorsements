@@ -1,13 +1,14 @@
 # =============================================================================
 # merge_sources.R
 #
-# Purpose: Merge the four sources' final files into one row per endorsement
+# Purpose: Merge the five sources' final files into one row per endorsement
 #          (or withdrawal), keeping one row where sources overlap.
 #
 # Input:  data/08_source_final/source1_party_decides_final.csv
 #         data/08_source_final/source2_fivethirtyeight_final.csv (gitignored)
 #         data/08_source_final/source3_dia_final.csv
 #         data/08_source_final/source4_ballotpedia_final.csv
+#         data/08_source_final/source5_hand_collected_final.csv
 #         data/lookups/crosswalks/merge_date_review.csv (decisions; Excel)
 #         data/lookups/crosswalks/merge_notes.csv (source footnotes)
 #         data/lookups/reference/candidates.csv
@@ -16,7 +17,7 @@
 #         current date conflicts; decisions already made are kept)
 #
 # Steps:
-#   1. Read the four files, keeping the core and supplementary fields; src_
+#   1. Read the five files, keeping the core and supplementary fields; src_
 #      columns stay in data/08_source_final/ (later steps join back by
 #      source_row_key when they need one).
 #   2. Overlaps. Rows with the same endorser_id, endorsee, contest_id and
@@ -29,7 +30,7 @@
 #      Precedence rule (docs/final_schema.md): the most exact date
 #      (date_precision day > month > source > none), then the most endorser
 #      detail (endorser_state, district, endorser_description), then source
-#      order (1, 2, 3, 4).
+#      order (1, 2, 3, 4, 5).
 #   3. Date conflicts. Overlaps whose sources give different dates are
 #      listed in merge_date_review.csv. A month-only date (date_precision
 #      "month", coded as the 1st) agrees with any date in the same month,
@@ -37,7 +38,7 @@
 #      Action's 2015-06-12; decision 2026-12-23). Conflicts are listed one
 #      line each, with every source's
 #      date and evidence and the row the rule keeps. A source number in
-#      keep_source (1-4) keeps that source's row instead; blank keeps the
+#      keep_source (1-5) keeps that source's row instead; blank keeps the
 #      rule's row. The file is rewritten on every run with the current
 #      conflicts; decisions are carried over by endorser_id, contest_id and
 #      endorsee, and decisions for overlaps that no longer conflict are
@@ -64,7 +65,7 @@
 #      rules ("after_withdrawal" when a withdrawal of the previous endorsee
 #      falls between the two endorsements, then "after_exit", including a
 #      month-only date in the month of the previous endorsee's exit, then
-#      "defection"). The merged order, which draws on all four sources,
+#      "defection"). The merged order, which draws on all five sources,
 #      replaces a source's coding where they differ (Johanns: a withdrawal
 #      from Source 2 on a row kept from Source 1; Blackburn: a second Romney
 #      endorsement from Source 3 before a McCain row kept from Source 2) and
@@ -84,7 +85,8 @@ files <- c(
   `1` = file.path(dir_source_final, "source1_party_decides_final.csv"),
   `2` = file.path(dir_source_final, "source2_fivethirtyeight_final.csv"),
   `3` = file.path(dir_source_final, "source3_dia_final.csv"),
-  `4` = file.path(dir_source_final, "source4_ballotpedia_final.csv"))
+  `4` = file.path(dir_source_final, "source4_ballotpedia_final.csv"),
+  `5` = file.path(dir_source_final, "source5_hand_collected_final.csv"))
 review_path <- file.path(dir_crosswalk, "merge_date_review.csv")
 out_path    <- file.path(dir_merged, "merged_endorsements.csv")
 
@@ -234,7 +236,7 @@ review_lines <- conflicts |>
 stopifnot(!anyDuplicated(select(review_lines, endorser_id, contest_id,
                                 endorsee)))
 for (col in paste0(rep(c("date", "endorsement_evidence", "source_row_key"),
-                       each = 4), "_s", 1:4)) {
+                       each = 5), "_s", 1:5)) {
   if (!col %in% names(review_lines)) review_lines[[col]] <- NA_character_
 }
 
@@ -263,11 +265,12 @@ review_out <- review_lines |>
   select(-event) |>
   select(contest_id, endorser, endorsee, endorser_id, rule_source,
          rule_date, keep_source, note,
-         date_s1, date_s2, date_s3, date_s4,
+         date_s1, date_s2, date_s3, date_s4, date_s5,
          endorsement_evidence_s1, endorsement_evidence_s2,
          endorsement_evidence_s3, endorsement_evidence_s4,
+         endorsement_evidence_s5,
          source_row_key_s1, source_row_key_s2, source_row_key_s3,
-         source_row_key_s4)
+         source_row_key_s4, source_row_key_s5)
 # Byte-order mark so Excel reads the file as UTF-8 (e.g. "Raúl Grijalva")
 write_excel_csv(review_out, review_path, na = "")
 
@@ -277,7 +280,7 @@ decided <- review_out |>
             keep_source = as.integer(keep_source)) |>
   inner_join(distinct(review_lines, endorser_id, contest_id, endorsee, event),
              by = c("endorser_id", "contest_id", "endorsee"))
-stopifnot(!anyNA(decided$keep_source), all(decided$keep_source %in% 1:4))
+stopifnot(!anyNA(decided$keep_source), all(decided$keep_source %in% 1:5))
 
 cat("\n=== Date conflicts:", nrow(review_out),
     "| decided in the review file:", nrow(decided),
