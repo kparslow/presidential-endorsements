@@ -13,7 +13,7 @@ of political insiders for the purpose of understanding who they endorse and when
 
 ## Project Status
 
-*Version 1.1* (adds the endorser's party, `endorser_party`, to version 1.0). The final dataset is `data/10_final/endorsements.csv`: 4,329 rows (4,328 endorsements and 1 withdrawal) by governors, U.S. senators, U.S. representatives and non-voting delegates in 21 Democratic and Republican nomination contests, 1972–2024, with 1,946 endorsers listed in `data/lookups/reference/endorser_ids.csv`. Its variables and coverage are described in `docs/codebook.md`; how it was built from the four sources is documented in `docs/data_sources.md` and `docs/final_schema.md`.
+*In development, after version 1.1.1*: codes the party of three unattributed endorsers, removes one misidentified endorser, adds or corrects dates for 2016 and 2024 endorsements, and adds a fifth source of hand-collected endorsements. The final dataset is `data/10_final/endorsements.csv`: 4,332 rows (4,331 endorsements and 1 withdrawal) by governors, U.S. senators, U.S. representatives and non-voting delegates in 21 Democratic and Republican nomination contests, 1972–2024, with 1,946 endorsers listed in `data/lookups/reference/endorser_ids.csv`. Its variables and coverage are described in `docs/codebook.md`; how it was built from the five sources is documented in `docs/data_sources.md` and `docs/final_schema.md`.
 
 ## Overview
 
@@ -63,14 +63,14 @@ fs::dir_tree(path = ".", recurse = 1, type = "directory", regexp = "\\.git|\\.Rp
 - `data/00_raw/` — source files as acquired, one folder per source
   (`party_decides/`, `fivethirtyeight/`, `dia/`, `ballotpedia/`); never edited
 - `data/01_extracted/` — endorsements extracted from the HTML sources to CSV
-- `data/02_review/` — Excel review copies, the only files edited by hand
-- `data/03_reviewed/` — reviewed files exported to CSV, each with a change log
+- `data/02_review/` — Excel review copies, edited by hand
+- `data/03_reviewed/` — reviewed files exported to CSV, each with a change log, and the hand-collected endorsements (`hand_collected/`), entered directly
 - `data/04_standardized/` — one standardized file per source, in the final-schema columns
 - `data/05_scoped/` — in-scope rows per source (`*_scoped.csv`) and the rows left out (`*_excluded.csv`)
 - `data/06_corrected/` — scoped rows with source corrections applied
 - `data/07_matched/` — corrected rows with `endorser_id` and `endorser_type` from the officeholder roster
 - `data/08_source_final/` — one final file per source: in-scope rows with standardized names and fields filled or recoded from the reference tables
-- `data/09_merged/` — the four sources merged, one row per endorsement
+- `data/09_merged/` — the five sources merged, one row per endorsement
 - `data/10_final/` — the final dataset (`endorsements.csv`)
 - `data/lookups/reference/` — reference tables released with the data (candidates,
   contests, congressional leaders, endorser IDs, officeholders, states,
@@ -88,7 +88,7 @@ fs::dir_tree(path = ".", recurse = 1, type = "directory", regexp = "\\.git|\\.Rp
 - `scripts/05_correct/` — one script per source applying its corrections file
 - `scripts/06_match/` — one script per source matching endorsers to the officeholder roster
 - `scripts/07_final_clean/` — one final-clean script per source
-- `scripts/08_merge/` — merges the four sources' final files
+- `scripts/08_merge/` — merges the five sources' final files
 - `scripts/09_final_clean/` — final clean of the merged file (weights, post-primary flag, endorsement IDs, endorser ID table)
 - `scripts/lookups/` — builds and checks the lookup tables
 - `scripts/functions/` — shared functions (e.g. `standardize_state()`,
@@ -104,6 +104,7 @@ This project compiles data from the following sources (see `docs/data_sources.md
 2. **FiveThirtyEight (538)** — endorsement data shared by Nathaniel Rakich; 1972–2012 contests
 3. **Democracy in Action** — Eric M. Appleman's endorsement pages; 2004–2020 contests
 4. **Ballotpedia** — presidential endorsement pages; 2012–2024 contests
+5. **Hand-collected endorsements** — endorsements missing from the other sources, entered from news reports and press releases; 2016R (3 rows)
 
 The FiveThirtyEight raw file was shared through personal correspondence and is not
 included in this repository. Its intermediate files (standardized, scoped, corrected and matched) are likewise excluded; the cleaning script stops with a message if the raw file is absent. Its rows are included in the final dataset; the raw file is available on request from FiveThirtyEight.

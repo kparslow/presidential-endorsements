@@ -13,13 +13,16 @@ understanding who they endorse and when they endorse.
 
 ## Project Status
 
-*Version 1.1* (adds the endorser’s party, `endorser_party`, to version
-1.0). The final dataset is `data/10_final/endorsements.csv`: 4,329 rows
-(4,328 endorsements and 1 withdrawal) by governors, U.S. senators, U.S.
-representatives and non-voting delegates in 21 Democratic and Republican
-nomination contests, 1972–2024, with 1,946 endorsers listed in
+*In development, after version 1.1.1*: codes the party of three
+unattributed endorsers, removes one misidentified endorser, adds or
+corrects dates for 2016 and 2024 endorsements, and adds a fifth source
+of hand-collected endorsements. The final dataset is
+`data/10_final/endorsements.csv`: 4,332 rows (4,331 endorsements and 1
+withdrawal) by governors, U.S. senators, U.S. representatives and
+non-voting delegates in 21 Democratic and Republican nomination
+contests, 1972–2024, with 1,946 endorsers listed in
 `data/lookups/reference/endorser_ids.csv`. Its variables and coverage
-are described in `docs/codebook.md`; how it was built from the four
+are described in `docs/codebook.md`; how it was built from the five
 sources is documented in `docs/data_sources.md` and
 `docs/final_schema.md`.
 
@@ -110,9 +113,10 @@ The scope is applied with these rules:
   edited
 - `data/01_extracted/` — endorsements extracted from the HTML sources to
   CSV
-- `data/02_review/` — Excel review copies, the only files edited by hand
+- `data/02_review/` — Excel review copies, edited by hand
 - `data/03_reviewed/` — reviewed files exported to CSV, each with a
-  change log
+  change log, and the hand-collected endorsements (`hand_collected/`),
+  entered directly
 - `data/04_standardized/` — one standardized file per source, in the
   final-schema columns
 - `data/05_scoped/` — in-scope rows per source (`*_scoped.csv`) and the
@@ -123,7 +127,7 @@ The scope is applied with these rules:
 - `data/08_source_final/` — one final file per source: in-scope rows
   with standardized names and fields filled or recoded from the
   reference tables
-- `data/09_merged/` — the four sources merged, one row per endorsement
+- `data/09_merged/` — the five sources merged, one row per endorsement
 - `data/10_final/` — the final dataset (`endorsements.csv`)
 - `data/lookups/reference/` — reference tables released with the data
   (candidates, contests, congressional leaders, endorser IDs,
@@ -147,7 +151,7 @@ The scope is applied with these rules:
 - `scripts/06_match/` — one script per source matching endorsers to the
   officeholder roster
 - `scripts/07_final_clean/` — one final-clean script per source
-- `scripts/08_merge/` — merges the four sources’ final files
+- `scripts/08_merge/` — merges the five sources’ final files
 - `scripts/09_final_clean/` — final clean of the merged file (weights,
   post-primary flag, endorsement IDs, endorser ID table)
 - `scripts/lookups/` — builds and checks the lookup tables
@@ -170,6 +174,9 @@ issues, and cleaning steps for each):
 3.  **Democracy in Action** — Eric M. Appleman’s endorsement pages;
     2004–2020 contests
 4.  **Ballotpedia** — presidential endorsement pages; 2012–2024 contests
+5.  **Hand-collected endorsements** — endorsements missing from the
+    other sources, entered from news reports and press releases; 2016R
+    (3 rows)
 
 The FiveThirtyEight raw file was shared through personal correspondence
 and is not included in this repository. Its intermediate files

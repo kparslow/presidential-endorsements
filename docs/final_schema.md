@@ -15,8 +15,9 @@ they won. Former officeholders, candidates who have not yet won, and party offic
 and reviewed source files and are removed when each source is scoped (`data/05_scoped/`, with the rows left out in `<source>_excluded.csv`); later versions will extend the scope.
 See Open Harmonization Decisions (Endorser scope) for the rules and the reasons.
 
-This schema is the structure of the final dataset. Each source reaches it in
-stages, and each stage adds the fields it can fill:
+This schema is the structure of the final dataset. Sources 1–4 reach it in
+stages, and each stage adds the fields it can fill. Source 5 (hand-collected
+endorsements) is entered in the schema's formats and joins at final clean:
 
 | Stage | Output | Fields added or filled |
 | --- | --- | --- |
@@ -24,7 +25,7 @@ stages, and each stage adds the fields it can fill:
 | Define scope | `data/05_scoped/` | No new fields; keeps in-scope rows (the rest go to `<source>_excluded.csv`); rows the rules classify wrongly are set in `scope_overrides.csv` (Sources 1 and 4) |
 | Corrections | `data/06_corrected/` | No new fields; values corrected from `corrections_<source>.csv` |
 | Match | `data/07_matched/` | `endorser_id`, `endorser_type`, and the working field `match_method` (`"auto"` or `"review"`); a row recording several unnamed endorsers is split into one row per `U#####` ID |
-| Final clean | `data/08_source_final/` | `endorser` set to the roster's standardized name (source name in `src_endorser_raw`); `district` from the roster term; blank `endorser_state` and `endorser_description` filled from it; `endorser_region` and `home_state_endorsement` from the reference tables (a source's own values kept as `src_` columns); roster delegates' `endorser_description` set to "Delegate to Congress"; one row per endorsement within a source (Sources 2 and 4; dropped rows listed in `src_duplicate_rows`); `previous_endorsee` and `switch_type` coded; `match_method` dropped |
+| Final clean | `data/08_source_final/` | `endorser` set to the roster's standardized name (source name in `src_endorser_raw`); `district` from the roster term; blank `endorser_state` and `endorser_description` filled from it; `endorser_region` and `home_state_endorsement` from the reference tables (a source's own values kept as `src_` columns); roster delegates' `endorser_description` set to "Delegate to Congress"; one row per endorsement within a source (Sources 2 and 4; dropped rows listed in `src_duplicate_rows`); `previous_endorsee` and `switch_type` coded; `match_method` dropped. Source 5: entered values checked against the roster |
 | Merge | `data/09_merged/` | `also_in_sources` and `notes`; blank `endorsement_evidence`, `weight`, `endorser_ideology` and `ideological_distance` filled from the rows not kept; `previous_endorsee` and `switch_type` recoded from the merged rows; `src_` columns dropped |
 | Merged final clean | `data/10_final/` | `weight` and `weight_category` (Appendix B, the same rule for every source); `post_primary`; `endorser_party`; `endorsement_id`; columns in the schema's order; `data/lookups/reference/endorser_ids.csv` written |
 
@@ -63,8 +64,8 @@ be usable in the final dataset.
 | `record_type` | string | `"endorsement"` or `"withdrawal"` | Each row records something an endorser did. `"endorsement"`: a public declaration of support. `"withdrawal"`: a public withdrawal of support reported by a source (e.g. AFSCME withdrawing its endorsement of Dean, 2004-02-07, while he was still running). Support that lapses because a candidate leaves the race is not a row; switches are recorded on the new endorsement (`previous_endorsee`, `switch_type`). Source 2's negative-count rows are classified at its final clean (see Open Decisions); one is kept as a withdrawal (Johanns–Quayle, 1999-05-07) |
 | `previous_endorsee` | string, nullable | For an `"endorsement"` row, the candidate the same endorser endorsed most recently before it in the same contest | Coded at each source's final clean from the endorser's endorsements (same `endorser_id`, same `contest_id`) in order: by date; on the same day, the candidate who left the race first comes first (`exit_date` in `candidates.csv`; the nominee leaves last); when a row is undated, by exit date alone. Switches a source states (Source 3 `src_switch_direction`) are checked against this order, not used in its place. `NA` for an endorser's first endorsement in a contest, when the latest earlier row names the same candidate, and for unattributed endorsers (`U#####`). After the merge, every switch is recoded from the merged rows in the same order (see Withdrawals and switches, Update 2026-12-23) |
 | `switch_type` | string, nullable | How the endorser came to switch, for rows with a `previous_endorsee` | Checked in this order: `"after_withdrawal"` if a kept `"withdrawal"` row by the same endorser for the previous endorsee falls between the two endorsements; `"after_exit"` if this endorsement is dated on or after the previous endorsee's `exit_date` (`candidates.csv`), has a month-only date in the month of that exit, is undated (ordered after the previous endorsee by exit date), or the previous endorsee never entered the race (`declared = FALSE`); `"defection"` otherwise, including a switch away from the eventual nominee. `NA` when there is no `previous_endorsee` |
-| `source_dataset` | string | Which raw source this row originated from (e.g., `"Cohen et al. 2008"`, `"FiveThirtyEight"`) | Essential for provenance. When an endorsement appears in several sources, this is the source of the row kept (see Source Precedence) |
-| `source_row_key` | string | Identifies the row in its source file, as `"<source or file>:<row>"`, e.g. `"party_decides:4372"`, `"fivethirtyeight:1200"`, `"dia_2008_officials:46"` | Assigned at standardizing and kept in the final dataset for provenance. A row split at Match into unattributed endorsers gets one key per endorser, `"<key>-1"`, `"<key>-2"`, ... (e.g. `"party_decides:2487-1"`). When duplicates are merged, it is the key of the row kept. The per-source corrections files (`corrections_<source>.csv`) identify rows by this key (their `source_row_key` column) |
+| `source_dataset` | string | Which raw source this row originated from (`"Cohen et al. 2008"`, `"FiveThirtyEight"`, `"Democracy in Action"`, `"Ballotpedia"` or `"Hand-collected"`) | Essential for provenance. When an endorsement appears in several sources, this is the source of the row kept (see Source Precedence) |
+| `source_row_key` | string | Identifies the row in its source file, as `"<source or file>:<row>"`, e.g. `"party_decides:4372"`, `"fivethirtyeight:1200"`, `"dia_2008_officials:46"`, `"hand_collected:1"` | Assigned at standardizing (Source 5: from the `row_id` entered) and kept in the final dataset for provenance. A row split at Match into unattributed endorsers gets one key per endorser, `"<key>-1"`, `"<key>-2"`, ... (e.g. `"party_decides:2487-1"`). When duplicates are merged, it is the key of the row kept. The per-source corrections files (`corrections_<source>.csv`) identify rows by this key (their `source_row_key` column) |
 | `also_in_sources` | string, nullable | Other sources that list the same endorsement, separated by `"; "` | Filled during de-duplication; `NA` if only one source lists it |
 | `endorsement_evidence` | string (URL or citation) | Citation or link to the original public evidence of the endorsement — e.g., a news article or press release announcing it | Distinct from `source_dataset`; Source 2: the citation in its source column, which may name a dataset rather than an article. |
 
@@ -83,7 +84,7 @@ means the dataset doesn't force other sources to fabricate values they don't hav
 | `ideological_distance` | numeric | Distance between endorser and endorsee ideology | |
 | `home_state_endorsement` | boolean | Whether endorser is from endorsee's home state | `TRUE` when `endorser_state` is the endorsee's `home_state` in `candidates.csv`; set at final clean for every source; Source 1's own value is kept in `src_home_state_endorsement` |
 | `date_raw` | string | Date as written in the source, before parsing | Real dates as `YYYY-MM-DD`; text kept as written (e.g. Source 1 "pre-October 22nd") |
-| `notes` | string, nullable | Details from other sources that the merged row does not otherwise keep | Set at the merge; parts separated by `" \| "`: source footnotes from `data/lookups/crosswalks/merge_notes.csv` (`"<source> footnote: ..."`), then, for each overlapping row not kept, its date and evidence where they differ from the kept row's (`"<source> (<source_row_key>): date YYYY-MM-DD; evidence <link>"`). `NA` when neither applies |
+| `notes` | string, nullable | Details from other sources that the merged row does not otherwise keep | Set at the merge; parts separated by `" \| "`: source footnotes from `data/lookups/crosswalks/merge_notes.csv` (`"<source> footnote: ..."`, or a comment on how the endorsement was coded), then, for each overlapping row not kept, its date and evidence where they differ from the kept row's (`"<source> (<source_row_key>): date YYYY-MM-DD; evidence <link>"`). `NA` when neither applies |
 
 ---
 
@@ -212,7 +213,7 @@ source, one row is kept, chosen in this order:
 2. If tied, the row with more endorser detail (`endorser_state`, `district`, `endorser_description`
    filled).
 3. If still tied, the source listed first: Source 1 (Cohen et al.), Source 2 (FiveThirtyEight),
-   Source 3 (Democracy in Action), Source 4 (Ballotpedia).
+   Source 3 (Democracy in Action), Source 4 (Ballotpedia), Source 5 (hand-collected).
 
 The other sources are recorded in `also_in_sources`. This rule also applies to the 1980–2004
 overlap between Sources 1 and 2.
@@ -494,6 +495,14 @@ tracked here so they don't get lost:
         numeric party code, stays in `src_` columns. `endorser_type` comes
         from the officeholder roster, and `weight_category` is a separate,
         finer field recording the Appendix B category behind each weight.
+- [x] **Endorsements missing from every source**
+      - **Decision (2026-12-27):** Added as Source 5, a file entered by hand
+        with evidence for each row, rather than through the corrections
+        files, which change or drop a source's rows but do not add any.
+        `source_dataset` is `"Hand-collected"`. The first rows are three
+        2016R endorsements found while checking other rows; see
+        `docs/data_sources.md`, Source 5, for the limits this puts on
+        switch counts.
 - [x] **Text dates that give a bound** (Source 1: "pre-October 22nd",
       "post-October 6th"; 11 rows): keep as `NA`, record a range
       (`date_earliest`/`date_latest`), or add researched dates through a
