@@ -747,8 +747,8 @@ All four pages are UTF-8. No rows are flagged `parsed_ok = FALSE`.
       endorsement of Rubio (2016-02-05, after he left office on 2016-01-11),
       and the master table's Chris Murphy endorsement of Perry (a South Carolina
       state representative, not the Connecticut congressman)
-- [x] Apply source corrections (`corrections_source4_ballotpedia.csv`, 206 lines for
-      103 rows, including states for five master-table rows, Labrador's 2016
+- [x] Apply source corrections (`corrections_source4_ballotpedia.csv`, 238 lines for
+      117 rows, including states for five master-table rows, Labrador's 2016
       page row naming Kasich, Wagner's date, two endorsees the master
       table exchanged (Bilirakis and Mike Bishop, 2016R), and dates added or made exact on
       2026-12-27 and 2026-12-28; see Source Corrections, Dates): 2,773 rows
@@ -786,7 +786,7 @@ All four pages are UTF-8. No rows are flagged `parsed_ok = FALSE`.
 ## Source 5: Hand-Collected Endorsements
 
 **Acquisition Status:** Entered by hand (ongoing)
-**Processing Status:** Final clean complete (2026-12-27;
+**Processing Status:** Final clean complete (2026-12-28;
 `scripts/07_final_clean/final_clean_source5_hand_collected.R` →
 `data/08_source_final/source5_hand_collected_final.csv`)
 
@@ -794,8 +794,9 @@ All four pages are UTF-8. No rows are flagged `parsed_ok = FALSE`.
 **File name(s):** `data/03_reviewed/hand_collected/hand_collected_endorsements.csv`
 **Compiled by:** Katherine Parslow, from news reports and campaign press
 releases; each row gives its evidence
-**Contests covered:** 2008R (1 row: Walden endorsing McCain) and 2016R (3
-rows: Bryant and Pence endorsing Cruz, Peter King endorsing Rubio)
+**Contests covered:** 2008R (1 row: Walden endorsing McCain), 2016D (1 row:
+Grijalva endorsing Clinton in January 2014) and 2016R (3 rows: Bryant and Pence
+endorsing Cruz, Peter King endorsing Rubio)
 **Purpose:** Adds in-scope endorsements that Sources 1–4 do not list.
 
 **How rows are entered.**
@@ -807,7 +808,8 @@ rows: Bryant and Pence endorsing Cruz, Peter King endorsing Rubio)
 - The final-clean script stops if the endorser did not hold a version 1 office
   on the date; if the name, office, description, party, state or district
   entered differs from the roster's; if the evidence is missing; or if the
-  date is not an exact day written `YYYY-MM-DD`.
+  date is not written `YYYY-MM-DD`, with `date_precision` `"day"` or, for the
+  date of the article cited, `"source"`.
 - `endorser_region` and `home_state_endorsement` come from the reference
   tables. The weight entered is checked against the Appendix B rule at the
   merged final clean. Switches are coded at the merge.
@@ -820,7 +822,7 @@ rows: Bryant and Pence endorsing Cruz, Peter King endorsing Rubio)
   by endorsers who switched. Adding only such rows overstates how often
   endorsers switch. Other in-scope 2016R endorsements appear to be missing
   from every source (e.g. Phil Roe, John Kline and Adam Kinzinger for Rubio;
-  Eddie Baza Calvo for Cruz). 2016R should be checked against a complete list
+  Eddie Baza Calvo for Cruz). The 2016D row (Grijalva) was found the same way. 2016R should be checked against a complete list
   before switches in that contest are analyzed.
 
 ---
@@ -1091,13 +1093,14 @@ Sources 1–4; see Source 5 for its own.
 **Script:** `scripts/08_merge/merge_sources.R` (its header comment gives the
 steps).
 **Output:** `data/09_merged/merged_endorsements.csv`.
-**Status:** complete (2026-12-27): 4,332 rows (4,331 endorsements, 1
+**Status:** complete (2026-12-27): 4,333 rows (4,332 endorsements, 1
 withdrawal), 1,946 endorsers, 21 contests.
 
 **How rows are merged.**
 - Rows with the same `endorser_id`, `endorsee`, `contest_id` and
   `record_type` are one endorsement, unless the endorser endorsed another
-  candidate between them (Blackburn, 2008R, kept as two Romney rows). One row
+  candidate between them (Blackburn, 2008R, kept as two Romney rows; Grijalva,
+  2016D, kept as two Clinton rows). One row
   is kept by the Source Precedence rule (`docs/final_schema.md`); the others
   are named in `also_in_sources`.
 - Date conflicts are decided in `data/lookups/crosswalks/merge_date_review.csv`
@@ -1118,7 +1121,7 @@ withdrawal), 1,946 endorsers, 21 contests.
   coded (Eshoo and Wagner, whose first endorsements have no announcement on
   record; Peltola, who in July 2024 denied having endorsed Biden; DeFazio, who
   supported Clinton but declined to endorse her as a superdelegate).
-- Switches are recoded from the merged rows: 569 (502 `after_exit`, 66
+- Switches are recoded from the merged rows: 570 (502 `after_exit`, 67
   `defection`, 1 `after_withdrawal`), including switches split across
   sources. A month-only date in the month the previous endorsee left is
   `after_exit`, as at final clean. Two source codings are replaced: Johanns's Bush endorsement becomes
@@ -1131,9 +1134,9 @@ withdrawal), 1,946 endorsers, 21 contests.
 | 2. FiveThirtyEight | 3,003 | 1,633 |
 | 3. Democracy in Action | 757 | 228 |
 | 4. Ballotpedia | 1,349 | 1,092 |
-| 5. Hand-collected | 4 | 4 |
+| 5. Hand-collected | 5 | 5 |
 
-2,237 rows are in one source, 2,034 in two and 61 in three.
+2,238 rows are in one source, 2,034 in two and 61 in three.
 
 **Checks run (2026-12-23; dates and offices rechecked 2026-12-27).**
 - Every endorsee is in `candidates.csv` for its contest; each `endorser_id`
@@ -1161,27 +1164,27 @@ withdrawal), 1,946 endorsers, 21 contests.
 gives the steps).
 **Output:** `data/10_final/endorsements.csv` (the final dataset) and
 `data/lookups/reference/endorser_ids.csv`.
-**Status:** complete (2026-12-27): 4,332 rows, 31 columns in the schema's
+**Status:** complete (2026-12-27): 4,333 rows, 31 columns in the schema's
 order.
 
 - **Weights** (Appendix B, the same rule for every source): Members of
-  Congress 0.4 (3,051 rows), Senator 0.6 (727), Governor 0.8 (439), House
+  Congress 0.4 (3,052 rows), Senator 0.6 (727), Governor 0.8 (439), House
   leader 0.6 (65), Senate leader 0.8 (26), Non-voting delegate to Congress
   0.2 (24). Leader posts come from `congressional_leaders.csv` by date. Where
   Source 1's own weight differs, it and Source 1's description are added to
   `notes` (22 rows).
 - **post_primary** (`settlement_date` in `contests.csv`): TRUE 493, FALSE
-  3,839, no blanks. 39 undated rows are set from a source label. 4 rows from the
+  3,840, no blanks. 30 undated rows are set from a source label. 4 rows from the
   2016 page have a month-only date in the settlement month (May 2016 for
   2016R, June 2016 for 2016D), set from the page's general-election label. An
   undated row with no label is FALSE when the endorsee left the race by the
   settlement date (Eshoo for Dodd, 2008D).
-- **endorsement_id**: 1 to 4,332 after sorting by `contest_id`, `date`
+- **endorsement_id**: 1 to 4,333 after sorting by `contest_id`, `date`
   (undated last), `endorsee`, `endorser` and `source_row_key`.
 - **endorser_party** (added 2026-12-23): the party of the roster term on the
   endorsement date (the term won for officeholders-elect; for undated rows,
   the evidence link's date or the term during the endorsee's candidacy).
-  Democrat 2,413, Republican 1,908, Independent 11, including 3 unattributed endorsers coded by inference. Four
+  Democrat 2,414, Republican 1,908, Independent 11, including 3 unattributed endorsers coded by inference. Four
   rows are recoded to Democrat: Puerto Rico's Popular Democrat and New
   Progressive delegates (Acevedo Vilá, Corrada del Río) and Scheuer's
   Democrat-Liberal term (New York).
@@ -1210,8 +1213,8 @@ Matching endorsers to the officeholder roster found further source errors:
 wrong states, descriptions naming an office held earlier or later, and
 endorsements made before the endorser took office or after they left it.
 
-**Dates (2026-12-27 and 2026-12-28).** 66 undated Source 4 rows and one Source 3
-row (Wagner for Bush) were dated, and 22 rows from
+**Dates (2026-12-27 and 2026-12-28).** 75 undated Source 4 rows and one Source 3
+row (Wagner for Bush) were dated, and 27 rows from
 the 2016 page with a month-only date were given an exact day or an article
 date, so that `post_primary` could be set from the date. Dates come from the
 row's own evidence link, other news reports and campaign press releases, and
@@ -1219,8 +1222,10 @@ Ballotpedia's "Republicans and their declared positions on Donald Trump,
 2016". `date_precision` is `"day"` where a report gives the day and
 `"source"` where only the article's date is known. Statements of support that
 stopped short of a formal endorsement are kept (Rand Paul and Roy Blunt for
-Trump, DeFazio for Clinton; see What counts as an endorsement). Ten evidence links were also
-corrected or added.
+Trump, DeFazio for Clinton; see What counts as an endorsement). Fourteen evidence links were also
+corrected or added. Jim Costa's endorsement of Clinton takes the publication
+date of a list by The Hill (2015-04-15) that was updated until June 2016, so
+he may have endorsed later.
 
 **Limits.** This was a targeted check, not an audit. Source 1 errors were
 found only where a Source 2 anomaly pointed to them; rows that look ordinary

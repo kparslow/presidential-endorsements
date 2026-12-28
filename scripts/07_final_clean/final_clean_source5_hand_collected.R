@@ -14,7 +14,8 @@
 # The rows are entered in the schema's formats, with the endorser's roster ID,
 # so the standardize, scope, correct and match stages are not needed. This
 # script does their checks instead: each endorser must hold a version 1 office
-# on the endorsement date, and each row must have evidence and an exact date.
+# on the endorsement date, and each row must have evidence and either an exact
+# date (date_precision "day") or the date of the article cited ("source").
 # The endorser's name, office, description, party, state and district are
 # entered by hand and checked against the roster term on the date; the script
 # stops if one differs or is blank where the roster has a value. The weight
@@ -50,7 +51,7 @@ stopifnot(
                 endorser_state, weight, date, date_precision, record_type,
                 endorsement_evidence)),
   !anyDuplicated(entered$row_id),
-  all(entered$date_precision == "day"),
+  all(entered$date_precision %in% c("day", "source")),
   all(entered$record_type %in% c("endorsement", "withdrawal")),
   # Dates must be YYYY-MM-DD (Excel can change them to M/D/YY when it saves)
   all(grepl("^\\d{4}-\\d{2}-\\d{2}$", entered$date)),

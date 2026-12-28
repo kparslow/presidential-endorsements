@@ -105,7 +105,7 @@ s4_labels    <- read_text(file.path(dir_source_final,
                                     "source4_ballotpedia_final.csv")) |>
   select(source_row_key, src_stage, src_page_section)
 
-stopifnot(nrow(merged) == 4332, !anyDuplicated(merged$source_row_key),
+stopifnot(nrow(merged) == 4333, !anyDuplicated(merged$source_row_key),
           all(merged$contest_id %in% contests$contest_id))
 
 # ---- 1. Weights -------------------------------------------------------------
@@ -327,7 +327,7 @@ final <- final |>
          endorsement_evidence, count, endorser_region, endorser_ideology,
          ideological_distance, home_state_endorsement, date_raw, notes)
 
-stopifnot(nrow(final) == 4332, !anyDuplicated(final$endorsement_id),
+stopifnot(nrow(final) == 4333, !anyDuplicated(final$endorsement_id),
           !anyNA(select(final, endorsement_id, contest_id, year, party,
                         endorsee, endorser, endorser_id, endorser_description,
                         endorser_type, endorser_state, date_precision,
