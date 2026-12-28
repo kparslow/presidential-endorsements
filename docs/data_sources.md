@@ -1012,6 +1012,70 @@ data. With a constant of −1.02, the median gap from the values in the file is
 
 ---
 
+## DIME CFscores
+
+**File:** `data/00_raw/dime/dime_recipients_1979_2024.csv.gz` (479,502 rows; one row
+per candidate or committee, office and election cycle, 1980–2024). It is not in the
+repository because of its size (30 MB). The scores used are in
+`data/lookups/reference/dime_cfscores.csv`.
+**Downloaded:** 2026-12-28 from https://data.stanford.edu/dime (version 4.0;
+Open Data Commons Attribution License).
+**Purpose:** One left–right scale for governors and members of Congress. It is
+not a source of endorsements.
+
+**Score used.** `recipient.cfscore`, one score per person for their whole career.
+DIME also has a score for each election cycle. It is not used, because most
+governors were not raising money in the year they endorsed: of 348 governor
+rows checked, 154 had a score for that cycle.
+
+**Match** (`scripts/lookups/make_dime_cfscores.R`). DIME identifies people by
+`bonica.rid`.
+- Members of Congress (1,575 endorsers): Bioguide ID to ICPSR code in Voteview, then
+  ICPSR code to `bonica.rid`.
+- Governors, and members whose ICPSR code is missing or wrong in DIME (249
+  endorsers): matched on name and state and checked by hand, in
+  `data/lookups/crosswalks/dime_ids.csv`. A governor's race for governor is
+  preferred; 53 governor rows use the record of another office because DIME has
+  no such race for them. Where one governor has several records, the one with
+  the most donors is used.
+- One person has one record, so the score is the same whichever office they
+  endorsed from. Rick Scott and Pete Ricketts have separate records for
+  governor and senator; the governor's is used. Jim Justice has the record of
+  his 2024 Republican Senate race, because he endorsed as a Republican.
+
+**Rows without a score (173).**
+- 130 rows: no record. DIME starts with the 1980 election, and its governor
+  races in effect with 1990. From 1996 on, 284 of 293 governor rows have a score;
+  before, 63 of 148.
+- 27 rows: the record combines two relatives, with over 10% of the donors
+  belonging to the other person: Mac and Mike Collins, John Duncan Sr. and
+  Jimmy Duncan, Dale and Dan Kildee, Connie Mack III (and IV, who has another
+  record), Yvette Clarke (with her mother, Una Clarke) and Matt Mead (with his mother,
+  Mary Mead).
+- 13 rows: fewer than 25 donors.
+- 3 rows: unattributed representatives.
+
+**Known issues.** Scores are kept as DIME publishes them.
+- A career score covers both parties of someone who changed party. Jeff Van Drew's
+  2019 endorsement as a Democrat has 1.164, and John B. Anderson's of 1976, as a
+  Republican, has −0.590, from his 1980 independent campaign. `endorser_nominate`
+  has a score for each party.
+- Some scores are at odds with the person's record: Bob Carr (Democrat, MI) 1.119,
+  Michael Dukakis (Democrat) 0.272, and Chris Christie (Republican) 0.131, where his
+  races for governor score 0.40 to 0.45. Edwin Edwards's 0.409 is from one 2014 House race.
+- 101 rows have a score on the other party's side of zero, mostly conservative
+  Democrats, moderate Republicans and members who changed party.
+- CFscores come from donations and NOMINATE from votes. Over the 3,836 rows with
+  both they correlate at 0.94, but within a party (one row per person) at 0.40 for
+  Democrats and 0.72 for Republicans.
+
+**Citation:**
+> Bonica, Adam. 2024. *Database on Ideology, Money in Politics, and Elections:
+> Public version 4.0*. Stanford, CA: Stanford University Libraries.
+> https://data.stanford.edu/dime.
+
+---
+
 ## Endorser Matching
 
 **Scripts:** `scripts/06_match/match_<source>.R`, one per source, each calling
@@ -1243,7 +1307,7 @@ withdrawal), 1,953 endorsers, 21 contests.
 gives the steps).
 **Output:** `data/10_final/endorsements.csv` (the final dataset) and
 `data/lookups/reference/endorser_ids.csv`.
-**Status:** complete (2026-12-28): 4,371 rows, 33 columns in the schema's
+**Status:** complete (2026-12-28): 4,371 rows, 34 columns in the schema's
 order.
 
 - **Weights** (Appendix B, the same rule for every source): Members of
@@ -1271,6 +1335,9 @@ order.
   scores for 3,912 of the 3,930 rows by members of Congress (3,910 for
   `endorser_nokken_poole`; see Voteview
   Ideology Scores).
+- **endorser_cfscore** (added 2026-12-28): DIME career CFscores for 4,198 rows
+  (347 of 441 by governors, 3,851 of 3,930 by members of Congress); see DIME
+  CFscores.
 - **endorser_ids.csv**: 1,953 endorsers (1,713 Bioguide IDs, 237 generated,
   3 unattributed).
 

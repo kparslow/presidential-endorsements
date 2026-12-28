@@ -17,11 +17,12 @@ understanding who they endorse and when they endorse.
 unattributed endorsers, removes one misidentified endorser and two
 endorsements recorded in error, adds or corrects dates for 2008, 2012,
 2016 and 2024 endorsements, adds a fifth source of hand-collected
-endorsements, and adds NOMINATE ideology scores for members of Congress.
-The final dataset is `data/10_final/endorsements.csv`: 4,371 rows (4,370
-endorsements and 1 withdrawal) by governors, U.S. senators, U.S.
-representatives and non-voting delegates in 21 Democratic and Republican
-nomination contests, 1972–2024, with 1,953 endorsers listed in
+endorsements, and adds NOMINATE ideology scores for members of Congress
+and CFscores for governors and members of Congress. The final dataset is
+`data/10_final/endorsements.csv`: 4,371 rows (4,370 endorsements and 1
+withdrawal) by governors, U.S. senators, U.S. representatives and
+non-voting delegates in 21 Democratic and Republican nomination
+contests, 1972–2024, with 1,953 endorsers listed in
 `data/lookups/reference/endorser_ids.csv`. Its variables and coverage
 are described in `docs/codebook.md`; how it was built from the five
 sources is documented in `docs/data_sources.md` and
@@ -110,7 +111,8 @@ The scope is applied with these rules:
 
 - `data/00_raw/` — source files as acquired, one folder per source
   (`party_decides/`, `fivethirtyeight/`, `dia/`, `ballotpedia/`) and
-  Voteview’s member scores (`voteview/`); never edited
+  Voteview’s member scores (`voteview/`); never edited. The DIME file
+  (`dime/`) is not in the repository; see `docs/data_sources.md`
 - `data/01_extracted/` — endorsements extracted from the HTML sources to
   CSV
 - `data/02_review/` — Excel review copies, edited by hand
@@ -130,12 +132,12 @@ The scope is applied with these rules:
 - `data/09_merged/` — the five sources merged, one row per endorsement
 - `data/10_final/` — the final dataset (`endorsements.csv`)
 - `data/lookups/reference/` — reference tables released with the data
-  (candidates, contests, congressional leaders, endorser IDs,
-  officeholders, states, unattributed endorsers)
+  (candidates, contests, congressional leaders, DIME CFscores, endorser
+  IDs, officeholders, states, unattributed endorsers)
 - `data/lookups/crosswalks/` — tables that translate source values into
   standard ones (candidate names, nicknames, standardized endorser
-  names, source corrections) and the Excel review files for scope and
-  matching decisions
+  names, DIME IDs, source corrections) and the Excel review files for
+  scope and matching decisions
 - `docs/` — the codebook for the final dataset (`codebook.md`), data
   source documentation (`data_sources.md`), the final dataset schema
   (`final_schema.md`) and the manual review protocol
@@ -243,6 +245,12 @@ If you use the ideology scores `endorser_nominate` or
 - Lewis, Jeffrey B., Keith Poole, Howard Rosenthal, Adam Boche, Aaron
   Rudkin, and Luke Sonnet. 2026. *Voteview: Congressional Roll-Call
   Votes Database*. <https://voteview.com/>.
+
+If you use `endorser_cfscore`, also cite:
+
+- Bonica, Adam. 2024. *Database on Ideology, Money in Politics, and
+  Elections: Public version 4.0*. Stanford, CA: Stanford University
+  Libraries. <https://data.stanford.edu/dime>.
 
 Full citations for each source are in `docs/data_sources.md`.
 

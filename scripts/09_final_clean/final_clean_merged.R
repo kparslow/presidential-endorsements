@@ -3,8 +3,8 @@
 #
 # Purpose: Final clean of the merged file: the fields the schema assigns after
 #          the merge (weight, weight_category, post_primary, endorser_party,
-#          endorser_nominate, endorser_nokken_poole, endorsement_id),
-#          the schema's column order, and the endorser ID table.
+#          endorser_nominate, endorser_nokken_poole, endorser_cfscore,
+#          endorsement_id), the schema's column order, and the endorser ID table.
 #
 # Input:  data/09_merged/merged_endorsements.csv
 #         data/08_source_final/source1_party_decides_final.csv (Source 1's
@@ -17,6 +17,8 @@
 #         data/lookups/reference/contests.csv (settlement_date)
 #         data/lookups/reference/candidates.csv (candidacy windows)
 #         data/00_raw/voteview/HSall_members.csv (NOMINATE scores)
+#         data/lookups/reference/dime_cfscores.csv (CFscores; built by
+#           scripts/lookups/make_dime_cfscores.R)
 # Output: data/10_final/endorsements.csv
 #         data/lookups/reference/endorser_ids.csv
 #
@@ -77,6 +79,10 @@
 #      Whole, and so be scored, only in some Congresses. Empty for governors (including those who
 #      served in Congress at another time), the unattributed endorsers, and
 #      delegates Voteview never scores (decision 2026-12-28).
+#   2d. endorser_cfscore: DIME's career CFscore, joined on endorser_id. One
+#      score per person, for governors and members of Congress alike. Empty
+#      when DIME has no usable record; the reasons are in dime_ids.csv
+#      (decision 2026-12-28).
 #   3. endorsement_id: 1, 2, ... after sorting by contest_id, date (undated
 #      last), endorsee, endorser and source_row_key, so the IDs are the same
 #      on every run while the data do not change.
@@ -110,6 +116,8 @@ unattributed <- read_text(file.path(dir_reference,
                                     "unattributed_endorsers.csv")) |>
   distinct(endorser_id, unattributed_party = party)
 candidates   <- read_text(file.path(dir_reference, "candidates.csv"))
+cfscores     <- read_text(file.path(dir_reference, "dime_cfscores.csv")) |>
+  select(endorser_id, endorser_cfscore = cfscore)
 s1_desc      <- read_text(file.path(dir_source_final,
                                     "source1_party_decides_final.csv")) |>
   select(source_row_key, src_endorser_description)
@@ -421,6 +429,19 @@ member_scores |>
          endorser_nominate) |>
   print(n = Inf, width = Inf)
 
+# ---- 2d. CFscores -----------------------------------------------------------
+final <- final |>
+  left_join(cfscores, by = "endorser_id", relationship = "many-to-one")
+
+cat("\n=== CFscores:", sum(!is.na(final$endorser_cfscore)), "===\n")
+final |>
+  group_by(endorser_type, endorser_party) |>
+  summarise(rows = n(), with_cfscore = sum(!is.na(endorser_cfscore)),
+            mean_cfscore = round(mean(as.numeric(endorser_cfscore),
+                                      na.rm = TRUE), 2),
+            .groups = "drop") |>
+  print(n = Inf)
+
 # ---- 3. endorsement_id ------------------------------------------------------
 final <- final |>
   arrange(contest_id, is.na(date), date, endorsee, endorser, source_row_key) |>
@@ -436,7 +457,7 @@ final <- final |>
          source_dataset, source_row_key, also_in_sources,
          endorsement_evidence, count, endorser_region, endorser_ideology,
          ideological_distance, endorser_nominate, endorser_nokken_poole,
-         home_state_endorsement, date_raw, notes)
+         endorser_cfscore, home_state_endorsement, date_raw, notes)
 
 stopifnot(nrow(final) == 4371, !anyDuplicated(final$endorsement_id),
           !anyNA(select(final, endorsement_id, contest_id, year, party,

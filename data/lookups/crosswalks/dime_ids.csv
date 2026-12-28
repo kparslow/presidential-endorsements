@@ -1,0 +1,370 @@
+﻿endorser_id,endorser,endorser_state,bonica_rid,status,note
+A000121,George Allen,VA,cand1236,matched,"No governor race in DIME; record from: U.S. House, U.S. Senate"
+A000195,John B. Anderson,IL,cand98685,matched,1980 presidential race
+A000202,Wendell R. Anderson,MN,cand119840,matched,No governor race in DIME; record from: U.S. Senate
+A000359,Aníbal Acevedo Vilá,PR,cand56399,matched,No ICPSR code in DIME; matched on name and state
+A000360,Lamar Alexander,TN,cand1577,matched,"No governor race in DIME; record from: U.S. Senate, president"
+B000081,John Baldacci,ME,cand1365,matched,
+B000141,Walter S. Baring Jr.,NV,,not_in_dime,
+B000351,Henry Bellmon,OK,,not_in_dime,
+B000401,Lloyd Bentsen,TX,,not_in_dime,
+B000518,Rod Blagojevich,IL,cand1442,matched,
+B000538,James J. Blanchard,MI,cand180554,matched,
+B000548,Ray Blanton,TN,,not_in_dime,
+B000551,Vicente T. Blaz,GU,cand41713,matched,No ICPSR code in DIME; matched on name and state
+B000611,Kit Bond,MO,cand768,matched,No governor race in DIME; record from: U.S. Senate
+B000798,Joseph E. Brennan,ME,cand717,matched,
+B000851,Bill Brock,TN,cand105519,matched,1994 Senate race in Maryland
+B000953,Sam Brownback,KS,cand1360,matched,
+B000993,Richard Bryan,NV,cand811,matched,No governor race in DIME; record from: U.S. Senate
+B001111,Omar Burleson,TX,,not_in_dime,
+B001158,Sala Burton,CA,,not_in_dime,
+B001233,Evan Bayh,IN,cand1640,matched,No governor race in DIME; record from: U.S. Senate
+B001320,Laphonza Butler,CA,,not_in_dime,
+C000079,Carroll A. Campbell Jr.,SC,cand400,matched,No governor race in DIME; record from: U.S. House
+C000143,Hugh Carey,NY,,not_in_dime,
+C000201,Tim Lee Carter,KY,,not_in_dime,
+C000228,Robert R. Casey,TX,,not_in_dime,
+C000243,Mike Castle,DE,cand1266,matched,"No governor race in DIME; record from: U.S. House, U.S. Senate"
+C000512,James Colgate Cleveland,NH,,not_in_dime,
+C000640,Mac Collins,GA,,pooled,"DIME pools him with his son, Mike Collins (cand1279)"
+C000788,Baltasar Corrada del Río,PR,cand52468,matched,No ICPSR code in DIME; matched on name and state
+C001042,Jon Corzine,NJ,cand1571,matched,
+C001067,Yvette Clarke,NY,,pooled,"DIME pools her with her mother, Una Clarke, a New York City council member (cand194619)"
+C001083,John Carney,DE,cand1104,matched,
+C001111,Charlie Crist,FL,cand106118,matched,
+C001129,Mike Collins,GA,,pooled,"DIME pools him with his father, Mac Collins (cand1279)"
+D000168,Nathan Deal,GA,cand1281,matched,
+D000209,Ron de Lugo,VI,cand53083,matched,No ICPSR code in DIME; matched on name and state
+D000294,Mike DeWine,OH,cand606,matched,
+D000533,Jimmy Duncan,TN,,pooled,"DIME pools him with his father, John Duncan Sr. (cand767)"
+D000534,John Duncan Sr.,TN,,pooled,"DIME pools him with his son, Jimmy Duncan (cand767)"
+D000558,Pete du Pont,DE,cand100153,matched,No governor race in DIME; record from: president
+D000596,Mark Dayton,MN,cand1568,matched,
+D000621,Ron DeSantis,FL,cand41326,matched,
+E000018,James Eastland,MS,,not_in_dime,
+E00004,Jay Hammond,AK,,not_in_dime,
+E00005,Bill Sheffield,AK,,not_in_dime,
+E00006,Steve Cowper,AK,,not_in_dime,
+E000067,Edwin Edwards,LA,cand191149,matched,2014 House race only
+E00011,Mike Dunleavy,AK,cand122798,matched,
+E00018,Don Siegelman,AL,cand105990,matched,
+E00019,Robert J. Bentley,AL,cand158462,matched,
+E00020,Kay Ivey,AL,cand158473,matched,
+E000236,Daniel J. Evans,WA,cand582,matched,No governor race in DIME; record from: U.S. Senate
+E00024,Bill Clinton,AR,cand3333,matched,Primary campaign record; the general election has its own (cand3333nominee)
+E00026,Mike Huckabee,AR,cand100450,matched,
+E00027,Mike Beebe,AR,cand5701,matched,
+E00028,Sarah Huckabee Sanders,AR,cand159551,matched,
+E00032,Bruce Babbitt,AZ,cand100183,matched,No governor race in DIME; record from: president
+E00034,Rose Mofford,AZ,,not_in_dime,
+E00035,Fife Symington,AZ,cand6342,matched,
+E00036,Jane Dee Hull,AZ,cand6084,matched,
+E00037,Janet Napolitano,AZ,cand6728,matched,
+E00038,Jan Brewer,AZ,cand5887,matched,
+E00040,Katie Hobbs,AZ,cand160276,matched,
+E00042,Jerry Brown,CA,cand162602,matched,Includes his sister Kathleen Brown's governor race (about 2% of donors)
+E00043,George Deukmejian,CA,,not_in_dime,
+E00044,Gray Davis,CA,cand104419,matched,
+E00045,Arnold Schwarzenegger,CA,cand28657,matched,
+E00046,Gavin Newsom,CA,cand27254,matched,Also has cand146171; the record with the most donors is used
+E00049,Richard Lamm,CO,cand104469,matched,No governor race in DIME; record from: U.S. Senate
+E00050,Roy Romer,CO,cand29065,matched,
+E00051,Bill Owens,CO,cand29750,matched,
+E00052,Bill Ritter,CO,cand29061,matched,
+E00054,William A. O'Neill,CT,,not_in_dime,
+E00055,Jodi Rell,CT,cand30992,matched,
+E00056,Dannel Malloy,CT,cand30496,matched,
+E00057,Ned Lamont,CT,cand106099,matched,
+E00062,Ruth Ann Minner,DE,cand31403,matched,
+E00063,Jack Markell,DE,cand31237,matched,
+E00067,Bob Martinez,FL,,not_in_dime,
+E00068,Jeb Bush,FL,cand165933,matched,
+E00071,George Busbee,GA,,not_in_dime,
+E00072,Joe Frank Harris,GA,,not_in_dime,Not used: records of others named Joe Harris
+E00073,Roy Barnes,GA,cand32941,matched,
+E00074,Sonny Perdue,GA,cand33359,matched,
+E00075,Brian Kemp,GA,cand166080,matched,
+E00077,John D. Waiheʻe III,HI,,not_in_dime,"Not used: cand41773 (U.S. House, 2002), possibly his son"
+E00078,Ben Cayetano,HI,cand57441,matched,
+E00079,Linda Lingle,HI,cand104556,matched,
+E00081,Josh Green,HI,cand168170,matched,
+E00083,Robert D. Ray,IA,,not_in_dime,
+E00084,Terry Branstad,IA,cand58038,matched,
+E00085,Tom Vilsack,IA,cand100434,matched,
+E00086,Chet Culver,IA,cand57708,matched,
+E00087,Kim Reynolds,IA,cand168894,matched,
+E00089,Cecil Andrus,ID,cand58644,matched,
+E00090,John Evans,ID,cand106162,matched,No governor race in DIME; record from: U.S. Senate
+E00091,Phil Batt,ID,cand58653,matched,
+E00092,Brad Little,ID,cand59782,matched,
+E00096,Jim Thompson,IL,cand68895638,matched,"2 donors, too few for a score"
+E00097,Jim Edgar,IL,cand59897,matched,
+E00098,George Ryan,IL,cand60197,matched,
+E00101,JB Pritzker,IL,cand50421,matched,
+E00104,Otis Bowen,IN,,not_in_dime,
+E00106,Frank O'Bannon,IN,cand171332,matched,
+E00108,Mitch Daniels,IN,cand171374,matched,
+E00109,Eric Holcomb,IN,cand170659,matched,
+E00111,Robert Frederick Bennett,KS,,not_in_dime,
+E00112,John W. Carlin,KS,cand46880,matched,No governor race in DIME; record from: U.S. House
+E00113,Mike Hayden,KS,,not_in_dime,
+E00115,Bill Graves,KS,cand62169,matched,
+E00116,Kathleen Sebelius,KS,cand63321,matched,
+E00119,Laura Kelly,KS,cand172393,matched,"Includes donors of Kerry McKennon, 2020 (about 6%)"
+E00121,Julian Carroll,KY,cand63694,matched,No governor race in DIME; record from: state office
+E00124,Wallace Wilkinson,KY,,not_in_dime,
+E00125,Brereton C. Jones,KY,,not_in_dime,
+E00126,Paul E. Patton,KY,cand172710,matched,
+E00127,Steve Beshear,KY,cand106219,matched,
+E00129,Andy Beshear,KY,cand68934408,matched,
+E00131,Mike Foster,LA,cand173324,matched,
+E00132,Kathleen Blanco,LA,cand64684,matched,
+E00136,Michael Dukakis,MA,cand34114,matched,"Positive (conservative) score, unexplained; 3% of the donors are of another candidate, Woodrow Lovett (GA), whom DIME files under the same ID"
+E00137,Edward J. King,MA,,not_in_dime,
+E00138,Bill Weld,MA,cand106254,matched,No governor race in DIME; record from: U.S. Senate
+E00139,Paul Cellucci,MA,cand65557,matched,
+E00141,Deval Patrick,MA,cand66440,matched,
+E00142,Charlie Baker,MA,cand175029,matched,
+E00143,Maura Healey,MA,cand175167,matched,
+E00147,Harry Hughes,MD,cand106266,matched,No governor race in DIME; record from: U.S. Senate
+E00148,William Donald Schaefer,MD,cand67201,matched,No governor race in DIME; record from: state office
+E00149,Parris Glendening,MD,cand67545,matched,
+E00150,Martin O'Malley,MD,cand176021,matched,
+E00151,Larry Hogan,MD,cand104638,matched,
+E00152,Wes Moore,MD,cand176084,matched,
+E00155,Paul LePage,ME,cand68107,matched,
+E00156,Janet Mills,ME,cand47166,matched,
+E00158,William Milliken,MI,,not_in_dime,
+E00159,John Engler,MI,cand70666,matched,
+E00160,Jennifer Granholm,MI,cand70340,matched,
+E00161,Rick Snyder,MI,cand180582,matched,
+E00162,Gretchen Whitmer,MI,cand180820,matched,
+E00164,Rudy Perpich,MN,,not_in_dime,
+E00165,Arne Carlson,MN,,not_in_dime,
+E00167,Tim Pawlenty,MN,cand182956,matched,Also has cand68878992; the record with the most donors is used
+E00168,Warren E. Hearnes,MO,,not_in_dime,
+E00170,Mel Carnahan,MO,cand107080,matched,No governor race in DIME; record from: U.S. Senate
+E00172,Bob Holden,MO,cand74046,matched,
+E00173,Matt Blunt,MO,cand73627,matched,
+E00174,Jay Nixon,MO,cand107070,matched,
+E00176,Mike Parson,MO,cand183703,matched,
+E00178,Cliff Finch,MS,,not_in_dime,
+E00181,Ray Mabus,MS,,not_in_dime,
+E00182,Kirk Fordice,MS,,not_in_dime,
+E00183,Ronnie Musgrove,MS,cand75379,matched,
+E00184,Haley Barbour,MS,cand100628,matched,
+E00185,Phil Bryant,MS,cand75247,matched,
+E00186,Tate Reeves,MS,cand75384,matched,
+E00190,Ted Schwinden,MT,,not_in_dime,
+E00192,Marc Racicot,MT,cand76571,matched,
+E00194,Brian Schweitzer,MT,cand76788,matched,
+E00197,Robert W. Scott,NC,,not_in_dime,
+E00198,James Holshouser,NC,,not_in_dime,
+E00199,Jim Hunt,NC,cand105637,matched,
+E00200,Mike Easley,NC,cand103866,matched,
+E00203,Roy Cooper,NC,cand188123,matched,
+E00206,George A. Sinner,ND,,not_in_dime,"Not used: cand191179, George B. Sinner"
+E00207,Ed Schafer,ND,cand37826,matched,No governor race in DIME; record from: U.S. House
+E00209,Doug Burgum,ND,cand188224,matched,
+E00212,Dave Heineman,NE,cand189003,matched,
+E00216,Meldrim Thomson,NH,cand98775,matched,No governor race in DIME; record from: president
+E00217,Hugh Gallen,NH,,not_in_dime,
+E00219,John H. Sununu,NH,cand103902,matched,No governor race in DIME; record from: U.S. Senate
+E00221,Steve Merrill,NH,,not_in_dime,
+E00223,John Lynch,NH,cand80744,matched,
+E00225,Chris Sununu,NH,cand126361,matched,
+E00227,Brendan Byrne,NJ,,not_in_dime,"Not used: cand103928, his son Brendan Byrne Jr."
+E00228,Thomas Kean,NJ,,not_in_dime,"Not used: cand148353, his son Thomas Kean Jr."
+E00229,Christine Todd Whitman,NJ,cand103923,matched,
+E00234,Jim McGreevey,NJ,cand81509,matched,
+E00236,Chris Christie,NJ,cand191045,matched,Score pulled toward 0 by his 2024 presidential donors
+E00237,Phil Murphy,NJ,cand190976,matched,
+E00239,Bruce King,NM,,not_in_dime,"Not used: cand47833, his son Gary King"
+E00241,Toney Anaya,NM,,not_in_dime,
+E00242,Garrey Carruthers,NM,,not_in_dime,
+E00243,Gary Johnson,NM,cand99333,matched,
+E00244,Susana Martinez,NM,cand82351,matched,
+E00246,Mike O'Callaghan,NV,,not_in_dime,
+E00247,Robert List,NV,,not_in_dime,
+E00248,Bob Miller,NV,cand84001,matched,
+E00249,Kenny Guinn,NV,cand83546,matched,
+E00250,Brian Sandoval,NV,cand83483,matched,
+E00252,Joe Lombardo,NV,cand192236,matched,
+E00255,Mario Cuomo,NY,cand615464,matched,"1 donor, too few for a score"
+E00256,George Pataki,NY,cand85214,matched,
+E00257,Eliot Spitzer,NY,cand84972,matched,
+E00259,Andrew Cuomo,NY,cand84246,matched,
+E00260,Jim Rhodes,OH,,not_in_dime,
+E00261,Dick Celeste,OH,cand68881359,matched,
+E00263,Bob Taft,OH,cand106510,matched,
+E00266,David Walters,OK,cand104086,matched,No governor race in DIME; record from: U.S. Senate
+E00267,Frank Keating,OK,cand48209,matched,No governor race in DIME; record from: U.S. House
+E00268,Brad Henry,OK,cand97217,matched,
+E00269,Kevin Stitt,OK,cand69038887,matched,
+E00273,Neil Goldschmidt,OR,,not_in_dime,
+E00274,Barbara Roberts,OR,cand98377,matched,
+E00275,John Kitzhaber,OR,cand196327,matched,
+E00276,Ted Kulongoski,OR,cand104091,matched,
+E00277,Kate Brown,OR,cand196728,matched,
+E00278,Tina Kotek,OR,cand98552,matched,
+E00280,Milton Shapp,PA,,not_in_dime,
+E00285,Ed Rendell,PA,cand10000414,matched,
+E00286,Tom Corbett,PA,cand101706,matched,
+E00287,Tom Wolf,PA,cand68862948,matched,
+E00288,Josh Shapiro,PA,cand102231,matched,
+E00291,J. Joseph Garrahy,RI,,not_in_dime,
+E00292,Edward D. DiPrete,RI,,not_in_dime,
+E00293,Bruce Sundlun,RI,cand102716,matched,
+E00294,Lincoln Almond,RI,cand102755,matched,
+E00295,Donald Carcieri,RI,cand103232,matched,
+E00296,Gina Raimondo,RI,cand102981,matched,
+E00297,Dan McKee,RI,cand102600,matched,
+E00300,James B. Edwards,SC,,not_in_dime,Not used: record of James D. Edwards
+E00301,Richard Riley,SC,,not_in_dime,"Not used: cand68991549, Joseph Riley"
+E00302,David Beasley,SC,cand105799,matched,
+E00303,Jim Hodges,SC,cand108231,matched,
+E00304,Nikki Haley,SC,cand108459,matched,
+E00305,Henry McMaster,SC,cand106590,matched,
+E00310,George S. Mickelson,SD,,not_in_dime,Not used: record of George Mark Mickelson
+E00315,Ned McWherter,TN,,not_in_dime,"Not used: cand107330, his son Mike McWherter"
+E00316,Phil Bredesen,TN,cand143391,matched,
+E00317,Bill Haslam,TN,cand109930,matched,
+E00318,Bill Lee,TN,cand69030231,matched,
+E00321,Dolph Briscoe,TX,,not_in_dime,
+E00322,Bill Clements,TX,,not_in_dime,
+E00323,Mark White,TX,,not_in_dime,Not used: records of others named White
+E00324,Ann Richards,TX,,not_in_dime,
+E00325,George W. Bush,TX,cand3334,matched,
+E00326,Rick Perry,TX,cand201371,matched,Also has cand69044065; the record with the most donors is used
+E00327,Greg Abbott,TX,cand110286,matched,
+E00328,Cal Rampton,UT,,not_in_dime,
+E00329,Scott M. Matheson,UT,,not_in_dime,"Not used: cand112266, his son Scott Matheson Jr."
+E00330,Norman H. Bangerter,UT,,not_in_dime,
+E00331,Mike Leavitt,UT,cand112239,matched,
+E00333,Jon Huntsman Jr.,UT,cand202888,matched,
+E00334,Gary Herbert,UT,cand48876,matched,
+E00335,Spencer Cox,UT,cand122621,matched,
+E00336,Mills Godwin,VA,,not_in_dime,
+E00338,John N. Dalton,VA,,not_in_dime,
+E00339,Gerald Baliles,VA,,not_in_dime,
+E00340,Douglas Wilder,VA,cand105889,matched,No governor race in DIME; record from: U.S. Senate
+E00341,Jim Gilmore,VA,cand107383,matched,No governor race in DIME; record from: U.S. Senate
+E00342,Bob McDonnell,VA,cand113601,matched,
+E00343,Terry McAuliffe,VA,cand113414,matched,
+E00345,Glenn Youngkin,VA,cand203564,matched,
+E00349,Richard A. Snelling,VT,cand106663,matched,No governor race in DIME; record from: U.S. Senate
+E00350,Madeleine Kunin,VT,,not_in_dime,
+E00351,Howard Dean,VT,cand99764,matched,Also has cand204009; the record with the most donors is used
+E00352,Jim Douglas,VT,cand78003,matched,Also has cand204402; the record with the most donors is used
+E00353,Peter Shumlin,VT,cand113867,matched,
+E00354,Phil Scott,VT,cand114795,matched,
+E00355,Dixy Lee Ray,WA,,not_in_dime,
+E00357,Booth Gardner,WA,,not_in_dime,
+E00358,Gary Locke,WA,cand116368,matched,
+E00359,Christine Gregoire,WA,cand116210,matched,
+E00363,Lee S. Dreyfus,WI,,not_in_dime,
+E00364,Tony Earl,WI,cand107413,matched,No governor race in DIME; record from: U.S. Senate
+E00365,Tommy Thompson,WI,cand100025,matched,
+E00367,Jim Doyle,WI,cand117651,matched,
+E00368,Scott Walker,WI,cand117625,matched,
+E00369,Tony Evers,WI,cand117355,matched,
+E00371,Gaston Caperton,WV,,not_in_dime,
+E00372,Cecil H. Underwood,WV,cand118442,matched,
+E00375,Edgar Herschler,WY,,not_in_dime,
+E00376,Mike Sullivan,WY,cand105977,matched,
+E00377,Jim Geringer,WY,cand119496,matched,
+E00378,Dave Freudenthal,WY,cand119765,matched,
+E00379,Matt Mead,WY,,pooled,"DIME pools him with his mother, Mary Mead (governor race, 1990) (cand119180)"
+E00380,Mark Gordon,WY,cand207555,matched,
+E00381,Pedro Rosselló,PR,cand56397,matched,No governor race in DIME; record from: U.S. House
+E00382,Togiola Tulafono,AS,cand9998587,matched,"No governor race in DIME; record from: U.S. House; 9 donors, too few for a score"
+E00383,Benigno Fitial,MP,,not_in_dime,
+E00384,Eddie Baza Calvo,GU,,not_in_dime,
+E00385,Alejandro García Padilla,PR,,not_in_dime,
+F000041,Dante Fascell,FL,,not_in_dime,
+F000046,Walter Fauntroy,DC,cand49950,matched,No ICPSR code in DIME; matched on name and state
+F000215,James Florio,NJ,cand248,matched,"No governor race in DIME; record from: U.S. House, U.S. Senate"
+F000268,Wendell Ford,KY,cand306,matched,No governor race in DIME; record from: U.S. Senate
+F000401,J. William Fulbright,AR,,not_in_dime,
+F000452,Luis Fortuño,PR,cand48479,matched,No governor race in DIME; record from: U.S. House
+F000453,Mary Fallin,OK,cand1006,matched,
+G000208,John J. Gilligan,OH,,not_in_dime,
+G000210,Paul Gillmor,OH,cand941094,matched,ICPSR code missing in DIME
+G000352,Bob Graham,FL,cand770,matched,"No governor race in DIME; record from: U.S. Senate, president"
+G000387,Ella Grasso,CT,,not_in_dime,
+G000471,Martha Griffiths,MI,,not_in_dime,
+H000230,Michael J. Harrington,MA,,not_in_dime,
+H000273,John Hickenlooper,CO,cand150542,matched,"Also has cand163400, cand28891; the record with the most donors is used"
+H000291,Philip Hart,MI,,not_in_dime,
+H000922,Harold Hughes,IA,,not_in_dime,
+H001014,Asa Hutchinson,AR,cand5364,matched,
+H001061,John Hoeven,ND,cand1606,matched,Also has cand188220; the record with the most donors is used
+H001062,Kathy Hochul,NY,cand1182,matched,
+H001076,Maggie Hassan,NH,cand190512,matched,
+I000026,Jay Inslee,WA,cand1541,matched,
+J000013,Henry M. Jackson,WA,cand16109,matched,ICPSR code also on Jesse Jackson's record
+J000148,James Paul Johnson,CO,,not_in_dime,
+J000255,Walter B. Jones Jr.,NC,cand13832,matched,DIME gives him his father's ICPSR code; the father's record is cand1383
+J000286,Bill Janklow,SD,cand914,matched,"No governor race in DIME; record from: U.S. House, U.S. Senate"
+J000287,Bobby Jindal,LA,cand935,matched,
+J000291,Mike Johanns,NE,cand1593,matched,
+J000312,Jim Justice,WV,cand223642,matched,"His 2024 Senate record as a Republican, the party he had when he endorsed; the governor record (cand69025833) is from his 2016 race as a Democrat"
+K000016,John Kasich,OH,cand616,matched,
+K000088,Dirk Kempthorne,ID,cand1618,matched,
+K000146,Bob Kerrey,NE,cand813,matched,"No governor race in DIME; record from: U.S. Senate, president"
+K000172,Dale Kildee,MI,,pooled,"DIME pools him with his nephew, Dan Kildee (cand342)"
+K000380,Dan Kildee,MI,,pooled,"DIME pools him with his uncle, Dale Kildee (cand342)"
+K000384,Tim Kaine,VA,cand105168,matched,
+L000333,Arthur A. Link,ND,,not_in_dime,
+L000574,Jeff Landry,LA,cand1129,matched,"No governor race in DIME; record from: U.S. House, state office"
+L000580,Michelle Lujan Grisham,NM,cand55619,matched,
+M000019,Connie Mack III,FL,,pooled,"DIME pools him with his son, Connie Mack IV (cand623)"
+M000065,George H. Mahon,TX,,not_in_dime,
+M000512,John R. McKernan Jr.,ME,cand628,matched,No governor race in DIME; record from: U.S. House
+M000671,Lee Metcalf,MT,,not_in_dime,
+M000892,Arch A. Moore Jr.,WV,,not_in_dime,"Not used: cand118252, Dan Moore"
+M001033,Frank Moss,UT,,not_in_dime,
+M001121,Edmund Muskie,ME,,not_in_dime,
+M001141,Zell Miller,GA,cand1643,matched,No governor race in DIME; record from: U.S. Senate
+M001155,Connie Mack IV,FL,cand165937,matched,State legislature record; his races for Congress are pooled with his father's (cand623)
+M001183,Joe Manchin,WV,cand1600,matched,
+N000113,Robert N. C. Nix Sr.,PA,,not_in_dime,
+N000180,Ben Nelson,NE,cand1570,matched,No governor race in DIME; record from: U.S. Senate
+N000184,Kristi Noem,SD,cand1165,matched,
+O000166,Butch Otter,ID,cand834,matched,
+P000348,Otis G. Pike,NY,,not_in_dime,
+P000398,William R. Poage,TX,,not_in_dime,
+P000587,Mike Pence,IN,cand837,matched,
+P000598,Jared Polis,CO,cand1031,matched,
+R000134,Thomas M. Rees,CA,,not_in_dime,
+R000189,Jay Rhodes,AZ,,not_in_dime,"Not used: cand181509, his father, John J. Rhodes"
+R000229,Bill Richardson,NM,cand641,matched,
+R000243,Tom Ridge,PA,cand642,matched,
+R000258,Bob Riley,AL,cand1426,matched,
+R000295,Chuck Robb,VA,cand816,matched,No governor race in DIME; record from: U.S. Senate
+R000361,Jay Rockefeller,WV,cand585,matched,No governor race in DIME; record from: U.S. Senate
+R000482,John G. Rowland,CT,cand164402,matched,
+R000605,Mike Rounds,SD,cand121774,matched,
+R000618,Pete Ricketts,NE,cand188980,matched,Governor races; his Senate races have a separate record
+S000051,Mark Sanford,SC,cand1402,matched,
+S000159,Richard Schweiker,PA,,not_in_dime,
+S000174,Hugh Scott,PA,,not_in_dime,
+S000189,William L. Scott,VA,,not_in_dime,
+S000847,William A. Steiger,WI,,not_in_dime,
+S000890,Adlai Stevenson III,IL,,not_in_dime,
+S001004,Ted Strickland,OH,cand1473,matched,
+S001075,Don Sundquist,TN,cand652,matched,
+S001077,Fofō Iosefa Fiti Sunia,AS,cand34924,matched,No ICPSR code in DIME; matched on name and state
+S001136,Stuart Symington,MO,,not_in_dime,
+S001181,Jeanne Shaheen,NH,cand1594,matched,
+S001217,Rick Scott,FL,cand165187,matched,Governor races; his Senate races have a separate record
+T000234,Charles Thone,NE,,not_in_dime,
+T000410,John V. Tunney,CA,,not_in_dime,
+V000126,George Voinovich,OH,cand1642,matched,No governor race in DIME; record from: U.S. Senate
+W000018,Joe Waggonner,LA,,not_in_dime,
+W000607,Pete Wilson,CA,cand581,matched,
+W000610,Bob Wilson,CA,,not_in_dime,"Not used: cand47, a Democrat who ran for the seat in 1980"
+W000799,Tim Walz,MN,cand990,matched,
+W000805,Mark Warner,VA,cand1597,matched,
+Y000028,Andrew Young,GA,,not_in_dime,

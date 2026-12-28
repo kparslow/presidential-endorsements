@@ -23,3 +23,5 @@ data/scratch
 
 # Excel lock files
 ~$*
+
+data/00_raw/dime/

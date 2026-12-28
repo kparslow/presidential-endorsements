@@ -1,0 +1,1825 @@
+endorser_id,endorser,bonica_rid,dime_name,matched_by,cfscore,num_donors,first_cycle,last_cycle
+A000009,James Abdnor,cand170,"abdnor, james",icpsr,1.021,2092,1980,1992
+A000014,Neil Abercrombie,cand713,"abercrombie, neil",icpsr,-0.642,7050,1986,2016
+A000022,Gary Ackerman,cand586,"ackerman, gary l",icpsr,-0.477,4433,1984,2012
+A000031,Brock Adams,cand48,"adams, brock",icpsr,-0.655,1609,1984,1994
+A000055,Robert Aderholt,cand1427,"aderholt, robert brown",icpsr,1.079,6017,1996,2024
+A000069,Daniel Akaka,cand314,"akaka, daniel kahikina",icpsr,-0.623,3313,1980,2012
+A000103,Bill Alexander,cand109,"alexander, william vollie jr",icpsr,-0.345,1286,1980,1994
+A000109,Wayne Allard,cand1197,"allard, a wayne",icpsr,1.158,5230,1990,2008
+A000121,George Allen,cand1236,"allen, george",crosswalk,1.092,20136,1992,2014
+A000148,Jake Auchincloss,cand153097,"auchincloss, jake",icpsr,-0.339,4450,2020,2024
+A000189,Glenn M. Anderson,cand110,"anderson, glenn m",icpsr,-0.118,1138,1980,1992
+A000195,John B. Anderson,cand98685,"anderson, john b",crosswalk,-0.59,4607,1980,1982
+A000202,Wendell R. Anderson,cand119840,"anderson, wendell r",crosswalk,-0.545,99,1980,1986
+A000209,Michael A. Andrews,cand587,"andrews, michael allen",icpsr,0.162,2703,1980,2000
+A000210,Rob Andrews,cand1220,"andrews, robert e",icpsr,-0.273,8337,1990,2014
+A000211,Tom Andrews,cand1209,"andrews, thomas h",icpsr,-0.957,1996,1986,2000
+A000212,Frank Annunzio,cand49,"annunzio, frank",icpsr,-0.367,688,1980,2010
+A000213,Beryl Anthony Jr.,cand392,"anthony, beryl franklin jr",icpsr,-0.046,1409,1980,1996
+A000215,Bill Archer,cand140,"archer, william r jr",icpsr,0.891,1314,1980,2000
+A000217,Dick Armey,cand708,"armey, richard k",icpsr,1.269,3108,1984,2002
+A000221,John M. Ashbrook,cand8,"ashbrook, john m",icpsr,1.106,648,1980,1982
+A000224,Les Aspin,cand141,"aspin, les",icpsr,-0.381,1799,1980,1994
+A000226,Chester G. Atkins,cand669,"atkins, chester greenough",icpsr,-0.72,1722,1984,1994
+A000337,Les AuCoin,cand228,"aucoin, les",icpsr,-0.516,2273,1980,1994
+A000355,Spencer Abraham,cand1626,"abraham, edmond spencer",icpsr,0.94,13373,1994,2002
+A000356,John Ashcroft,cand1627,"ashcroft, john d",icpsr,1.186,9928,1994,2022
+A000357,Tom Allen,cand1454,"allen, thomas h",icpsr,-0.966,6652,1994,2008
+A000358,Todd Akin,cand843,"akin, w todd",icpsr,1.33,4261,1996,2014
+A000359,Aníbal Acevedo Vilá,cand56399,"acevedo vila, anibal",crosswalk,-0.64,3208,2000,2022
+A000360,Lamar Alexander,cand1577,"alexander, lamar",crosswalk,0.958,24562,1996,2020
+A000361,Rodney Alexander,cand893,"alexander, rodney",icpsr,0.918,3449,2000,2014
+A000362,Jason Altmire,cand1007,"altmire, jason",icpsr,-0.289,3538,2006,2012
+A000363,Mike Arcuri,cand1000,"arcuri, michael angelo",icpsr,-0.681,2327,2006,2010
+A000366,Sandy Adams,cand8888,"adams, sandy",icpsr,0.942,1423,2010,2016
+A000367,Justin Amash,cand1134,"amash, justin",icpsr,1.062,3897,2008,2024
+A000368,Kelly Ayotte,cand1605,"ayotte, kelly a",icpsr,0.995,12568,2010,2018
+A000369,Mark Amodei,cand1184,"amodei, mark eugene",icpsr,1.012,2830,1996,2024
+A000370,Alma Adams,cand160456,"adams, alma",icpsr,-0.773,3993,1996,2024
+A000371,Pete Aguilar,cand40779,"aguilar, pete",icpsr,-0.781,33500,2012,2024
+A000372,Rick Allen,cand41707,"allen, richard w",icpsr,1.356,3039,2012,2024
+A000373,Brad Ashford,cand47650,"ashford, john brad",icpsr,0.373,4354,1994,2018
+A000375,Jodey Arrington,cand130823,"arrington, jodey cook",icpsr,1.214,3909,2014,2024
+A000376,Colin Allred,cand140763,"allred, colin",icpsr,-1.011,635644,2018,2024
+A000377,Kelly Armstrong,cand144708,"armstrong, kelly",icpsr,1.211,2482,2012,2024
+A000378,Cindy Axne,cand141109,"axne, cindy",icpsr,-0.95,19388,2018,2022
+A000379,Mark Alford,cand157191,"alford, mark",icpsr,1.123,1575,2022,2024
+A000380,Gabe Amo,cand219633,"amo, gabriel f",icpsr,-0.922,1876,2024,2024
+B000008,Jim Bacchus,cand1201,"bacchus, jim",icpsr,-0.296,1386,1990,1996
+B000013,Spencer Bachus,cand1240,"bachus, spencer thomas",icpsr,0.98,4673,1992,2016
+B000024,Robert Badham,cand316,"badham, robert e",icpsr,0.896,500,1980,1988
+B000029,Skip Bafalis,cand173,"bafalis, l a skip",icpsr,0.69,82,1980,1982
+B000063,Howard Baker,cand105,"baker, howard h jr",icpsr,0.738,5067,1980,1984
+B000072,Richard Baker,cand714,"baker, richard hugh",icpsr,0.95,3288,1986,2008
+B000078,Bill Baker,cand1249,"baker, william p",icpsr,1.014,1987,1992,2000
+B000081,John Baldacci,cand1365,"baldacci, john elias",crosswalk,-0.596,6418,1994,2008
+B000083,Alvin Baldus,cand229,"baldus, alvin",icpsr,-0.823,92,1980,1980
+B000104,Cass Ballenger,cand715,"ballenger, thomas cass",icpsr,1.178,1242,1986,2004
+B000160,Michael D. Barnes,cand395,"barnes, michael d",icpsr,-0.635,728,1980,1990
+B000169,Bob Barr,cand1348,"barr, robert l jr",icpsr,1.334,5660,1992,2016
+B000179,Bill Barrett,cand1217,"barrett, william e",icpsr,1.193,825,1990,2006
+B000204,Steve Bartlett,cand588,"bartlett, steve",icpsr,1.105,1268,1982,1992
+B000208,Roscoe Bartlett,cand1295,"bartlett, roscoe",icpsr,0.926,1909,1982,2014
+B000213,Joe Barton,cand670,"barton, joe linus",icpsr,1.191,7509,1984,2018
+B000220,Charles Bass,cand1375,"bass, charles f",icpsr,0.883,3091,1980,2012
+B000229,Herb Bateman,cand589,"bateman, herbert h",icpsr,0.779,1411,1982,2000
+B000236,Jim Bates,cand590,"bates, jim",icpsr,-0.517,995,1980,1998
+B000243,Max Baucus,cand230,"baucus, max s",icpsr,-0.328,17264,1980,2014
+B000244,Robert Bauman,cand213,"bauman, robert e",icpsr,0.855,214,1980,1982
+B000279,Edward Beard,cand231,"beard, edward p",icpsr,-0.74,94,1980,1990
+B000280,Robin Beard,cand174,"beard, robin",icpsr,1.009,904,1980,1984
+B000287,Xavier Becerra,cand1255,"becerra, xavier",icpsr,-0.589,7897,1992,2022
+B000298,Berkley Bedell,cand232,"bedell, berkley",icpsr,-0.623,255,1980,1986
+B000318,Anthony Beilenson,cand318,"beilenson, anthony c",icpsr,-1.023,1361,1980,1996
+B000382,Bob Bennett,cand1623,"bennett, robert f",icpsr,0.747,4051,1992,2014
+B000392,Helen Delich Bentley,cand671,"bentley, helen delich",icpsr,0.535,4181,1980,2002
+B000403,Doug Bereuter,cand396,"bereuter, douglas k",icpsr,0.873,846,1980,2004
+B000410,Howard Berman,cand591,"berman, howard l",icpsr,-0.746,5726,1982,2014
+B000420,Marion Berry,cand1428,"berry, robert marion",icpsr,-0.07,2776,1996,2010
+B000432,Mario Biaggi,cand111,"biaggi, mario",icpsr,-0.247,667,1980,1992
+B000444,Joe Biden,cand221,"biden, joseph r jr",icpsr,-0.588,17848,1980,2016
+B000461,Brian Bilbray,cand1345,"bilbray, brian p",icpsr,1.089,4848,1994,2014
+B000463,Michael Bilirakis,cand592,"bilirakis, michael",icpsr,0.691,2443,1982,2010
+B000468,Jeff Bingaman,cand578,"bingaman, jeff",icpsr,-0.626,6656,1982,2012
+B000490,Sanford Bishop,cand1278,"bishop, sanford dixon jr",icpsr,-0.212,7584,1992,2024
+B000518,Rod Blagojevich,cand1442,"blagojevich, rod r",crosswalk,-0.662,15950,1994,2012
+B000538,James J. Blanchard,cand180554,"blanchard, james johnston",crosswalk,-0.583,3729,1980,2002
+B000551,Vicente T. Blaz,cand41713,"blaz, vincente ben",crosswalk,0.541,274,1982,1992
+B000556,Thomas J. Bliley Jr.,cand488,"bliley, thomas j jr",icpsr,0.802,2074,1980,2002
+B000574,Earl Blumenauer,cand1425,"blumenauer, earl",icpsr,-0.631,7377,1996,2024
+B000575,Roy Blunt,cand1461,"blunt, roy",icpsr,1.038,16043,1996,2022
+B000576,Peter Blute,cand1296,"blute, peter",icpsr,0.606,1798,1992,1998
+B000586,Sherwood Boehlert,cand593,"boehlert, sherwood l",icpsr,0.183,2557,1982,2006
+B000589,John Boehner,cand1225,"boehner, john andrew",icpsr,1.101,27533,1990,2016
+B000600,Edward Boland,cand3314,"boland, edward p",icpsr,-0.58,311,1980,1988
+B000611,Kit Bond,cand768,"bond, christopher s",crosswalk,0.961,12882,1986,2010
+B000615,Bill Boner,cand398,"boner, william hill",icpsr,0.116,1103,1980,1996
+B000617,Henry Bonilla,cand1553,"bonilla, henry",icpsr,1.102,4540,1992,2008
+B000619,David Bonior,cand320,"bonior, david e",icpsr,-0.643,9479,1980,2004
+B000620,Don Bonker,cand234,"bonker, donald l",icpsr,-0.432,1397,1980,2000
+B000622,Sonny Bono,cand1344,"bono, sonny",icpsr,0.869,887,1992,2002
+B000639,David Boren,cand472,"boren, david lyle",icpsr,0.299,2735,1980,2010
+B000644,Robert Borski,cand594,"borski, robert a jr",icpsr,-0.458,1430,1982,2004
+B000647,Rudy Boschwitz,cand473,"boschwitz, rudolph",icpsr,0.654,7345,1980,1998
+B000648,Douglas H. Bosco,cand595,"bosco, douglas h",icpsr,-0.468,708,1982,1994
+B000652,Leonard Boswell,cand1447,"boswell, leonard l",icpsr,-0.695,3116,1996,2014
+B000657,Rick Boucher,cand596,"boucher, frederick carlyle rick",icpsr,-0.35,4469,1982,2012
+B000666,Beau Boulter,cand672,"boulter, eldon beau",icpsr,1.312,1301,1982,1992
+B000668,Cliff Bentz,cand153562,"bentz, cliff",icpsr,0.91,2281,2008,2024
+B000711,Barbara Boxer,cand597,"boxer, barbara",icpsr,-1.037,55055,1982,2018
+B000716,Allen Boyd,cand1439,"boyd, f allen jr",icpsr,0.142,4417,1996,2012
+B000740,Stephanie Bice,cand148379,"bice, stephanie",icpsr,1.278,15589,2014,2024
+B000755,Kevin Brady,cand1485,"brady, kevin",icpsr,0.949,6962,1996,2024
+B000780,John Breaux,cand167,"breaux, john",icpsr,-0.008,6777,1980,2004
+B000798,Joseph E. Brennan,cand717,"brennan, joseph edward",crosswalk,-0.778,4522,1986,2000
+B000817,Bill Brewster,cand1226,"brewster, billy kent",icpsr,0.239,1225,1990,1996
+B000825,Lauren Boebert,cand152762,"boebert, lauren",icpsr,1.579,38594,2020,2024
+B000845,Charles Robin Britt,cand598,"britt, charles robin",icpsr,-0.643,666,1982,2002
+B000851,Bill Brock,cand105519,"brock, william e iii",crosswalk,0.817,1752,1994,1996
+B000871,Edward Brooke,cand119837,"brooke, edward w",icpsr,0.186,106,1980,1980
+B000880,Jack Brooks,cand72,"brooks, jack",icpsr,-0.257,1685,1980,1994
+B000911,Corrine Brown,cand1267,"brown, corrine",icpsr,-0.386,2706,1992,2024
+B000918,George Brown Jr.,cand23,"brown, george edward jr",icpsr,-0.746,1579,1980,2000
+B000919,Hank Brown,cand489,"brown, hank",icpsr,0.824,3080,1980,1994
+B000944,Sherrod Brown,cand1327,"brown, sherrod",icpsr,-0.767,497956,1990,2024
+B000953,Sam Brownback,cand1360,"brownback, samuel dale",crosswalk,1.095,16764,1994,2016
+B000971,Terry L. Bruce,cand673,"bruce, terry l",icpsr,-0.459,637,1980,1994
+B000993,Richard Bryan,cand811,"bryan, richard h",crosswalk,-0.166,3992,1988,2000
+B000996,Ed Bryant,cand1406,"bryant, edward g",icpsr,1.175,4062,1988,2012
+B000997,John Bryant,cand599,"bryant, john",icpsr,-0.525,2720,1982,2022
+B001057,Dale Bumpers,cand305,"bumpers, dale",icpsr,-0.29,2644,1980,1998
+B001066,Jim Bunning,cand719,"bunning, jim",icpsr,1.063,6309,1986,2010
+B001077,Quentin Burdick,cand31704,"burdick, quentin n",icpsr,-0.358,3468,1980,1994
+B001080,Clair Burgener,cand176,"burgener, clair w",icpsr,0.687,311,1980,1982
+B001126,Conrad Burns,cand812,"burns, conrad",icpsr,0.962,8971,1988,2008
+B001135,Richard Burr,cand1385,"burr, richard",icpsr,1.096,18336,1992,2022
+B001149,Dan Burton,cand600,"burton, danny l",icpsr,0.821,4396,1982,2014
+B001172,Albert Bustamante,cand674,"bustamante, albert g",icpsr,0.131,1009,1984,1994
+B001203,Steve Buyer,cand1289,"buyer, stephen e",icpsr,1.108,2196,1992,2010
+B001210,Robert Byrd,cand31673,"byrd, robert c",icpsr,-0.359,4451,1980,2010
+B001220,Beverly Byron,cand399,"byron, beverly butcher",icpsr,0.088,574,1980,1994
+B001223,Jamaal Bowman,cand149459,"bowman, jamaal",icpsr,-1.079,62255,2020,2024
+B001224,Cori Bush,cand140651,"bush, cori",icpsr,-1.134,47192,2016,2024
+B001225,Bill Bradley,cand474,"bradley, bill",icpsr,-0.58,45620,1980,2006
+B001227,Bob Brady,cand1502,"brady, robert a",icpsr,-0.438,4096,1998,2018
+B001228,Mary Bono,cand1500,"bono, mary",icpsr,0.902,4531,1998,2016
+B001229,Brian Baird,cand1542,"baird, brian",icpsr,-0.829,2636,1996,2014
+B001230,Tammy Baldwin,cand1544,"baldwin, tammy",icpsr,-1.113,299087,1998,2024
+B001231,Shelley Berkley,cand1526,"berkley, shelley",icpsr,-0.412,13277,1992,2014
+B001232,Judy Biggert,cand1516,"biggert, judy",icpsr,0.895,4112,1994,2016
+B001233,Evan Bayh,cand1640,"bayh, evan",crosswalk,-0.409,17927,1996,2018
+B001234,Joe Baca,cand1546,"baca, joe",icpsr,-0.289,3798,1996,2018
+B001235,Henry Brown,cand857,"brown, henry e jr",icpsr,1.119,1873,1996,2014
+B001236,John Boozman,cand821,"boozman, john",icpsr,1.019,10173,2002,2024
+B001238,Frank Ballance,cand905,"ballance, frank w jr",icpsr,-0.424,727,1996,2004
+B001239,Gresham Barrett,cand913,"barrett, james gresham",icpsr,1.309,5783,1996,2012
+B001241,Chris Bell,cand920,"bell, r christopher",icpsr,-0.324,5388,2002,2016
+B001242,Tim Bishop,cand904,"bishop, timothy h",icpsr,-0.79,9332,2002,2016
+B001243,Marsha Blackburn,cand142904,"blackburn, marsha w",icpsr,1.273,35275,1992,2024
+B001244,Jo Bonner,cand868,"bonner, josiah robias",icpsr,1.111,3175,2002,2014
+B001245,Madeleine Bordallo,cand41715,"bordallo, madeleine z",icpsr,0.03,1196,2002,2018
+B001247,Ginny Brown-Waite,cand879,"brown waite, ginny",icpsr,0.829,1925,2002,2014
+B001248,Michael C. Burgess,cand921,"burgess, michael clifton",icpsr,1.223,15150,2002,2024
+B001250,Rob Bishop,cand923,"bishop, robert william",icpsr,0.898,2162,1990,2022
+B001251,G. K. Butterfield,cand906,"butterfield, g k",icpsr,-0.559,3604,2002,2022
+B001252,John Barrow,cand930,"barrow, john j",icpsr,-0.504,9637,2004,2018
+B001253,Melissa Bean,cand932,"bean, melissa l",icpsr,-0.899,4600,2002,2012
+B001255,Charles Boustany,cand937,"boustany, jr, charles w",icpsr,1.022,7295,2004,2016
+B001256,Michele Bachmann,cand992,"bachmann, michele",icpsr,1.468,36914,2000,2016
+B001257,Gus Bilirakis,cand1022,"bilirakis, gus michael",icpsr,0.731,8848,1998,2024
+B001258,Nancy Boyda,cand986,"boyda, nancy e e",icpsr,-0.877,2233,2004,2024
+B001259,Bruce Braley,cand984,"braley, bruce l",icpsr,-0.952,26824,2006,2016
+B001260,Vern Buchanan,cand974,"buchanan, vernon",icpsr,1.01,8455,2006,2024
+B001261,John Barrasso,cand1588,"barrasso, john a",icpsr,1.067,22255,1996,2024
+B001267,Michael Bennet,cand1598,"bennet, michael f",icpsr,-0.89,95262,2010,2024
+B001268,Scott Brown,cand1599,"brown, scott p",icpsr,0.971,31914,1998,2018
+B001269,Lou Barletta,cand1159,"barletta, louis j",icpsr,1.043,9693,2002,2022
+B001270,Karen Bass,cand1101,"bass, karen",icpsr,-0.905,6938,2004,2022
+B001271,Dan Benishek,cand1132,"benishek, daniel j",icpsr,1.218,2708,2010,2016
+B001273,Diane Black,cand1168,"black, diane",icpsr,1.145,6331,1998,2022
+B001274,Mo Brooks,cand1181,"brooks, mo",icpsr,1.351,9510,2006,2022
+B001275,Larry Bucshon,cand1123,"bucshon, larry d",icpsr,1.147,2950,2010,2024
+B001276,Ann Marie Buerkle,cand1148,"buerkle, ann marie",icpsr,1.106,2909,2010,2016
+B001277,Richard Blumenthal,cand1602,"blumenthal, richard",icpsr,-0.807,29982,1998,2024
+B001278,Suzanne Bonamici,cand44313,"bonamici, suzanne",icpsr,-0.836,8529,2006,2024
+B001281,Joyce Beatty,cand44057,"beatty, joyce",icpsr,-0.38,6602,2000,2024
+B001282,Andy Barr,cand36826,"barr, garland andy",icpsr,1.036,13109,2010,2024
+B001283,Jim Bridenstine,cand44246,"bridenstine, james frederick",icpsr,1.299,1487,2012,2018
+B001284,Susan Brooks,cand42104,"brooks, susan",icpsr,1.115,3013,2012,2022
+B001285,Julia Brownley,cand40368,"brownley, julia",icpsr,-0.985,21610,2006,2024
+B001286,Cheri Bustos,cand42011,"bustos, cheri",icpsr,-0.871,30048,2008,2022
+B001287,Ami Bera,cand35060,"bera, amerish",icpsr,-0.928,17153,2010,2024
+B001288,Cory Booker,cand132239,"booker, cory a",icpsr,-0.894,142399,2014,2024
+B001291,Brian Babin,cand52710,"babin, brian",icpsr,1.199,3507,1996,2024
+B001292,Don Beyer,cand143627,"beyer, donald sternoff jr",icpsr,-0.697,7778,2014,2024
+B001293,Mike Bishop,cand191156,"bishop, michael d",icpsr,1.071,4090,1998,2020
+B001295,Mike Bost,cand160435,"bost, michael j",icpsr,0.833,6146,1994,2024
+B001296,Brendan Boyle,cand102282,"boyle, brendan f",icpsr,-0.381,4306,2004,2024
+B001297,Ken Buck,cand186507,"buck, kenneth r",icpsr,1.352,15540,2004,2024
+B001298,Don Bacon,cand142069,"bacon, donald john",icpsr,0.928,9516,2016,2024
+B001299,Jim Banks,cand104018,"banks, james e",icpsr,1.33,22255,2010,2024
+B001300,Nanette Barragán,cand141983,"barragan, nanette",icpsr,-0.817,4840,2016,2024
+B001301,Jack Bergman,cand137055,"bergman, john",icpsr,1.129,3650,2016,2024
+B001302,Andy Biggs,cand160291,"biggs, andy",icpsr,1.443,8205,2002,2024
+B001303,Lisa Blunt Rochester,cand134679,"rochester, lisa blunt",icpsr,-0.851,38338,2016,2024
+B001304,Anthony Brown,cand176101,"brown, anthony gregory",icpsr,-0.548,17459,1998,2022
+B001305,Ted Budd,cand137082,"budd, theodore p",icpsr,1.452,41986,2016,2024
+B001306,Troy Balderson,cand143226,"balderson, troy",icpsr,0.937,3954,2008,2024
+B001307,Jim Baird,cand142484,"baird, james r",icpsr,1.259,1202,2018,2024
+B001310,Mike Braun,cand141770,"braun, mike",icpsr,1.322,5315,2018,2024
+B001311,Dan Bishop,cand148345,"bishop, james daniel",icpsr,1.4,10120,2014,2024
+B001313,Shontel Brown,cand155906,"brown, shontel m",icpsr,-0.211,5526,2020,2024
+B001314,Aaron Bean,cand157201,"bean, aaron p",icpsr,0.983,4609,2000,2024
+B001315,Nikki Budzinski,cand157217,"budzinski, nikki",icpsr,-0.842,7682,2022,2024
+B001316,Eric Burlison,cand75233,"burlison, eric",icpsr,1.389,4806,2008,2024
+B001317,Josh Brecheen,cand97100,"brecheen, josh",icpsr,1.336,1341,2010,2024
+B001318,Becca Balint,cand203817,"balint, rebecca becca",icpsr,-1.058,22118,2014,2024
+B001319,Katie Britt,cand158613,"britt, katie boyd",icpsr,1.283,35835,2022,2024
+C000052,Sonny Callahan,cand675,"callahan, herbert leon",icpsr,1.005,1580,1984,2008
+C000059,Ken Calvert,cand1262,"calvert, kenneth stanton",icpsr,0.85,9509,1982,2024
+C000071,Dave Camp,cand1212,"camp, david lee",icpsr,0.906,5642,1990,2016
+C000077,Ben Nighthorse Campbell,cand720,"campbell, ben nighthorse",icpsr,0.694,4291,1986,2010
+C000079,Carroll A. Campbell Jr.,cand400,"campbell, carroll ashmore jr",crosswalk,0.896,634,1980,1998
+C000100,Tom Campbell,cand773,"campbell, tom",icpsr,0.568,11596,1988,2010
+C000107,Charles Canady,cand1271,"canady, charles t",icpsr,1.032,525,1992,2000
+C000116,Chris Cannon,cand1491,"cannon, christopher b",icpsr,0.906,1516,1996,2014
+C000127,Maria Cantwell,cand1561,"cantwell, maria",icpsr,-0.857,50414,1990,2024
+C000141,Ben Cardin,cand721,"cardin, benjamin l",icpsr,-0.492,14376,1986,2024
+C000165,William Carney,cand401,"carney, william",icpsr,0.555,416,1980,1986
+C000174,Tom Carper,cand601,"carper, thomas r",icpsr,-0.465,9548,1982,2024
+C000178,Bob Carr,cand236,"carr, bob",icpsr,1.119,3989,1980,2018
+C000191,Julia Carson,cand1446,"carson, julia",icpsr,-0.739,2235,1996,2010
+C000243,Mike Castle,cand1266,"castle, michael n",crosswalk,0.638,4066,1992,2014
+C000266,Steve Chabot,cand1387,"chabot, steven j",icpsr,1.183,8083,1988,2022
+C000269,John Chafee,cand379,"chafee, john h",icpsr,0.249,3456,1980,2002
+C000286,Saxby Chambliss,cand1349,"chambliss, saxby",icpsr,1.251,14532,1992,2014
+C000293,Rod Chandler,cand602,"chandler, rod",icpsr,0.837,2068,1982,1992
+C000312,Jim Chapman,cand709,"chapman, jim",icpsr,-0.195,1563,1986,1996
+C000321,Bill Chappell,cand113,"chappell, william v jr",icpsr,-0.034,1156,1980,1988
+C000344,Dick Cheney,cand402,"cheney, richard bruce",icpsr,0.984,1264,1980,1996
+C000345,Helen Chenoweth-Hage,cand1351,"chenoweth, helen p",icpsr,1.358,1529,1994,2002
+C000356,Lawton Chiles,cand168,"chiles, lawton m",icpsr,-0.663,597,1982,2010
+C000371,Shirley Chisholm,cand114,"chisholm, shirley",icpsr,-0.776,31,1980,1982
+C000380,Donna Christensen,cand48942,"christian green, donna",icpsr,-0.552,887,1994,2014
+C000462,James M. Clarke,cand603,"clarke, james mcclure",icpsr,-0.703,470,1982,1992
+C000475,Don Clausen,cand26,"clausen, donald h",icpsr,0.894,362,1980,1984
+C000488,Bill Clay,cand115,"clay, william l sr",icpsr,-0.67,721,1980,1998
+C000494,Eva Clayton,cand1321,"clayton, eva",icpsr,-0.728,1275,1992,2002
+C000503,Bob Clement,cand762,"clement, bob",icpsr,-0.162,3569,1982,2004
+C000523,William Clinger,cand403,"clinger, william f jr",icpsr,0.783,813,1980,1996
+C000537,Jim Clyburn,cand1552,"clyburn, james e",icpsr,-0.433,15136,1992,2024
+C000542,Dan Coats,cand492,"coats, daniel r",icpsr,1.176,7428,1980,2016
+C000556,Howard Coble,cand677,"coble, john howard",icpsr,0.805,2254,1984,2014
+C000560,Tom Coburn,cand1392,"coburn, thomas a",icpsr,1.221,6537,1994,2014
+C000567,Thad Cochran,cand177,"cochran, william thad",icpsr,0.961,6803,1980,2018
+C000581,Tony Coelho,cand404,"coelho, anthony lee",icpsr,-0.131,1665,1980,1990
+C000598,William Cohen,cand178,"cohen, william s",icpsr,0.452,2455,1980,1996
+C000621,Ron Coleman,cand604,"coleman, ronald",icpsr,-0.308,1387,1982,2000
+C000634,Cardiss Collins,cand212,"collins, cardiss",icpsr,-0.692,703,1980,2002
+C000653,Larry Combest,cand678,"combest, larry",icpsr,1.262,1812,1984,2004
+C000666,Barber Conable,cand52,"conable, barber benjamin jr",icpsr,0.285,177,1980,1982
+C000670,Gary Condit,cand807,"condit, gary",icpsr,-0.003,1855,1990,2002
+C000705,Kent Conrad,cand769,"conrad, gaylord kent",icpsr,-0.337,5586,1986,2012
+C000709,Silvio O. Conte,cand819,"conte, silvio o",icpsr,-0.15,462,1980,1990
+C000714,John Conyers,cand53,"conyers, john jr",icpsr,-0.707,4324,1980,2022
+C000722,Merrill Cook,cand1490,"cook, merrill a",icpsr,1.007,610,1994,2016
+C000754,Jim Cooper,cand605,"cooper, james",icpsr,-0.212,7932,1982,2022
+C000773,Tom Corcoran,cand323,"corcoran, thomas j",icpsr,0.555,645,1980,1998
+C000788,Baltasar Corrada del Río,cand52468,"corrada, baltasar",crosswalk,-0.452,51,1980,1984
+C000794,Jerry Costello,cand765,"costello, jerry f",icpsr,-0.458,3018,1986,2016
+C000799,William R. Cotter,cand142,"cotter, william r",icpsr,-0.56,175,1980,1982
+C000807,Lawrence Coughlin,cand116,"coughlin, lawrence",icpsr,0.685,845,1980,1994
+C000809,Jim Courter,cand405,"courter, james a",icpsr,0.628,1693,1980,1990
+C000813,Paul Coverdell,cand1617,"coverdell, paul douglas",icpsr,1.227,7057,1992,2002
+C000830,Christopher Cox,cand774,"cox, christopher",icpsr,1.042,3992,1988,2014
+C000836,John W. Cox Jr.,cand1204,"cox, john w cox jr",icpsr,-0.742,372,1990,1994
+C000846,William J. Coyne,cand494,"coyne, william j",icpsr,-0.462,1290,1980,2002
+C000858,Larry Craig,cand495,"craig, larry e",icpsr,1.026,4006,1980,2010
+C000868,Bud Cramer,cand1190,"cramer, robert e jr",icpsr,0.279,3131,1990,2014
+C000871,Dan Crane,cand406,"crane, dan",icpsr,1.112,350,1980,1994
+C000873,Phil Crane,cand131,"crane, philip m",icpsr,1.095,4116,1980,2004
+C000877,Alan Cranston,cand134,"cranston, alan",icpsr,-0.64,7290,1980,1994
+C000880,Mike Crapo,cand1284,"crapo, michael d",icpsr,0.924,20571,1990,2024
+C000903,Frank Cremeans,cand1388,"cremeans, frank a",icpsr,1.116,1158,1994,1998
+C000919,George Crockett Jr.,cand471,"crockett, george w jr",icpsr,-0.668,148,1980,1990
+C000962,Barbara Cubin,cand1421,"cubin, barbara l",icpsr,1.31,1819,1990,2008
+C000984,Elijah Cummings,cand1424,"cummings, elijah eugene",icpsr,-0.612,6503,1996,2020
+C001034,Max Cleland,cand1633,"cleland, joseph maxwell aka max",icpsr,-0.202,8586,1996,2004
+C001035,Susan Collins,cand1635,"collins, susan m",icpsr,0.695,83373,1994,2024
+C001036,Lois Capps,cand1499,"capps, lois",icpsr,-1.037,7082,1998,2016
+C001037,Mike Capuano,cand1523,"capuano, michael e",icpsr,-0.632,6317,1998,2020
+C001038,Joe Crowley,cand1529,"crowley, joseph",icpsr,-0.424,8081,1998,2020
+C001039,Kat Cammack,cand152792,"cammack, kat",icpsr,1.291,5536,2020,2024
+C001040,Lincoln Chafee,cand1644,"chafee, lincoln d",icpsr,0.055,7593,2000,2020
+C001041,Hillary Clinton,cand1572,"clinton, hillary rodham",icpsr,-0.947,205029,2000,2018
+C001042,Jon Corzine,cand1571,"corzine, jon s",crosswalk,-0.493,7933,2000,2012
+C001044,Brad Carson,cand852,"carson, brad r",icpsr,-0.426,5092,2000,2006
+C001045,Ander Crenshaw,cand831,"crenshaw, ander",icpsr,0.948,4822,1980,2018
+C001046,Eric Cantor,cand864,"cantor, eric i",icpsr,0.801,11033,2000,2016
+C001047,Shelley Moore Capito,cand193805,"capito, shelley moore",icpsr,0.87,12848,1998,2024
+C001048,John Culberson,cand859,"culberson, john a",icpsr,1.219,4204,1998,2018
+C001049,Lacy Clay,cand867,"clay, william lacy jr",icpsr,-0.499,2837,2000,2020
+C001050,Dennis Cardoza,cand874,"cardoza, dennis",icpsr,-0.036,3630,1998,2012
+C001051,John Carter,cand922,"carter, john rice",icpsr,1.165,6911,2002,2024
+C001053,Tom Cole,cand910,"cole, tom jeffrey",icpsr,0.883,7102,2002,2024
+C001054,Jerry Carl,cand156940,"carl, jerry lee, jr",icpsr,1.355,11550,2016,2024
+C001055,Ed Case,cand146287,"case, edward espenett",icpsr,-0.345,3231,1998,2024
+C001056,John Cornyn,cand1578,"cornyn, john",icpsr,1.264,99053,1996,2024
+C001057,Norm Coleman,cand1575,"coleman, norm",icpsr,1.089,20671,1998,2010
+C001058,Ben Chandler,cand892,"chandler, ben",icpsr,-0.3,3461,2004,2014
+C001059,Jim Costa,cand924,"costa, jim",icpsr,0.014,5917,1998,2024
+C001060,Russ Carnahan,cand939,"carnahan, john russell",icpsr,-0.756,3114,1990,2016
+C001061,Emanuel Cleaver,cand940,"cleaver, emanuel ii",icpsr,-0.54,4747,2004,2024
+C001062,Mike Conaway,cand954,"conaway, k michael",icpsr,1.337,4894,2002,2024
+C001063,Henry Cuellar,cand956,"cuellar, roberto enrique",icpsr,0.323,8844,1998,2024
+C001064,John Campbell,cand160730,"campbell, john b t iii",icpsr,1.061,3379,2000,2016
+C001065,Chris Carney,cand1010,"carney, christopher",icpsr,-0.785,2727,2006,2014
+C001066,Kathy Castor,cand973,"castor, kathy",icpsr,-0.466,7206,2000,2024
+C001068,Steve Cohen,cand1012,"cohen, steve",icpsr,-0.25,3303,1996,2024
+C001069,Joe Courtney,cand971,"courtney, joe",icpsr,-0.84,7955,1998,2024
+C001070,Bob Casey Jr.,cand1584,"casey, robert p jr",icpsr,-0.794,325924,2000,2024
+C001071,Bob Corker,cand1586,"corker, robert p jr",icpsr,1.065,14174,1994,2020
+C001072,André Carson,cand1021,"carson, andre",icpsr,-0.752,4767,2008,2024
+C001073,Don Cazayoux,cand1024,"cazayoux, donald j",icpsr,-0.231,2087,2000,2010
+C001076,Jason Chaffetz,cand1076,"chaffetz, jason",icpsr,0.962,2848,2008,2018
+C001077,Mike Coffman,cand1033,"coffman, michael mike",icpsr,1.275,9633,1996,2020
+C001078,Gerry Connolly,cand1079,"connolly, gerry",icpsr,-0.688,12175,2008,2024
+C001080,Judy Chu,cand1082,"chu, judy",icpsr,-0.638,9451,1998,2024
+C001083,John Carney,cand1104,"carney, john charles jr",crosswalk,-0.621,7124,2000,2022
+C001084,David Cicilline,cand1160,"cicilline, david n",icpsr,-0.825,8510,1994,2024
+C001087,Rick Crawford,cand1097,"crawford, eric alan rick",icpsr,1.033,3387,2010,2024
+C001088,Chris Coons,cand1601,"coons, christopher a",icpsr,-0.611,21178,2004,2024
+C001090,Matt Cartwright,cand44515,"cartwright, matthew a",icpsr,-0.833,19622,2012,2024
+C001091,Joaquin Castro,cand45198,"castro, joaquin",icpsr,-0.696,10244,2002,2024
+C001092,Chris Collins,cand55939,"collins, christopher c",icpsr,0.846,2666,1998,2020
+C001093,Doug Collins,cand41667,"collins, douglas allen",icpsr,1.288,13162,2006,2024
+C001095,Tom Cotton,cand189537,"cotton, thomas",icpsr,1.28,54080,2012,2024
+C001096,Kevin Cramer,cand144907,"cramer, kevin",icpsr,1.305,16932,1996,2024
+C001097,Tony Cárdenas,cand160651,"cardenas, tony",icpsr,-0.467,7659,1998,2024
+C001098,Ted Cruz,cand105110,"cruz, rafael edward ted",icpsr,1.52,505655,2010,2024
+C001101,Katherine Clark,cand131167,"clark, katherine m",icpsr,-0.8,10638,2004,2024
+C001102,Curt Clawson,cand143184,"clawson, curtis j",icpsr,1.1,704,2014,2016
+C001103,Buddy Carter,cand134053,"carter, earl leroy buddy",icpsr,1.12,5614,2004,2024
+C001105,Barbara Comstock,cand113221,"comstock, barbara j",icpsr,1.19,6791,2010,2020
+C001107,Carlos Curbelo,cand160423,"curbelo, carlos",icpsr,0.809,5575,2010,2020
+C001108,James Comer,cand172713,"comer, james",icpsr,1.197,42174,2000,2024
+C001110,Lou Correa,cand103307,"correa, jose luis lou",icpsr,-0.361,5120,1998,2024
+C001111,Charlie Crist,cand106118,"crist, charles j jr",crosswalk,0.566,234642,1996,2022
+C001112,Salud Carbajal,cand141978,"carbajal, salud",icpsr,-0.88,3991,2016,2024
+C001113,Catherine Cortez Masto,cand131015,"masto, catherine cortez",icpsr,-1.034,101959,2006,2024
+C001114,John Curtis,cand141249,"curtis, john",icpsr,0.748,3252,2018,2024
+C001116,Andrew Clyde,cand152923,"clyde, andrew",icpsr,1.422,757,2020,2024
+C001117,Sean Casten,cand141118,"casten, sean",icpsr,-0.996,22370,2018,2024
+C001118,Ben Cline,cand143344,"cline, benjamin lee",icpsr,1.231,1970,2018,2024
+C001119,Angie Craig,cand142042,"craig, angela dawn",icpsr,-0.917,29575,2016,2024
+C001120,Dan Crenshaw,cand143240,"crenshaw, daniel lcdr",icpsr,1.467,56735,2018,2024
+C001121,Jason Crow,cand140573,"crow, jason",icpsr,-0.977,23269,2018,2024
+C001123,Gil Cisneros,cand141535,"cisneros, gilbert",icpsr,-0.897,9345,2018,2024
+C001125,Troy Carter,cand42310,"carter, troy c",icpsr,0.045,2818,2006,2024
+C001126,Mike Carey,cand56112,"carey, mike",icpsr,1.125,5893,1996,2024
+C001127,Sheila Cherfilus-McCormick,cand145829,"cherfilus mccormick, sheila",icpsr,-0.327,1001,2018,2024
+C001130,Jasmine Crockett,cand69041670,"crockett, jasmine",icpsr,-0.956,35244,2020,2024
+C001131,Greg Casar,cand157220,"casar, greg",icpsr,-0.854,6355,2022,2024
+C001132,Eli Crane,cand157224,"crane, eli",icpsr,1.598,77119,2022,2024
+C001133,Juan Ciscomani,cand6581,"ciscomani, juan",icpsr,1.163,12522,2008,2024
+C001134,Yadira Caraveo,cand162925,"caraveo, yadira",icpsr,-0.972,24465,2018,2024
+C001135,Lori Chavez-DeRemer,cand157221,"chavez deremer, lori",icpsr,1.135,5650,2022,2024
+D000018,Al D'Amato,cand567,"d amato, alfonse m",icpsr,0.391,28805,1980,2000
+D000030,John Danforth,cand380,"danforth, john claggett",icpsr,0.834,3281,1980,1994
+D000032,Byron Donalds,cand152855,"donalds, byron",icpsr,1.455,43610,2012,2024
+D000044,William Dannemeyer,cand407,"dannemeyer, william e",icpsr,1.263,1729,1980,1994
+D000051,Buddy Darden,cand666,"darden, george w buddy iii",icpsr,0.089,2079,1984,2006
+D000064,Tom Daschle,cand408,"daschle, thomas andrew",icpsr,-0.612,15515,1980,2010
+D000096,Danny Davis,cand1443,"davis, danny k",icpsr,-0.636,4200,1984,2024
+D000114,Jim Davis,cand1440,"davis, jim",icpsr,-0.378,23087,1996,2008
+D000131,Bob Davis,cand409,"davis, robert w",icpsr,0.254,728,1980,1994
+D000136,Tom Davis,cand1413,"davis, thomas m iii",icpsr,0.623,5509,1994,2012
+D000168,Nathan Deal,cand1281,"deal, nathan",crosswalk,1.188,13053,1992,2016
+D000185,Dennis DeConcini,cand381,"deconcini, dennis",icpsr,-0.237,3880,1980,1998
+D000191,Peter DeFazio,cand723,"defazio, peter a",icpsr,-0.702,24833,1986,2022
+D000197,Diana DeGette,cand1436,"degette, diana louise",icpsr,-0.802,8577,1996,2024
+D000203,Kika de la Garza,cand55,"de la garza, e kika",icpsr,0.216,842,1980,1998
+D000209,Ron de Lugo,cand53083,"de lugo, ron",crosswalk,-0.556,189,1980,1994
+D000210,Bill Delahunt,cand1457,"delahunt, william d",icpsr,-0.565,2098,1992,2012
+D000216,Rosa DeLauro,cand1198,"delauro, rosa l",icpsr,-0.781,9509,1990,2024
+D000217,Tom DeLay,cand679,"delay, tom",icpsr,1.055,5011,1984,2008
+D000222,Ron Dellums,cand144,"dellums, ronald v",icpsr,-0.9,1379,1980,1998
+D000230,Don Davis,cand157227,"davis, don",icpsr,-0.599,12066,2022,2024
+D000267,Butler Derrick,cand237,"derrick, butler",icpsr,-0.06,1248,1980,1996
+D000269,Ed Derwinski,cand1186,"derwinski, edward j",icpsr,0.228,246,1980,1982
+D000275,Peter Deutsch,cand1274,"deutsch, peter",icpsr,-0.275,3994,1992,2008
+D000279,Samuel L. Devine,cand1187,"devine, samuel leeper",icpsr,0.896,192,1980,1982
+D000294,Mike DeWine,cand606,"dewine, mike",crosswalk,0.93,34742,1982,2022
+D000299,Lincoln Díaz-Balart,cand1275,"diaz balart, lincoln",icpsr,0.462,4003,1992,2014
+D000312,Jay Dickey,cand1246,"dickey, jay woodson jr",icpsr,1.05,3380,1992,2004
+D000326,William L. Dickinson,cand56,"dickinson, hon william l",icpsr,0.843,706,1980,1994
+D000327,Norm Dicks,cand325,"dicks, norman d",icpsr,-0.368,3904,1980,2014
+D000355,John Dingell,cand1188,"dingell, john d",icpsr,-0.294,6126,1980,2016
+D000366,Alan J. Dixon,cand569,"dixon, alan j",icpsr,-0.296,4432,1980,1994
+D000373,Julian Dixon,cand411,"dixon, julian c",icpsr,-0.671,670,1980,2000
+D000388,Chris Dodd,cand238,"dodd, christopher john",icpsr,-0.478,21054,1980,2014
+D000399,Lloyd Doggett,cand1408,"doggett, lloyd",icpsr,-0.794,6970,1984,2024
+D000401,Bob Dole,cand10,"dole, robert j",icpsr,0.802,36553,1980,2008
+D000407,Pete Domenici,cand191768,"domenici, pete v",icpsr,0.801,7623,1980,2010
+D000416,Brian J. Donnelly,cand412,"donnelly, brian j",icpsr,-0.586,1347,1980,2000
+D000424,Cal Dooley,cand1194,"dooley, calvin m",icpsr,-0.056,2598,1990,2004
+D000429,John Doolittle,cand1193,"doolittle, john t",icpsr,1.039,3067,1990,2010
+D000432,Byron Dorgan,cand498,"dorgan, byron l",icpsr,-0.497,6497,1980,2010
+D000435,Bob Dornan,cand326,"dornan, robert kenneth",icpsr,1.323,2938,1980,2006
+D000471,Thomas Downey,cand239,"downey, thomas j",icpsr,-0.524,1999,1980,1994
+D000482,Mike Doyle,cand1398,"doyle, michael f jr",icpsr,-0.399,3264,1994,2022
+D000492,David Dreier,cand499,"dreier, david t",icpsr,0.975,4111,1980,2012
+D000530,Chris Deluzio,cand157229,"deluzio, christopher",icpsr,-0.92,12143,2022,2024
+D000549,Jennifer Dunn,cand1562,"dunn, jennifer",icpsr,0.996,3220,1992,2004
+D000558,Pete du Pont,cand100153,"du pont, pete",crosswalk,0.799,3859,1986,1988
+D000563,Dick Durbin,cand607,"durbin, richard j",icpsr,-0.769,51602,1982,2024
+D000566,David Durenberger,cand475,"durenberger, david",icpsr,0.801,3480,1980,1994
+D000574,John A. Durkin,cand313,"durkin, john anthony",icpsr,-0.625,582,1980,1992
+D000586,Bernard J. Dwyer,cand501,"dwyer, bernard j",icpsr,-0.57,339,1980,1992
+D000592,Mervyn Dymally,cand502,"dymally, mervyn m",icpsr,-0.632,3604,1980,2008
+D000593,Roy Dyson,cand503,"dyson, royden p",icpsr,-0.57,1746,1980,2014
+D000594,Monica De La Cruz,cand153736,"de la cruz hernandez, monica",icpsr,1.496,42152,2020,2024
+D000595,Jim DeMint,cand1540,"demint, james w",icpsr,1.335,9347,1998,2016
+D000596,Mark Dayton,cand1568,"dayton, mark b",crosswalk,-1.013,5801,1982,2018
+D000598,Susan Davis,cand828,"davis, susan a",icpsr,-0.812,5026,1998,2022
+D000599,Lincoln Davis,cand916,"davis, lincoln",icpsr,-0.194,2513,1984,2012
+D000600,Mario Díaz-Balart,cand882,"diaz balart, mario",icpsr,0.582,7178,1994,2024
+D000601,Elizabeth Dole,cand1576,"dole, elizabeth",icpsr,1.149,25588,2000,2014
+D000602,Artur Davis,cand870,"davis, artur genestre",icpsr,0.035,3906,2000,2010
+D000603,Geoff Davis,cand934,"davis, geoffrey c",icpsr,1.116,4444,2002,2012
+D000604,Charlie Dent,cand949,"dent, charles w",icpsr,0.825,5596,1998,2018
+D000605,Thelma Drake,cand957,"drake, thelma d",icpsr,1.051,2472,2000,2008
+D000606,David Davis,cand1011,"davis, dave",icpsr,1.08,673,1996,2010
+D000607,Joe Donnelly,cand982,"donnelly, joseph simon",icpsr,-0.727,45026,2004,2020
+D000610,Ted Deutch,cand1086,"deutch, theodore eliot",icpsr,-0.316,5568,2006,2022
+D000612,Jeff Denham,cand1100,"denham, jeff",icpsr,0.889,7782,2000,2020
+D000613,Bob Dold,cand1118,"dold jr, robert james",icpsr,0.823,6407,2010,2018
+D000614,Sean Duffy,cand1177,"duffy, sean",icpsr,1.352,5632,2010,2024
+D000615,Jeff Duncan,cand1162,"duncan, jeff",icpsr,1.319,4281,2002,2024
+D000616,Scott DesJarlais,cand1167,"desjarlais, scott eugene",icpsr,1.322,1873,2010,2024
+D000617,Suzan DelBene,cand39934,"delbene, suzan k",icpsr,-0.947,12939,2010,2024
+D000618,Steve Daines,cand104809,"daines, steven",icpsr,1.329,152328,2010,2024
+D000619,Rodney Davis,cand119904,"davis, rodney l",icpsr,0.931,10330,1996,2024
+D000620,John Delaney,cand42611,"delaney, john k",icpsr,-0.47,3381,2012,2020
+D000621,Ron DeSantis,cand41326,"desantis, ronald d",crosswalk,1.34,241529,2012,2022
+D000622,Tammy Duckworth,cand50384,"duckworth, l tammy",icpsr,-1.033,133294,2006,2024
+D000623,Mark DeSaulnier,cand160825,"de saulnier, mark",icpsr,-0.781,4233,2002,2024
+D000624,Debbie Dingell,cand186651,"dingell, debbie",icpsr,-0.591,7235,2014,2024
+D000626,Warren Davidson,cand134844,"davidson, warren",icpsr,1.315,3478,2016,2024
+D000627,Val Demings,cand215851,"demings, valdez val",icpsr,-0.891,568851,2012,2024
+D000628,Neal Dunn,cand128934,"dunn, neal patrick md, facs",icpsr,1.076,3070,2016,2024
+D000629,Sharice Davids,cand144662,"davids, sharice",icpsr,-0.995,37703,2018,2024
+D000631,Madeleine Dean,cand144769,"dean, madeleine",icpsr,-0.781,5944,2012,2024
+D000632,Anthony D'Esposito,cand157226,"desposito, anthony p",icpsr,0.803,4317,2022,2024
+D000633,John Duarte,cand157230,"duarte, john",icpsr,1.16,3316,2022,2024
+E000004,Thomas Eagleton,cand135,"eagleton, thomas f",icpsr,-0.428,1266,1980,1986
+E000013,Joseph D. Early,cand241,"early, joseph d",icpsr,-0.524,3297,1980,2018
+E000031,Dennis E. Eckart,cand504,"eckart, dennis e",icpsr,-0.511,1117,1980,1994
+E000043,Bob Edgar,cand242,"edgar, robert w",icpsr,-0.867,1468,1980,1990
+E000063,Chet Edwards,cand1232,"edwards, chet",icpsr,-0.378,11580,1986,2016
+E000064,Don Edwards,cand28,"edwards, don",icpsr,-0.708,448,1980,1994
+E000067,Edwin Edwards,cand191149,"edwards, edwin washington",crosswalk,0.409,371,2014,2014
+E000071,Jake Ellzey,cand143276,"ellzey, john kevin",icpsr,1.58,84783,2014,2024
+E000077,Mickey Edwards,cand327,"edwards, marvin h mickey",icpsr,1.072,1195,1980,1994
+E000092,Vern Ehlers,cand1301,"ehlers, vernon james",icpsr,1.248,1056,1994,2010
+E000093,Bob Ehrlich,cand1366,"ehrlich, robert leroy jr",icpsr,0.723,52012,1994,2012
+E00011,Mike Dunleavy,cand122798,"dunleavy, michael j mike",crosswalk,1.038,5187,2012,2022
+E000172,Jo Ann Emerson,cand1462,"emerson, jo ann hermann",icpsr,0.819,5846,1996,2012
+E000174,Bill Emerson,cand505,"emerson, n william",icpsr,1.013,1837,1980,2000
+E000175,David F. Emery,cand243,"emery, david f",icpsr,0.827,1281,1980,2016
+E000179,Eliot Engel,cand776,"engel, eliot l",icpsr,-0.311,8412,1988,2020
+E00018,Don Siegelman,cand105990,"siegelman, don",crosswalk,-0.269,6431,1986,2006
+E000184,Glenn English,cand244,"english, glenn lee jr",icpsr,-0.008,723,1980,1996
+E000187,Phil English,cand1400,"english, philip s",icpsr,0.762,3356,1994,2010
+E00019,Robert J. Bentley,cand158462,"bentley, robert j",crosswalk,1.009,5931,1998,2016
+E000194,John Ensign,cand1374,"ensign, john eric",icpsr,0.711,7670,1994,2012
+E00020,Kay Ivey,cand158473,"ivey, kay ellen",crosswalk,1.046,5367,2002,2022
+E000201,Ben Erdreich,cand608,"erdreich, ben",icpsr,-0.2,979,1982,1994
+E000215,Anna Eshoo,cand1251,"eshoo, anna",icpsr,-0.809,7180,1988,2024
+E000218,Mike Espy,cand724,"espy, alphonso michael",icpsr,-0.269,1275,1986,1994
+E000226,Bob Etheridge,cand1471,"etheridge, bobby",icpsr,-0.238,2717,1996,2016
+E000235,Mike Ezell,cand157232,"ezell, walter michael",icpsr,1.12,1300,2022,2024
+E000236,Daniel J. Evans,cand582,"evans, daniel jackson",crosswalk,0.883,1235,1984,1988
+E00024,Bill Clinton,cand3333,"clinton, william jefferson",crosswalk,-0.558,8928,1992,1992
+E000246,Chuck Edwards,cand157231,"edwards, chuck",icpsr,1.134,1234,2022,2024
+E000250,Lane Evans,cand609,"evans, lane allen",icpsr,-0.823,1808,1982,2008
+E00026,Mike Huckabee,cand100450,"huckabee, mike",crosswalk,1.248,22034,1992,2018
+E000268,Terry Everett,cand1239,"everett, robert terry",icpsr,1.194,2286,1992,2008
+E00027,Mike Beebe,cand5701,"beebe, mike d",crosswalk,-0.252,14546,2002,2010
+E00028,Sarah Huckabee Sanders,cand159551,"huckabee sanders, sarah",crosswalk,1.336,33982,2022,2022
+E000282,Tom Ewing,cand1203,"ewing, thomas william",icpsr,0.969,1188,1992,2012
+E000284,J. James Exon,cand476,"exon, james j",icpsr,-0.279,1583,1980,2006
+E000285,Mike Enzi,cand1638,"enzi, michael bradley",icpsr,0.962,4666,1990,2020
+E000286,John Edwards,cand1641,"edwards, john",icpsr,-0.84,48496,1998,2008
+E000287,Rahm Emanuel,cand889,"emanuel, rahm israel",icpsr,-0.636,10095,2002,2018
+E000288,Keith Ellison,cand991,"ellison, keith maurice",icpsr,-1.064,33126,2002,2022
+E000289,Brad Ellsworth,cand983,"ellsworth, brad",icpsr,-0.41,2758,2006,2012
+E000290,Donna Edwards,cand1027,"edwards, donna fern",icpsr,-1.038,18918,2006,2022
+E000291,Renee Ellmers,cand1149,"ellmers, renee jacisin",icpsr,1.117,2660,2010,2022
+E000293,Elizabeth Esty,cand41261,"esty, elizabeth",icpsr,-0.895,7572,2008,2024
+E000294,Tom Emmer,cand160447,"emmer, thomas earl jr",icpsr,1.225,28561,2004,2024
+E000295,Joni Ernst,cand160502,"ernst, joni k",icpsr,1.416,121375,2010,2024
+E000296,Dwight Evans,cand102081,"evans, dwight",icpsr,-0.533,7753,1998,2024
+E000297,Adriano Espaillat,cand85184,"espaillat, adriano",icpsr,-0.562,6965,1990,2024
+E000298,Ron Estes,cand146290,"estes, ron",icpsr,1.175,3611,2010,2024
+E000299,Veronica Escobar,cand141955,"escobar, veronica",icpsr,-0.491,4089,2018,2024
+E00032,Bruce Babbitt,cand100183,"babbitt, bruce",crosswalk,-0.505,1723,1988,1990
+E00035,Fife Symington,cand6342,"symington iii, j fife",crosswalk,0.997,1205,1996,1996
+E00036,Jane Dee Hull,cand6084,"hull, jane dee",crosswalk,0.958,6338,1996,2000
+E00037,Janet Napolitano,cand6728,"napolitano, janet",crosswalk,-0.422,2916,1998,2006
+E00038,Jan Brewer,cand5887,"brewer, jan",crosswalk,1.039,848,1996,2010
+E00040,Katie Hobbs,cand160276,"hobbs, katie",crosswalk,-0.9,60587,2010,2022
+E00042,Jerry Brown,cand162602,"brown, edmond g jr",crosswalk,-0.654,23971,1982,2020
+E00044,Gray Davis,cand104419,"davis, gray",crosswalk,-0.493,19767,1992,2006
+E00045,Arnold Schwarzenegger,cand28657,"schwarzenegger, arnold",crosswalk,0.888,23697,2002,2012
+E00046,Gavin Newsom,cand27254,"newsom, gavin",crosswalk,-0.775,45856,1998,2022
+E00049,Richard Lamm,cand104469,"lamm, richard d",crosswalk,-0.49,668,1992,1992
+E00050,Roy Romer,cand29065,"romer, roy",crosswalk,-0.203,1693,1996,1998
+E00051,Bill Owens,cand29750,"owens, bill",crosswalk,1.076,14837,1996,2020
+E00052,Bill Ritter,cand29061,"ritter jr, bill & obrien, barbara",crosswalk,-0.562,16279,2000,2010
+E00055,Jodi Rell,cand30992,"rell, m jodi",crosswalk,0.371,11383,1998,2010
+E00056,Dannel Malloy,cand30496,"malloy, dannel p",crosswalk,-0.652,11343,2004,2016
+E00057,Ned Lamont,cand106099,"lamont, edward m",crosswalk,-0.923,8361,2006,2022
+E00062,Ruth Ann Minner,cand31403,"minner, ruth ann",crosswalk,-0.749,5813,2000,2010
+E00063,Jack Markell,cand31237,"markell, jack a",crosswalk,-0.486,14601,2002,2016
+E00068,Jeb Bush,cand165933,"bush, jeb",crosswalk,0.894,60951,1998,2016
+E00073,Roy Barnes,cand32941,"barnes, roy e",crosswalk,0.285,24071,1996,2012
+E00074,Sonny Perdue,cand33359,"perdue, sonny",crosswalk,1.028,11062,1992,2008
+E00075,Brian Kemp,cand166080,"kemp, brian p",crosswalk,1.17,24652,2002,2022
+E00078,Ben Cayetano,cand57441,"cayetano, benjamin g",crosswalk,-0.565,3657,1998,2014
+E00079,Linda Lingle,cand104556,"lingle, linda",crosswalk,0.698,14413,1998,2012
+E00081,Josh Green,cand168170,"green, joshua",crosswalk,-0.668,2889,2004,2022
+E00084,Terry Branstad,cand58038,"branstad, terry",crosswalk,1.134,18654,1998,2018
+E00085,Tom Vilsack,cand100434,"vilsack, thomas j",crosswalk,-0.769,15399,1998,2008
+E00086,Chet Culver,cand57708,"culver, chet",crosswalk,-0.565,8209,1998,2016
+E00087,Kim Reynolds,cand168894,"reynolds, kim",crosswalk,1.323,22208,2008,2022
+E00089,Cecil Andrus,cand58644,"andrus, cecil",crosswalk,-0.58,1760,1990,1994
+E00090,John Evans,cand106162,"evans, john victor",crosswalk,-0.61,827,1986,2012
+E00091,Phil Batt,cand58653,"batt, phil",crosswalk,1.096,2581,1994,1996
+E00092,Brad Little,cand59782,"little, brad",crosswalk,1.064,7640,2002,2022
+E00097,Jim Edgar,cand59897,"edgar, james",crosswalk,0.412,6387,1994,2008
+E00098,George Ryan,cand60197,"ryan, george h",crosswalk,0.444,17731,1994,2002
+E00101,JB Pritzker,cand50421,"pritzker, jay robert",crosswalk,-0.514,1065,1996,2022
+E00106,Frank O'Bannon,cand171332,"obannon, frank l",crosswalk,-0.42,11624,1998,2004
+E00108,Mitch Daniels,cand171374,"daniels, mitch g",crosswalk,0.897,34748,2004,2010
+E00109,Eric Holcomb,cand170659,"holcomb, eric joseph",crosswalk,1.211,7653,2000,2022
+E00112,John W. Carlin,cand46880,"carlin, john w",crosswalk,-0.695,435,1994,1996
+E00115,Bill Graves,cand62169,"graves, bill",crosswalk,1.068,5635,1998,2002
+E00116,Kathleen Sebelius,cand63321,"sebelius, kathleen",crosswalk,-0.69,19360,1996,2008
+E00119,Laura Kelly,cand172393,"kelly, laura jeanne",crosswalk,-0.865,18116,2004,2022
+E00121,Julian Carroll,cand63694,"carroll, julian m",crosswalk,-0.37,746,2004,2018
+E00126,Paul E. Patton,cand172710,"patton, paul e",crosswalk,-0.051,5623,1996,2000
+E00127,Steve Beshear,cand106219,"beshear, steven l",crosswalk,-0.251,18160,1996,2014
+E00129,Andy Beshear,cand68934408,"beshear, andrew g",crosswalk,-0.708,9109,2014,2022
+E00131,Mike Foster,cand173324,"foster jr, murphy j mike",crosswalk,0.966,6373,1998,2000
+E00132,Kathleen Blanco,cand64684,"blanco, kathleen babineaux",crosswalk,0.247,4700,2000,2006
+E00136,Michael Dukakis,cand34114,"lovett, woodrow",crosswalk,0.272,25333,1988,2004
+E00138,Bill Weld,cand106254,"weld, william f",crosswalk,0.474,7265,1996,2000
+E00139,Paul Cellucci,cand65557,"cellucci, a paul",crosswalk,0.638,18341,1998,2006
+E00141,Deval Patrick,cand66440,"patrick, deval l g",crosswalk,-0.712,53286,2006,2016
+E00142,Charlie Baker,cand175029,"baker, charles d g",crosswalk,0.817,55464,2010,2022
+E00143,Maura Healey,cand175167,"healey, maura t",crosswalk,-0.802,23722,2014,2022
+E00147,Harry Hughes,cand106266,"hughes, harry governor",crosswalk,-0.182,394,1986,1988
+E00148,William Donald Schaefer,cand67201,"schaefer, william donald",crosswalk,-0.47,2674,1998,2008
+E00149,Parris Glendening,cand67545,"glendening, parris n & townsend, kathleen kennedy",crosswalk,-0.603,8477,1998,1998
+E00150,Martin O'Malley,cand176021,"omalley, martin joseph",crosswalk,-0.713,37168,2004,2016
+E00151,Larry Hogan,cand104638,"hogan, lawrence joseph",crosswalk,0.694,29681,1982,2022
+E00152,Wes Moore,cand176084,"moore, wes",crosswalk,-0.786,21402,2022,2022
+E00155,Paul LePage,cand68107,"lepage, paul r",crosswalk,1.114,9665,2010,2022
+E00156,Janet Mills,cand47166,"mills, janet t",crosswalk,-0.893,14730,1994,2022
+E00159,John Engler,cand70666,"engler, john m",crosswalk,1.026,7188,1998,2002
+E00160,Jennifer Granholm,cand70340,"granholm, jennifer",crosswalk,-0.654,44464,1998,2012
+E00161,Rick Snyder,cand180582,"snyder, rick g",crosswalk,1.008,23150,2010,2016
+E00162,Gretchen Whitmer,cand180820,"whitmer, gretchen e",crosswalk,-0.889,152516,2000,2022
+E00167,Tim Pawlenty,cand182956,"pawlenty, timothy",crosswalk,1.034,15246,1996,2018
+E00170,Mel Carnahan,cand107080,"carnahan, mel",crosswalk,-0.706,6182,1998,2004
+E00172,Bob Holden,cand74046,"holden, bob",crosswalk,-0.37,19274,1998,2004
+E00173,Matt Blunt,cand73627,"blunt, matt",crosswalk,0.943,13483,1998,2006
+E00174,Jay Nixon,cand107070,"nixon, jay",crosswalk,-0.675,22695,1988,2016
+E00176,Mike Parson,cand183703,"parson, mike",crosswalk,1.045,7472,2004,2022
+E00183,Ronnie Musgrove,cand75379,"musgrove, ronnie",crosswalk,-0.225,2905,2000,2004
+E00184,Haley Barbour,cand100628,"barbour, haley reeves",crosswalk,1.202,9025,1982,2010
+E00185,Phil Bryant,cand75247,"bryant, phil",crosswalk,1.156,4813,2000,2016
+E00186,Tate Reeves,cand75384,"reeves, tate",crosswalk,1.089,4093,2004,2020
+E00192,Marc Racicot,cand76571,"racicot, marc & rehberg, dennis",crosswalk,1.069,6363,1992,1996
+E00194,Brian Schweitzer,cand76788,"schweitzer, brian & bohlinger, john c",crosswalk,-0.769,14290,2004,2010
+E00199,Jim Hunt,cand105637,"hunt, james b jr",crosswalk,-0.445,11119,1984,1996
+E00200,Mike Easley,cand103866,"easley, michael f",crosswalk,-0.45,10529,1990,2010
+E00203,Roy Cooper,cand188123,"cooper iii, roy asberry",crosswalk,-0.744,50510,2000,2022
+E00207,Ed Schafer,cand37826,"schafer, edward t",crosswalk,1.332,64,1990,1994
+E00209,Doug Burgum,cand188224,"burgum, douglas j doug & sanford, brent",crosswalk,1.069,852,2016,2022
+E00212,Dave Heineman,cand189003,"heineman, dave & sheehy, rick",crosswalk,0.9,1672,2006,2014
+E00216,Meldrim Thomson,cand98775,"thomson, meldrim jr",crosswalk,1.431,54,1980,1986
+E00219,John H. Sununu,cand103902,"sununu, john h",crosswalk,0.825,200,1980,1986
+E00223,John Lynch,cand80744,"lynch, john",crosswalk,-0.681,5825,2004,2010
+E00225,Chris Sununu,cand126361,"sununu, christopher",crosswalk,1.009,4808,2010,2022
+E00229,Christine Todd Whitman,cand103923,"whitman, christine todd",crosswalk,0.793,4770,1990,2000
+E00234,Jim McGreevey,cand81509,"mcgreevey, james e",crosswalk,-0.532,5989,1998,2002
+E00236,Chris Christie,cand191045,"christie, christopher j",crosswalk,0.131,60971,2010,2024
+E00237,Phil Murphy,cand190976,"murphy, philip",crosswalk,-0.601,6684,2016,2022
+E00243,Gary Johnson,cand99333,"johnson, gary earl",crosswalk,0.708,15457,1998,2016
+E00244,Susana Martinez,cand82351,"martinez, susana g",crosswalk,1.14,15351,2004,2016
+E00248,Bob Miller,cand84001,"miller, bob",crosswalk,-0.194,232,1990,1990
+E00249,Kenny Guinn,cand83546,"guinn, kenny",crosswalk,0.561,3448,1998,2002
+E00250,Brian Sandoval,cand83483,"sandoval, brian",crosswalk,0.883,4331,1994,2016
+E00252,Joe Lombardo,cand192236,"lombardo, joe",crosswalk,1.218,2351,2022,2022
+E00256,George Pataki,cand85214,"pataki, george e",crosswalk,0.22,44465,1998,2016
+E00257,Eliot Spitzer,cand84972,"spitzer, eliot l",crosswalk,-0.499,18803,1998,2006
+E00259,Andrew Cuomo,cand84246,"cuomo, andrew m g",crosswalk,-0.43,32626,2002,2022
+E00261,Dick Celeste,cand68881359,"celeste, richard",crosswalk,-0.578,59,1986,1996
+E00263,Bob Taft,cand106510,"taft, bob",crosswalk,0.657,26938,1990,2008
+E00266,David Walters,cand104086,"walters, david lee",crosswalk,-0.446,1555,2002,2002
+E00267,Frank Keating,cand48209,"keating, frank",crosswalk,1.167,316,1984,1986
+E00268,Brad Henry,cand97217,"henry, brad",crosswalk,0.065,5788,2000,2010
+E00269,Kevin Stitt,cand69038887,"stitt, kevin",crosswalk,1.13,8425,2018,2022
+E00274,Barbara Roberts,cand98377,"roberts, barbara",crosswalk,-0.779,7724,1990,1994
+E00275,John Kitzhaber,cand196327,"kitzhaber, john",crosswalk,-0.665,10253,1994,2014
+E00276,Ted Kulongoski,cand104091,"kulongoski, ted",crosswalk,-0.865,5494,1980,2008
+E00277,Kate Brown,cand196728,"brown, kate",crosswalk,-0.884,9921,1992,2022
+E00278,Tina Kotek,cand98552,"kotek, tina",crosswalk,-0.839,4291,2004,2022
+E00285,Ed Rendell,cand10000414,"rendell, ed",crosswalk,-0.26,22136,2000,2016
+E00286,Tom Corbett,cand101706,"corbett, tom",crosswalk,0.917,21282,2002,2016
+E00287,Tom Wolf,cand68862948,"wolf, thomas w",crosswalk,-0.73,14487,2014,2020
+E00288,Josh Shapiro,cand102231,"shapiro, josh",crosswalk,-0.854,48633,2004,2022
+E00293,Bruce Sundlun,cand102716,"sundlun, bruce g",crosswalk,-0.468,1040,1994,1994
+E00294,Lincoln Almond,cand102755,"almond, lincoln c",crosswalk,0.499,2058,1994,1998
+E00295,Donald Carcieri,cand103232,"carcieri, donald l",crosswalk,0.388,5883,2002,2010
+E00296,Gina Raimondo,cand102981,"raimondo, gina m",crosswalk,-0.693,17221,2010,2020
+E00297,Dan McKee,cand102600,"mckee, daniel j",crosswalk,-0.415,4466,1998,2022
+E00302,David Beasley,cand105799,"beasley, david m",crosswalk,1.138,8293,1998,2006
+E00303,Jim Hodges,cand108231,"hodges, jim",crosswalk,-0.196,6968,1998,2002
+E00304,Nikki Haley,cand108459,"haley, nikki",crosswalk,0.726,258590,2004,2024
+E00305,Henry McMaster,cand106590,"mcmaster, henry dargan",crosswalk,1.189,19293,1986,2022
+E00316,Phil Bredesen,cand143391,"bredesen, philip norman",crosswalk,-0.736,35163,1988,2020
+E00317,Bill Haslam,cand109930,"haslam, william e bill",crosswalk,0.888,10434,2010,2014
+E00318,Bill Lee,cand69030231,"lee, bill",crosswalk,0.985,4937,2018,2022
+E00325,George W. Bush,cand3334,"bush, george w",crosswalk,0.938,136928,1980,2000
+E00326,Rick Perry,cand201371,"perry, james r rick",crosswalk,1.176,85540,1998,2022
+E00327,Greg Abbott,cand110286,"abbott, greg",crosswalk,1.301,248279,1996,2022
+E00331,Mike Leavitt,cand112239,"leavitt, michael o & walker, olene smith",crosswalk,0.851,556,2000,2000
+E00333,Jon Huntsman Jr.,cand202888,"huntsman, jon",crosswalk,0.51,4908,2004,2020
+E00334,Gary Herbert,cand48876,"herbert, gary richard",crosswalk,0.829,2790,1994,2018
+E00335,Spencer Cox,cand122621,"cox, spencer j",crosswalk,0.652,3275,2012,2022
+E00340,Douglas Wilder,cand105889,"wilder, lawrence douglas",crosswalk,-0.347,191,1994,2000
+E00341,Jim Gilmore,cand107383,"gilmore, james s jim iii",crosswalk,1.185,1505,2008,2010
+E00342,Bob McDonnell,cand113601,"mcdonnell, robert f bob",crosswalk,1.08,9920,2002,2012
+E00343,Terry McAuliffe,cand113414,"mcauliffe, terence richard terry",crosswalk,-0.822,39986,2008,2022
+E00345,Glenn Youngkin,cand203564,"youngkin, glenn",crosswalk,1.264,22696,2022,2022
+E00349,Richard A. Snelling,cand106663,"snelling, richard a",crosswalk,1.05,603,1986,1990
+E00351,Howard Dean,cand99764,"dean, howard",crosswalk,-1.094,55523,1998,2014
+E00352,Jim Douglas,cand78003,"douglas, james h",crosswalk,0.765,3673,1998,2008
+E00353,Peter Shumlin,cand113867,"shumlin, peter",crosswalk,-0.781,3281,1998,2014
+E00354,Phil Scott,cand114795,"scott, phil",crosswalk,0.859,2543,2000,2022
+E00358,Gary Locke,cand116368,"locke, gary",crosswalk,-0.637,16362,1990,2004
+E00359,Christine Gregoire,cand116210,"gregoire, christine",crosswalk,-0.79,55941,1992,2010
+E00364,Tony Earl,cand107413,"earl, anthony scully",crosswalk,-0.689,230,1988,1990
+E00365,Tommy Thompson,cand100025,"thompson, tommy g",crosswalk,1.102,12553,1980,2014
+E00367,Jim Doyle,cand117651,"doyle, jim",crosswalk,-0.336,26840,1998,2012
+E00368,Scott Walker,cand117625,"walker, scott",crosswalk,1.339,312815,1998,2018
+E00369,Tony Evers,cand117355,"evers, tony",crosswalk,-0.927,136517,2002,2022
+E00372,Cecil H. Underwood,cand118442,"underwood, cecil h",crosswalk,0.739,4286,2000,2000
+E00376,Mike Sullivan,cand105977,"sullivan, michael j mike",crosswalk,-0.479,2045,1990,2002
+E00377,Jim Geringer,cand119496,"geringer, jim",crosswalk,1.026,2064,1992,1998
+E00378,Dave Freudenthal,cand119765,"freudenthal, dave",crosswalk,-0.63,4950,2002,2008
+E00380,Mark Gordon,cand207555,"gordon, mark",crosswalk,0.811,2794,2008,2022
+E00381,Pedro Rosselló,cand56397,"rossello, pedro j",crosswalk,-0.802,56,1988,1988
+F000010,Eni Faleomavaega,cand34923,"faleomavaega, eni f h",icpsr,-0.178,541,1992,2014
+F000030,Sam Farr,cand1252,"farr, sam",icpsr,-0.598,2702,1992,2016
+F000043,Chaka Fattah,cand1396,"fattah, chaka",icpsr,-0.658,3873,1992,2016
+F000046,Walter Fauntroy,cand49950,"fauntroy, walter",crosswalk,-0.522,263,1980,1990
+F000049,Harris Fawell,cand682,"fawell, harris w",icpsr,0.805,1301,1984,1998
+F000053,Vic Fazio,cand415,"fazio, vic",icpsr,-0.467,3675,1980,2000
+F000059,Ed Feighan,cand610,"feighan, edward f",icpsr,-0.591,830,1982,1994
+F000061,Russ Feingold,cand1625,"feingold, russell d",icpsr,-1.045,118333,1988,2018
+F000062,Dianne Feinstein,cand1616,"feinstein, dianne",icpsr,-0.763,36864,1992,2024
+F000078,Millicent Fenwick,cand246,"fenwick, millicent",icpsr,0.414,815,1980,1984
+F000111,Jack Fields,cand509,"fields, jack m jr",icpsr,0.878,3714,1980,1996
+F000116,Bob Filner,cand1264,"filner, bob",icpsr,-0.558,3394,1992,2012
+F000123,Paul Findley,cand11,"findley, paul",icpsr,0.599,585,1980,1984
+F000141,Hamilton Fish IV,cand118,"fish, hamilton jr",icpsr,0.218,1119,1980,1994
+F000184,Floyd Flake,cand725,"flake, floyd h",icpsr,-0.481,538,1986,2000
+F000208,Ronnie Flippo,cand331,"flippo, ronnie gene",icpsr,-0.055,917,1980,1990
+F000215,James Florio,cand248,"florio, james j",crosswalk,-0.474,3108,1980,2000
+F000235,Thomas M. Foglietta,cand510,"foglietta, thomas m",icpsr,-0.534,1649,1980,1998
+F000238,Mark Foley,cand1347,"foley, mark",icpsr,0.797,4714,1994,2016
+F000239,Tom Foley,cand60,"foley, thomas s",icpsr,-0.398,2611,1980,2014
+F000246,Pat Fallon,cand153681,"fallon, patrick",icpsr,1.194,2056,2012,2024
+F000257,Michael Forbes,cand1379,"forbes, michael p",icpsr,0.436,2133,1994,2002
+F000261,Harold Ford Sr.,cand249,"ford, harold e",icpsr,-0.361,962,1980,1998
+F000262,Harold Ford Jr.,cand1481,"ford, harold jr",icpsr,-0.399,12764,1996,2008
+F000268,Wendell Ford,cand306,"ford, wendell h",crosswalk,-0.167,2621,1980,1998
+F000270,William D. Ford,cand61,"ford, william david",icpsr,-0.631,691,1980,1994
+F000328,Tillie Fowler,cand1268,"fowler, tillie k",icpsr,0.947,1090,1992,2002
+F000329,Wyche Fowler,cand375,"fowler, w wyche jr",icpsr,-0.293,4247,1980,1996
+F000339,Barney Frank,cand511,"frank, barney",icpsr,-0.79,6918,1980,2012
+F000348,Gary Franks,cand1199,"franks, gary a",icpsr,0.764,2351,1990,2004
+F000349,Bob Franks,cand1310,"franks, robert d",icpsr,0.551,8627,1992,2002
+F000372,Rodney Frelinghuysen,cand1378,"frelinghuysen, rodney p",icpsr,0.553,5034,1982,2020
+F000380,Bill Frenzel,cand146,"frenzel, bill",icpsr,0.641,811,1980,1990
+F000387,Dan Frisa,cand1380,"frisa, daniel",icpsr,0.384,837,1992,2002
+F000392,Martin Frost,cand417,"frost, martin",icpsr,-0.39,6368,1980,2010
+F000437,Lauch Faircloth,cand1620,"faircloth, duncan m",icpsr,1.062,6784,1992,2006
+F000438,Sheila Frahm,cand1630,"frahm, sheila",icpsr,0.91,749,1996,1998
+F000439,Bill Frist,cand1628,"frist, william h",icpsr,0.992,8120,1994,2006
+F000440,Vito Fossella,cand1498,"fossella, vito j jr",icpsr,0.565,3187,1998,2008
+F000442,Peter Fitzgerald,cand1639,"fitzgerald, peter g",icpsr,0.9,3753,1994,2004
+F000443,Mike Ferguson,cand847,"ferguson, mike",icpsr,0.821,4917,1998,2012
+F000444,Jeff Flake,cand820,"flake, jeffry lane",icpsr,1.142,9727,2000,2018
+F000446,Randy Feenstra,cand157005,"feenstra, randall",icpsr,1.223,5296,2020,2024
+F000447,Tom Feeney,cand881,"feeney, tom",icpsr,0.983,5641,1996,2010
+F000448,Trent Franks,cand218250,"franks, trent",icpsr,1.223,2355,1994,2024
+F000449,Jeff Fortenberry,cand941,"fortenberry, jeffrey lane",icpsr,1.19,3579,2004,2022
+F000450,Virginia Foxx,cand944,"foxx, virginia ann",icpsr,1.08,7270,1996,2024
+F000451,Mike Fitzpatrick,cand947,"fitzpatrick, michael g",icpsr,0.767,5681,2004,2018
+F000452,Luis Fortuño,cand48479,"fortuno, luis",crosswalk,0.385,1917,2004,2008
+F000453,Mary Fallin,cand1006,"fallin, mary c",crosswalk,1.186,8956,2002,2016
+F000454,Bill Foster,cand1013,"foster, g william bil",icpsr,-1.019,15832,2008,2024
+F000455,Marcia Fudge,cand1068,"fudge, marcia l",icpsr,-0.517,1975,2008,2022
+F000456,John Fleming,cand1045,"fleming, john calvin jr",icpsr,1.337,3144,2008,2024
+F000457,Al Franken,cand1592,"franken, al",icpsr,-1.114,91657,2008,2020
+F000458,Stephen Fincher,cand1169,"fincher, steve",icpsr,1.202,3213,2010,2018
+F000459,Chuck Fleischmann,cand1166,"fleischmann, charles j",icpsr,1.105,3750,2010,2024
+F000462,Lois Frankel,cand164988,"frankel, lois jane",icpsr,-0.618,21743,1992,2024
+F000463,Deb Fischer,cand104850,"fischer, debra s",icpsr,1.113,17066,2004,2024
+F000467,Abby Finkenauer,cand140598,"finkenauer, abby",icpsr,-1,36285,2014,2024
+F000468,Lizzie Fletcher,cand140742,"fletcher, elizabeth pannill",icpsr,-0.785,12139,2018,2024
+F000469,Russ Fulcher,cand141114,"fulcher, russ",icpsr,1.388,2628,2006,2024
+F000470,Michelle Fischbach,cand150422,"fischbach, michelle",icpsr,1.343,6386,1996,2024
+F000471,Scott Fitzgerald,cand117657,"fitzgerald, scott l",icpsr,1.309,13538,1998,2024
+F000472,Scott Franklin,cand152840,"franklin, scott",icpsr,1.163,3399,2020,2024
+F000474,Mike Flood,cand80198,"flood, mike",icpsr,1.069,1790,2004,2024
+F000475,Brad Finstad,cand72562,"finstad, brad",icpsr,1.219,2057,2002,2024
+F000476,Maxwell Frost,cand157234,"frost, maxwell alejandro",icpsr,-1.072,69298,2022,2024
+F000477,Valerie Foushee,cand126232,"foushee, valerie",icpsr,-0.554,4872,2012,2024
+F000478,Russell Fry,cand129170,"fry, russell",icpsr,1.299,3061,2016,2024
+F000479,John Fetterman,cand130816,"fetterman, john kart",icpsr,-1.081,548025,2016,2024
+G000021,Elton Gallegly,cand726,"gallegly, elton william",icpsr,0.94,3183,1986,2014
+G000025,Dean Gallo,cand683,"gallo, dean",icpsr,0.579,1863,1984,1996
+G000041,Greg Ganske,cand1358,"ganske, john greg",icpsr,1.06,5288,1994,2004
+G000047,Robert Garcia,cand377,"garcia, robert",icpsr,-0.516,947,1980,1990
+G000061,Mike Garcia,cand148278,"garcia, michael",icpsr,1.4,34259,2020,2024
+G000072,Jake Garn,cand307,"garn, e j jake",icpsr,0.749,1547,1980,1994
+G000105,Joseph M. Gaydos,cand104,"gaydos, joseph m",icpsr,-0.523,360,1980,1994
+G000120,Sam Gejdenson,cand512,"gejdenson, samuel",icpsr,-0.667,3544,1980,2002
+G000132,Dick Gephardt,cand333,"gephardt, richard a",icpsr,-0.474,28282,1980,2006
+G000152,Jim Gibbons,cand1465,"gibbons, james a",icpsr,0.898,3995,1990,2010
+G000153,Sam Gibbons,cand30,"gibbons, sam m",icpsr,-0.07,1824,1980,2000
+G000180,Wayne Gilchrest,cand1210,"gilchrest, wayne thomas",icpsr,0.77,2059,1988,2008
+G000210,Paul Gillmor,cand941094,"gillmor, paul e",crosswalk,0.893,1398,1988,2008
+G000212,Benjamin Gilman,cand180,"gilman, benjamin a",icpsr,0.139,3050,1980,2004
+G000225,Newt Gingrich,cand418,"gingrich, newt",icpsr,1.206,28056,1980,2016
+G000240,Dan Glickman,cand334,"glickman, daniel r",icpsr,-0.402,1615,1980,1996
+G000267,Barry Goldwater,cand1550,"goldwater, barry m",icpsr,1.196,778,1980,1986
+G000268,Barry Goldwater Jr.,cand128,"goldwater, barry m jr",icpsr,1.033,676,1980,1986
+G000280,Virgil Goode,cand1492,"goode, virgil h jr",icpsr,1.099,3071,1994,2014
+G000289,Bob Goodlatte,cand1559,"goodlatte, robert w",icpsr,0.975,4714,1992,2024
+G000291,Bill Goodling,cand301,"goodling, william f",icpsr,0.891,784,1980,2000
+G000309,Bart Gordon,cand684,"gordon, bart rep",icpsr,-0.315,3152,1984,2016
+G000321,Al Gore,cand335,"gore, albert jr",icpsr,-0.558,45978,1980,2008
+G000333,Slade Gorton,cand571,"gorton, slade",icpsr,0.793,7861,1980,2002
+G000336,Porter Goss,cand778,"goss, porter johnston",icpsr,1.058,1301,1988,2002
+G000349,Bill Gradison,cand250,"gradison, willis d jr",icpsr,0.757,448,1980,1994
+G000352,Bob Graham,cand770,"graham, bob",crosswalk,-0.24,14454,1986,2006
+G000359,Lindsey Graham,cand1403,"graham, lindsey",icpsr,1.106,571115,1994,2024
+G000365,Phil Gramm,cand419,"gramm, william phillip",icpsr,1.134,31898,1980,2004
+G000367,Rod Grams,cand1306,"grams, rodney",icpsr,1.221,4311,1992,2008
+G000377,Kay Granger,cand1487,"granger, kay",icpsr,0.947,6874,1996,2024
+G000382,James W. Grant,cand728,"grant, bill",icpsr,0.911,987,1986,1992
+G000386,Chuck Grassley,cand251,"grassley, charles e",icpsr,1.003,42255,1980,2024
+G000388,Mike Gravel,cand136,"gravel, mike",icpsr,0.002,1390,1980,2006
+G000400,Kenneth J. Gray,cand685,"gray, kenneth james",icpsr,-0.589,207,1984,1988
+G000402,William H. Gray III,cand420,"gray, william h iii",icpsr,-0.626,1255,1980,1992
+G000410,Gene Green,cand1555,"green, raymond e gene",icpsr,-0.25,3575,1992,2020
+G000417,Bill Green,cand378,"green, sedgwick william",icpsr,0.105,2013,1980,1994
+G000439,Jim Greenwood,cand1335,"greenwood, james c",icpsr,0.547,3545,1992,2006
+G000445,Judd Gregg,cand513,"gregg, judd alan",icpsr,0.831,3492,1980,2010
+G000465,Robert P. Griffin,cand181482,"griffin, robert p",icpsr,1.049,406,1980,1984
+G000480,Wayne R. Grisham,cand421,"grisham, wayne richard",icpsr,1.021,200,1980,1988
+G000511,Frank J. Guarini,cand422,"guarini, frank j",icpsr,-0.415,1235,1980,1994
+G000524,Steve Gunderson,cand514,"gunderson, steven craig",icpsr,0.925,866,1980,1996
+G000535,Luis Gutiérrez,cand1287,"gutierrez, luis v",icpsr,-0.661,3047,1992,2020
+G000536,Gil Gutknecht,cand1369,"gutknecht, gilbert william jr",icpsr,1.255,1950,1994,2008
+G000544,Charlie Gonzalez,cand1547,"gonzalez, charles a",icpsr,-0.057,1987,1998,2012
+G000545,Mark Green,cand1545,"green, mark",icpsr,1.3,23494,1998,2006
+G000546,Sam Graves,cand844,"graves, samuel b jr sam",icpsr,0.939,8882,1996,2024
+G000549,Jim Gerlach,cand911,"gerlach, jim",icpsr,0.828,5606,1998,2016
+G000550,Phil Gingrey,cand167003,"gingrey, j phillip",icpsr,1.338,4810,1998,2014
+G000551,Raúl Grijalva,cand873,"grijalva, raul m",icpsr,-0.874,23236,2002,2024
+G000552,Louie Gohmert,cand950,"gohmert, louis b jr",icpsr,1.461,4701,2004,2022
+G000553,Al Green,cand952,"green, alexander",icpsr,-0.594,1881,2004,2024
+G000554,Gabby Giffords,cand159692,"giffords, gabrielle",icpsr,-0.852,6572,2000,2012
+G000555,Kirsten Gillibrand,cand999,"gillibrand, kirsten elizabeth",icpsr,-0.958,215348,2006,2024
+G000556,Alan Grayson,cand1035,"grayson, alan mark",icpsr,-1.042,95639,2006,2024
+G000558,Brett Guthrie,cand1043,"guthrie, steven brett",icpsr,0.927,4760,1998,2024
+G000559,John Garamendi,cand1085,"garamendi, john",icpsr,-0.604,8947,2002,2024
+G000560,Tom Graves,cand1089,"graves, john thomas jr",icpsr,1.325,3163,2002,2022
+G000562,Cory Gardner,cand1103,"gardner, cory scott rep",icpsr,1.271,67421,2006,2022
+G000563,Bob Gibbs,cand1154,"gibbs, robert brian",icpsr,0.939,3398,2000,2022
+G000565,Paul Gosar,cand1094,"gosar, paul anthony anthony",icpsr,1.27,4984,2010,2024
+G000566,Trey Gowdy,cand1163,"gowdy, trey",icpsr,1.341,3599,2010,2020
+G000567,Tim Griffin,cand1098,"griffin, john timothy",icpsr,1.095,4185,2010,2022
+G000568,Morgan Griffith,cand1179,"griffith, h morgan",icpsr,1.105,3967,1998,2024
+G000569,Michael Grimm,cand1144,"grimm, michael",icpsr,0.528,3132,2010,2018
+G000571,Tulsi Gabbard,cand41775,"gabbard, tulsi",icpsr,-0.623,137231,2002,2022
+G000574,Ruben Gallego,cand186443,"gallego, ruben",icpsr,-0.916,373841,2010,2024
+G000575,Gwen Graham,cand132937,"graham, gwen",icpsr,-0.65,28995,2014,2018
+G000576,Glenn Grothman,cand191285,"grothman, glenn s",icpsr,1.407,6354,1998,2024
+G000577,Garret Graves,cand186613,"graves, garret",icpsr,0.871,5023,2014,2024
+G000578,Matt Gaetz,cand31555,"gaetz, matt",icpsr,1.455,22151,2010,2024
+G000581,Vicente Gonzalez,cand134890,"gonzalez, vicente",icpsr,-0.305,5692,2016,2024
+G000583,Josh Gottheimer,cand142073,"gottheimer, josh",icpsr,-0.419,15275,2016,2024
+G000585,Jimmy Gomez,cand139792,"gomez, jimmy",icpsr,-0.629,5737,2012,2024
+G000586,Chuy García,cand143155,"garcia, jesus",icpsr,-0.792,5500,1994,2024
+G000587,Sylvia Garcia,cand142795,"garcia, sylvia r",icpsr,-0.45,3202,1992,2024
+G000589,Lance Gooden,cand143250,"gooden, lance",icpsr,1.1,2865,2010,2024
+G000590,Mark Green,cand142757,"green, mark",icpsr,1.323,7277,2012,2024
+G000591,Michael Guest,cand144109,"guest, michael patrick",icpsr,1.185,1818,2018,2024
+G000592,Jared Golden,cand141933,"golden, jared",icpsr,-0.858,29452,2016,2024
+G000593,Carlos A. Giménez,cand152892,"gimenez, carlos",icpsr,0.945,4666,2020,2024
+G000594,Tony Gonzales,cand149113,"gonzales, ernest anthony tony ii",icpsr,1.233,18416,2020,2024
+G000595,Bob Good,cand153865,"good, robert",icpsr,1.476,2419,2020,2024
+G000596,Marjorie Taylor Greene,cand149269,"greene, marjorie taylor",icpsr,1.611,68838,2020,2024
+G000597,Andrew Garbarino,cand153413,"garbarino, andrew",icpsr,0.77,6467,2012,2024
+G000598,Robert Garcia,cand157239,"garcia, robert",icpsr,-0.726,9800,2022,2024
+G000599,Dan Goldman,cand157240,"goldman, daniel",icpsr,-0.688,11482,2022,2024
+H000012,Tom Hagedorn,cand252,"hagedorn, tom",icpsr,0.975,367,1980,1984
+H000067,Ralph Hall,cand515,"hall, ralph moody",icpsr,1.087,3958,1980,2016
+H000074,Tony P. Hall,cand423,"hall, tony p",icpsr,-0.497,705,1980,2002
+H000114,Lee Hamilton,cand62,"hamilton, lee herbert",icpsr,-0.428,1616,1980,2000
+H000124,John Paul Hammerschmidt,cand88,"hammerschmidt, john paul",icpsr,0.729,563,1980,1994
+H000172,Jim Hansen,cand516,"hansen, james v",icpsr,0.989,1378,1980,2004
+H000206,Tom Harkin,cand253,"harkin, tom",icpsr,-0.682,19831,1980,2016
+H000213,Jane Harman,cand1257,"harman, jane",icpsr,-0.683,6554,1992,2012
+H000273,John Hickenlooper,cand150542,"hickenlooper, john w",crosswalk,-0.957,172203,2010,2024
+H000287,Gary Hart,cand309,"hart, gary w",icpsr,-0.686,6707,1980,1992
+H000323,Dennis Hastert,cand730,"hastert, j dennis",icpsr,0.864,6791,1986,2008
+H000324,Alcee Hastings,cand1276,"hastings, alcee l",icpsr,-0.322,3737,1992,2022
+H000329,Doc Hastings,cand1417,"hastings, richard doc",icpsr,1.012,3601,1992,2016
+H000338,Orrin Hatch,cand382,"hatch, orrin grant",icpsr,0.768,16147,1980,2020
+H000343,Mark Hatfield,cand106,"hatfield, mark odom",icpsr,0.452,2109,1980,1996
+H000367,Augustus Hawkins,cand31,"hawkins, augustus",icpsr,-0.714,233,1980,1990
+H000384,S. I. Hayakawa,cand383,"hayakawa, s i",icpsr,0.785,127,1980,1982
+H000388,Charles Hayes,cand664,"hayes, charles a",icpsr,-0.766,318,1984,1996
+H000390,Jimmy Hayes,cand731,"hayes, james a",icpsr,0.714,1599,1986,1996
+H000413,J. D. Hayworth,cand1340,"hayworth, john david",icpsr,1.234,7372,1994,2014
+H000439,Chic Hecht,cand579,"hecht, chic",icpsr,0.662,2600,1982,1990
+H000444,Joel Hefley,cand732,"hefley, joel m",icpsr,0.861,908,1986,2008
+H000445,Howell Heflin,cand477,"heflin, howell thomas",icpsr,0.137,3984,1980,1996
+H000449,Cecil Heftel,cand337,"heftel, cecil landau",icpsr,-0.426,502,1980,1986
+H000456,John Heinz,cand165,"heinz, henry john iii",icpsr,0.747,4943,1980,1996
+H000463,Jesse Helms,cand223,"helms, jesse",icpsr,1.28,10992,1980,2004
+H000514,Paul B. Henry,cand687,"henry, paul b",icpsr,1.178,737,1984,1994
+H000528,Wally Herger,cand733,"herger, walter william wally jr",icpsr,0.934,3355,1986,2012
+H000547,Dennis Hertel,cand520,"hertel, dennis m",icpsr,-0.552,473,1980,2006
+H000582,Jack Hightower,cand256,"hightower, jack",icpsr,0.3,501,1980,1986
+H000586,John P. Hiler,cand521,"hiler, john patrick",icpsr,1.281,1201,1980,1990
+H000601,Bill Hagerty,cand150565,"hagerty, bill",icpsr,1.335,33316,2020,2024
+H000605,Rick Hill,cand1464,"hill, rick",icpsr,1.298,1112,1996,2002
+H000615,Van Hilleary,cand1405,"hilleary, w van",icpsr,1.266,4037,1994,2006
+H000624,Elwood Hillis,cand147,"hillis, elwood h",icpsr,0.961,308,1980,1986
+H000627,Maurice Hinchey,cand1319,"hinchey, maurice d",icpsr,-0.826,3131,1992,2012
+H000636,Rubén Hinojosa,cand1488,"hinojosa, ruben e",icpsr,-0.084,2334,1996,2018
+H000641,Jon Hinson,cand425,"hinson, jon c",icpsr,1.245,234,1980,1982
+H000666,Dave Hobson,cand1224,"hobson, david l",icpsr,0.788,3164,1990,2014
+H000670,George J. Hochbrueckner,cand734,"hochbrueckner, george j",icpsr,-0.687,1087,1984,1994
+H000676,Pete Hoekstra,cand1300,"hoekstra, peter",icpsr,1.301,11176,1992,2014
+H000712,Tim Holden,cand1334,"holden, t timothy",icpsr,-0.327,4265,1992,2012
+H000725,Fritz Hollings,cand107,"hollings, ernest f",icpsr,-0.207,8792,1980,2004
+H000747,Marjorie Holt,cand183,"holt, marjorie",icpsr,0.615,281,1980,1988
+H000762,Darlene Hooley,cand1475,"hooley, darlene kay",icpsr,-0.79,2969,1996,2008
+H000788,Joan Kelly Horn,cand1216,"horn, joan kelly",icpsr,-0.749,879,1990,1996
+H000789,Steve Horn,cand1259,"horn, john stephen",icpsr,0.801,1479,1988,2002
+H000797,Frank Horton,cand32,"horton, frank",icpsr,-0.147,352,1980,1994
+H000807,John Hostettler,cand1357,"hostettler, john nathan",icpsr,1.395,1945,1994,2024
+H000814,Amo Houghton,cand736,"houghton, amory jr",icpsr,0.555,2203,1986,2004
+H000840,James J. Howard,cand65,"howard, james j",icpsr,-0.293,984,1980,1988
+H000874,Steny Hoyer,cand560,"hoyer, steny hamilton",icpsr,-0.48,13409,1982,2024
+H000878,Carroll Hubbard,cand258,"hubbard, carroll jr",icpsr,-0.225,1623,1980,2020
+H000901,Jerry Huckaby,cand339,"huckaby, thomas jerald",icpsr,0.442,992,1980,1992
+H000948,Kenny Hulshof,cand1463,"hulshof, kenny charles",icpsr,1.196,7016,1994,2008
+H000951,Gordon J. Humphrey,cand478,"humphrey, gordon j",icpsr,1.055,3725,1980,2000
+H000981,Duncan L. Hunter,cand522,"hunter, duncan l",icpsr,0.867,5484,1980,2008
+H001014,Asa Hutchinson,cand5364,"hutchinson, william asa",crosswalk,1.18,12744,1986,2018
+H001015,Tim Hutchinson,cand1245,"hutchinson, y tim",icpsr,1.086,4880,1992,2006
+H001016,Kay Bailey Hutchison,cand1622,"hutchison, kay bailey",icpsr,1.079,25999,1982,2016
+H001022,Henry Hyde,cand260,"hyde, henry j",icpsr,0.711,2957,1980,2006
+H001028,Chuck Hagel,cand1636,"hagel, charles t",icpsr,0.823,3760,1996,2008
+H001029,Robin Hayes,cand1533,"hayes, robert cannon",icpsr,1.178,6935,1996,2010
+H001030,Baron Hill,cand1518,"hill, baron p",icpsr,-0.619,6439,1990,2016
+H001031,Joe Hoeffel,cand1538,"hoeffel, joseph m iii",icpsr,-0.875,5840,1984,2010
+H001032,Rush Holt Jr.,cand1527,"holt, rush",icpsr,-1.023,6834,1996,2014
+H001034,Mike Honda,cand823,"honda, michael makoto",icpsr,-0.8,9777,1998,2016
+H001036,Jeb Hensarling,cand918,"hensarling, thomas jeb",icpsr,1.203,5916,2002,2020
+H001037,Stephanie Herseth Sandlin,cand915,"herseth, stephanie m",icpsr,-0.661,4984,2002,2012
+H001038,Brian Higgins,cand942,"higgins, brian m",icpsr,-0.286,4956,1998,2024
+H001039,John Hall,cand998,"hall, john joseph",icpsr,-1.119,7975,2006,2012
+H001040,Phil Hare,cand981,"hare, philip g",icpsr,-0.816,1286,2006,2010
+H001041,Dean Heller,cand994,"heller, dean",icpsr,1.019,10999,1990,2022
+H001042,Mazie Hirono,cand978,"hirono, mazie k",icpsr,-0.85,28855,1998,2024
+H001043,Paul Hodes,cand996,"hodes, paul w",icpsr,-0.993,6250,2004,2020
+H001045,Gregg Harper,cand1052,"harper, gregg",icpsr,1.326,2352,2008,2018
+H001046,Martin Heinrich,cand1057,"heinrich, martin",icpsr,-0.892,38144,2008,2024
+H001047,Jim Himes,cand1034,"himes, jim",icpsr,-0.791,8274,2008,2024
+H001048,Duncan D. Hunter,cand1090,"hunter, duncan d",icpsr,1.013,3350,2010,2024
+H001050,Colleen Hanabusa,cand189554,"hanabusa, colleen wakako",icpsr,-0.616,8249,1998,2018
+H001051,Richard Hanna,cand1147,"hanna, richard l",icpsr,0.642,1873,2008,2016
+H001052,Andy Harris,cand1130,"harris, andrew p",icpsr,0.96,9628,1998,2024
+H001053,Vicky Hartzler,cand1139,"hartzler, vicky jo",icpsr,1.355,7116,1996,2024
+H001054,Nan Hayworth,cand1145,"hayworth, nan",icpsr,0.762,3092,2010,2016
+H001055,Joe Heck,cand1141,"heck, joe",icpsr,1.063,8363,2004,2018
+H001056,Jaime Herrera Beutler,cand1175,"herrera, jaime",icpsr,1.038,12222,2008,2022
+H001057,Tim Huelskamp,cand1125,"huelskamp, timothy a",icpsr,1.458,3321,1996,2018
+H001058,Bill Huizenga,cand1133,"huizenga, william p",icpsr,1.159,5457,2002,2024
+H001059,Randy Hultgren,cand1120,"hultgren, randy",icpsr,1.013,3503,1998,2020
+H001061,John Hoeven,cand1606,"hoeven, john & dalrymple, jack",crosswalk,1.086,7188,2000,2024
+H001062,Kathy Hochul,cand1182,"hochul, kathleen courtney",crosswalk,-0.866,28600,2012,2022
+H001063,Janice Hahn,cand1183,"hahn, janice k",icpsr,-0.69,6560,1998,2016
+H001064,Denny Heck,cand39888,"heck, dennis",icpsr,-0.762,4498,2010,2022
+H001066,Steven Horsford,cand43733,"horsford, steven alexzander",icpsr,-0.684,12889,2004,2024
+H001067,Richard Hudson,cand43257,"hudson, richard l jr",icpsr,1.2,9080,2012,2024
+H001068,Jared Huffman,cand40450,"huffman, jared",icpsr,-0.933,5120,2006,2024
+H001069,Heidi Heitkamp,cand104841,"heitkamp, heidi",icpsr,-0.855,224677,2012,2024
+H001070,Cresent Hardy,cand143480,"hardy, cresent",icpsr,1.145,1616,2010,2022
+H001071,Jody Hice,cand36135,"hice, jody b",icpsr,1.511,1365,2010,2022
+H001072,French Hill,cand143047,"hill, james french",icpsr,0.975,5209,2014,2024
+H001075,Kamala Harris,cand143446,"harris, kamala d",icpsr,-1.029,391398,2002,2022
+H001076,Maggie Hassan,cand190512,"hassan, margaret wood",crosswalk,-1.013,166102,2002,2024
+H001077,Clay Higgins,cand138181,"higgins, captain clay",icpsr,1.291,2451,2016,2024
+H001079,Cindy Hyde-Smith,cand75579,"hyde smith, cindy",icpsr,1.351,12488,2000,2024
+H001080,Deb Haaland,cand140671,"haaland, debra",icpsr,-0.962,9559,2014,2022
+H001081,Jahana Hayes,cand145826,"hayes, jahana",icpsr,-0.946,14228,2018,2024
+H001082,Kevin Hern,cand140697,"hern, kevin r",icpsr,1.236,7882,2018,2024
+H001085,Chrissy Houlahan,cand140700,"houlahan, chrissy",icpsr,-0.886,12365,2018,2024
+H001086,Diana Harshbarger,cand153642,"harshbarger, diana",icpsr,1.327,9952,2020,2024
+H001087,Katie Hill,cand140539,"hill, katherine lauren",icpsr,-1.076,21675,2018,2024
+H001089,Josh Hawley,cand141779,"hawley, joshua david",icpsr,1.471,53796,2016,2024
+H001091,Ashley Hinson,cand148955,"arenholz, ashley hinson",icpsr,1.426,27606,2020,2024
+H001093,Erin Houchin,cand122051,"houchin, erin",icpsr,1.154,2049,2014,2024
+H001094,Val Hoyle,cand196685,"hoyle, valerie",icpsr,-0.786,9051,2010,2024
+H001095,Wesley Hunt,cand148393,"hunt, wesley",icpsr,1.476,55134,2020,2024
+H001096,Harriet Hageman,cand207491,"hageman, harriet",icpsr,1.545,35854,2018,2024
+I000023,Bob Inglis,cand1551,"inglis, robert d",icpsr,1.313,2424,1992,2010
+I000024,Jim Inhofe,cand737,"inhofe, james m",icpsr,1.119,13309,1986,2022
+I000025,Daniel Inouye,cand1609,"inouye, daniel ken",icpsr,-0.392,7867,1980,2012
+I000026,Jay Inslee,cand1541,"inslee, jay robert",crosswalk,-0.99,54416,1990,2022
+I000029,Andy Ireland,cand340,"ireland, andy",icpsr,0.837,728,1980,1994
+I000055,Johnny Isakson,cand1513,"isakson, john hardy",icpsr,1.078,16367,1992,2020
+I000056,Darrell Issa,cand827,"issa, darrell edward",icpsr,1.062,8885,1998,2024
+I000057,Steve Israel,cand849,"israel, steve",icpsr,-0.455,8244,2000,2016
+I000058,Glenn Ivey,cand42541,"ivey, glenn frederick",icpsr,-0.438,4714,2006,2024
+J000013,Henry M. Jackson,cand16109,"jackson, henry martin",crosswalk,-0.356,1670,1982,1984
+J000032,Sheila Jackson Lee,cand1410,"lee, sheila jackson",icpsr,-0.364,5219,1994,2024
+J000033,Andrew Jacobs Jr.,cand66,"jacobs, andrew jr",icpsr,-0.419,95,1980,1994
+J000064,Jacob Javits,cand1611,"javits, jacob k",icpsr,0.124,1229,1980,1982
+J000070,William Jefferson,cand1208,"jefferson, william j",icpsr,-0.266,3083,1990,2010
+J000072,Jim Jeffords,cand261,"jeffords, james",icpsr,-0.286,3237,1980,1986
+J000074,Jim Jeffries,cand428,"jeffries, jim",icpsr,1.135,301,1980,1984
+J000082,Bill Jenkins,cand1480,"jenkins, william l bill",icpsr,1.008,684,1996,2006
+J000083,Ed Jenkins,cand341,"jenkins, edgar l",icpsr,0.21,766,1980,2006
+J000101,Roger Jepsen,cand479,"jepsen, roger",icpsr,1.19,1270,1980,1988
+J000110,Chris John,cand1453,"john, chris",icpsr,0.199,4111,1996,2010
+J000126,Eddie Bernice Johnson,cand1556,"johnson, eddie bernice",icpsr,-0.321,2866,1992,2022
+J000163,Nancy Johnson,cand614,"johnson, nancy l",icpsr,0.476,6944,1982,2008
+J000174,Sam Johnson,cand1231,"johnson, samuel robert",icpsr,1.184,3922,1992,2018
+J000177,Tim Johnson,cand738,"johnson, tim",icpsr,-0.49,8772,1986,2016
+J000187,Harry Johnston,cand782,"johnston, harry a ii",icpsr,-0.374,1154,1988,1996
+J000189,J. Bennett Johnston,cand225,"johnston, j bennett jr",icpsr,0.08,3754,1980,2002
+J000211,Ben Jones,cand181516,"jones, ben lewis",icpsr,-0.711,975,1986,2004
+J000216,Ed Jones,cand129,"jones, ed",icpsr,-0.263,321,1980,1988
+J000232,James R. Jones,cand185,"jones, james r",icpsr,-0.075,2467,1980,1990
+J000255,Walter B. Jones Jr.,cand13832,"jones, walter",crosswalk,0.955,3657,1994,2020
+J000265,Jim Jontz,cand739,"jontz, james",icpsr,-0.8,693,1986,1996
+J000283,Jesse Jackson Jr.,cand1422,"jackson, jesse l jr",icpsr,-0.639,4463,1996,2012
+J000284,Stephanie Tubbs Jones,cand1534,"jones, stephanie tubbs",icpsr,-0.384,1653,1998,2008
+J000285,Tim Johnson,cand836,"johnson, timothy v",icpsr,0.633,2046,1994,2012
+J000286,Bill Janklow,cand914,"janklow, william j",crosswalk,1.043,1506,1986,2004
+J000287,Bobby Jindal,cand935,"jindal, bobby",crosswalk,1.105,48302,2002,2016
+J000288,Hank Johnson,cand977,"johnson, henry c hank jr",icpsr,-0.672,4390,2006,2024
+J000289,Jim Jordan,cand1002,"jordan, james d",icpsr,1.511,113765,1996,2024
+J000290,Lynn Jenkins,cand1042,"jenkins, lynn",icpsr,1.17,4848,1998,2018
+J000291,Mike Johanns,cand1593,"johanns, michael o",crosswalk,0.937,3072,2000,2014
+J000292,Bill Johnson,cand1151,"johnson, bill",icpsr,0.972,4311,2010,2024
+J000293,Ron Johnson,cand1608,"johnson, ronald harold",icpsr,1.508,145830,2010,2024
+J000294,Hakeem Jeffries,cand43832,"jeffries, hakeem",icpsr,-0.74,155284,2000,2024
+J000296,David Jolly,cand143167,"jolly, david w",icpsr,0.855,1947,2014,2016
+J000298,Pramila Jayapal,cand134942,"jayapal, pramila",icpsr,-1.066,44177,2014,2024
+J000299,Mike Johnson,cand137524,"johnson, james michael",icpsr,1.405,84642,2016,2024
+J000300,Doug Jones,cand103327,"jones, doug",icpsr,-0.953,362705,2002,2024
+J000302,John Joyce,cand145256,"joyce, john",icpsr,0.878,1688,2018,2024
+J000304,Ronny Jackson,cand153724,"jackson, ronny lynn",icpsr,1.567,77529,2020,2024
+J000305,Sara Jacobs,cand142420,"jacobs, sara",icpsr,-0.843,4734,2018,2024
+J000307,John James,cand141775,"james, john",icpsr,1.425,163748,2018,2024
+J000308,Jeff Jackson,cand187055,"jackson, jeff",icpsr,-0.973,29567,2014,2024
+J000309,Jonathan Jackson,cand157246,"jackson, jonathan",icpsr,-0.779,937,2022,2024
+J000312,Jim Justice,cand223642,"justice, james conley ii",crosswalk,1.114,5896,2024,2024
+K000008,Paul Kanjorski,cand688,"kanjorski, paul e",icpsr,-0.302,3335,1980,2010
+K000009,Marcy Kaptur,cand615,"kaptur, marcy",icpsr,-0.6,21789,1982,2024
+K000016,John Kasich,cand616,"kasich, john r",crosswalk,0.853,62907,1982,2018
+K000017,Nancy Kassebaum,cand480,"kassebaum, nancy landon",icpsr,0.983,882,1980,1996
+K000020,Robert Kastenmeier,cand1645,"kastenmeier, robert w",icpsr,-0.699,498,1980,1990
+K000025,Abraham Kazen,cand90,"kazen, abraham",icpsr,0.549,453,1980,1986
+K000078,Sue Kelly,cand1381,"kelly, sue",icpsr,0.468,3444,1994,2008
+K000086,Jack Kemp,cand148,"kemp, jack",icpsr,0.85,6675,1980,1996
+K000088,Dirk Kempthorne,cand1618,"kempthorne, dirk",crosswalk,1.005,6671,1992,2010
+K000105,Ted Kennedy,cand80,"kennedy, edward m",icpsr,-0.738,28120,1980,2010
+K000110,Joseph P. Kennedy II,cand740,"kennedy, joseph p ii",icpsr,-0.595,8075,1986,2016
+K000113,Patrick J. Kennedy,cand1401,"kennedy, patrick j",icpsr,-0.65,9332,1994,2010
+K000118,Barbara B. Kennelly,cand564,"kennelly, barbara b",icpsr,-0.467,11630,1982,1998
+K000146,Bob Kerrey,cand813,"kerrey, j robert bob",crosswalk,-0.534,18706,1988,2014
+K000148,John Kerry,cand583,"kerry, john f",icpsr,-0.759,38050,1984,2014
+K000180,Carolyn Cheeks Kilpatrick,cand1459,"kilpatrick, carolyn cheeks",icpsr,-0.475,2120,1996,2012
+K000181,Jay Kim,cand1261,"kim, jay c",icpsr,0.471,1896,1992,2000
+K000188,Ron Kind,cand1494,"kind, ronald james",icpsr,-0.579,13381,1996,2022
+K000190,Tom Kindness,cand265,"kindness, thomas n",icpsr,1.136,553,1980,1990
+K000210,Peter King,cand1314,"king, peter t",icpsr,0.254,5753,1992,2020
+K000220,Jack Kingston,cand1277,"kingston, john h jack",icpsr,1.21,8444,1992,2016
+K000274,Scott Klug,cand1238,"klug, scott",icpsr,1.172,1726,1990,1998
+K000288,Joe Knollenberg,cand1304,"knollenberg, joseph k",icpsr,0.82,5741,1992,2010
+K000304,Ray Kogovsek,cand429,"kogovsek, ray",icpsr,-0.541,298,1980,1984
+K000305,Herb Kohl,cand814,"kohl, herb",icpsr,-0.427,749,1988,2010
+K000306,Jim Kolbe,cand689,"kolbe, james t",icpsr,0.752,3690,1982,2006
+K000309,Ernie Konnyu,cand27861,"konnyu, ernest l",icpsr,0.835,750,1982,2004
+K000319,Peter H. Kostmayer,cand194115,"kostmayer, peter h",icpsr,-0.655,2658,1980,2002
+K000322,Ken Kramer,cand430,"kramer, kenneth b",icpsr,1.124,2235,1980,1988
+K000336,Dennis Kucinich,cand1474,"kucinich, dennis j",icpsr,-0.927,21109,1988,2016
+K000352,Jon Kyl,cand742,"kyl, jon l",icpsr,1.069,12657,1986,2012
+K000357,Steven T. Kuykendall,cand1508,"kuykendall, steven t",icpsr,0.939,2515,1998,2014
+K000360,Mark Kirk,cand835,"kirk, mark steven",icpsr,0.723,16097,2000,2018
+K000361,Ric Keller,cand832,"keller, richard anthony",icpsr,1.009,2904,2000,2016
+K000362,Steve King,cand168991,"king, steven a",icpsr,1.443,6549,1998,2024
+K000363,John Kline,cand899,"kline, john p jr",icpsr,1.143,4751,1998,2016
+K000364,Randy Kuhl,cand943,"kuhl, john r jr",icpsr,0.548,1927,1998,2010
+K000365,Steve Kagen,cand1015,"kagen, steven leslie",icpsr,-0.782,1777,2006,2010
+K000366,Ron Klein,cand976,"klein, ron",icpsr,-0.412,7256,1996,2012
+K000367,Amy Klobuchar,cand1581,"klobuchar, amy j",icpsr,-0.907,95711,2006,2024
+K000368,Ann Kirkpatrick,cand1029,"kirkpatrick, ann",icpsr,-0.998,111872,2004,2024
+K000375,Bill Keating,cand1131,"keating, william richard",icpsr,-0.64,6677,2006,2024
+K000376,Mike Kelly,cand1156,"kelly, george j jr",icpsr,1.006,4284,2010,2024
+K000377,Mark Kelly,cand159285,"kelly, mark",icpsr,-1.081,825602,2020,2024
+K000378,Adam Kinzinger,cand1119,"kinzinger, adam",icpsr,0.63,7833,2010,2022
+K000379,Joe Kennedy III,cand150558,"kennedy, joseph p iii",icpsr,-0.795,41086,2012,2022
+K000381,Derek Kilmer,cand45500,"kilmer, derek c",icpsr,-0.774,9990,2004,2024
+K000382,Annie Kuster,cand37909,"kuster, ann mclane",icpsr,-1.004,33396,2010,2024
+K000383,Angus King,cand135344,"king, angus stanley jr",icpsr,-0.726,9478,2012,2024
+K000384,Tim Kaine,cand105168,"kaine, timothy michael",crosswalk,-0.872,128187,2002,2024
+K000385,Robin Kelly,cand193438,"kelly, robin l",icpsr,-0.914,11106,2002,2024
+K000388,Trent Kelly,cand142050,"kelly, john trent",icpsr,1.153,2258,2016,2024
+K000389,Ro Khanna,cand45892,"khanna, rohit",icpsr,-0.842,30345,2004,2024
+K000391,Raja Krishnamoorthi,cand142011,"krishnamoorthi, s raja",icpsr,-0.784,46113,2010,2024
+K000392,David Kustoff,cand44777,"kustoff, david",icpsr,1.079,3671,2002,2024
+K000393,John Kennedy,cand105497,"kennedy, john neely",icpsr,1.393,195986,2000,2024
+K000394,Andy Kim,cand141174,"kim, andy",icpsr,-0.969,71164,2018,2024
+K000398,Thomas Kean Jr.,cand148353,"kean, thomas h jr",icpsr,0.714,17804,2000,2024
+K000399,Jen Kiggans,cand157251,"kiggans, jennifer",icpsr,1.364,23568,2022,2024
+K000400,Sydney Kamlager-Dove,cand157249,"kamlager, sydney",icpsr,-0.75,2447,2018,2024
+K000402,Tim Kennedy,cand219439,"kennedy, timothy",icpsr,-0.276,5770,2000,2024
+L000020,Robert Lagomarsino,cand215,"lagomarsino, robert j",icpsr,1.064,1396,1980,1994
+L000035,Blanche Lincoln,cand1244,"lincoln, blanche lambert",icpsr,-0.212,10461,1992,2010
+L000043,Nick Lampson,cand1486,"lampson, nick",icpsr,-0.559,6347,1996,2012
+L000090,Tom Lantos,cand524,"lantos, thomas p",icpsr,-0.429,3806,1980,2012
+L000111,Tom Latham,cand1359,"latham, tom",icpsr,1.14,5254,1994,2016
+L000116,Del Latta,cand3296,"latta, delbert l",icpsr,0.936,373,1980,1992
+L000123,Frank Lautenberg,cand580,"lautenberg, frank r",icpsr,-0.502,16043,1982,2014
+L000148,Paul Laxalt,cand220,"laxalt, paul",icpsr,0.757,2173,1980,1988
+L000155,Rick Lazio,cand1313,"lazio, rick a",icpsr,0.607,31896,1992,2010
+L000169,Jim Leach,cand344,"leach, james a s",icpsr,1.012,2129,1980,2008
+L000174,Patrick Leahy,cand310,"leahy, patrick j",icpsr,-0.78,29484,1980,2024
+L000180,Marvin Leath,cand431,"leath, james marvin",icpsr,0.512,580,1980,1992
+L000225,Richard H. Lehman,cand618,"lehman, richard h",icpsr,-0.246,1443,1982,1996
+L000226,William Lehman,cand187,"lehman, william mc",icpsr,-0.354,1156,1980,1996
+L000237,Mickey Leland,cand433,"leland, george t mickey",icpsr,-0.329,742,1980,1990
+L000243,Norman F. Lent,cand149,"lent, norman frederick",icpsr,0.314,996,1980,1996
+L000261,Carl Levin,cand481,"levin, carl",icpsr,-0.609,14324,1980,2014
+L000263,Sander Levin,cand619,"levin, sander",icpsr,-0.688,5721,1982,2024
+L000264,Mel Levine,cand620,"levine, mel",icpsr,-0.63,6240,1982,2016
+L000273,Teresa Leger Fernández,cand148360,"leger, teresa",icpsr,-0.936,9600,2020,2024
+L000274,Jerry Lewis,cand434,"lewis, jerry",icpsr,0.43,3161,1980,2014
+L000287,John Lewis,cand50137,"lewis, john robert",icpsr,-0.78,49955,1980,2020
+L000293,Ron Lewis,cand1291,"lewis, ron",icpsr,1.114,2327,1994,2008
+L000295,Tom Lewis,cand621,"lewis, tom",icpsr,0.819,790,1982,1994
+L000304,Joe Lieberman,cand815,"lieberman, joseph i",icpsr,-0.379,27956,1980,2012
+L000305,Jim Ross Lightfoot,cand690,"lightfoot, james ross",icpsr,1.131,2008,1984,1998
+L000321,John Linder,cand1280,"linder, john",icpsr,1.262,2931,1990,2014
+L000342,Bill Lipinski,cand622,"lipinski, william g",icpsr,-0.454,3812,1982,2006
+L000371,Bob Livingston,cand376,"livingston, robert l",icpsr,0.847,1779,1980,2002
+L000381,Marilyn Lloyd,cand270,"lloyd, marilyn",icpsr,-0.259,902,1980,1994
+L000397,Zoe Lofgren,cand1341,"lofgren, zoe",icpsr,-0.824,9910,1994,2024
+L000417,Gillis William Long,cand34,"long, gillis w",icpsr,-0.104,1067,1980,1990
+L000447,Trent Lott,cand188,"lott, trent",icpsr,0.961,6532,1980,2012
+L000479,Bill Lowery,cand526,"lowery, bill",icpsr,0.886,1606,1980,1994
+L000480,Nita Lowey,cand784,"lowey, nita m",icpsr,-0.761,7976,1988,2020
+L000491,Frank Lucas,cand1331,"lucas, frank d",icpsr,1.075,4586,1994,2024
+L000504,Richard Lugar,cand384,"lugar, richard g",icpsr,1.065,15704,1980,2012
+L000506,Manuel Lujan Jr.,cand120,"lujan, manuel jr",icpsr,0.939,690,1980,2006
+L000508,Tom Luken,cand214,"luken, thomas a",icpsr,-0.205,1554,1980,1994
+L000509,Buz Lukens,cand91,"lukens, donald earl",icpsr,0.751,287,1986,1992
+L000516,Stan Lundine,cand302,"lundine, stanley n",icpsr,-0.729,332,1980,1986
+L000517,Dan Lungren,cand437,"lungren, daniel e",icpsr,0.996,17440,1980,2014
+L000521,Bill Luther,cand1370,"luther, william p",icpsr,-0.743,2556,1982,2006
+L000550,Mary Landrieu,cand1634,"landrieu, mary l",icpsr,-0.202,23293,1996,2016
+L000551,Barbara Lee,cand1503,"lee, barbara",icpsr,-1.065,39704,1998,2024
+L000552,Ray LaHood,cand1354,"lahood, ray",icpsr,0.866,3570,1994,2008
+L000553,Steve LaTourette,cand1390,"latourette, steven c",icpsr,0.647,3825,1994,2016
+L000554,Frank LoBiondo,cand1376,"lobiondo, frank a",icpsr,0.343,6038,1992,2024
+L000556,John LaFalce,cand267,"lafalce, john j",icpsr,-0.202,2063,1980,2016
+L000557,John B. Larson,cand1512,"larson, john b",icpsr,-0.487,7903,1998,2024
+L000559,James Langevin,cand856,"langevin, james r",icpsr,-0.591,4100,1994,2022
+L000560,Rick Larsen,cand865,"larsen, richard ray",icpsr,-0.695,8244,2000,2024
+L000562,Stephen Lynch,cand839,"lynch, stephen f",icpsr,-0.447,8649,1998,2024
+L000563,Dan Lipinski,cand6223,"lipinski, daniel william",icpsr,-0.329,1559,2004,2022
+L000564,Doug Lamborn,cand163454,"lamborn, douglas l",icpsr,0.984,2469,1996,2024
+L000565,Dave Loebsack,cand985,"loebsack, david w",icpsr,-0.932,6190,2006,2020
+L000567,Leonard Lance,cand1056,"lance, leonard",icpsr,0.69,4397,1996,2024
+L000570,Ben Ray Luján,cand1059,"lujan, ben r",icpsr,-0.856,59012,1992,2024
+L000571,Cynthia Lummis,cand1080,"lummis, cynthia m",icpsr,1.139,3845,1990,2024
+L000573,Raúl Labrador,cand1116,"labrador, raul rafael",icpsr,1.3,3073,2006,2022
+L000574,Jeff Landry,cand1129,"landry, jeffrey m",crosswalk,1.182,5589,2008,2022
+L000575,James Lankford,cand1155,"lankford, james",icpsr,1.132,8786,2010,2024
+L000576,Billy Long,cand1140,"long, billy",icpsr,1.235,3947,2010,2024
+L000577,Mike Lee,cand1607,"lee, mike",icpsr,1.391,95982,2010,2024
+L000578,Doug LaMalfa,cand28663,"lamalfa, doug",icpsr,0.992,4379,2002,2024
+L000580,Michelle Lujan Grisham,cand55619,"grisham, michelle lujan",crosswalk,-0.867,36488,2008,2022
+L000581,Brenda Lawrence,cand42832,"lawrence, brenda luienar",icpsr,-0.398,2702,2012,2022
+L000582,Ted Lieu,cand186481,"lieu, ted w",icpsr,-0.612,11115,2006,2024
+L000583,Barry Loudermilk,cand133859,"loudermilk, barry d",icpsr,1.27,2548,2004,2024
+L000584,Mia Love,cand45302,"love, mia",icpsr,1.42,24213,2012,2020
+L000585,Darin LaHood,cand124648,"lahood, darin",icpsr,0.88,6479,2008,2024
+L000586,Al Lawson,cand165080,"lawson, alfred al jr",icpsr,-0.231,4805,1996,2024
+L000588,Conor Lamb,cand142746,"lamb, conor",icpsr,-0.89,85022,2018,2022
+L000589,Debbie Lesko,cand143404,"lesko, debbie",icpsr,1.351,6536,2008,2024
+L000590,Susie Lee,cand104234,"lee, susie",icpsr,-0.725,16468,2016,2024
+L000591,Elaine Luria,cand143692,"luria, elaine",icpsr,-0.832,31796,2018,2024
+L000592,Andy Levin,cand143195,"levin, andy",icpsr,-0.829,8732,2006,2024
+L000593,Mike Levin,cand140564,"levin, mike",icpsr,-0.983,25406,2018,2024
+L000595,Julia Letlow,cand157169,"letlow, julia",icpsr,1.072,5063,2022,2024
+L000596,Anna Paulina Luna,cand150391,"paulina luna, anna",icpsr,1.535,50158,2020,2024
+L000597,Laurel Lee,cand68920518,"lee, laurel",icpsr,1.071,2027,2014,2024
+L000598,Nick LaLota,cand157254,"nick, lalota",icpsr,0.895,2775,2022,2024
+L000599,Mike Lawler,cand193067,"lawler, michael vincent",icpsr,0.852,9467,2020,2024
+L000600,Nick Langworthy,cand157256,"langworthy, nick",icpsr,0.766,1386,2022,2024
+L000601,Greg Landsman,cand157255,"landsman, greg",icpsr,-0.748,9329,2022,2024
+L000602,Summer Lee,cand197443,"lee, summer",icpsr,-1.072,17158,2018,2024
+M000023,Buddy MacKay,cand31880,"mackay, kenneth h jr",icpsr,-0.274,15971,1980,1998
+M000041,Ed Madigan,cand189,"madigan, edward",icpsr,0.451,884,1980,1996
+M000053,Warren Magnuson,cand3298,"magnuson, warren g",icpsr,-0.421,1118,1980,1982
+M000087,Carolyn Maloney,cand13182,"maloney, carolyn b",icpsr,-0.551,13679,1990,2024
+M000090,James H. Maloney,cand1438,"maloney, james h",icpsr,-0.724,3519,1994,2008
+M000117,Thomas Manton,cand691,"manton, thomas j",icpsr,-0.505,1385,1984,1998
+M000133,Ed Markey,cand346,"markey, edward john",icpsr,-0.718,76016,1980,2024
+M000139,Ron Marlenee,cand348,"marlenee, ronald charles",icpsr,1.16,1426,1980,1994
+M000143,David Daniel Marriott,cand349,"marriott, dan",icpsr,0.988,529,1980,1992
+M000174,David O'Brien Martin,cand527,"martin, david o brien",icpsr,0.732,386,1980,1994
+M000194,Nancy Mace,cand150016,"mace, nancy",icpsr,1.317,21965,2014,2024
+M000195,Lynn M. Martin,cand528,"martin, lynn",icpsr,0.891,3506,1980,1996
+M000206,Matthew G. Martínez,cand565,"martinez, matthew g",icpsr,-0.546,889,1982,2002
+M000212,Frank Mascara,cand1399,"mascara, frank r",icpsr,-0.223,1125,1992,2002
+M000241,Charles Mathias,cand15,"mathias, charles mcc jr",icpsr,-0.113,585,1980,1986
+M000249,Bob Matsui,cand1218772,"matsui, robert",icpsr,-0.474,2834,1980,2004
+M000250,Spark Matsunaga,cand35,"matsunaga, spark masayuki",icpsr,-0.349,929,1980,1990
+M000264,Nicholas Mavroules,cand440,"mavroules, nicholas",icpsr,-0.555,1165,1980,1994
+M000303,John McCain,cand625,"mccain, john",icpsr,0.843,76910,1982,2018
+M000306,Al McCandless,cand626,"mccandless, alfred a",icpsr,0.966,1007,1982,1994
+M000309,Carolyn McCarthy,cand1470,"mccarthy, carolyn",icpsr,-0.82,6965,1996,2016
+M000312,Jim McGovern,cand1455,"mcgovern, james patrick",icpsr,-0.756,11071,1994,2024
+M000316,Karen McCarthy,cand1372,"mccarthy, karen",icpsr,-0.573,1258,1994,2004
+M000317,Nicole Malliotakis,cand157061,"malliotakis, nicole",icpsr,0.947,17542,2010,2024
+M000342,Frank McCloskey,cand627,"mccloskey, francis x",icpsr,-0.7,670,1982,1996
+M000343,Pete McCloskey,cand102,"mccloskey, paul n jr",icpsr,0.052,1520,1980,2008
+M000346,Jim McClure,cand92,"mcclure, james a",icpsr,0.613,906,1980,1994
+M000350,Bill McCollum,cand529,"mccollum, bill",icpsr,0.916,35887,1980,2010
+M000355,Mitch McConnell,cand584,"mcconnell, mitch",icpsr,1.072,311730,1982,2024
+M000388,Jim McCrery,cand763,"mccrery, james o iii",icpsr,1.059,3606,1988,2008
+M000398,Dave McCurdy,cand530,"mccurdy, dave",icpsr,0.028,2781,1980,1996
+M000399,Joseph M. McDade,cand37,"mcdade, joseph m",icpsr,0.207,1325,1980,1998
+M000404,Jim McDermott,cand785,"mcdermott, james adelbert",icpsr,-0.889,2868,1988,2016
+M000452,George McGovern,cand3299,"mcgovern, george",icpsr,-0.904,781,1980,1994
+M000458,Raymond J. McGrath,cand532,"mcgrath, raymond j",icpsr,0.287,994,1980,1994
+M000472,John M. McHugh,cand1566,"mchugh, john michael",icpsr,0.177,1249,1992,2010
+M000473,Matthew F. McHugh,cand272,"mchugh, matthew f",icpsr,-0.659,435,1980,1994
+M000477,Scott McInnis,cand1265,"mcinnis, scott",icpsr,1.024,10717,1992,2014
+M000481,David McIntosh,cand1355,"mcintosh, david m",icpsr,1.274,8357,1994,2014
+M000485,Mike McIntyre,cand1472,"mcintyre, mike",icpsr,-0.044,3881,1996,2014
+M000508,Buck McKeon,cand1254,"mckeon, howard p buck",icpsr,0.749,4145,1992,2016
+M000512,John R. McKernan Jr.,cand628,"mckernan, john r jr",crosswalk,0.379,339,1982,1988
+M000573,Tom McMillen,cand745,"mcmillen, charles thomas",icpsr,-0.437,1693,1984,1998
+M000590,Michael McNulty,cand786,"mcnulty, michael r",icpsr,-0.41,1274,1988,2010
+M000627,Marty Meehan,cand1297,"meehan, martin t",icpsr,-0.576,8523,1992,2014
+M000628,Carrie Meek,cand121876,"meek, carrie p",icpsr,-0.468,6983,1992,2010
+M000639,Bob Menendez,cand1312,"menendez, robert",icpsr,-0.354,33017,1992,2024
+M000669,Jack Metcalf,cand1415,"metcalf, jack",icpsr,1.046,1101,1992,2002
+M000678,Howard Metzenbaum,cand217,"metzenbaum, howard m",icpsr,-0.568,4671,1980,1994
+M000687,Kweisi Mfume,cand746,"mfume, kweisi",icpsr,-0.676,3374,1986,2024
+M000688,Dan Mica,cand438,"mica, daniel andrew",icpsr,-0.027,1029,1980,1992
+M000689,John Mica,cand1270,"mica, john l",icpsr,0.803,5414,1992,2018
+M000692,Robert H. Michel,cand3301,"michel, robert h",icpsr,0.645,1391,1980,1994
+M000702,Barbara Mikulski,cand351,"mikulski, barbara ann",icpsr,-0.574,9702,1980,2016
+M000714,Juanita Millender-McDonald,cand1423,"millender mcdonald, juanita",icpsr,-0.56,646,1996,2008
+M000718,Clarence E. Miller,cand93,"miller, clarence e",icpsr,0.529,261,1980,1992
+M000720,Dan Miller,cand1272,"miller, dan",icpsr,1.094,786,1992,2002
+M000725,George Miller,cand274,"miller, george iii",icpsr,-0.72,2813,1980,2016
+M000794,Norman Mineta,cand275,"mineta, norman y",icpsr,-0.454,1989,1980,1996
+M000795,David Minge,cand1305,"minge, david",icpsr,-0.687,1082,1992,2006
+M000811,George J. Mitchell,cand485,"mitchell, george j",icpsr,-0.612,3152,1982,1994
+M000826,Parren Mitchell,cand155,"mitchell, parren j",icpsr,-0.597,257,1980,1986
+M000834,Joe Moakley,cand192,"moakley, john joseph",icpsr,-0.596,2868,1980,2002
+M000839,Toby Moffett,cand276,"moffett, anthony toby",icpsr,-0.757,1174,1980,1992
+M000842,Guy Molinari,cand533,"molinari, guy v",icpsr,0.512,531,1980,1996
+M000843,Susan Molinari,cand810,"molinari, susan k",icpsr,0.443,2033,1990,1998
+M000844,Alan Mollohan,cand668,"mollohan, alan b",icpsr,-0.171,2416,1982,2012
+M000871,Tracey Mann,cand36701,"mann, tracey robert",icpsr,1.227,1846,2010,2024
+M000881,Jim Moody,cand630,"moody, jim",icpsr,-0.544,2302,1982,1996
+M000923,Henson Moore,cand277,"moore, henson w",icpsr,0.89,2847,1980,1988
+M000926,Carlos Moorhead,cand193,"moorhead, carlos j",icpsr,0.676,1006,1980,1996
+M000933,Jim Moran,cand1237,"moran, james p jr",icpsr,-0.437,5173,1990,2016
+M000934,Jerry Moran,cand1448,"moran, jerry",icpsr,1.057,10005,1996,2024
+M000941,Connie Morella,cand747,"morella, constance a",icpsr,0.386,4018,1980,2002
+M000992,Bruce Morrison,cand631,"morrison, bruce a",icpsr,-0.77,725,1982,1992
+M001054,Daniel Patrick Moynihan,cand385,"moynihan, daniel patrick",icpsr,-0.48,6903,1980,1998
+M001085,Frank Murkowski,cand574,"murkowski, frank",icpsr,0.649,6540,1980,2010
+M001088,Austin Murphy,cand352,"murphy, austin j",icpsr,-0.484,418,1980,1994
+M001098,John M. Murphy,cand39,"murphy, john m",icpsr,-0.361,326,1980,1980
+M001111,Patty Murray,cand1624,"murray, patty",icpsr,-0.916,73045,1992,2024
+M001120,John Murtha,cand216,"murtha, john p",icpsr,-0.143,6467,1980,2012
+M001130,John T. Myers,cand95,"myers, john t",icpsr,0.575,721,1980,1996
+M001134,Sue Myrick,cand1386,"myrick, sue",icpsr,1.184,3475,1992,2012
+M001135,Kathy Manning,cand143200,"manning, kathy",icpsr,-0.632,8142,2018,2024
+M001136,Lisa McClain,cand153200,"mcclain, lisa",icpsr,1.122,7202,2020,2024
+M001137,Gregory Meeks,cand1501,"meeks, gregory weldon",icpsr,-0.364,5773,1992,2024
+M001138,Don Manzullo,cand1288,"manzullo, donald a",icpsr,1.047,4206,1990,2014
+M001139,Gary Miller,cand1509,"miller, gary g",icpsr,0.699,2430,1998,2016
+M001140,Dennis Moore,cand1519,"moore, dennis",icpsr,-0.722,4050,1998,2012
+M001141,Zell Miller,cand1643,"miller, zell",crosswalk,0.09,2621,1980,2002
+M001142,Jim Matheson,cand860,"matheson, james david",icpsr,-0.457,4262,2000,2014
+M001143,Betty McCollum,cand842,"mccollum, betty",icpsr,-0.847,6608,1996,2024
+M001144,Jeff Miller,cand830,"miller, jefferson b",icpsr,1.008,2722,1998,2016
+M001145,Denise Majette,cand884,"majette, denise l",icpsr,-0.3,3306,2002,2008
+M001147,Thaddeus McCotter,cand898,"mccotter, thaddeus g",icpsr,0.94,3171,1998,2014
+M001148,Kendrick Meek,cand1273,"meek, kendrick b",icpsr,-0.485,3634,1996,2014
+M001149,Mike Michaud,cand179439,"michaud, michael h",icpsr,-0.658,8697,1996,2014
+M001150,Candice Miller,cand897,"miller, candice s",icpsr,0.788,5645,1986,2016
+M001151,Tim Murphy,cand912,"murphy, tim",icpsr,0.684,5769,2000,2024
+M001152,Marilyn Musgrave,cand877,"musgrave, marilyn",icpsr,1.449,5752,1996,2010
+M001153,Lisa Murkowski,cand1573,"murkowski, lisa",icpsr,0.589,14400,1998,2024
+M001154,Brad Miller,cand907,"miller, ralph bradley",icpsr,-0.883,3966,2002,2012
+M001155,Connie Mack IV,cand165937,"mack iv, connie",crosswalk,1.05,2887,2000,2002
+M001156,Patrick McHenry,cand945,"mchenry, patrick timothy",icpsr,0.923,6239,1998,2024
+M001157,Michael McCaul,cand953,"mccaul, michael",icpsr,1.102,16470,2004,2024
+M001158,Kenny Marchant,cand955,"marchant, kenny ewell",icpsr,1.07,2950,1998,2022
+M001159,Cathy McMorris Rodgers,cand958,"mcmorris, cathy",icpsr,1.092,17186,1994,2024
+M001160,Gwen Moore,cand960,"moore, gwendolynne",icpsr,-0.712,4197,2000,2024
+M001162,Mel Martínez,cand1580,"martinez, mel",icpsr,0.879,9843,2004,2010
+M001163,Doris Matsui,cand121877,"matsui, doris",icpsr,-0.637,4540,2006,2024
+M001165,Kevin McCarthy,cand968,"mccarthy, kevin",icpsr,1.224,258704,2002,2024
+M001166,Jerry McNerney,cand967,"mcnerney, jerry",icpsr,-1.093,7199,2004,2024
+M001167,Harry Mitchell,cand965,"mitchell, harry e",icpsr,-0.758,4058,1996,2010
+M001168,Patrick Murphy,cand1009,"murphy, patrick j",icpsr,-0.987,6687,2006,2012
+M001169,Chris Murphy,cand972,"murphy, christopher scott",icpsr,-1.006,138177,1998,2024
+M001170,Claire McCaskill,cand1582,"mccaskill, claire",icpsr,-0.879,151041,1998,2020
+M001176,Jeff Merkley,cand1596,"merkley, jeffrey alan",icpsr,-1.045,85209,1998,2024
+M001177,Tom McClintock,cand134698,"mcclintock, thomas",icpsr,1.26,19416,1986,2024
+M001179,Tom Marino,cand1158,"marino, thomas anthony",icpsr,1,1847,2010,2020
+M001181,Pat Meehan,cand1157,"meehan, patrick l",icpsr,0.52,4614,2008,2022
+M001182,Mick Mulvaney,cand1164,"mulvaney, john michael mick",icpsr,1.286,3005,2006,2018
+M001183,Joe Manchin,cand1600,"manchin, joe, iii",crosswalk,0.062,26715,2000,2024
+M001184,Thomas Massie,cand42266,"massie, thomas h",icpsr,1.33,4065,2010,2024
+M001185,Sean Patrick Maloney,cand1318,"maloney, sean patrick",icpsr,-0.922,35919,2004,2024
+M001187,Mark Meadows,cand43291,"meadows, mark r",icpsr,1.252,2596,2012,2024
+M001188,Grace Meng,cand43796,"meng, grace",icpsr,-0.478,8463,2006,2024
+M001189,Luke Messer,cand36550,"messer, allen lucas",icpsr,1.272,3194,2000,2018
+M001190,Markwayne Mullin,cand216174,"mullin, markwayne",icpsr,1.157,10508,2012,2024
+M001191,Patrick Murphy,cand41546,"murphy, patrick",icpsr,-0.683,45102,2012,2018
+M001193,Tom MacArthur,cand186708,"macarthur, thomas",icpsr,0.711,2652,2014,2020
+M001194,John Moolenaar,cand181832,"moolenaar, john",icpsr,1.025,5265,2002,2024
+M001195,Alex Mooney,cand143646,"mooney, alexander xavier",icpsr,1.252,5767,2014,2024
+M001196,Seth Moulton,cand160674,"moulton, seth",icpsr,-0.828,34617,2014,2024
+M001198,Roger Marshall,cand142019,"marshall, roger w",icpsr,1.234,11646,2016,2024
+M001199,Brian Mast,cand103484,"mast, brian",icpsr,1.385,37161,2016,2024
+M001200,Donald McEachin,cand113633,"mceachin, aston donald",icpsr,-0.682,4123,2000,2024
+M001202,Stephanie Murphy,cand138804,"murphy, stephanie",icpsr,-0.619,6363,2016,2024
+M001203,Tom Malinowski,cand142572,"malinowski, tom",icpsr,-0.979,21400,2018,2024
+M001204,Dan Meuser,cand56320,"meuser, daniel p",icpsr,0.851,2268,2008,2024
+M001205,Carol Miller,cand141735,"miller, carol devine",icpsr,1.034,2857,2002,2024
+M001206,Joseph Morelle,cand145245,"morelle, joseph d",icpsr,-0.436,6693,1998,2024
+M001207,Debbie Mucarsel-Powell,cand141562,"mucarel powell, debbie",icpsr,-0.953,262379,2016,2024
+M001208,Lucy McBath,cand144627,"mcbath, lucia kay",icpsr,-0.964,51944,2018,2024
+M001209,Ben McAdams,cand142805,"mcadams, ben",icpsr,-0.65,12580,2010,2020
+M001211,Mary Miller,cand152997,"miller, mary",icpsr,1.505,4738,2020,2024
+M001212,Barry Moore,cand141519,"moore, felix barry",icpsr,1.345,1802,2010,2024
+M001213,Blake Moore,cand153831,"moore, blake",icpsr,0.843,1972,2020,2024
+M001214,Frank J. Mrvan,cand153013,"mrvan, frank j",icpsr,-0.725,7410,2020,2024
+M001215,Mariannette Miller-Meeks,cand152966,"miller meeks, mariannette jane",icpsr,1.34,17684,2008,2024
+M001216,Cory Mills,cand157270,"mills, cory",icpsr,1.414,4376,2022,2024
+M001217,Jared Moskowitz,cand157274,"moskowitz, jared",icpsr,-0.213,7954,2012,2024
+M001218,Rich McCormick,cand149270,"mccormick, richard dean",icpsr,1.296,4934,2020,2024
+M001220,Morgan McGarvey,cand125112,"mcgarvey, morgan",icpsr,-0.371,5891,2012,2024
+M001221,Marc Molinaro,cand157271,"molinaro, marcus j",icpsr,0.934,14702,2006,2024
+M001222,Max Miller,cand157268,"miller, max",icpsr,1.136,6875,2022,2024
+M001223,Seth Magaziner,cand198955,"magaziner, seth",icpsr,-0.757,6675,2014,2024
+M001224,Nathaniel Moran,cand157273,"moran, nathaniel quentin",icpsr,1.15,1544,2022,2024
+M001225,Kevin Mullin,cand123146,"mullin, kevin",icpsr,-0.754,2718,2012,2024
+M001226,Rob Menendez,cand157267,"menendez, robert j",icpsr,-0.348,2465,2022,2024
+M001227,Jennifer McClellan,cand113814,"mcclellan, jennifer",icpsr,-0.935,5905,2006,2024
+M001228,Celeste Maloy,cand219871,"maloy, celeste",icpsr,1.005,991,2024,2024
+N000002,Jerry Nadler,cand1316,"nadler, jerrold l",icpsr,-0.744,12280,1990,2024
+N000015,Richard Neal,cand788,"neal, richard e",icpsr,-0.334,8335,1988,2024
+N000026,Troy Nehls,cand153776,"nehls, troy",icpsr,1.29,3516,2020,2024
+N000032,Bill Nelson,cand441,"nelson, bill",icpsr,-0.436,137376,1980,2022
+N000033,Gaylord Nelson,cand81,"nelson, gaylord a",icpsr,-0.687,751,1980,1984
+N000051,George Nethercutt,cand1418,"nethercutt, george r",icpsr,1.15,6183,1994,2004
+N000054,Mark Neumann,cand1420,"neumann, mark w",icpsr,1.143,7671,1992,2020
+N000081,Bob Ney,cand1389,"ney, robert william",icpsr,0.704,2917,1994,2006
+N000102,Don Nickles,cand575,"nickles, donald lee",icpsr,1.041,5445,1980,2006
+N000106,Howard C. Nielson,cand633,"nielson, howard curtis",icpsr,0.946,441,1982,2000
+N000127,Rick Nolan,cand280,"nolan, richard",icpsr,-0.932,12457,1980,2018
+N000143,Anne Northup,cand1451,"northup, anne meagher",icpsr,1.042,7771,1994,2008
+N000147,Eleanor Holmes Norton,cand35791,"norton, eleanor h",icpsr,-0.693,2480,1990,2024
+N000159,Charlie Norwood,cand1350,"norwood, charles whitlow jr",icpsr,1.362,3356,1994,2008
+N000171,Sam Nunn,cand226,"nunn, sam a jr",icpsr,0.219,2270,1980,2014
+N000172,Jim Nussle,cand1206,"nussle, james allen",icpsr,1.23,2748,1990,2006
+N000179,Grace Napolitano,cand1507,"napolitano, grace",icpsr,-0.443,2219,1998,2024
+N000180,Ben Nelson,cand1570,"nelson, e benjamin",crosswalk,-0.007,7196,1996,2016
+N000181,Devin Nunes,cand875,"nunes, devin",icpsr,1.376,87656,1998,2024
+N000182,Randy Neugebauer,cand919,"neugebauer, robert randolph randy",icpsr,1.336,3807,2002,2016
+N000184,Kristi Noem,cand1165,"noem, kristi lynn",crosswalk,1.407,20064,2006,2022
+N000186,Alan Nunnelee,cand1137,"nunnelee, patrick alan",icpsr,1.328,2195,2010,2016
+N000188,Donald Norcross,cand186706,"norcross, donald",icpsr,-0.182,4046,2010,2024
+N000189,Dan Newhouse,cand186907,"newhouse, daniel milton",icpsr,0.683,5233,2002,2024
+N000190,Ralph Norman,cand140714,"norman, ralph w jr",icpsr,1.317,3359,2004,2024
+N000191,Joe Neguse,cand141077,"neguse, joseph",icpsr,-0.852,13043,2014,2024
+N000193,Zach Nunn,cand157277,"nunn, zach",icpsr,1.382,14089,2014,2024
+N000194,Wiley Nickel,cand69027102,"nickel, wiley",icpsr,-0.835,6922,2018,2024
+O000001,Mary Rose Oakar,cand354,"oakar, mary rose",icpsr,-0.424,1916,1980,2014
+O000006,Jim Oberstar,cand282,"oberstar, james louis",icpsr,-0.295,3930,1980,2012
+O000007,Dave Obey,cand127,"obey, david r",icpsr,-0.607,8166,1980,2014
+O000010,George M. O'Brien,cand194,"o brien, george m",icpsr,0.532,293,1980,1986
+O000019,Jay Obernolte,cand150588,"obernolte, jay",icpsr,0.951,2640,2014,2024
+O000069,Jim Olin,cand634,"olin, james randolph",icpsr,-0.424,534,1982,1992
+O000085,John Olver,cand1211,"olver, john w",icpsr,-0.858,2368,1992,2012
+O000086,Burgess Owens,cand153846,"owens, burgess",icpsr,1.447,29995,2020,2024
+O000098,Tip O'Neill,cand3306,"o neill, thomas",icpsr,-0.494,572,1980,1986
+O000107,Solomon Ortiz,cand635,"ortiz, solomon p",icpsr,0.217,3087,1982,2016
+O000134,Richard Ottinger,cand69,"ottinger, richard l",icpsr,-0.839,215,1980,1984
+O000156,Wayne Owens,cand195,"owens, wayne",icpsr,-0.578,2297,1986,1994
+O000159,Major Owens,cand636,"owens, major robert",icpsr,-0.738,1276,1982,2012
+O000163,Mike Oxley,cand562,"oxley, michael g",icpsr,0.851,3101,1982,2006
+O000166,Butch Otter,cand834,"otter, clement leroy",crosswalk,1.193,8103,1990,2014
+O000168,Pete Olson,cand1075,"olson, peter g",icpsr,1.159,4126,2008,2022
+O000172,Alexandria Ocasio-Cortez,cand140679,"ocasio cortez, alexandria",icpsr,-1.161,519006,2018,2024
+O000173,Ilhan Omar,cand146299,"omar, ilhan",icpsr,-1.101,134558,2016,2024
+O000174,Jon Ossoff,cand151811,"ossoff, t jonathan",icpsr,-1.088,1464349,2018,2024
+O000175,Andy Ogles,cand157278,"ogles, andy",icpsr,1.418,1779,2022,2024
+P000005,Ron Packard,cand637,"packard, ronald c",icpsr,0.744,1111,1982,2010
+P000009,Bob Packwood,cand137,"packwood, robert w",icpsr,0.339,6852,1980,1998
+P000034,Frank Pallone,cand766,"pallone, frank jr",icpsr,-0.404,11037,1988,2024
+P000047,Leon Panetta,cand355,"panetta, leon e",icpsr,-0.385,617,1980,1994
+P000048,August Pfluger,cand150458,"pfluger, august lee ii",icpsr,1.432,10590,2020,2024
+P000096,Bill Pascrell,cand1467,"pascrell, william j jr",icpsr,-0.419,8581,1996,2024
+P000097,Chip Pashayan,cand442,"pashayan, charles s jr",icpsr,0.74,1086,1980,1992
+P000099,Ed Pastor,cand1191,"pastor, edward l",icpsr,-0.288,3236,1992,2014
+P000112,Liz J. Patterson,cand710,"patterson, elizabeth johnston",icpsr,-0.244,675,1986,1994
+P000121,Jerry M. Patterson,cand283,"patterson, jerry m",icpsr,-0.47,686,1980,1988
+P000145,Alex Padilla,cand150625,"padilla, alex",icpsr,-0.72,16937,2006,2024
+P000148,Bill Paxon,cand790,"paxon, bill",icpsr,0.737,1954,1988,2000
+P000149,Donald M. Payne,cand791,"payne, donald m",icpsr,-0.619,2476,1980,2016
+P000170,Don Pease,cand356,"pease, donald james",icpsr,-0.583,464,1980,1994
+P000171,Ed Pease,cand1445,"pease, edward a",icpsr,1.025,684,1996,2000
+P000193,Claiborne Pell,cand82,"pell, claiborne",icpsr,-0.563,2076,1984,1994
+P000197,Nancy Pelosi,cand760,"pelosi, nancy",icpsr,-0.959,512817,1988,2024
+P000215,Tim Penny,cand638,"penny, timothy j",icpsr,-0.466,490,1982,2000
+P000218,Claude Pepper,cand3307,"pepper, claude",icpsr,-0.394,978,1980,1990
+P000222,Charles H. Percy,cand108,"percy, charles",icpsr,0.654,3330,1980,1986
+P000258,Collin Peterson,cand1215,"peterson, collin clark",icpsr,-0.332,4419,1984,2024
+P000259,Pete Peterson,cand1200,"peterson, douglas brian",icpsr,-0.455,614,1990,1996
+P000265,Tom Petri,cand465,"petri, thomas",icpsr,0.768,2712,1980,2016
+P000280,Peter A. Peyser,cand156,"peyser, peter a",icpsr,-0.649,217,1980,1984
+P000323,Chip Pickering,cand1460,"pickering, charles w chip jr",icpsr,1.116,3929,1996,2014
+P000328,J. J. Pickle,cand41,"pickle, james jarrell",icpsr,0.22,1648,1980,1994
+P000373,Joe Pitts,cand1477,"pitts, joseph russell",icpsr,1.103,2575,1996,2016
+P000419,Richard Pombo,cand1250,"pombo, richard w",icpsr,1.004,4874,1992,2010
+P000422,Earl Pomeroy,cand1323,"pomeroy, earl ralph",icpsr,-0.457,4021,1992,2012
+P000444,John Porter,cand467,"porter, john edward",icpsr,0.597,2149,1980,2002
+P000449,Rob Portman,cand1325,"portman, robert jones",icpsr,0.974,21788,1992,2024
+P000513,Larry Pressler,cand284,"pressler, larry",icpsr,0.542,5100,1980,2016
+P000523,David Price,cand750,"price, david eugene",icpsr,-0.818,5746,1986,2022
+P000546,Joel Pritchard,cand197,"pritchard, joel",icpsr,0.351,259,1980,1992
+P000555,Deborah Pryce,cand1328,"pryce, deborah d",icpsr,0.826,3744,1992,2014
+P000556,David Pryor,cand77,"pryor, david hampton",icpsr,0.063,2021,1980,2002
+P000574,Carl Pursell,cand357,"pursell, carl daune",icpsr,0.745,854,1980,1994
+P000583,Ron Paul,cand303,"paul, ron",icpsr,1.346,70909,1980,2016
+P000585,Todd Platts,cand855,"platts, todd r",icpsr,0.785,989,1998,2014
+P000586,Adam Putnam,cand833,"putnam, adam hughes",icpsr,1.032,26535,1996,2018
+P000587,Mike Pence,cand837,"pence, michael richard",crosswalk,1.323,18345,1988,2016
+P000588,Steve Pearce,cand903,"pearce, stevan e",icpsr,1.2,6957,1996,2018
+P000589,Jon Porter,cand900,"porter, jon sr",icpsr,0.546,5371,1994,2010
+P000590,Mark Pryor,cand1574,"pryor, mark l",icpsr,-0.382,20692,2000,2016
+P000591,Tom Price,cand167122,"price, thomas edmunds",icpsr,1.154,7344,1996,2022
+P000593,Ed Perlmutter,cand69006945,"perlmutter, edwin g",icpsr,-0.786,13103,1996,2022
+P000594,Erik Paulsen,cand1051,"paulsen, erik",icpsr,1.097,8106,1996,2020
+P000595,Gary Peters,cand1050,"peters, gary",icpsr,-0.903,246449,1998,2024
+P000597,Chellie Pingree,cand1047,"pingree, rochelle marie",icpsr,-0.982,11751,1996,2024
+P000598,Jared Polis,cand1031,"polis, jared",crosswalk,-0.75,15254,2000,2022
+P000599,Bill Posey,cand1036,"posey, bill",icpsr,0.998,5770,1996,2024
+P000601,Steven Palazzo,cand1138,"palazzo, steven mccarty",icpsr,1.191,2661,2006,2024
+P000602,Mike Pompeo,cand1127,"pompeo, michael richard",icpsr,1.333,3443,2010,2016
+P000603,Rand Paul,cand147768,"paul, rand",icpsr,1.349,120527,2010,2024
+P000604,Donald Payne Jr.,cand43557,"payne, donald m, jr",icpsr,-0.65,2257,2012,2024
+P000605,Scott Perry,cand44403,"perry, scott",icpsr,1.308,9368,2006,2024
+P000606,Robert Pittenger,cand43271,"pittenger, robert m the",icpsr,1.243,4247,2002,2022
+P000607,Mark Pocan,cand45555,"pocan, mark",icpsr,-0.905,15161,1998,2024
+P000608,Scott Peters,cand41113,"peters, scott",icpsr,-0.834,13289,2012,2024
+P000609,Gary Palmer,cand143041,"palmer, gary",icpsr,1.31,2196,2014,2024
+P000610,Stacey Plaskett,cand121712,"plaskett, stacey",icpsr,-0.509,3272,2012,2024
+P000613,Jimmy Panetta,cand134655,"panetta, jimmy",icpsr,-0.34,5488,2016,2024
+P000614,Chris Pappas,cand142567,"pappas, chris",icpsr,-0.883,13441,2018,2024
+P000615,Greg Pence,cand142488,"pence, gregory j",icpsr,1.292,5392,2018,2024
+P000616,Dean Phillips,cand141152,"phillips, dean",icpsr,-0.762,12337,2018,2024
+P000617,Ayanna Pressley,cand144081,"pressley, ayanna",icpsr,-1.064,30730,2010,2024
+P000618,Katie Porter,cand140557,"porter, katherine",icpsr,-1.1,398033,2018,2024
+P000619,Mary Peltola,cand141426,"peltola, mary",icpsr,-1.057,105791,2000,2024
+P000620,Brittany Pettersen,cand140575,"pettersen, brittany louise",icpsr,-0.818,8110,2018,2024
+Q000013,Jimmy Quillen,cand42,"quillen, james",icpsr,0.597,962,1980,1996
+Q000016,Jack Quinn,cand1320,"quinn, jack",icpsr,0.486,2860,1992,2012
+Q000023,Mike Quigley,cand1081,"quigley, mike",icpsr,-0.698,3107,2008,2024
+R000004,George Radanovich,cand1342,"radanovich, george",icpsr,0.926,3236,1992,2024
+R000011,Nick Rahall,cand359,"rahall, nick joe ii",icpsr,-0.243,4579,1980,2016
+R000012,Tom Railsback,cand97,"railsback, tom",icpsr,0.039,153,1980,1982
+R000033,Jim Ramstad,cand1214,"ramstad, jim",icpsr,0.78,3111,1990,2008
+R000053,Charles Rangel,cand157,"rangel, charles b",icpsr,-0.489,10832,1980,2018
+R000067,William R. Ratchford,cand443,"ratchford, william r",icpsr,-0.428,1330,1980,1986
+R000103,Matt Rosendale,cand186671,"rosendale, matt",icpsr,1.457,13813,2010,2024
+R000122,Jack Reed,cand1230,"reed, jack",icpsr,-0.582,10630,1990,2024
+R000141,Ralph Regula,cand198,"regula, ralph s",icpsr,0.668,1730,1980,2008
+R000146,Harry Reid,cand640,"reid, harry m",icpsr,-0.335,28616,1982,2016
+R000165,Henry S. Reuss,cand3311,"reuss, henry s",icpsr,-0.624,86,1980,1982
+R000170,Silvestre Reyes,cand1489,"reyes, silvestre",icpsr,0.047,2787,1996,2014
+R000229,Bill Richardson,cand641,"richardson, william b",crosswalk,-0.532,41566,1980,2012
+R000243,Tom Ridge,cand642,"ridge, thomas j",crosswalk,0.594,9720,1982,2000
+R000249,Donald Riegle,cand98,"riegle, donald w jr",icpsr,-0.214,3401,1980,1994
+R000252,Frank Riggs,cand1192,"riggs, frank d",icpsr,0.925,1756,1990,2000
+R000258,Bob Riley,cand1426,"riley, robert r",crosswalk,1.116,10006,1996,2008
+R000262,Matthew J. Rinaldo,cand199,"rinaldo, matthew j",icpsr,0.353,1220,1980,1996
+R000277,Donald L. Ritter,cand444,"ritter, donald lawrence",icpsr,1.005,1643,1980,1994
+R000295,Chuck Robb,cand816,"robb, charles spittal",crosswalk,-0.473,9880,1988,2002
+R000305,Deborah Ross,cand153279,"ross, deborah k",icpsr,-0.925,39341,2002,2024
+R000307,Pat Roberts,cand539,"roberts, pat",icpsr,1.073,8438,1980,2020
+R000337,J. Kenneth Robinson,cand158,"robinson, j kenneth",icpsr,0.932,148,1980,1984
+R000361,Jay Rockefeller,cand585,"rockefeller, john davison iv",crosswalk,-0.329,9595,1984,2014
+R000374,Peter W. Rodino,cand3312,"rodino, peter w jr",icpsr,-0.487,585,1980,1988
+R000383,Robert A. Roe,cand132,"roe, robert",icpsr,-0.362,1208,1980,1994
+R000384,Buddy Roemer,cand540,"roemer, charles e buddy iii",icpsr,-0.49,6340,1980,2012
+R000385,Tim Roemer,cand1205,"roemer, tim",icpsr,-0.417,1247,1990,2002
+R000395,Hal Rogers,cand541,"rogers, harold",icpsr,0.766,5311,1980,2024
+R000409,Dana Rohrabacher,cand793,"rohrabacher, dana",icpsr,1.018,4713,1988,2018
+R000435,Ileana Ros-Lehtinen,cand806,"ros lehtinen, ileana",icpsr,0.525,9249,1990,2018
+R000458,Dan Rostenkowski,cand3313,"rostenkowski, dan",icpsr,-0.223,2327,1980,1996
+R000459,Toby Roth,cand445,"roth, toby",icpsr,1.087,1100,1980,2000
+R000460,William Roth,cand99,"roth, william v jr",icpsr,0.713,4140,1980,2002
+R000462,Steve Rothman,cand1468,"rothman, steven richard",icpsr,-0.414,3784,1996,2012
+R000465,Marge Roukema,cand542,"roukema, margaret",icpsr,0.481,1971,1980,2004
+R000469,John H. Rousselot,cand18,"rousselot, john h",icpsr,0.965,1148,1980,1996
+R000482,John G. Rowland,cand164402,"rowland, john g",crosswalk,0.537,17852,1984,2004
+R000485,Edward R. Roybal,cand43,"roybal, edward r",icpsr,-0.591,350,1980,1994
+R000486,Lucille Roybal-Allard,cand1256,"roybal allard, lucille",icpsr,-0.567,2427,1992,2022
+R000487,Ed Royce,cand1260,"royce, edward r",icpsr,0.891,8042,1986,2018
+R000495,Eldon Rudd,cand360,"rudd, eldon",icpsr,1.16,420,1980,1986
+R000497,Warren Rudman,cand576,"rudman, warren b",icpsr,0.547,1168,1980,1994
+R000515,Bobby Rush,cand1285,"rush, bobby l",icpsr,-0.709,2483,1992,2022
+R000543,Marty Russo,cand286,"russo, martin a",icpsr,-0.43,1652,1980,1994
+R000566,Jim Ryun,cand1449,"ryun, james r",icpsr,1.319,2632,1996,2010
+R000568,Ciro Rodriguez,cand1496,"rodriguez, ciro d",icpsr,-0.357,2959,1998,2012
+R000569,Thomas M. Reynolds,cand1532,"reynolds, thomas m",icpsr,0.644,3991,1998,2014
+R000570,Paul Ryan,cand1543,"ryan, paul d",icpsr,1.283,83808,1998,2024
+R000571,Denny Rehberg,cand845,"rehberg, dennis r",icpsr,1.244,7362,1996,2024
+R000572,Mike Rogers,cand840,"rogers, michael j",icpsr,1.132,43711,1998,2024
+R000573,Mike Ross,cand822,"ross, michael avery",icpsr,-0.116,3935,2000,2012
+R000574,Rick Renzi,cand871,"renzi, richard george",icpsr,1.08,2577,2002,2008
+R000575,Mike Rogers,cand869,"rogers, mike",icpsr,1.039,6119,1998,2024
+R000576,Dutch Ruppersberger,cand895,"ruppersberger, ca dutch",icpsr,-0.167,5587,2002,2024
+R000577,Tim Ryan,cand909,"ryan, timothy j",icpsr,-0.744,308859,2000,2024
+R000578,Dave Reichert,cand959,"reichert, dave",icpsr,1.02,6199,2004,2018
+R000579,Pat Ryan,cand141186,"ryan, patrick",icpsr,-0.833,19707,2018,2024
+R000580,Peter Roskam,cand980,"roskam, peter",icpsr,1.016,10270,1994,2020
+R000581,Laura Richardson,cand1016,"richardson, laura",icpsr,-0.668,1722,2006,2024
+R000582,Phil Roe,cand1074,"roe, david phillip",icpsr,1.154,1771,2006,2022
+R000583,Tom Rooney,cand1037,"rooney, tom",icpsr,0.871,2983,2008,2018
+R000584,Jim Risch,cand1590,"risch, james e jim",icpsr,0.927,6245,1992,2024
+R000585,Tom Reed,cand1092,"reed, thomas w ii",icpsr,0.629,6348,2010,2022
+R000586,Jim Renacci,cand1153,"renacci, james b",icpsr,1.152,6573,2010,2022
+R000587,Reid Ribble,cand1178,"ribble, reid",icpsr,1.346,4470,2010,2018
+R000588,Cedric Richmond,cand1128,"richmond, cedric l",icpsr,-0.241,4409,2000,2022
+R000589,Scott Rigell,cand1173,"rigell, edward scott",icpsr,1.072,2220,2010,2016
+R000590,David Rivera,cand1112,"rivera, david",icpsr,0.678,5994,2002,2018
+R000591,Martha Roby,cand1180,"roby, martha",icpsr,1.197,3442,2010,2024
+R000592,Todd Rokita,cand1122,"rokita, theodore edward",icpsr,1.16,6815,2002,2022
+R000593,Dennis Ross,cand1108,"ross, dennis alan",icpsr,0.923,3741,1996,2022
+R000595,Marco Rubio,cand1603,"rubio, marco",icpsr,1.345,266219,2000,2024
+R000599,Raul Ruiz,cand40871,"ruiz, raul",icpsr,-0.828,22117,2012,2024
+R000601,John Ratcliffe,cand143578,"ratcliffe, john lee",icpsr,1.237,1793,2014,2022
+R000602,Kathleen Rice,cand143482,"rice, kathleen",icpsr,-0.391,7119,2006,2022
+R000603,David Rouzer,cand43240,"rouzer, david cheston",icpsr,1.164,4231,2000,2024
+R000605,Mike Rounds,cand121774,"rounds, marion michael",crosswalk,1.118,7860,2002,2024
+R000606,Jamie Raskin,cand67983,"raskin, jamie",icpsr,-1.055,53348,2006,2024
+R000608,Jacky Rosen,cand137579,"rosen, jacky",icpsr,-0.993,306694,2016,2024
+R000609,John Rutherford,cand138161,"rutherford, john",icpsr,0.929,1520,2016,2024
+R000610,Guy Reschenthaler,cand142747,"reschenthaler, guy",icpsr,1.163,22837,2016,2024
+R000612,John Rose,cand141696,"rose, john w",icpsr,1.294,5672,2018,2024
+R000613,Max Rose,cand141665,"rose, max",icpsr,-0.805,20872,2018,2022
+R000614,Chip Roy,cand143308,"roy, chip",icpsr,1.507,14360,2018,2024
+R000616,Harley Rouda,cand140561,"rouda, harley e jr",icpsr,-0.947,21044,2018,2024
+R000617,Delia Ramirez,cand170076,"ramirez, delia",icpsr,-0.942,3766,2018,2024
+R000618,Pete Ricketts,cand188980,"ricketts, john peter pete & foley, mike",crosswalk,1.062,2130,2014,2020
+S000005,Martin Olav Sabo,cand446,"sabo, martin olav",icpsr,-0.627,1251,1980,2006
+S000014,Pat Saiki,cand753,"saiki, patricia fukuda",icpsr,0.594,1803,1986,1994
+S000018,Matt Salmon,cand1338,"salmon, matthew j",icpsr,1.108,8786,1994,2022
+S000030,Loretta Sanchez,cand1435,"sanchez, loretta",icpsr,-0.656,7527,1996,2018
+S000033,Bernie Sanders,cand1235,"sanders, bernard",icpsr,-1.141,2610036,1988,2024
+S000044,Max Sandlin,cand1482,"sandlin, max a jr",icpsr,-0.431,2909,1996,2006
+S000051,Mark Sanford,cand1402,"sanford, marshall",crosswalk,1.006,13410,1994,2020
+S000055,Terry Sanford,cand771,"sanford, james terry",icpsr,-0.421,3820,1986,1994
+S000059,Rick Santorum,cand1229,"santorum, richard j",icpsr,1.079,44193,1990,2018
+S000064,Paul Sarbanes,cand160,"sarbanes, paul s",icpsr,-0.588,4265,1980,2006
+S000068,Jim Sasser,cand386,"sasser, james r",icpsr,-0.312,5044,1980,1996
+S000081,Gus Savage,cand543,"savage, gus",icpsr,-0.709,388,1980,1994
+S000087,Harold S. Sawyer,cand361,"sawyer, harold s",icpsr,1.24,445,1980,1988
+S000097,Jim Saxton,cand696,"saxton, h james",icpsr,0.539,3924,1984,2014
+S000106,Joe Scarborough,cand1567,"scarborough, joe",icpsr,1.021,1191,1994,2002
+S000109,Daniel Schaefer,cand644,"schaefer, daniel l",icpsr,0.88,1394,1984,2000
+S000124,James H. Scheuer,cand71,"scheuer, james h",icpsr,-0.662,642,1980,1994
+S000132,Harrison Schmitt,cand387,"schmitt, harrison h tom",icpsr,1.05,995,1980,1984
+S000136,Claudine Schneider,cand544,"schneider, claudine c",icpsr,0.142,1774,1980,1992
+S000142,Pat Schroeder,cand201,"schroeder, patricia",icpsr,-0.773,1045,1980,2004
+S000143,Bill Schuette,cand697,"schuette, william d",icpsr,1.128,16184,1984,2022
+S000146,Dick Schulze,cand288,"schulze, richard t",icpsr,0.697,1173,1980,1994
+S000148,Chuck Schumer,cand545,"schumer, charles e",icpsr,-0.624,161049,1980,2024
+S000168,María Elvira Salazar,cand144623,"salazar, maria elvira",icpsr,1.149,18718,2018,2024
+S000185,Bobby Scott,cand1558,"scott, robert c",icpsr,-0.664,3482,1986,2024
+S000244,Jim Sensenbrenner,cand447,"sensenbrenner, f james jr",icpsr,1.172,2577,1980,2022
+S000248,José E. Serrano,cand1222,"serrano, jose e",icpsr,-0.578,2031,1990,2022
+S000250,Pete Sessions,cand1484,"sessions, peter anderson",icpsr,1.134,10383,1992,2024
+S000275,John Shadegg,cand1339,"shadegg, john barden",icpsr,1.212,3087,1994,2014
+S000286,James Shannon,cand105508,"shannon, james m",icpsr,-0.644,1163,1980,1990
+S000303,Clay Shaw,cand547,"shaw, eugene clay jr",icpsr,0.759,6354,1980,2008
+S000320,Richard Shelby,cand181514,"shelby, richard craig",icpsr,0.632,13195,1980,2024
+S000344,Brad Sherman,cand1433,"sherman, brad",icpsr,-0.511,6831,1996,2024
+S000364,John Shimkus,cand1444,"shimkus, john mondy",icpsr,0.842,5390,1992,2020
+S000393,Norman D. Shumway,cand450,"shumway, norman",icpsr,0.779,826,1980,1990
+S000394,Bud Shuster,cand202,"shuster, bud",icpsr,0.645,3597,1980,2002
+S000423,Paul Simon,cand290,"simon, paul",icpsr,-0.693,8544,1980,1996
+S000429,Alan Simpson,cand482,"simpson, alan kooi",icpsr,0.842,1625,1980,1996
+S000462,David Skaggs,cand755,"skaggs, david e",icpsr,-0.88,1193,1986,1998
+S000463,Joe Skeen,cand548,"skeen, joseph r",icpsr,0.936,1309,1980,2002
+S000465,Ike Skelton,cand362,"skelton, ike",icpsr,-0.228,3366,1980,2010
+S000477,Jim Slattery,cand647,"slattery, james c",icpsr,-0.526,2190,1982,2008
+S000480,Louise Slaughter,cand756,"slaughter, louise mcintosh",icpsr,-0.772,11066,1986,2020
+S000510,Adam Smith,cand1493,"smith, adam",icpsr,-0.58,5754,1990,2024
+S000522,Chris Smith,cand550,"smith, christopher h",icpsr,0.546,5227,1980,2024
+S000527,Denny Smith,cand551,"smith, dennis alan",icpsr,0.928,1258,1980,2008
+S000583,Lamar Smith,cand757,"smith, lamar s",icpsr,1.222,4780,1986,2018
+S000586,Lawrence J. Smith,cand648,"smith, lawrence jack",icpsr,-0.44,1240,1982,1994
+S000597,Nick Smith,cand1303,"smith, nick",icpsr,1.254,1019,1980,2004
+S000606,Bob Smith,cand699,"smith, robert c",icpsr,1.04,4913,1980,2016
+S000607,Bob Smith,cand649,"smith, robert f",icpsr,0.917,979,1982,1998
+S000663,Olympia Snowe,cand451,"snowe, olympia j",icpsr,0.483,7258,1980,2016
+S000669,Gene Snyder,cand44,"snyder, gene",icpsr,0.385,491,1980,1988
+S000672,Vic Snyder,cand1429,"snyder, victor frederick",icpsr,-0.687,1946,1996,2010
+S000673,Stephen Solarz,cand292,"solarz, stephen j",icpsr,-0.464,1854,1980,2000
+S000675,Gerald Solomon,cand452,"solomon, gerald b h",icpsr,0.401,932,1980,1998
+S000709,Arlen Specter,cand194302,"specter, arlen",icpsr,0.283,34199,1980,2012
+S000718,Floyd Spence,cand162,"spence, floyd d",icpsr,0.84,1094,1980,2002
+S000749,John Spratt,cand650,"spratt, john m jr",icpsr,-0.251,4382,1982,2014
+S000762,Fernand St Germain,cand19,"st germain, fernand j",icpsr,-0.386,818,1980,1988
+S000770,Debbie Stabenow,cand1458,"stabenow, debbie",icpsr,-0.768,71867,1996,2024
+S000776,Robert Stafford,cand20,"stafford, sen robert t",icpsr,-0.128,244,1980,1988
+S000785,Richard H. Stallings,cand700,"stallings, richard h",icpsr,-0.662,1305,1982,2014
+S000795,Arlan Stangeland,cand374,"stangeland, arlan",icpsr,0.88,786,1980,1992
+S000810,Pete Stark,cand203,"stark, fortney h",icpsr,-0.503,2060,1980,2014
+S000822,Cliff Stearns,cand799,"stearns, clifford b",icpsr,0.837,2381,1988,2016
+S000851,Charles Stenholm,cand454,"stenholm, charles",icpsr,0.452,3688,1980,2006
+S000852,John C. Stennis,cand3319,"stennis, john hampton",icpsr,0.582,535,1980,1988
+S000888,Ted Stevens,cand138,"stevens, ted",icpsr,0.571,8691,1980,2010
+S000929,Victoria Spartz,cand153043,"spartz, victoria k",icpsr,1.415,6595,2020,2024
+S000935,David Stockman,cand363,"stockman, david allen",icpsr,1.165,104,1980,1982
+S000948,Louis Stokes,cand123,"stokes, louis",icpsr,-0.563,968,1980,1998
+S000997,Samuel S. Stratton,cand3321,"stratton, samuel s",icpsr,-0.183,211,1980,1990
+S001004,Ted Strickland,cand1473,"strickland, ted",crosswalk,-0.755,60397,1980,2018
+S001040,Gerry Studds,cand204,"studds, gerry e",icpsr,-0.801,1303,1980,1996
+S001044,Bob Stump,cand364,"stump, bob",icpsr,0.872,1734,1980,2018
+S001045,Bart Stupak,cand1299,"stupak, bart",icpsr,-0.359,2240,1992,2012
+S001075,Don Sundquist,cand652,"sundquist, donald kenneth",crosswalk,0.947,5109,1982,1998
+S001077,Fofō Iosefa Fiti Sunia,cand34924,"sunia, fofo i f",crosswalk,-0.592,36,1980,1986
+S001078,John E. Sununu,cand1466,"sununu, john e",icpsr,0.884,6947,1996,2016
+S001101,Mac Sweeney,cand702,"sweeney, mac",icpsr,1.089,859,1984,1990
+S001122,Pat Swindall,cand703,"swindall, patrick lynn",icpsr,1.195,691,1984,1990
+S001135,Michelle Steel,cand148937,"steel, michelle",icpsr,1.39,42919,2020,2024
+S001138,Steve Symms,cand205,"symms, steve",icpsr,0.826,2674,1980,1994
+S001139,Mike Synar,cand457,"synar, michael lynn",icpsr,-0.213,2572,1980,1996
+S001141,Jeff Sessions,cand1632,"sessions, jeff",icpsr,1.16,12643,1996,2020
+S001142,Gordon H. Smith,cand1637,"smith, gordon harold",icpsr,0.817,12570,1992,2010
+S001143,Mark Souder,cand1356,"souder, mark edward",icpsr,1.342,1872,1994,2010
+S001144,Chris Shays,cand761,"shays, christopher",icpsr,0.588,6942,1988,2016
+S001145,Jan Schakowsky,cand1515,"schakowsky, janice d",icpsr,-1.074,8811,1996,2024
+S001148,Mike Simpson,cand1514,"simpson, mike",icpsr,0.82,5202,1990,2024
+S001149,John E. Sweeney,cand1531,"sweeney, john e",icpsr,0.501,4023,1998,2008
+S001150,Adam Schiff,cand223228,"schiff, adam",icpsr,-0.972,513637,1998,2024
+S001153,Hilda Solis,cand825,"solis, hilda",icpsr,-0.816,2351,1998,2014
+S001154,Bill Shuster,cand854,"shuster, william f",icpsr,0.705,6204,2002,2020
+S001155,John Sullivan,cand851,"sullivan, john",icpsr,1.055,2923,2000,2014
+S001156,Linda Sánchez,cand876,"sanchez, linda",icpsr,-0.664,5904,2002,2024
+S001157,David Scott,cand166083,"scott, david albert",icpsr,-0.127,4309,1992,2024
+S001158,John Salazar,cand163460,"salazar, john t",icpsr,-0.725,3904,2002,2014
+S001159,Marilyn Strickland,cand153908,"strickland, marilyn",icpsr,-0.753,5782,2020,2024
+S001162,Allyson Schwartz,cand948,"schwartz, allyson y",icpsr,-0.949,12205,1998,2016
+S001163,Ken Salazar,cand1579,"salazar, ken",icpsr,-0.742,12839,1998,2010
+S001164,Jean Schmidt,cand963,"schmidt, jeannette h",icpsr,1.051,2739,2000,2022
+S001165,Albio Sires,cand964,"sires, albio",icpsr,-0.345,3323,2000,2024
+S001168,John Sarbanes,cand988,"sarbanes, john peter spyros",icpsr,-0.743,5113,2006,2024
+S001169,Joe Sestak,cand1008,"sestak, joseph a jr",icpsr,-0.957,34559,2006,2016
+S001170,Carol Shea-Porter,cand995,"shea porter, carol",icpsr,-1.067,7271,2006,2020
+S001171,Heath Shuler,cand1001,"shuler, joseph h",icpsr,-0.384,2560,2006,2014
+S001172,Adrian Smith,cand993,"smith, adrian",icpsr,1.169,4441,2000,2024
+S001173,Zack Space,cand1005,"space, zachary t",icpsr,-0.553,3053,2006,2010
+S001174,Betty Sutton,cand1004,"sutton, betty s",icpsr,-0.758,4260,1996,2020
+S001175,Jackie Speier,cand1026,"speier, jackie",icpsr,-0.867,7298,1998,2022
+S001176,Steve Scalise,cand1023,"scalise, stephen j",icpsr,1.266,157400,2000,2024
+S001177,Gregorio Sablan,cand55206,"sablan, gregorio kilili camacho",icpsr,-0.28,445,2008,2024
+S001179,Aaron Schock,cand1041,"schock, aaron jon",icpsr,1.009,5852,2004,2016
+S001180,Kurt Schrader,cand1071,"schrader, kurt",icpsr,-0.439,7000,1994,2022
+S001181,Jeanne Shaheen,cand1594,"shaheen, jeanne",crosswalk,-0.905,107934,1998,2024
+S001183,David Schweikert,cand1096,"schweikert, david",icpsr,1.224,6834,1994,2024
+S001184,Tim Scott,cand1161,"scott, timothy e",icpsr,1.311,264750,1996,2024
+S001185,Terri Sewell,cand1093,"sewell, terri a",icpsr,-0.373,7848,2010,2024
+S001186,Steve Southerland,cand1105,"southerland, william steve ii",icpsr,1.182,3468,2010,2014
+S001187,Steve Stivers,cand1152,"stivers, steve",icpsr,0.821,6893,2004,2024
+S001188,Marlin Stutzman,cand1091,"stutzman, marlin a",icpsr,1.38,6145,2002,2024
+S001189,Austin Scott,cand1114,"scott, james austin",icpsr,1.234,3595,1996,2024
+S001190,Brad Schneider,cand41950,"schneider, bradley scott",icpsr,-0.76,37319,2012,2024
+S001191,Kyrsten Sinema,cand40348,"sinema, kyrsten",icpsr,-0.482,73123,2002,2024
+S001192,Chris Stewart,cand45267,"stewart, chris",icpsr,0.989,2311,2012,2024
+S001193,Eric Swalwell,cand40569,"swalwell, eric michael",icpsr,-0.844,28554,2012,2024
+S001194,Brian Schatz,cand168154,"schatz, brian emanuel",icpsr,-0.65,13502,1998,2024
+S001195,Jason Smith,cand131172,"smith, jason t",icpsr,1.178,15941,2006,2024
+S001196,Elise Stefanik,cand161330,"stefanik, elise m",icpsr,1.3,127189,2014,2024
+S001197,Ben Sasse,cand162066,"sasse, benjamin e",icpsr,0.966,6361,2014,2024
+S001198,Dan Sullivan,cand148091,"sullivan, dan",icpsr,1.324,827151,2014,2024
+S001199,Lloyd Smucker,cand102352,"smucker, lloyd k",icpsr,1.072,3280,2008,2024
+S001200,Darren Soto,cand32865,"soto, darren",icpsr,-0.284,4856,2006,2024
+S001201,Tom Suozzi,cand134809,"suozzi, thomas",icpsr,-0.494,38202,2006,2024
+S001203,Tina Smith,cand143451,"smith, tina flint",icpsr,-0.966,58873,2018,2024
+S001205,Mary Gay Scanlon,cand144779,"scanlon, mary gay",icpsr,-0.89,6813,2018,2024
+S001206,Donna Shalala,cand144624,"shalala, donna",icpsr,-0.7,8031,2018,2022
+S001207,Mikie Sherrill,cand140669,"sherrill, rebecca michelle",icpsr,-0.89,31923,2018,2024
+S001208,Elissa Slotkin,cand141616,"slotkin, elissa",icpsr,-0.986,272587,2018,2024
+S001209,Abigail Spanberger,cand141723,"spanberger, abigail",icpsr,-0.939,40060,2018,2024
+S001211,Greg Stanton,cand142389,"stanton, greg",icpsr,-0.577,9289,2018,2024
+S001212,Pete Stauber,cand141621,"stauber, pete",icpsr,1.19,4975,2018,2024
+S001213,Bryan Steil,cand145930,"steil, bryan george",icpsr,1.265,6055,2018,2024
+S001214,Greg Steube,cand144621,"steube, w greg",icpsr,1.201,5343,2010,2024
+S001215,Haley Stevens,cand140643,"stevens, haley",icpsr,-0.745,17746,2018,2024
+S001216,Kim Schrier,cand141729,"schrier, kim",icpsr,-1.033,30292,2018,2024
+S001217,Rick Scott,cand165187,"scott, richard l & carroll, jennifer g",crosswalk,1.076,15014,2010,2014
+S001218,Melanie Stansbury,cand150624,"stansbury, melanie",icpsr,-0.953,7658,2018,2024
+S001220,Dale Strong,cand69022193,"strong, dale whitney",icpsr,1.006,1506,2016,2024
+S001221,Hillary Scholten,cand149919,"scholten, hillary",icpsr,-0.938,22291,2020,2024
+S001222,George Santos,cand153422,"devolder santos, george anthony",icpsr,1.398,11292,2020,2024
+S001223,Emilia Sykes,cand157321,"sykes, emilia",icpsr,-0.883,11577,2014,2024
+S001224,Keith Self,cand44815,"self, keith alan",icpsr,1.065,1186,2002,2024
+S001225,Eric Sorensen,cand157312,"sorensen, eric",icpsr,-0.941,11922,2022,2024
+S001226,Andrea Salinas,cand196677,"salinas, andrea",icpsr,-0.942,13537,2018,2024
+S001227,Eric Schmitt,cand75201,"schmitt, eric",icpsr,1.275,9346,2008,2024
+T000034,Robin Tallon,cand653,"tallon, robin m jr",icpsr,-0.109,637,1982,2012
+T000035,Herman Talmadge,cand3323,"talmadge, herman eugene",icpsr,0.273,1297,1980,1982
+T000038,John Tanner,cand800,"tanner, john s",icpsr,-0.054,2284,1988,2014
+T000053,Tom Tauke,cand458,"tauke, tom",icpsr,1.206,2949,1980,1992
+T000057,Ellen Tauscher,cand1431,"tauscher, ellen o",icpsr,-0.758,2847,1996,2010
+T000058,Billy Tauzin,cand469,"tauzin, w j billy",icpsr,0.715,3452,1980,2004
+T000067,Charles Taylor,cand1223,"taylor, charles hart",icpsr,1.248,3038,1988,2008
+T000074,Gene Taylor,cand809,"taylor, gary eugene gene",icpsr,0.585,2235,1988,2014
+T000075,Gene Taylor,cand206,"taylor, gene",icpsr,0.523,433,1980,1990
+T000162,Craig L. Thomas,cand805,"thomas, craig",icpsr,1.118,2293,1990,2008
+T000165,Tom Tiffany,cand150480,"tiffany, tom",icpsr,1.436,7975,2004,2024
+T000184,Lindsay Thomas,cand654,"thomas, robert lindsay",icpsr,0.213,567,1982,1994
+T000188,Bill Thomas,cand459,"thomas, william m",icpsr,0.745,3982,1980,2006
+T000193,Bennie Thompson,cand1307,"thompson, bennie",icpsr,-0.397,5495,1994,2024
+T000238,Mac Thornberry,cand1409,"thornberry, william mcclellan mac",icpsr,1.292,4539,1994,2020
+T000243,Ray Thornton,cand207,"thornton, ray",icpsr,-0.167,955,1990,1996
+T000250,John Thune,cand1479,"thune, john",icpsr,1.204,27799,1996,2024
+T000253,Karen Thurman,cand1269,"thurman, karen l",icpsr,-0.413,2661,1992,2002
+T000254,Strom Thurmond,cand3325,"thurmond, james strom",icpsr,1.054,5316,1980,2016
+T000260,Todd Tiahrt,cand193547,"tiahrt, todd",icpsr,1.295,3215,1994,2014
+T000266,John F. Tierney,cand1456,"tierney, john f",icpsr,-0.897,8713,1994,2014
+T000278,Tommy Tuberville,cand148540,"tuberville, thomas h",icpsr,1.345,17841,2020,2024
+T000314,Peter G. Torkildsen,cand1298,"torkildsen, peter g",icpsr,0.691,1732,1992,2000
+T000316,Esteban Torres,cand655,"torres, esteban ed",icpsr,-0.457,1076,1982,2000
+T000317,Robert Torricelli,cand656,"torricelli, robert g",icpsr,-0.49,15047,1982,2006
+T000322,John Tower,cand83,"tower, john goodwin",icpsr,1.133,1770,1980,1986
+T000326,Edolphus Towns,cand657,"towns, edolphus",icpsr,-0.535,5178,1982,2014
+T000356,J. Bob Traxler,cand218,"traxler, bob",icpsr,-0.449,439,1980,2000
+T000367,Paul Trible,cand365,"trible, paul seward jr",icpsr,0.726,2034,1980,1988
+T000393,Paul Tsongas,cand294,"tsongas, paul e",icpsr,-0.589,5752,1980,1996
+T000457,Fred Thompson,cand1629,"thompson, fred dalton",icpsr,1.14,22441,1994,2012
+T000458,Tom Tancredo,cand1511,"tancredo, thomas gerald",icpsr,1.38,24603,1998,2014
+T000459,Lee Terry,cand1525,"terry, lee r",icpsr,0.989,4809,1998,2014
+T000460,Mike Thompson,cand145356,"thompson, mike",icpsr,-0.568,8625,1998,2024
+T000461,Pat Toomey,cand1539,"toomey, patrick joseph",icpsr,1.136,41018,1998,2022
+T000462,Pat Tiberi,cand850,"tiberi, patrick j",icpsr,0.802,10373,1996,2018
+T000463,Mike Turner,cand908,"turner, michael r",icpsr,0.845,5121,2002,2024
+T000464,Jon Tester,cand1583,"tester, jon",icpsr,-0.914,461648,1998,2024
+T000465,Niki Tsongas,cand1018,"tsongas, nicola",icpsr,-0.918,10282,2008,2018
+T000467,Glenn Thompson,cand1073,"thompson, glenn",icpsr,1.017,4858,1998,2024
+T000468,Dina Titus,cand1054,"titus, dina",icpsr,-0.719,12197,1996,2024
+T000469,Paul Tonko,cand1061,"tonko, paul david",icpsr,-0.699,8266,1998,2024
+T000470,Scott Tipton,cand1102,"tipton, scott randall",icpsr,1.346,5162,2006,2020
+T000472,Mark Takano,cand145453,"takano, mark allan",icpsr,-0.922,12174,1992,2024
+T000473,Mark Takai,cand161319,"takai, kyle mark",icpsr,-0.661,2828,1998,2016
+T000474,Norma Torres,cand186488,"torres, norma j",icpsr,-0.506,3834,2006,2024
+T000475,Dave Trott,cand162635,"trott, david a",icpsr,0.896,1660,2014,2018
+T000476,Thom Tillis,cand160507,"tillis, thom r",icpsr,1.225,68295,2006,2024
+T000478,Claudia Tenney,cand84800,"tenney, claudia",icpsr,1.359,34830,2010,2024
+T000480,William Timmons,cand144201,"timmons, william r iv",icpsr,1.078,2177,2010,2024
+T000481,Rashida Tlaib,cand144103,"tlaib, rashida",icpsr,-1.085,77049,2008,2024
+T000482,Lori Trahan,cand142501,"trahan, lori",icpsr,-0.605,4598,2018,2024
+T000483,David Trone,cand137543,"trone, david",icpsr,-0.325,4812,2016,2024
+T000486,Ritchie Torres,cand148369,"torres, ritchie john",icpsr,-0.418,23087,2020,2024
+T000487,Jill Tokuda,cand57685,"tokuda, jill naomi",icpsr,-0.615,2550,2006,2024
+T000488,Shri Thanedar,cand69035609,"thanedar, shri",icpsr,-0.329,1612,2018,2024
+U000001,Mo Udall,cand21,"udall, morris king",icpsr,-0.693,853,1980,1992
+U000017,Jolene Unsoeld,cand801,"unsoeld, jolene",icpsr,-0.859,1081,1988,1996
+U000031,Fred Upton,cand758,"upton, frederick stephen",icpsr,0.877,9271,1986,2022
+U000038,Mark Udall,cand1510,"udall, mark e",icpsr,-0.916,30827,1996,2016
+U000039,Tom Udall,cand1528,"udall, tom",icpsr,-0.875,23865,1982,2020
+U000040,Lauren Underwood,cand141589,"underwood, lauren a",icpsr,-1.032,41684,2018,2024
+V000024,Lionel Van Deerlin,cand45,"van deerlin, lionel mc",icpsr,-0.419,130,1980,1980
+V000081,Nydia Velázquez,cand1317,"velazquez, nydia m",icpsr,-0.718,5315,1992,2024
+V000087,Bruce Vento,cand366,"vento, bruce f",icpsr,-0.649,815,1980,2002
+V000108,Pete Visclosky,cand707,"visclosky, peter j",icpsr,-0.301,5190,1984,2020
+V000112,Harold Volkmer,cand367,"volkmer, harold",icpsr,-0.475,601,1980,1996
+V000124,Barbara Vucanovich,cand660,"vucanovich, barbara f",icpsr,0.828,1659,1982,1996
+V000126,George Voinovich,cand1642,"voinovich, george",crosswalk,0.845,43405,1986,2010
+V000127,David Vitter,cand1522,"vitter, david",icpsr,1.153,17864,2000,2016
+V000128,Chris Van Hollen,cand896,"van hollen, chris",icpsr,-0.82,22082,2002,2024
+V000129,David Valadao,cand40621,"valadao, david g",icpsr,1.086,11286,2010,2024
+V000130,Juan Vargas,cand41075,"vargas, juan carlos",icpsr,-0.115,4978,1992,2024
+V000131,Marc Veasey,cand45177,"veasey, marc allison",icpsr,-0.486,4547,2004,2024
+V000132,Filemon Vela Jr.,cand45127,"vela, filemon",icpsr,-0.175,2018,2012,2024
+V000133,Jeff Van Drew,cand143202,"van drew, jeff",icpsr,1.164,42519,2002,2024
+V000134,Beth Van Duyne,cand150039,"van duyne, elizabeth ann",icpsr,1.313,10310,2020,2024
+V000135,Derrick Van Orden,cand153926,"van orden, derrick f",icpsr,1.527,63167,2020,2024
+V000136,Gabe Vasquez,cand157347,"vasquez, gabriel",icpsr,-0.995,19284,2022,2024
+V000137,JD Vance,cand158617,"vance, j d",icpsr,1.543,62672,2022,2024
+W000044,Doug Walgren,cand368,"walgren, doug",icpsr,-0.613,801,1980,2006
+W000068,Bob Walker,cand369,"walker, robert s",icpsr,1.086,657,1980,1996
+W000092,Malcolm Wallop,cand388,"wallop, malcolm",icpsr,0.789,1529,1980,1994
+W000099,James T. Walsh,cand802,"walsh, james t",icpsr,0.497,2964,1988,2014
+W000119,Zach Wamp,cand1404,"wamp, zach",icpsr,1.2,7630,1992,2010
+W000154,John Warner,cand484,"warner, john william iii",icpsr,0.81,6891,1980,2008
+W000187,Maxine Waters,cand1195,"waters, maxine",icpsr,-0.775,7005,1984,2024
+W000207,Mel Watt,cand1322,"watt, melvin luther",icpsr,-0.722,2271,1992,2014
+W000210,J. C. Watts,cand1393,"watts, julius caesar",icpsr,1.125,2922,1994,2004
+W000215,Henry Waxman,cand295,"waxman, henry a",icpsr,-0.649,3455,1980,2016
+W000237,Vin Weber,cand555,"weber, vin",icpsr,0.961,1342,1980,1994
+W000258,Ted Weiss,cand371,"weiss, ted",icpsr,-0.81,599,1980,1994
+W000268,Curt Weldon,cand759,"weldon, curt",icpsr,0.55,3897,1984,2008
+W000273,Jerry Weller,cand1353,"weller, gerald c jerry",icpsr,0.644,3728,1994,2008
+W000288,Paul Wellstone,cand1613,"wellstone, paul david",icpsr,-1.097,7673,1990,2004
+W000314,Robert Wexler,cand1441,"wexler, robert",icpsr,-0.439,3455,1996,2010
+W000315,Robert Weygand,cand1478,"weygand, robert a",icpsr,-0.608,2432,1994,2000
+W000326,Alan Wheat,cand661,"wheat, alan",icpsr,-0.714,3347,1982,2002
+W000406,G. William Whitehurst,cand125,"whitehust, g william",icpsr,0.417,117,1980,1984
+W000413,Ed Whitfield,cand1362,"whitfield, edward",icpsr,0.942,4164,1994,2016
+W000437,Roger Wicker,cand1371,"wicker, roger f",icpsr,1.107,13477,1994,2024
+W000570,Charlie Wilson,cand209,"wilson, charles nesbitt",icpsr,-0.117,1805,1980,2002
+W000607,Pete Wilson,cand581,"wilson, pete",crosswalk,0.857,19223,1982,1998
+W000647,Tim Wirth,cand297,"wirth, timothy e",icpsr,-0.457,4098,1980,1994
+W000654,Bob Wise,cand662,"wise, robert e jr",icpsr,-0.526,7238,1982,2002
+W000665,Harris Wofford,cand1615,"wofford, harris l",icpsr,-0.812,6544,1992,2000
+W000672,Frank Wolf,cand556,"wolf, frank r",icpsr,0.771,5162,1980,2014
+W000682,Howard Wolpe,cand463,"wolpe, howard e",icpsr,-0.751,744,1980,1994
+W000738,Lynn Woolsey,cand1248,"woolsey, lynn",icpsr,-1.017,2581,1992,2012
+W000752,George C. Wortley,cand557,"wortley, george c",icpsr,0.675,681,1980,1988
+W000763,Jim Wright,cand4,"wright, jim",icpsr,-0.138,260,1980,1990
+W000779,Ron Wyden,cand558,"wyden, ron",icpsr,-0.509,37936,1980,2024
+W000780,John W. Wydler,cand46,"wydler, john w",icpsr,0.546,102,1980,1980
+W000781,Chalmers Wylie,cand101,"wylie, chalmers",icpsr,0.781,535,1980,1994
+W000784,Albert Wynn,cand1294,"wynn, albert r",icpsr,-0.567,2517,1992,2008
+W000788,Nikema Williams,cand152908,"williams, nikema natassha",icpsr,-0.749,3381,2018,2024
+W000789,Heather Wilson,cand1504,"wilson, heather a",icpsr,1.082,9593,1998,2012
+W000790,Raphael Warnock,cand154478,"warnock, raphael",icpsr,-1.108,1911562,2020,2024
+W000791,Greg Walden,cand1536,"walden, gregory paul",icpsr,0.796,8384,1990,2024
+W000792,Anthony Weiner,cand1530,"weiner, anthony d",icpsr,-0.646,15821,1998,2014
+W000793,David Wu,cand1535,"wu, david",icpsr,-0.709,4274,1998,2014
+W000794,Diane Watson,cand826,"watson, diane e e",icpsr,-0.766,1346,2002,2010
+W000795,Joe Wilson,cand858,"wilson, addison joe graves",icpsr,1.097,8207,1996,2024
+W000796,Lynn Westmoreland,cand929,"westmoreland, lynn a",icpsr,1.242,3299,1996,2016
+W000797,Debbie Wasserman Schultz,cand927,"wasserman schultz, debbie",icpsr,-0.553,24293,1996,2024
+W000798,Tim Walberg,cand989,"walberg, timothy l",icpsr,1.316,10175,1996,2024
+W000799,Tim Walz,cand990,"walz, timothy j",crosswalk,-1.048,12108,2006,2022
+W000800,Peter Welch,cand1014,"welch, peter",icpsr,-0.981,24573,1988,2024
+W000801,Charlie Wilson,cand1003,"wilson, charles a jr",icpsr,-0.291,3005,1996,2014
+W000802,Sheldon Whitehouse,cand1585,"whitehouse, sheldon ii",icpsr,-0.836,44749,1998,2024
+W000803,Jim Webb,cand1587,"webb, james h jr",icpsr,-0.683,8589,2006,2016
+W000804,Rob Wittman,cand1020,"wittman, robert j",icpsr,0.936,6929,2006,2024
+W000805,Mark Warner,cand1597,"warner, mark r",crosswalk,-0.58,56079,1996,2024
+W000806,Daniel Webster,cand1107,"webster, daniel",icpsr,1.148,5221,1996,2024
+W000808,Frederica Wilson,cand1109,"wilson, frederica s",icpsr,-0.604,4380,1998,2024
+W000809,Steve Womack,cand1099,"womack, steve",icpsr,0.949,3797,2010,2024
+W000812,Ann Wagner,cand42972,"wagner, ann l",icpsr,1.258,25128,2012,2024
+W000814,Randy Weber,cand44967,"weber, randy",icpsr,1.076,3355,2006,2024
+W000816,Roger Williams,cand45174,"williams, roger",icpsr,1.214,5028,2006,2024
+W000817,Elizabeth Warren,cand104635,"warren, elizabeth",icpsr,-1.141,406615,2012,2024
+W000820,Mimi Walters,cand160414,"walters, mimi",icpsr,1.116,5555,2004,2018
+W000821,Bruce Westerman,cand161310,"westerman, bruce",icpsr,1.071,3947,2010,2024
+W000822,Bonnie Watson Coleman,cand186718,"watson coleman, bonnie",icpsr,-0.808,5858,1998,2024
+W000823,Mike Waltz,cand144007,"waltz, michael",icpsr,1.253,11480,2018,2024
+W000825,Jennifer Wexton,cand140782,"wexton, jennifer t",icpsr,-0.945,19908,2012,2024
+W000826,Susan Wild,cand142740,"wild, susan",icpsr,-0.936,31543,2018,2024
+W000828,Brandon Williams,cand157352,"williams, brandon mcdonald",icpsr,1.329,9508,2022,2024
+Y000013,Sidney R. Yates,cand5,"yates, sidney r",icpsr,-0.653,1229,1980,1996
+Y000014,Gus Yatron,cand126,"yatron, gus",icpsr,-0.482,340,1980,1994
+Y000031,Bill Young,cand163,"young, c w",icpsr,0.536,2303,1980,2014
+Y000033,Don Young,cand210,"young, donald e",icpsr,0.615,9363,1980,2022
+Y000062,John Yarmuth,cand987,"yarmuth, john a",icpsr,-0.587,3347,2006,2024
+Y000067,Rudy Yakym,cand157187,"yakym, rudy",icpsr,1.453,21184,2022,2024
+Z000004,Bill Zeliff,cand1218,"zeliff, william h jr",icpsr,0.908,1473,1990,1996
+Z000017,Lee Zeldin,cand55705,"zeldin, lee m",icpsr,1.064,36499,2008,2022
+Z000018,Ryan Zinke,cand143419,"zinke, ryan k",icpsr,1.484,82455,2008,2024
