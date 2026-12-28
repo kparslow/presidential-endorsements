@@ -60,7 +60,7 @@ cell means for each variable.
 | `switch_type` | string | How the endorser came to switch | `"after_exit"` (524): this endorsement is dated on or after the previous endorsee left the race (or in the same month, for a month date), is undated, or the previous endorsee never entered the race. `"defection"` (67): the previous endorsee was still in the race. `"after_withdrawal"` (1): the endorser had publicly withdrawn the earlier endorsement. Empty when `previous_endorsee` is empty |
 | `source_dataset` | string | Source of the row kept | `"FiveThirtyEight"` (1,633), `"Cohen et al. 2008"` (1,375), `"Ballotpedia"` (1,091), `"Democracy in Action"` (228), `"Hand-collected"` (55). Where sources overlap, the row with the most exact date is kept, then the one with more endorser detail, then the source listed first here in source order (Cohen et al., FiveThirtyEight, Democracy in Action, Ballotpedia, hand-collected); some date conflicts were decided from the evidence. Never missing |
 | `source_row_key` | string | The row's identifier in its source file | `"<source or file>:<row>"`, e.g. `"party_decides:4372"`, `"dia_2008_officials:46"`, `"bp_2016_endorsements:93"`, `"hand_collected:1"`. A source row recording several unnamed endorsers is split, with `"-1"`, `"-2"`, ... added. Never missing |
-| `also_in_sources` | string | Other sources that list the same endorsement | Source names separated by `"; "`. Filled for 2,095 rows (2,034 in two sources, 61 in three). Empty when only one source lists it |
+| `also_in_sources` | string | Other sources that list the same endorsement | Source names separated by `"; "`. Filled for 2,094 rows (2,033 in two sources, 61 in three). Empty when only one source lists it |
 | `endorsement_evidence` | string | Link to or citation of public evidence of the endorsement (news article, press release, post) | URLs separated by `"; "` where there are several. FiveThirtyEight's citations sometimes name a dataset rather than an article. Empty for 72 rows |
 | `endorser_region` | string | Region of `endorser_state` | Party Decides regions: `"South"`, `"Northeast"`, `"West"`, `"Midwest"`, `"Plains"`, `"Southwest"`; `"Own"` for Alaska, Hawaii and DC, each its own region; `"Other"` for the territories. Never missing |
 | `endorser_ideology` | numeric | How ideologically extreme the endorser is within their own party (not a left–right position) | From Cohen et al. (their codebook, Appendix C), about −1.0 to 1.4. `1`: extremely liberal Democrat or extremely conservative Republican; `0`: party mainstream; `-1`: conservative Democrat or liberal Republican. Ratings by one of the authors, or, where he gave none, a value they calculated from the absolute value of NOMINATE. A Democrat and a Republican with the same value are on opposite sides. Filled for 1,332 Cohen et al. rows only; empty otherwise |
@@ -101,13 +101,13 @@ the number endorsed in the dataset. Source columns count the row kept, by
 | 2004D | John Kerry | 2004-03-13 | 10 | 274 | 14 | 34 | 226 | 157 | 117 | 0 | 0 | 0 | 153 | 60 |
 | 2008D | Barack Obama | 2008-06-03 | 6 | 436 | 34 | 64 | 338 | 0 | 426 | 10 | 0 | 0 | 196 | 130 |
 | 2008R | John McCain | 2008-03-04 | 7 | 339 | 20 | 61 | 258 | 0 | 333 | 5 | 0 | 1 | 161 | 92 |
-| 2012R | Mitt Romney | 2012-05-29 | 7 | 221 | 29 | 36 | 156 | 0 | 219 | 2 | 0 | 0 | 160 | 11 |
+| 2012R | Mitt Romney | 2012-05-29 | 7 | 221 | 29 | 36 | 156 | 0 | 219 | 2 | 0 | 0 | 159 | 11 |
 | 2016D | Hillary Clinton | 2016-06-06 | 3 | 243 | 15 | 45 | 183 | 0 | 0 | 0 | 239 | 4 | 0 | 3 |
 | 2016R | Donald Trump | 2016-05-04 | 14 | 246 | 25 | 38 | 183 | 0 | 0 | 108 | 97 | 41 | 90 | 51 |
 | 2020D | Joe Biden | 2020-04-08 | 16 | 248 | 13 | 23 | 212 | 0 | 0 | 103 | 139 | 6 | 127 | 52 |
 | 2024D | Kamala Harris | 2024-07-22 | 2 | 338 | 37 | 66 | 235 | 0 | 0 | 0 | 335 | 3 | 0 | 61 |
 | 2024R | Donald Trump | 2024-03-06 | 6 | 281 | 28 | 47 | 206 | 0 | 0 | 0 | 281 | 0 | 0 | 14 |
-| **Total** | | | 144 | 4,382 | 444 | 764 | 3,174 | 1,375 | 1,633 | 228 | 1,091 | 55 | 2,095 | 592 |
+| **Total** | | | 144 | 4,382 | 444 | 764 | 3,174 | 1,375 | 1,633 | 228 | 1,091 | 55 | 2,094 | 592 |
 
 Representatives include non-voting delegates (24 rows). The 1972R, 1984R,
 1992R, 1996D, 2004R, 2012D and 2020R contests, in which a sitting president

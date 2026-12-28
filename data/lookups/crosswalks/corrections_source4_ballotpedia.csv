@@ -554,3 +554,4 @@
 "bp_2016_endorsements:333","date_precision","month","source","See the date correction for this row"
 "bp_2016_endorsements:453","date","2015-11-01","2015-11-16","Month only on the page. Article date, from the source's evidence link; same endorsement as bp_2016_endorsements:9"
 "bp_2016_endorsements:453","date_precision","month","source","See the date correction for this row"
+"bp_master_endorsements:2493","row","","drop","Wrong person: the evidence is a Romney campaign release about Colorado State Senator Steve King, not U.S. Rep. Steve King of Iowa. The congressman's own endorsement of Romney (2012-05-14) stays, from Source 2 (fivethirtyeight:3390)."

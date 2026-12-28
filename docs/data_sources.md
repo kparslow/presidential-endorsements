@@ -259,7 +259,7 @@ contests from 1972 to 2012
 - [X] Drop empty `url` column
 - [X] Rename columns to match final schema naming convention
 - [x] Keep only in-scope rows for version 1 (`scripts/04_scope/`): 3,422 rows kept (all rows)
-- [x] Apply source corrections (`corrections_source2_fivethirtyeight.csv`, 68 rows): 3,403 rows
+- [x] Apply source corrections (`corrections_source2_fivethirtyeight.csv`, 69 rows): 3,403 rows
 - [x] Match endorsers to the officeholder roster (`scripts/06_match/`): 3,405
       rows with `endorser_id` and `endorser_type` (see Endorser Matching)
 - [x] Final clean (`scripts/07_final_clean/`): 3,003 rows (3,002
@@ -746,14 +746,16 @@ All four pages are UTF-8. No rows are flagged `parsed_ok = FALSE`.
       endorsement of Rubio (2016-02-05, after he left office on 2016-01-11),
       and the master table's Chris Murphy endorsement of Perry (a South Carolina
       state representative, not the Connecticut congressman)
-- [x] Apply source corrections (`corrections_source4_ballotpedia.csv`, 555 lines for
-      266 rows, including states for five master-table rows, Labrador's 2016
-      page row naming Kasich, Frelinghuysen's naming Cruz, Wagner's date, two endorsees the master
+- [x] Apply source corrections (`corrections_source4_ballotpedia.csv`, 556 lines for
+      267 rows, including states for five master-table rows, Labrador's 2016
+      page row naming Kasich, Frelinghuysen's naming Cruz, the
+      master table's Steve King endorsement of Romney (2012R; its evidence is about a Colorado
+      state senator, not the Iowa congressman, whose own endorsement stays from Source 2), Wagner's date, two endorsees the master
       table exchanged (Bilirakis and Mike Bishop, 2016R), and dates added or made exact on
-      2026-12-27 and 2026-12-28; see Source Corrections, Dates): 2,772 rows
-- [x] Match endorsers to the officeholder roster (`scripts/06_match/`): 2,772 rows
+      2026-12-27 and 2026-12-28; see Source Corrections, Dates): 2,771 rows
+- [x] Match endorsers to the officeholder roster (`scripts/06_match/`): 2,771 rows
       with `endorser_id` and `endorser_type` (see Endorser Matching)
-- [x] Final clean (`scripts/07_final_clean/`): 1,348 rows in
+- [x] Final clean (`scripts/07_final_clean/`): 1,347 rows in
       `data/08_source_final/` (see Final Clean)
       
 ### Join Key(s)
@@ -1188,7 +1190,7 @@ gives the full rules).
 | 1. The Party Decides | 1,373 | 1,375 | 1,303 | 72 | 62 |
 | 2. FiveThirtyEight | 3,403 | 3,405 | 3,287 | 118 | 86 |
 | 3. Democracy in Action | 757 | 757 | 732 | 25 | 36 |
-| 4. Ballotpedia | 2,772 | 2,772 | 2,709 | 63 | 54 |
+| 4. Ballotpedia | 2,771 | 2,771 | 2,708 | 63 | 54 |
 
 Sources 1 and 2 have two more matched than corrected rows because their row
 for three unnamed North Carolina representatives is split into three.
@@ -1245,7 +1247,7 @@ Sources 1–4; see Source 5 for its own.
 | 1. The Party Decides | 1,375 | 1,375 | 327 | 1,019 districts |
 | 2. FiveThirtyEight | 3,405 | 3,003 | 825 | 2,462 districts; 7 delegate labels |
 | 3. Democracy in Action | 757 | 757 | 82 | 8 districts; 10 replaced; 1 delegate label |
-| 4. Ballotpedia | 2,772 | 1,348 | 164 | 611 states, 488 descriptions, 1,018 districts; 5 delegate labels |
+| 4. Ballotpedia | 2,771 | 1,347 | 164 | 610 states, 487 descriptions, 1,017 districts; 5 delegate labels |
 
 | Source | Switches | after_exit | defection | after_withdrawal |
 | --- | --- | --- | --- | --- |
@@ -1316,7 +1318,7 @@ withdrawal), 1,953 endorsers, 21 contests.
 - Blank `endorsement_evidence`, `weight`, `endorser_ideology` and
   `ideological_distance` are filled from the rows not kept (evidence filled in
   1,470 rows).
-- `notes` (294 rows): the date or evidence of a row not kept where it differs
+- `notes` (293 rows): the date or evidence of a row not kept where it differs
   from the kept row's, and nine notes from
   `data/lookups/crosswalks/merge_notes.csv`: three Democracy in Action
   footnotes (Craig, Feinstein, McGovern) and six on how an endorsement was
@@ -1336,10 +1338,10 @@ withdrawal), 1,953 endorsers, 21 contests.
 | 1. The Party Decides | 1,375 | 1,375 |
 | 2. FiveThirtyEight | 3,003 | 1,633 |
 | 3. Democracy in Action | 757 | 228 |
-| 4. Ballotpedia | 1,348 | 1,091 |
+| 4. Ballotpedia | 1,347 | 1,091 |
 | 5. Hand-collected | 55 | 55 |
 
-2,287 rows are in one source, 2,034 in two and 61 in three.
+2,288 rows are in one source, 2,033 in two and 61 in three.
 
 **Checks run (2026-12-23; dates and offices rechecked 2026-12-27).**
 - Every endorsee is in `candidates.csv` for its contest; each `endorser_id`
