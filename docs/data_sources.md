@@ -747,9 +747,10 @@ All four pages are UTF-8. No rows are flagged `parsed_ok = FALSE`.
       endorsement of Rubio (2016-02-05, after he left office on 2016-01-11),
       and the master table's Chris Murphy endorsement of Perry (a South Carolina
       state representative, not the Connecticut congressman)
-- [x] Apply source corrections (`corrections_source4_ballotpedia.csv`, 188 lines for
-      98 rows, including states for five master-table rows, Labrador's 2016
-      page row naming Kasich, Wagner's year, and dates added or made exact on
+- [x] Apply source corrections (`corrections_source4_ballotpedia.csv`, 199 lines for
+      101 rows, including states for five master-table rows, Labrador's 2016
+      page row naming Kasich, Wagner's year, two endorsees the master
+      table exchanged (Bilirakis and Mike Bishop, 2016R), and dates added or made exact on
       2026-12-27; see Source Corrections, Dates): 2,773 rows
 - [x] Match endorsers to the officeholder roster (`scripts/06_match/`): 2,773 rows
       with `endorser_id` and `endorser_type` (see Endorser Matching)
@@ -1169,7 +1170,7 @@ order.
   Source 1's own weight differs, it and Source 1's description are added to
   `notes` (22 rows).
 - **post_primary** (`settlement_date` in `contests.csv`): TRUE 492, FALSE
-  3,836, NA 4. 42 undated rows are set from a source label. 6 rows from the
+  3,836, NA 4. 39 undated rows are set from a source label. 6 rows from the
   2016 page have a month-only date in the settlement month (May 2016 for
   2016R, June 2016 for 2016D): 4 are set from the page's general-election
   label, the other 2 are NA (Blunt, García Padilla). The other 2 NA rows are
@@ -1208,7 +1209,7 @@ Matching endorsers to the officeholder roster found further source errors:
 wrong states, descriptions naming an office held earlier or later, and
 endorsements made before the endorser took office or after they left it.
 
-**Dates (2026-12-27).** 63 undated Source 4 rows were dated, and 19 rows from
+**Dates (2026-12-27).** 66 undated Source 4 rows were dated, and 19 rows from
 the 2016 page with a month-only date were given an exact day or an article
 date, so that `post_primary` could be set from the date. Dates come from the
 row's own evidence link, other news reports and campaign press releases, and
@@ -1216,7 +1217,7 @@ Ballotpedia's "Republicans and their declared positions on Donald Trump,
 2016". `date_precision` is `"day"` where a report gives the day and
 `"source"` where only the article's date is known. Statements of support that
 stopped short of a formal endorsement are kept (Rand Paul for Trump, DeFazio
-for Clinton; see What counts as an endorsement). Four evidence links were also
+for Clinton; see What counts as an endorsement). Seven evidence links were also
 corrected or added.
 
 **Limits.** This was a targeted check, not an audit. Source 1 errors were
