@@ -42,11 +42,15 @@
 #      settlement_date (contests.csv), FALSE otherwise; source labels are not
 #      used. Undated rows: the source's label (Source 3 src_post_primary;
 #      Source 4 src_stage, or src_page_section "General endorsements ..." /
-#      "... primary endorsements"): general TRUE, primary FALSE, none NA.
+#      "... primary endorsements"): general TRUE, primary FALSE. With no
+#      label, FALSE when the endorsee left the race (exit_date in
+#      candidates.csv) on or before the settlement_date, since the
+#      endorsement came while they were running (decision 2026-12-28);
+#      otherwise NA.
 #      A month-only date in the month of the settlement_date cannot place
 #      the row before or after it (the 1st of May 2016 is before 2016R's
-#      settlement on May 4), so it is treated as undated: the label decides,
-#      else NA (decision 2026-12-23).
+#      settlement on May 4), so it is treated as undated (decision
+#      2026-12-23).
 #   2b. endorser_party: the party of the roster term (officeholders.csv,
 #      same endorser_id and office) in force on the endorsement date, or on
 #      the date in the evidence link for an undated row (as in step 1); for
@@ -211,6 +215,9 @@ final |>
 final <- final |>
   left_join(select(contests, contest_id, settlement_date),
             by = "contest_id", relationship = "many-to-one") |>
+  left_join(select(candidates, contest_id, endorsee = candidate,
+                   endorsee_exit = exit_date),
+            by = c("contest_id", "endorsee"), relationship = "many-to-one") |>
   left_join(s3_labels, by = "source_row_key", relationship = "one-to-one") |>
   left_join(s4_labels, by = "source_row_key", relationship = "one-to-one") |>
   mutate(
@@ -220,11 +227,14 @@ final <- final |>
       str_detect(coalesce(src_page_section, ""), "primary endorsements$"),
     settlement_month = date_precision %in% "month" &
       substr(date, 1, 7) == substr(settlement_date, 1, 7),
+    exit_before_settlement = !is.na(endorsee_exit) &
+      endorsee_exit <= settlement_date,
     post_primary = case_when(
       !is.na(date) & !settlement_month ~
         if_else(date > settlement_date, "TRUE", "FALSE"),
       label_general ~ "TRUE",
       label_primary ~ "FALSE",
+      exit_before_settlement ~ "FALSE",
       .default      = NA_character_))
 stopifnot(!any(final$label_general & final$label_primary))
 
@@ -232,7 +242,10 @@ cat("\n=== post_primary: TRUE", sum(final$post_primary %in% "TRUE"),
     "| FALSE", sum(final$post_primary %in% "FALSE"),
     "| NA", sum(is.na(final$post_primary)),
     "| undated rows set from source labels:",
-    sum(is.na(final$date) & !is.na(final$post_primary)),
+    sum(is.na(final$date) & (final$label_general | final$label_primary)),
+    "| from the endorsee's exit:",
+    sum(is.na(final$date) & !final$label_general & !final$label_primary &
+          final$exit_before_settlement),
     "| month dates in the settlement month:", sum(final$settlement_month),
     "(set from labels:",
     sum(final$settlement_month & !is.na(final$post_primary)), ") ===\n")

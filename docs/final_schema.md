@@ -58,7 +58,7 @@ be usable in the final dataset.
 | `district` | numeric | District of the endorser | At-large districts coded as `0` |
 | `date` | date | Date of the endorsement | Standardize to ISO format (`YYYY-MM-DD`). Month-only dates are coded as the first of the month; dates that cannot be determined are `NA`. See `date_precision` |
 | `date_precision` | string | How exact `date` is | Allowed values: `"day"` (exact date), `"month"` (month known, day set to 1), `"source"` (no exact endorsement date; `date` is the publication date of the cited evidence, e.g. Ballotpedia's `source_date`; on Ballotpedia's 2016 page it is used in place of the page's month), `"none"` (`date` is `NA`). A month-only date agrees with any date in its month when sources are merged |
-| `post_primary` | boolean, nullable | Whether the endorsement was made after the contest's nomination was settled | Set at the merged final clean from `settlement_date` in `contests.csv`. Dated rows: `TRUE` if `date` is after the settlement date, `FALSE` otherwise; source labels are not used. Undated rows, and month-only dates in the month of the settlement date: the source's label (Democracy in Action's post-primary flag; Ballotpedia's `stage`, or a "General endorsements" or "primary endorsements" section) gives `TRUE` (general) or `FALSE` (primary); `NA` when there is no label |
+| `post_primary` | boolean, nullable | Whether the endorsement was made after the contest's nomination was settled | Set at the merged final clean from `settlement_date` in `contests.csv`. Dated rows: `TRUE` if `date` is after the settlement date, `FALSE` otherwise; source labels are not used. Undated rows, and month-only dates in the month of the settlement date: the source's label (Democracy in Action's post-primary flag; Ballotpedia's `stage`, or a "General endorsements" or "primary endorsements" section) gives `TRUE` (general) or `FALSE` (primary). With no label: `FALSE` when the endorsee left the race on or before the settlement date (`exit_date` in `candidates.csv`), otherwise `NA` (no rows) |
 | `weight` | numeric | Endorsement weight, 0.1–0.9, using the Party Decides weighting system (Cohen et al. codebook, Appendix B) | Assigned at the merged final clean by the same rule for every source, Source 1 included: Governor 0.8, Senate leader 0.8, Senator 0.6, House leader 0.6, Members of Congress 0.4, Non-voting delegate to Congress 0.2. A leader post counts when `congressional_leaders.csv` has the endorser in it on the endorsement date. Where Source 1's own `Weight` differs, it is recorded in `notes` (22 rows). Named-individual exceptions and "Former" weights are not used (former officeholders are outside version 1); Source 1's `Adjusted weight` and Source 2's `points` are not used |
 | `weight_category` | string | The Appendix B category used to assign `weight`, e.g. `"Governor"`, `"Senate leader"` | Records how each weight was chosen, so assignments can be checked and corrected. Finer than `endorser_type`: it also distinguishes leadership positions (e.g. a Senate Majority Leader has `endorser_type = "us_senator"` and `weight_category = "Senate leader"`). Values, in Appendix B's names: `"Governor"`, `"Senate leader"`, `"Senator"`, `"House leader"`, `"Members of Congress"`, `"Non-voting delegate to Congress"` |
 | `record_type` | string | `"endorsement"` or `"withdrawal"` | Each row records something an endorser did. `"endorsement"`: a public declaration of support. `"withdrawal"`: a public withdrawal of support reported by a source (e.g. AFSCME withdrawing its endorsement of Dean, 2004-02-07, while he was still running). Support that lapses because a candidate leaves the race is not a row; switches are recorded on the new endorsement (`previous_endorsee`, `switch_type`). Source 2's negative-count rows are classified at its final clean (see Open Decisions); one is kept as a withdrawal (Johanns–Quayle, 1999-05-07) |
@@ -187,7 +187,7 @@ Relationships to the final dataset:
   exception: their office, state and party come from `unattributed_endorsers.csv`. The roster lists every state governor, U.S. senator, U.S. representative and
   non-voting delegate in office from 1969 to 2024, so it also identifies officeholders who did not
   endorse.
-- `post_primary` is derived from `contests.settlement_date`; `home_state_endorsement`
+- `post_primary` is derived from `contests.settlement_date` (and `candidates.exit_date` for undated rows with no label); `home_state_endorsement`
   is derived from `candidates.home_state` at final clean.
 - `endorser_party` is derived from `officeholders.party`, from the term in force on
   the endorsement date, at the merged final clean; for unattributed endorsers, from
@@ -374,6 +374,8 @@ tracked here so they don't get lost:
         Dated rows are flagged by date alone; undated rows by the source's
         label. A month-only date in the settlement month is treated as
         undated (the 1st of May 2016 is before 2016R's settlement on May 4).
+        **Added 2026-12-28:** with no label, `FALSE` when the endorsee left
+        the race on or before the settlement date.
 - [x] **Non-major-party contests**: keep or drop Ballotpedia's `2012L` and
       `2016L` rows (13 rows)?
       - **Decision (2026-10-16):** Drop. `party` stays `"D"` or `"R"`. The

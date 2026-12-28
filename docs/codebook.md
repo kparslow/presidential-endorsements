@@ -48,9 +48,9 @@ cell means for each variable.
 | `endorser_party` | string | Endorser's party on the date of the endorsement | `"Democrat"` (2,413), `"Republican"` (1,908), `"Independent"` (11). From the officeholder roster term in force on the date, so an endorser who changed party has the party of each endorsement's date (e.g. Joe Lieberman: Democrat in 2000, Independent in 2008). Puerto Rico's delegates (Popular Democrat, New Progressive) and New York's Democrat-Liberal line are coded Democrat. The 3 unattributed endorsers are coded Republican by inference: they endorsed Bob Dole in the 1996 Republican contest, and the source does not state their party. Never missing. |
 | `endorser_state` | string | State or territory the endorser represented or governed | Two-letter postal code; includes DC, PR, GU, VI, AS and MP. Never missing |
 | `district` | integer | House district | Representatives and delegates only; at-large seats and delegates are `0`. Empty for senators and governors, and for the 3 unattributed representatives |
-| `date` | date | Date of the endorsement | `YYYY-MM-DD`, 1971-02-07 to 2024-09-26. How exact it is is in `date_precision`. Empty for 41 undated rows |
-| `date_precision` | string | How exact `date` is | `"day"` (4,002): the day of the endorsement. `"month"` (196): only the month is known; `date` is the 1st. `"source"` (93): `date` is the publication date of the article cited as evidence, used where the source gives no exact endorsement date. `"none"` (41): no date. Never missing |
-| `post_primary` | boolean | Whether the endorsement came after the nomination was settled | `TRUE` (492) or `FALSE` (3,836). The settlement date is the earlier of the day the nominee won a delegate majority and the day the last rival left the race (Table 1). Dated rows are compared with it; an endorsement on the settlement date itself is `FALSE`. Undated rows use the source's label as a general- or primary-election endorsement. Empty (4) when a row has no date and no label, or a month date in the settlement month and no label |
+| `date` | date | Date of the endorsement | `YYYY-MM-DD`, 1971-02-07 to 2024-09-26. How exact it is is in `date_precision`. Empty for 40 undated rows |
+| `date_precision` | string | How exact `date` is | `"day"` (4,005): the day of the endorsement. `"month"` (193): only the month is known; `date` is the 1st. `"source"` (94): `date` is the publication date of the article cited as evidence, used where the source gives no exact endorsement date. `"none"` (40): no date. Never missing |
+| `post_primary` | boolean | Whether the endorsement came after the nomination was settled | `TRUE` (493) or `FALSE` (3,839). The settlement date is the earlier of the day the nominee won a delegate majority and the day the last rival left the race (Table 1). Dated rows are compared with it; an endorsement on the settlement date itself is `FALSE`. Undated rows, and rows with a month date in the settlement month, use the source's label as a general- or primary-election endorsement; without a label, they are `FALSE` if the endorsee left the race by the settlement date (1 row). Never missing |
 | `weight` | numeric | Endorsement weight, Party Decides weighting system (Cohen et al. codebook, Appendix B) | 0.8, 0.6, 0.4 or 0.2, by `weight_category`. Never missing |
 | `weight_category` | string | Appendix B category behind `weight` | `"Governor"` 0.8 (439); `"Senate leader"` 0.8 (26): party floor leader or whip; `"Senator"` 0.6 (727); `"House leader"` 0.6 (65): Speaker, party floor leader or whip, DCCC or NRCC chair, CBC chair; `"Members of Congress"` 0.4 (3,051); `"Non-voting delegate to Congress"` 0.2 (24). Leadership posts are by the post held on the date. Never missing |
 | `record_type` | string | What the row records | `"endorsement"` (4,331) or `"withdrawal"` (1: Mike Johanns withdrawing his endorsement of Dan Quayle, 1999). Support that lapses because a candidate leaves the race is not a row. Never missing |
@@ -59,14 +59,14 @@ cell means for each variable.
 | `source_dataset` | string | Source of the row kept | `"FiveThirtyEight"` (1,633), `"Cohen et al. 2008"` (1,375), `"Ballotpedia"` (1,092), `"Democracy in Action"` (228), `"Hand-collected"` (4). Where sources overlap, the row with the most exact date is kept, then the one with more endorser detail, then the source listed first here in source order (Cohen et al., FiveThirtyEight, Democracy in Action, Ballotpedia, hand-collected); some date conflicts were decided from the evidence. Never missing |
 | `source_row_key` | string | The row's identifier in its source file | `"<source or file>:<row>"`, e.g. `"party_decides:4372"`, `"dia_2008_officials:46"`, `"bp_2016_endorsements:93"`, `"hand_collected:1"`. A source row recording several unnamed endorsers is split, with `"-1"`, `"-2"`, ... added. Never missing |
 | `also_in_sources` | string | Other sources that list the same endorsement | Source names separated by `"; "`. Filled for 2,095 rows (2,034 in two sources, 61 in three). Empty when only one source lists it |
-| `endorsement_evidence` | string | Link to or citation of public evidence of the endorsement (news article, press release, post) | URLs separated by `"; "` where there are several. FiveThirtyEight's citations sometimes name a dataset rather than an article. Empty for 77 rows |
+| `endorsement_evidence` | string | Link to or citation of public evidence of the endorsement (news article, press release, post) | URLs separated by `"; "` where there are several. FiveThirtyEight's citations sometimes name a dataset rather than an article. Empty for 76 rows |
 | `count` | integer | Source's count of the endorsement | `1`, or `-1` for the withdrawal. Cohen et al. and FiveThirtyEight rows only; empty for Democracy in Action, Ballotpedia and hand-collected rows |
 | `endorser_region` | string | Region of `endorser_state` | Party Decides regions: `"South"`, `"Northeast"`, `"West"`, `"Midwest"`, `"Plains"`, `"Southwest"`; `"Own"` for Alaska, Hawaii and DC, each its own region; `"Other"` for the territories. Never missing |
 | `endorser_ideology` | numeric | Endorser's ideology score | From Cohen et al. (about −1.0 to 1.4). Filled for 1,332 Cohen et al. rows only; empty otherwise |
 | `ideological_distance` | numeric | Distance between endorser and endorsee ideology | From Cohen et al. (0 to about 1.5). Filled for 1,331 Cohen et al. rows only; empty otherwise |
 | `home_state_endorsement` | boolean | Whether `endorser_state` is the endorsee's home state | `TRUE` (537) or `FALSE` (3,795). Never missing |
 | `date_raw` | string | The date as the source wrote it | Dates as `YYYY-MM-DD`; text as written (e.g. "June 2016", "Dec. 6, 2011", "pre-October 20th"). Where `date` was set from other evidence, `date_raw` keeps the source's text (for 7 rows from Ballotpedia's 2024 page this is "October 16, 2026", the date the page was saved, not a date of endorsement). Empty where the source gives no date |
-| `notes` | string | Details from other sources that the row does not otherwise carry | Parts separated by `" \| "`: source footnotes and comments on how an endorsement was coded; the date and evidence of an overlapping row from another source that was not kept, where they differ (`"<source> (<source_row_key>): date YYYY-MM-DD; evidence <link>"`); Cohen et al.'s own weight where it differs from `weight`. Filled for 312 rows |
+| `notes` | string | Details from other sources that the row does not otherwise carry | Parts separated by `" \| "`: source footnotes and comments on how an endorsement was coded; the date and evidence of an overlapping row from another source that was not kept, where they differ (`"<source> (<source_row_key>): date YYYY-MM-DD; evidence <link>"`); Cohen et al.'s own weight where it differs from `weight`. Filled for 314 rows |
 
 ---
 
@@ -126,21 +126,18 @@ and 1980D (Carter).
 | 2000D | 194 | 0 | 0 | 0 | 3 | 191 | 0 |
 | 2000R | 283 | 0 | 0 | 0 | 3 | 280 | 0 |
 | 2004D | 274 | 0 | 0 | 0 | 25 | 249 | 0 |
-| 2008D | 435 | 0 | 0 | 1 | 143 | 292 | 1 |
+| 2008D | 435 | 0 | 0 | 1 | 143 | 293 | 0 |
 | 2008R | 339 | 0 | 0 | 0 | 140 | 199 | 0 |
 | 2012R | 220 | 0 | 0 | 1 | 33 | 188 | 0 |
-| 2016D | 4 | 147 | 68 | 20 | 9 | 229 | 1 |
-| 2016R | 132 | 49 | 23 | 5 | 28 | 179 | 2 |
+| 2016D | 5 | 146 | 68 | 20 | 9 | 230 | 0 |
+| 2016R | 134 | 47 | 24 | 4 | 29 | 180 | 0 |
 | 2020D | 242 | 0 | 0 | 0 | 1 | 241 | 0 |
 | 2024D | 320 | 0 | 2 | 13 | 12 | 323 | 0 |
 | 2024R | 280 | 0 | 0 | 1 | 36 | 245 | 0 |
-| **Total** | 4,002 | 196 | 93 | 41 | 492 | 3,836 | 4 |
+| **Total** | 4,005 | 193 | 94 | 40 | 493 | 3,839 | 0 |
 
 Dates are least exact for 2016, where Ballotpedia gives months and article
 dates; many have been replaced with exact dates from news reports. In 2024D,
-13 endorsements of Joe Biden are undated. Two of the 4 empty `post_primary`
-values are 2016 endorsements of the nominee dated only to the month in which
-the contest was settled (Roy Blunt, Donald Trump, May 2016; Alejandro García
-Padilla, Hillary Clinton, June 2016). The other two are undated rows whose
-source gives no label (Anna Eshoo, Chris Dodd, 2008; Ann Wagner, Jeb Bush,
-2016).
+13 endorsements of Joe Biden are undated. One undated row has no source label
+(Anna Eshoo, Chris Dodd, 2008): its `post_primary` is `FALSE` because Dodd left
+the race before the nomination was settled.
