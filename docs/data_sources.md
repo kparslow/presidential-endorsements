@@ -796,8 +796,8 @@ All four pages are UTF-8. No rows are flagged `parsed_ok = FALSE`.
 **Compiled by:** Katherine Parslow, from news reports and campaign press
 releases; each row gives its evidence
 **Contests covered:** 2008R (1 row: Walden endorsing McCain), 2016D (2 rows:
-Grijalva endorsing Clinton in January 2014, Kaptur in October 2016) and 2016R (3 rows: Bryant and Pence
-endorsing Cruz, Peter King endorsing Rubio)
+Grijalva endorsing Clinton in January 2014, Kaptur in October 2016) and 2016R (41 rows: Bryant and Pence
+endorsing Cruz, Peter King endorsing Rubio, and 38 from the 2016R check below)
 **Purpose:** Adds in-scope endorsements that Sources 1–4 do not list.
 
 **How rows are entered.**
@@ -818,13 +818,34 @@ endorsing Cruz, Peter King endorsing Rubio)
   `entry_note` are kept as `src_` columns and are not in the final dataset.
 
 **Known issues.**
-- **Not a systematic search.** The rows were found while checking others. The
-  three 2016R rows were found while dating the same endorsers' later endorsements of Trump, so they are all first endorsements
-  by endorsers who switched. Adding only such rows overstates how often
-  endorsers switch. Other in-scope 2016R endorsements appear to be missing
-  from every source (e.g. Phil Roe, John Kline and Adam Kinzinger for Rubio;
-  Eddie Baza Calvo for Cruz). The 2016D rows (Grijalva and Kaptur) were found the same way. 2016R should be checked against a complete list
-  before switches in that contest are analyzed.
+- **2016R check (2026-12-28).** The 2016R rows were compared with lists of each
+  candidate's endorsers: Democracy in Action's campaign organization pages
+  (p2016.org, for Bush, Carson, Christie, Cruz, Kasich, Paul, Rubio, Trump and
+  Walker), Wikipedia's lists for Cruz, Kasich and Trump, an archived copy of
+  its list for Rubio (EverybodyWiki), and parts of The Hill's list of
+  lawmakers' endorsements. 38 in-scope endorsements that no source had were
+  added (rows 7-44), whether or not the endorser switched: 22 for Rubio, 12
+  for Cruz, 3 for Kasich and 1 for Christie. 14 of them are switches, and 3
+  existing rows became switches (Toomey and Ribble to Cruz, Benishek to
+  Trump).
+- **Limits of the check.** It covered endorsements before the nomination was
+  settled (2016-05-04). Later endorsements of Trump are a partial sample: the
+  dataset has 8 senators and 7 governors for him in all, against 31 and 20 on
+  Wikipedia's list. Left out for lack of evidence: Renacci for Trump (his
+  later campaign said he endorsed in a private meeting on 2016-03-12), Duncan
+  Hunter for Huckabee and Ribble for Walker (only on The Hill's list, with no
+  date), and Boustany for Bush (on a campaign list, but Democracy in Action
+  says he had not endorsed publicly). Territorial governors are out of scope
+  (Calvo for Cruz, Torres for Trump).
+- **Statements short of an endorsement.** Haley and Sasse for Cruz are kept,
+  with a note on each row. Haley said her support fell short of a formal
+  endorsement; Sasse said he had voted for Cruz, and his aides told Politico
+  this was not an official endorsement. Risch for Cruz is left out: he said on
+  CNN on 2016-04-06 that he preferred Cruz, but two days later that he had not
+  endorsed him (Spokesman-Review, 2016-04-10).
+- **Other contests** have not been checked this way. The 2008R and 2016D rows
+  (Walden, Grijalva and Kaptur) were found while checking the same endorsers'
+  other rows.
 
 ---
 
@@ -1094,8 +1115,8 @@ Sources 1–4; see Source 5 for its own.
 **Script:** `scripts/08_merge/merge_sources.R` (its header comment gives the
 steps).
 **Output:** `data/09_merged/merged_endorsements.csv`.
-**Status:** complete (2026-12-28): 4,333 rows (4,332 endorsements, 1
-withdrawal), 1,946 endorsers, 21 contests.
+**Status:** complete (2026-12-28): 4,371 rows (4,370 endorsements, 1
+withdrawal), 1,953 endorsers, 21 contests.
 
 **How rows are merged.**
 - Rows with the same `endorser_id`, `endorsee`, `contest_id` and
@@ -1115,14 +1136,15 @@ withdrawal), 1,946 endorsers, 21 contests.
 - Blank `endorsement_evidence`, `weight`, `endorser_ideology` and
   `ideological_distance` are filled from the rows not kept (evidence filled in
   1,470 rows).
-- `notes` (292 rows): the date or evidence of a row not kept where it differs
-  from the kept row's, and seven notes from
+- `notes` (294 rows): the date or evidence of a row not kept where it differs
+  from the kept row's, and nine notes from
   `data/lookups/crosswalks/merge_notes.csv`: three Democracy in Action
-  footnotes (Craig, Feinstein, McGovern) and four on how an endorsement was
+  footnotes (Craig, Feinstein, McGovern) and six on how an endorsement was
   coded (Eshoo and Wagner, whose first endorsements have no direct announcement on
   record; Peltola, who in July 2024 denied having endorsed Biden; DeFazio, who
-  supported Clinton but declined to endorse her as a superdelegate).
-- Switches are recoded from the merged rows: 570 (502 `after_exit`, 67
+  supported Clinton but declined to endorse her as a superdelegate; Haley
+  and Sasse, whose support for Cruz stopped short of an endorsement).
+- Switches are recoded from the merged rows: 587 (519 `after_exit`, 67
   `defection`, 1 `after_withdrawal`), including switches split across
   sources. A month-only date in the month the previous endorsee left is
   `after_exit`, as at final clean. Two source codings are replaced: Johanns's Bush endorsement becomes
@@ -1135,9 +1157,9 @@ withdrawal), 1,946 endorsers, 21 contests.
 | 2. FiveThirtyEight | 3,003 | 1,633 |
 | 3. Democracy in Action | 757 | 228 |
 | 4. Ballotpedia | 1,348 | 1,091 |
-| 5. Hand-collected | 6 | 6 |
+| 5. Hand-collected | 44 | 44 |
 
-2,238 rows are in one source, 2,034 in two and 61 in three.
+2,276 rows are in one source, 2,034 in two and 61 in three.
 
 **Checks run (2026-12-23; dates and offices rechecked 2026-12-27).**
 - Every endorsee is in `candidates.csv` for its contest; each `endorser_id`
@@ -1165,31 +1187,31 @@ withdrawal), 1,946 endorsers, 21 contests.
 gives the steps).
 **Output:** `data/10_final/endorsements.csv` (the final dataset) and
 `data/lookups/reference/endorser_ids.csv`.
-**Status:** complete (2026-12-28): 4,333 rows, 31 columns in the schema's
+**Status:** complete (2026-12-28): 4,371 rows, 31 columns in the schema's
 order.
 
 - **Weights** (Appendix B, the same rule for every source): Members of
-  Congress 0.4 (3,052 rows), Senator 0.6 (727), Governor 0.8 (439), House
+  Congress 0.4 (3,080 rows), Senator 0.6 (735), Governor 0.8 (441), House
   leader 0.6 (65), Senate leader 0.8 (26), Non-voting delegate to Congress
   0.2 (24). Leader posts come from `congressional_leaders.csv` by date. Where
   Source 1's own weight differs, it and Source 1's description are added to
   `notes` (22 rows).
 - **post_primary** (`settlement_date` in `contests.csv`): TRUE 494, FALSE
-  3,839, no blanks. 4 rows from the
+  3,877, no blanks. 4 rows from the
   2016 page have a month-only date in the settlement month (May 2016 for
   2016R, June 2016 for 2016D), set from the page's general-election label. An
   undated row with no label is FALSE when the endorsee left the race by the
   settlement date; no row now needs this rule.
-- **endorsement_id**: 1 to 4,333 after sorting by `contest_id`, `date`
+- **endorsement_id**: 1 to 4,371 after sorting by `contest_id`, `date`
   (undated last), `endorsee`, `endorser` and `source_row_key`.
 - **endorser_party** (added 2026-12-23): the party of the roster term on the
   endorsement date (the term won for officeholders-elect; for undated rows,
   the evidence link's date or the term during the endorsee's candidacy).
-  Democrat 2,415, Republican 1,907, Independent 11, including 3 unattributed endorsers coded by inference. Four
+  Democrat 2,415, Republican 1,945, Independent 11, including 3 unattributed endorsers coded by inference. Four
   rows are recoded to Democrat: Puerto Rico's Popular Democrat and New
   Progressive delegates (Acevedo Vilá, Corrada del Río) and Scheuer's
   Democrat-Liberal term (New York).
-- **endorser_ids.csv**: 1,946 endorsers (1,707 Bioguide IDs, 236 generated,
+- **endorser_ids.csv**: 1,953 endorsers (1,713 Bioguide IDs, 237 generated,
   3 unattributed).
 
 ## Source Corrections
