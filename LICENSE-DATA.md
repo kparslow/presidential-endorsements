@@ -31,6 +31,8 @@ terms:
 - Democracy in Action endorsement pages: Eric M. Appleman.
 - Ballotpedia presidential endorsement pages: Ballotpedia (Lucy Burns
   Institute).
+- Voteview member ideology scores (`HSall_members.csv`): Jeffrey B. Lewis,
+  Keith Poole, Howard Rosenthal, Adam Boche, Aaron Rudkin and Luke Sonnet.
 
 Users of the final dataset should cite it and, where they rely on a source's
 rows (`source_dataset`), that source as well.

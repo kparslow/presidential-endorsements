@@ -13,7 +13,7 @@ of political insiders for the purpose of understanding who they endorse and when
 
 ## Project Status
 
-*In development, after version 1.1.1*: codes the party of three unattributed endorsers, removes one misidentified endorser and two endorsements recorded in error, adds or corrects dates for 2008, 2012, 2016 and 2024 endorsements, and adds a fifth source of hand-collected endorsements. The final dataset is `data/10_final/endorsements.csv`: 4,371 rows (4,370 endorsements and 1 withdrawal) by governors, U.S. senators, U.S. representatives and non-voting delegates in 21 Democratic and Republican nomination contests, 1972–2024, with 1,953 endorsers listed in `data/lookups/reference/endorser_ids.csv`. Its variables and coverage are described in `docs/codebook.md`; how it was built from the five sources is documented in `docs/data_sources.md` and `docs/final_schema.md`.
+*In development, after version 1.1.1*: codes the party of three unattributed endorsers, removes one misidentified endorser and two endorsements recorded in error, adds or corrects dates for 2008, 2012, 2016 and 2024 endorsements, adds a fifth source of hand-collected endorsements, and adds NOMINATE ideology scores for members of Congress. The final dataset is `data/10_final/endorsements.csv`: 4,371 rows (4,370 endorsements and 1 withdrawal) by governors, U.S. senators, U.S. representatives and non-voting delegates in 21 Democratic and Republican nomination contests, 1972–2024, with 1,953 endorsers listed in `data/lookups/reference/endorser_ids.csv`. Its variables and coverage are described in `docs/codebook.md`; how it was built from the five sources is documented in `docs/data_sources.md` and `docs/final_schema.md`.
 
 ## Overview
 
@@ -61,7 +61,7 @@ fs::dir_tree(path = ".", recurse = 1, type = "directory", regexp = "\\.git|\\.Rp
 ```
 
 - `data/00_raw/` — source files as acquired, one folder per source
-  (`party_decides/`, `fivethirtyeight/`, `dia/`, `ballotpedia/`); never edited
+  (`party_decides/`, `fivethirtyeight/`, `dia/`, `ballotpedia/`) and Voteview's member scores (`voteview/`); never edited
 - `data/01_extracted/` — endorsements extracted from the HTML sources to CSV
 - `data/02_review/` — Excel review copies, edited by hand
 - `data/03_reviewed/` — reviewed files exported to CSV, each with a change log, and the hand-collected endorsements (`hand_collected/`), entered directly
@@ -148,6 +148,10 @@ Please also cite the sources whose rows you rely on (`source_dataset`):
 - FiveThirtyEight presidential primary endorsement data, 1972–2012, shared by Nathaniel Rakich.
 - Appleman, Eric M. *Democracy in Action* presidential campaign pages.
 - Ballotpedia, presidential endorsement pages.
+
+If you use the ideology scores `endorser_nominate` or `endorser_nokken_poole`, also cite:
+
+- Lewis, Jeffrey B., Keith Poole, Howard Rosenthal, Adam Boche, Aaron Rudkin, and Luke Sonnet. 2026. *Voteview: Congressional Roll-Call Votes Database*. https://voteview.com/.
 
 Full citations for each source are in `docs/data_sources.md`.
 

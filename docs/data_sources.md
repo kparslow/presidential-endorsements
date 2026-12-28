@@ -956,6 +956,62 @@ Unrelated people who share a name (e.g. two "Mike Rogers") keep it; their
   correct and do not overlap. The son's first name is listed as "Wm.", so
   sources' "William Lacy Clay" rows from 2001 on are settled in review.
 
+## Voteview Ideology Scores
+
+**File:** `data/00_raw/voteview/HSall_members.csv` (members of every Congress,
+1789 to the 119th; one row per member, chamber and Congress)
+**Downloaded:** 2026-12-28 from
+https://voteview.com/static/data/out/members/HSall_members.csv. Voteview
+updates this file, so the copy used is kept in the repository.
+**Purpose:** Left–right ideology scores for endorsers who were in Congress. It is
+not a source of endorsements.
+
+**Scores used.** `nominate_dim1` (in the dataset as `endorser_nominate`) gives each
+member one position for their whole career, on the assumption that it does not
+change. `nokken_poole_dim1` (`endorser_nokken_poole`) is estimated for each
+Congress separately, on the same scale. Over the 3,910 rows with both, the two
+correlate at 0.99; the median absolute difference is 0.03 and the largest 0.73.
+
+**Join** (`scripts/09_final_clean/final_clean_merged.R`, step 2c). By Bioguide ID,
+chamber (from `endorser_type`) and the Congress sitting on the endorsement date.
+- 3,905 rows match directly.
+- 5 representatives-elect (2024R, November 2022) have no row for the 117th
+  Congress and take the 118th, their first.
+- A member who changed party during a Congress has two rows and two scores; the
+  row of `endorser_party` is used.
+- 17 rows of non-voting delegates have no score for that Congress: 12 have no
+  Voteview row and 5 have a row with empty scores. Delegates could vote in the
+  Committee of the Whole, and so be scored, only in some Congresses. Two of
+  the 17 rows (Eleanor Holmes Norton, 1999; Gregorio Sablan, 2016)
+  take the career score Voteview gives them in other Congresses, for
+  `endorser_nominate` only. The other 15 are by delegates Voteview never scores.
+- Governors are left empty, including the 108 rows of governors who served in
+  Congress at another time, because the score would describe a different office.
+- The script stops if a voting member has no score.
+
+**Known issues.** Voteview keeps Joe Lieberman as a Democrat after 2006;
+`endorser_party` has him as an Independent. His score is the same either way.
+A career score uses votes cast after the endorsement. Nokken–Poole scores near −1 or 1
+(e.g. Bill Clay 1988, Russ Feingold 2008) come from members who voted with one
+side on nearly every vote in that Congress and should not be over-interpreted.
+
+**Relation to Source 1's ideology score.** `endorser_ideology` measures
+extremity within a party, not left–right position. Where the authors could not
+rate an endorser, they calculated the value from the absolute value of
+NOMINATE, so it is not an independent measure. Within each party it correlates with
+`endorser_nominate` at about 0.95 in absolute value among representatives and
+0.89 to 0.97 among senators; over both parties together the correlation is about 0. The
+formula printed in their codebook, 1.02 + 2.915 × |NOMINATE|, does not fit the
+data. With a constant of −1.02, the median gap from the values in the file is
+0.08; with 1.02 it is 2.0. The sign is probably a misprint.
+
+**Citation:**
+> Lewis, Jeffrey B., Keith Poole, Howard Rosenthal, Adam Boche, Aaron Rudkin, and
+> Luke Sonnet. 2026. *Voteview: Congressional Roll-Call Votes Database*.
+> https://voteview.com/. Accessed December 28, 2026.
+
+---
+
 ## Endorser Matching
 
 **Scripts:** `scripts/06_match/match_<source>.R`, one per source, each calling
@@ -1187,7 +1243,7 @@ withdrawal), 1,953 endorsers, 21 contests.
 gives the steps).
 **Output:** `data/10_final/endorsements.csv` (the final dataset) and
 `data/lookups/reference/endorser_ids.csv`.
-**Status:** complete (2026-12-28): 4,371 rows, 31 columns in the schema's
+**Status:** complete (2026-12-28): 4,371 rows, 33 columns in the schema's
 order.
 
 - **Weights** (Appendix B, the same rule for every source): Members of
@@ -1211,6 +1267,10 @@ order.
   rows are recoded to Democrat: Puerto Rico's Popular Democrat and New
   Progressive delegates (Acevedo Vilá, Corrada del Río) and Scheuer's
   Democrat-Liberal term (New York).
+- **endorser_nominate**, **endorser_nokken_poole** (added 2026-12-28): Voteview
+  scores for 3,912 of the 3,930 rows by members of Congress (3,910 for
+  `endorser_nokken_poole`; see Voteview
+  Ideology Scores).
 - **endorser_ids.csv**: 1,953 endorsers (1,713 Bioguide IDs, 237 generated,
   3 unattributed).
 

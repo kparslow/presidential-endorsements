@@ -3,7 +3,7 @@
 #
 # Purpose: Final clean of the merged file: the fields the schema assigns after
 #          the merge (weight, weight_category, post_primary, endorser_party,
-#          endorsement_id),
+#          endorser_nominate, endorser_nokken_poole, endorsement_id),
 #          the schema's column order, and the endorser ID table.
 #
 # Input:  data/09_merged/merged_endorsements.csv
@@ -16,6 +16,7 @@
 #         data/lookups/reference/congressional_leaders.csv
 #         data/lookups/reference/contests.csv (settlement_date)
 #         data/lookups/reference/candidates.csv (candidacy windows)
+#         data/00_raw/voteview/HSall_members.csv (NOMINATE scores)
 # Output: data/10_final/endorsements.csv
 #         data/lookups/reference/endorser_ids.csv
 #
@@ -62,6 +63,20 @@
 #      Democrat and New Progressive delegates, who caucused with House
 #      Democrats, are Democrat. Unattributed endorsers (U#####)
 #      have no roster term; their party is from unattributed_endorsers.csv.
+#   2c. endorser_nominate and endorser_nokken_poole: Voteview's first-dimension
+#      scores (nominate_dim1, nokken_poole_dim1) for senators,
+#      representatives and delegates, joined on Bioguide ID, chamber and the
+#      Congress sitting on the endorsement date. A Congress starts on
+#      January 3 of an odd year (every row is after 1934). An
+#      officeholder-elect has no Voteview row in that chamber yet and takes
+#      the next Congress, the one they were elected to. A member who changed
+#      party during a Congress has one Voteview row per party; the row of
+#      endorser_party is used. A delegate Voteview does not score in that
+#      Congress but does in another takes the career score
+#      (endorser_nominate) only: delegates could vote in the Committee of the
+#      Whole, and so be scored, only in some Congresses. Empty for governors (including those who
+#      served in Congress at another time), the unattributed endorsers, and
+#      delegates Voteview never scores (decision 2026-12-28).
 #   3. endorsement_id: 1, 2, ... after sorting by contest_id, date (undated
 #      last), endorsee, endorser and source_row_key, so the IDs are the same
 #      on every run while the data do not change.
@@ -311,6 +326,101 @@ cat("\n=== endorser_party:",
     sum(final$roster_party %in% c("Democrat-Liberal", "Popular Democrat",
                                   "New Progressive")), "===\n")
 
+# ---- 2c. NOMINATE scores ----------------------------------------------------
+voteview <- read_csv(file.path(dir_raw, "voteview", "HSall_members.csv"),
+                     col_types = cols(.default = col_character())) |>
+  filter(chamber %in% c("House", "Senate"), !is.na(bioguide_id)) |>
+  transmute(endorser_id = bioguide_id, chamber,
+            congress = as.integer(congress),
+            voteview_party = case_when(
+              as.numeric(party_code) == 100 ~ "Democrat",
+              as.numeric(party_code) == 200 ~ "Republican",
+              .default                      = "Independent"),
+            endorser_nominate = nominate_dim1,
+            endorser_nokken_poole = nokken_poole_dim1)
+
+# Number of the Congress sitting on a date (the 1st met in 1789)
+congress_on <- function(date) {
+  year <- as.integer(substr(date, 1, 4))
+  year <- if_else(substr(date, 6, 10) < "01-03", year - 1L, year)
+  (year - 1789L) %/% 2L + 1L
+}
+
+members <- final |>
+  filter(endorser_type %in% c("us_senator", "us_representative"),
+         str_detect(endorser_id, "^[A-Z]\\d{6}$")) |>
+  transmute(source_row_key, endorser, endorser_id, endorser_party, date,
+            weight_category,
+            chamber = if_else(endorser_type == "us_senator", "Senate",
+                              "House"),
+            sitting = congress_on(date))
+stopifnot(!anyNA(members$sitting))
+
+# Every Voteview row for the sitting Congress and the next one; keep the
+# sitting Congress when it is there, and the next one only for an
+# officeholder-elect (an endorsement between the November election and
+# January 3)
+member_scores <- members |>
+  inner_join(voteview, by = c("endorser_id", "chamber"),
+             relationship = "many-to-many") |>
+  mutate(elect = congress == sitting + 1L &
+           (substr(date, 6, 7) %in% c("11", "12") &
+              as.integer(substr(date, 1, 4)) %% 2L == 0L |
+              substr(date, 6, 10) %in% c("01-01", "01-02"))) |>
+  filter(congress == sitting | elect) |>
+  group_by(source_row_key) |>
+  filter(congress == min(congress)) |>
+  # Two rows in one Congress: the member changed party
+  filter(n() == 1 | voteview_party == endorser_party) |>
+  ungroup()
+stopifnot(!anyDuplicated(member_scores$source_row_key))
+
+# Career score for delegates with none in the sitting Congress
+career_scores <- members |>
+  filter(weight_category == "Non-voting delegate to Congress",
+         !source_row_key %in% member_scores$source_row_key[
+           !is.na(member_scores$endorser_nominate)]) |>
+  inner_join(voteview |>
+               filter(!is.na(endorser_nominate)) |>
+               distinct(endorser_id, chamber, career = endorser_nominate),
+             by = c("endorser_id", "chamber"),
+             relationship = "many-to-many")
+stopifnot(!anyDuplicated(career_scores$source_row_key))
+
+final <- final |>
+  left_join(select(member_scores, source_row_key, endorser_nominate,
+                   endorser_nokken_poole),
+            by = "source_row_key", relationship = "one-to-one") |>
+  left_join(select(career_scores, source_row_key, career),
+            by = "source_row_key", relationship = "one-to-one") |>
+  mutate(endorser_nominate = coalesce(endorser_nominate, career)) |>
+  select(-career)
+
+no_score <- members |>
+  filter(source_row_key %in%
+           final$source_row_key[is.na(final$endorser_nominate)])
+if (any(no_score$weight_category != "Non-voting delegate to Congress")) {
+  print(filter(no_score,
+               weight_category != "Non-voting delegate to Congress"),
+        n = Inf, width = Inf)
+  stop("Voting members of Congress without a NOMINATE score (above)")
+}
+
+cat("\n=== NOMINATE scores:", sum(!is.na(final$endorser_nominate)),
+    "| Nokken-Poole:", sum(!is.na(final$endorser_nokken_poole)),
+    "| officeholders-elect, scored in their first Congress:",
+    sum(member_scores$elect),
+    "| delegates with a career score only:", nrow(career_scores),
+    "| delegates without a score:", nrow(no_score),
+    "| governors and unattributed (empty):",
+    nrow(final) - nrow(members), "===\n")
+cat("\n=== Party in Voteview differs from endorser_party ===\n")
+member_scores |>
+  filter(voteview_party != endorser_party) |>
+  select(source_row_key, endorser, date, endorser_party, voteview_party,
+         endorser_nominate) |>
+  print(n = Inf, width = Inf)
+
 # ---- 3. endorsement_id ------------------------------------------------------
 final <- final |>
   arrange(contest_id, is.na(date), date, endorsee, endorser, source_row_key) |>
@@ -325,7 +435,8 @@ final <- final |>
          weight_category, record_type, previous_endorsee, switch_type,
          source_dataset, source_row_key, also_in_sources,
          endorsement_evidence, count, endorser_region, endorser_ideology,
-         ideological_distance, home_state_endorsement, date_raw, notes)
+         ideological_distance, endorser_nominate, endorser_nokken_poole,
+         home_state_endorsement, date_raw, notes)
 
 stopifnot(nrow(final) == 4371, !anyDuplicated(final$endorsement_id),
           !anyNA(select(final, endorsement_id, contest_id, year, party,
