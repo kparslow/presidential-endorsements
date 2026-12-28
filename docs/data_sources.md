@@ -748,8 +748,8 @@ All four pages are UTF-8. No rows are flagged `parsed_ok = FALSE`.
       endorsement of Rubio (2016-02-05, after he left office on 2016-01-11),
       and the master table's Chris Murphy endorsement of Perry (a South Carolina
       state representative, not the Connecticut congressman)
-- [x] Apply source corrections (`corrections_source4_ballotpedia.csv`, 312 lines for
-      146 rows, including states for five master-table rows, Labrador's 2016
+- [x] Apply source corrections (`corrections_source4_ballotpedia.csv`, 433 lines for
+      205 rows, including states for five master-table rows, Labrador's 2016
       page row naming Kasich, Frelinghuysen's naming Cruz, Wagner's date, two endorsees the master
       table exchanged (Bilirakis and Mike Bishop, 2016R), and dates added or made exact on
       2026-12-27 and 2026-12-28; see Source Corrections, Dates): 2,772 rows
@@ -1197,8 +1197,8 @@ order.
   Source 1's own weight differs, it and Source 1's description are added to
   `notes` (22 rows).
 - **post_primary** (`settlement_date` in `contests.csv`): TRUE 494, FALSE
-  3,877, no blanks. 4 rows from the
-  2016 page have a month-only date in the settlement month (May 2016 for
+  3,877, no blanks. 1 row from the
+  2016 page has a month-only date in the settlement month (May 2016 for
   2016R, June 2016 for 2016D), set from the page's general-election label. An
   undated row with no label is FALSE when the endorsee left the race by the
   settlement date; no row now needs this rule.
@@ -1237,7 +1237,7 @@ wrong states, descriptions naming an office held earlier or later, and
 endorsements made before the endorser took office or after they left it.
 
 **Dates (2026-12-27 and 2026-12-28).** 103 undated Source 4 rows and three Source 3
-rows (Eshoo for Dodd, Lungren for Gingrich, Wagner for Bush) were dated, and 27 rows from
+rows (Eshoo for Dodd, Lungren for Gingrich, Wagner for Bush) were dated, and 73 rows from
 the 2016 page with a month-only date were given an exact day or an article
 date, so that `post_primary` could be set from the date. Dates come from the
 row's own evidence link, other news reports and campaign press releases, and
@@ -1245,7 +1245,7 @@ Ballotpedia's "Republicans and their declared positions on Donald Trump,
 2016". `date_precision` is `"day"` where a report gives the day and
 `"source"` where only the article's date is known. Statements of support that
 stopped short of a formal endorsement are kept (Rand Paul and Roy Blunt for
-Trump, DeFazio for Clinton; see What counts as an endorsement). Thirty-three evidence links were also
+Trump, DeFazio for Clinton; see What counts as an endorsement). Forty-six evidence links were also
 corrected or added. Some article dates are bounds. Jim Costa's endorsement of
 Clinton takes the publication date of a list by The Hill (2015-04-15) that was
 updated until June 2016, so he may have endorsed later. Vargas and Ruiz
@@ -1259,6 +1259,20 @@ backers, so he may also have endorsed earlier. Frelinghuysen for Cruz (2016R)
 was dropped as a source error. Eshoo's
 date (2007-08-23) is a report that she had already endorsed Dodd. No row is now
 undated.
+
+**2016R dates (2026-12-28).** 46 of the 47 rows with a month-only date were dated
+(41 to the day, 5 to an article date), and 15 rows with an article date were given
+an exact day. Eight dates moved to an earlier report: Portman for Trump
+(2016-05-06, from an article of August 2016), Barr and Guthrie for Paul (2015-04-06;
+the page gives May and November 2015), Crawford and Westmoreland for Rubio
+(2016-02-03 and 2016-02-04), Meadows for Cruz (2016-01-27), Sanford for Cruz
+(2016-02-19), and Ribble for Cruz (2016-04-02). Buck for Trump (2016-07-21) and Franks for Huckabee (2016-01-12) take
+the first dated report found, so they may have endorsed earlier. Labrador
+(2016-05-06) said he would support and vote for Trump but not endorse him. Messer
+for Bush takes the day of his announcement (2015-11-13), although the campaign had
+named him on a list of 2015-10-15. Whitfield for Paul (2015-04-01) takes
+the date of the Politico article that reports his support. One row keeps the month:
+Bridenstine for Trump (May 2016; the report is undated, but follows Cruz's exit).
 
 **Limits.** This was a targeted check, not an audit. Source 1 errors were
 found only where a Source 2 anomaly pointed to them; rows that look ordinary

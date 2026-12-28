@@ -51,7 +51,7 @@ cell means for each variable.
 | `endorser_state` | string | State or territory the endorser represented or governed | Two-letter postal code; includes DC, PR, GU, VI, AS and MP. Never missing |
 | `district` | integer | House district | Representatives and delegates only; at-large seats and delegates are `0`. Empty for senators and governors, and for the 3 unattributed representatives |
 | `date` | date | Date of the endorsement | `YYYY-MM-DD`, 1971-02-07 to 2024-09-26. How exact it is is in `date_precision`. Never missing |
-| `date_precision` | string | How exact `date` is | `"day"` (4,066): the day of the endorsement. `"month"` (188): only the month is known; `date` is the 1st. `"source"` (117): `date` is the publication date of the article cited as evidence, used where the source gives no exact endorsement date. `"none"`: no date (no rows in this version). Never missing |
+| `date_precision` | string | How exact `date` is | `"day"` (4,122): the day of the endorsement. `"month"` (142): only the month is known; `date` is the 1st. `"source"` (107): `date` is the publication date of the article cited as evidence, used where the source gives no exact endorsement date. `"none"`: no date (no rows in this version). Never missing |
 | `post_primary` | boolean | Whether the endorsement came after the nomination was settled | `TRUE` (494) or `FALSE` (3,877). The settlement date is the earlier of the day the nominee won a delegate majority and the day the last rival left the race (Table 1). Dated rows are compared with it; an endorsement on the settlement date itself is `FALSE`. Undated rows, and rows with a month date in the settlement month, use the source's label as a general- or primary-election endorsement; without a label, they are `FALSE` if the endorsee left the race by the settlement date (no rows now). Never missing |
 | `weight` | numeric | Endorsement weight, Party Decides weighting system (Cohen et al. codebook, Appendix B) | 0.8, 0.6, 0.4 or 0.2, by `weight_category`. Never missing |
 | `weight_category` | string | Appendix B category behind `weight` | `"Governor"` 0.8 (441); `"Senate leader"` 0.8 (26): party floor leader or whip; `"Senator"` 0.6 (735); `"House leader"` 0.6 (65): Speaker, party floor leader or whip, DCCC or NRCC chair, CBC chair; `"Members of Congress"` 0.4 (3,080); `"Non-voting delegate to Congress"` 0.2 (24). Leadership posts are by the post held on the date. Never missing |
@@ -132,12 +132,12 @@ and 1980D (Carter).
 | 2008R | 339 | 0 | 0 | 0 | 140 | 199 | 0 |
 | 2012R | 221 | 0 | 0 | 0 | 33 | 188 | 0 |
 | 2016D | 15 | 141 | 85 | 0 | 10 | 231 | 0 |
-| 2016R | 172 | 47 | 27 | 0 | 29 | 217 | 0 |
+| 2016R | 228 | 1 | 17 | 0 | 29 | 217 | 0 |
 | 2020D | 242 | 0 | 0 | 0 | 1 | 241 | 0 |
 | 2024D | 331 | 0 | 4 | 0 | 12 | 323 | 0 |
 | 2024R | 281 | 0 | 0 | 0 | 36 | 245 | 0 |
-| **Total** | 4,066 | 188 | 117 | 0 | 494 | 3,877 | 0 |
+| **Total** | 4,122 | 142 | 107 | 0 | 494 | 3,877 | 0 |
 
-Dates are least exact for 2016, where Ballotpedia gives months and article
-dates; many have been replaced with exact dates from news reports. No row
-is undated.
+Dates are least exact for 2016D, where Ballotpedia gives months and article
+dates. In 2016R, most of these have been replaced with exact dates from news
+reports and campaign press releases. No row is undated.
