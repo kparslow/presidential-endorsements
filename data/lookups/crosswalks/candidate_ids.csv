@@ -1,0 +1,174 @@
+﻿contest_id,candidate,endorser_id,bonica_rid,status,note
+1972D,Edmund Muskie,M001121,,not_in_dime,
+1972D,George McGovern,M000452,cand3299,matched,
+1972D,Henry Jackson,J000013,cand16109,matched,"Last Senate cycles, 1982 and 1984; no presidential record in DIME, so the record of other offices is used"
+1972D,Wilbur Mills,M000778,,not_in_dime,
+1976D,Frank Church,C000388,cand818,matched,"Last Senate race, 1980; no presidential record in DIME, so the record of other offices is used"
+1976D,Fred Harris,H000237,,not_in_dime,
+1976D,Henry Jackson,J000013,cand16109,matched,"Last Senate cycles, 1982 and 1984; no presidential record in DIME, so the record of other offices is used"
+1976D,Hubert Humphrey,H000953,,not_in_dime,
+1976D,Jimmy Carter,E00070,cand3330,matched,
+1976D,Lloyd Bentsen,B000401,,not_in_dime,
+1976D,Mo Udall,U000001,cand21,matched,"No presidential record in DIME, so the record of other offices is used"
+1976R,Gerald Ford,F000260,,not_in_dime,
+1976R,Ronald Reagan,E00041,cand3331,matched,
+1980D,Jerry Brown,E00042,cand194732,matched,Presidential campaign record; the record of other offices is cand162602 (-0.654)
+1980D,Jimmy Carter,E00070,cand3330,matched,
+1980D,Ted Kennedy,K000105,cand80,matched,
+1980R,Alexander Haig,,cand98709,matched,
+1980R,Bob Dole,D000401,cand10,matched,Primary record; the general election is cand10nominee (1.046)
+1980R,George H.W. Bush,B001166,cand3332,matched,Primary record; the general election is cand3332nominee (0.98)
+1980R,Gerald Ford,F000260,,not_in_dime,
+1980R,Howard Baker,B000063,cand105,matched,
+1980R,John Anderson,A000195,cand98685,matched,"Record of his 1980 presidential race, which he finished as an independent"
+1980R,John Connally,E00319,cand98650,matched,
+1980R,Larry Pressler,P000513,cand284,matched,
+1980R,Phil Crane,C000873,cand131,matched,"No presidential record in DIME, so the record of other offices is used"
+1980R,Ronald Reagan,E00041,cand3331,matched,
+1984D,Alan Cranston,C000877,cand134,matched,
+1984D,Dale Bumpers,B001057,cand305,matched,"No presidential record in DIME, so the record of other offices is used"
+1984D,Fritz Hollings,H000725,cand107,matched,
+1984D,Gary Hart,H000287,cand309,matched,
+1984D,George McGovern,M000452,cand3299,matched,
+1984D,Jesse Jackson,,cand1610,matched,
+1984D,John Glenn,G000236,cand308,matched,
+1984D,Reubin Askew,E00065,cand99559,matched,
+1984D,Walter Mondale,M000851,cand99575,matched,
+1988D,Al Gore,G000321,cand335,matched,
+1988D,Bill Bradley,B001225,cand474,matched,
+1988D,Bruce Babbitt,E00032,cand100183,matched,
+1988D,Gary Hart,H000287,cand309,matched,
+1988D,Jesse Jackson,,cand1610,matched,
+1988D,Joe Biden,B000444,cand221,matched,Record of 1980 to 2016; the 2020 campaign is cand221nominee (-1.006)
+1988D,Mario Cuomo,E00255,cand615464,matched,"1 donor, too few for a score; no presidential record in DIME, so the record of other offices is used"
+1988D,Michael Dukakis,E00136,cand34114,matched,"Positive (conservative) score, unexplained; see dime_ids.csv"
+1988D,Pat Schroeder,S000142,cand201,matched,"No presidential record in DIME, so the record of other offices is used"
+1988D,Paul Simon,S000423,cand290,matched,
+1988D,Richard Gephardt,G000132,cand333,matched,
+1988D,Sam Nunn,N000171,cand226,matched,"No presidential record in DIME, so the record of other offices is used"
+1988D,Tom Foley,F000239,cand60,matched,"No presidential record in DIME, so the record of other offices is used"
+1988R,Alexander Haig,,cand98709,matched,
+1988R,Bob Dole,D000401,cand10,matched,Primary record; the general election is cand10nominee (1.046)
+1988R,George H.W. Bush,B001166,cand3332,matched,Primary record; the general election is cand3332nominee (0.98)
+1988R,Howard Baker,B000063,cand105,matched,
+1988R,Jack Kemp,K000086,cand148,matched,
+1988R,Jeane Kirkpatrick,,,not_in_dime,
+1988R,Pat Robertson,,cand100162,matched,
+1988R,Paul Laxalt,L000148,cand220,matched,
+1988R,Pierre du Pont,D000558,cand100153,matched,
+1988R,William Armstrong,A000219,cand172,matched,"No presidential record in DIME, so the record of other offices is used"
+1992D,Bill Clinton,E00024,cand3333,matched,Primary record; the general election is cand3333nominee (-0.854)
+1992D,Bob Kerrey,K000146,cand813,matched,
+1992D,Dave McCurdy,M000398,cand530,matched,"No presidential record in DIME, so the record of other offices is used"
+1992D,Douglas Wilder,E00340,cand99110,matched,Presidential campaign record; the record of other offices is cand105889 (-0.347)
+1992D,Mario Cuomo,E00255,cand615464,matched,"1 donor, too few for a score; no presidential record in DIME, so the record of other offices is used"
+1992D,Paul Tsongas,T000393,cand294,matched,
+1992D,Tom Harkin,H000206,cand253,matched,
+1996R,Alan Keyes,,cand99959,matched,Presidential record; his Senate races are cand106992 and cand105472
+1996R,Arlen Specter,S000709,cand194302,matched,
+1996R,Bob Dole,D000401,cand10,matched,Primary record; the general election is cand10nominee (1.046)
+1996R,Colin Powell,,,not_in_dime,
+1996R,Lamar Alexander,A000360,cand1577,matched,
+1996R,Morry Taylor,,,not_in_dime,
+1996R,Newt Gingrich,G000225,cand418,matched,
+1996R,Pat Buchanan,,cand100196,matched,
+1996R,Pete Wilson,W000607,cand581,matched,"No presidential record in DIME, so the record of other offices is used"
+1996R,Phil Gramm,G000365,cand419,matched,
+1996R,Richard Lugar,L000504,cand384,matched,
+1996R,Steve Forbes,,cand100031,matched,
+2000D,Al Gore,G000321,cand335,matched,
+2000D,Bill Bradley,B001225,cand474,matched,
+2000R,Alan Keyes,,cand99959,matched,Presidential record; his Senate races are cand106992 and cand105472
+2000R,Bob Smith,S000606,cand699,matched,
+2000R,Dan Quayle,Q000007,cand358,matched,
+2000R,Elizabeth Dole,D000601,cand1576,matched,
+2000R,Gary Bauer,,cand98947,matched,
+2000R,George W. Bush,E00325,cand3334,matched,Primary record; the general election is cand3334nominee (1.197)
+2000R,John Ashcroft,A000356,cand1627,matched,"No presidential record in DIME, so the record of other offices is used"
+2000R,John Kasich,K000016,cand616,matched,
+2000R,John McCain,M000303,cand625,matched,Primary record; the general election is cand625nominee (1.184)
+2000R,Lamar Alexander,A000360,cand1577,matched,
+2000R,Orrin Hatch,H000338,cand382,matched,"No presidential record in DIME, so the record of other offices is used"
+2000R,Pat Buchanan,,cand100196,matched,
+2000R,Steve Forbes,,cand100031,matched,
+2004D,Al Sharpton,,cand99782,matched,Presidential record; earlier races are cand104956 and cand194648
+2004D,Bob Graham,G000352,cand770,matched,
+2004D,Carol Moseley Braun,M001025,cand1619,matched,
+2004D,Dennis Kucinich,K000336,cand1474,matched,
+2004D,Howard Dean,E00351,cand99764,matched,
+2004D,Joe Lieberman,L000304,cand815,matched,
+2004D,John Edwards,E000286,cand1641,matched,
+2004D,John Kerry,K000148,cand583,matched,Primary record; the general election is cand583nominee (-1.103)
+2004D,Richard Gephardt,G000132,cand333,matched,
+2004D,Wesley Clark,,cand99819,matched,
+2008D,Barack Obama,O000167,cand169967,matched,
+2008D,Bill Richardson,R000229,cand641,matched,
+2008D,Chris Dodd,D000388,cand238,matched,
+2008D,Dennis Kucinich,K000336,cand1474,matched,
+2008D,Hillary Clinton,C001041,cand1572,matched,Primary record; the general election is cand1572nominee (-1.058)
+2008D,Joe Biden,B000444,cand221,matched,Record of 1980 to 2016; the 2020 campaign is cand221nominee (-1.006)
+2008D,John Edwards,E000286,cand1641,matched,
+2008R,Duncan Hunter,H000981,cand522,matched,"No presidential record in DIME, so the record of other offices is used"
+2008R,Fred Thompson,T000457,cand1629,matched,
+2008R,John McCain,M000303,cand625,matched,Primary record; the general election is cand625nominee (1.184)
+2008R,Mike Huckabee,E00026,cand100450,matched,
+2008R,Mitt Romney,R000615,cand100440,matched,Primary record; the general election is cand100440nominee (1.236)
+2008R,Ron Paul,P000583,cand303,matched,
+2008R,Rudy Giuliani,,cand98927,matched,
+2008R,Sam Brownback,B000953,cand1360,matched,
+2008R,Tom Tancredo,T000458,cand1511,matched,
+2012D,Barack Obama,O000167,cand169967,matched,
+2012R,Herman Cain,,cand98958,matched,
+2012R,Jon Huntsman,E00333,cand202888,matched,
+2012R,Michele Bachmann,B001256,cand992,matched,
+2012R,Mitt Romney,R000615,cand100440,matched,Primary record; the general election is cand100440nominee (1.236)
+2012R,Newt Gingrich,G000225,cand418,matched,
+2012R,Rick Perry,E00326,cand201371,matched,
+2012R,Rick Santorum,S000059,cand1229,matched,
+2012R,Ron Paul,P000583,cand303,matched,
+2012R,Tim Pawlenty,E00167,cand182956,matched,
+2016D,Bernie Sanders,S000033,cand1235,matched,
+2016D,Hillary Clinton,C001041,cand1572,matched,Primary record; the general election is cand1572nominee (-1.058)
+2016D,Martin O'Malley,E00150,cand176021,matched,
+2016R,Ben Carson,,cand142635,matched,
+2016R,Carly Fiorina,,cand105573,matched,
+2016R,Chris Christie,E00236,cand191045,matched,Score pulled toward 0 by his 2024 presidential donors
+2016R,Donald Trump,,cand100270nominee,matched,"Primary and general election donors together, 2016 to 2024; most other nominees' records leave out the general election"
+2016R,Jeb Bush,E00068,cand165933,matched,
+2016R,John Kasich,K000016,cand616,matched,
+2016R,Lindsey Graham,G000359,cand1403,matched,
+2016R,Marco Rubio,R000595,cand1603,matched,
+2016R,Mike Huckabee,E00026,cand100450,matched,
+2016R,Rand Paul,P000603,cand147768,matched,
+2016R,Rick Perry,E00326,cand201371,matched,
+2016R,Rick Santorum,S000059,cand1229,matched,
+2016R,Scott Walker,E00368,cand117625,matched,
+2016R,Ted Cruz,C001098,cand105110,matched,
+2020D,Amy Klobuchar,K000367,cand159281,matched,Presidential campaign record; the record of other offices is cand1581 (-0.907)
+2020D,Bernie Sanders,S000033,cand1235,matched,
+2020D,Beto O'Rourke,O000170,cand148431,matched,Presidential campaign record; the record of other offices is cand140862 (-0.877)
+2020D,Cory Booker,B001288,cand159022,matched,Presidential campaign record; the record of other offices is cand132239 (-0.894)
+2020D,Elizabeth Warren,W000817,cand159005,matched,Presidential campaign record; the record of other offices is cand104635 (-1.141)
+2020D,Eric Swalwell,S001193,cand148483,matched,Presidential campaign record; the record of other offices is cand40569 (-0.844)
+2020D,Jay Inslee,I000026,cand159087,matched,Presidential campaign record; the record of other offices is cand1541 (-0.99)
+2020D,Joe Biden,B000444,cand221nominee,matched,"2020 campaign record, primary and general election together; earlier races are cand221 (-0.588)"
+2020D,John Delaney,D000620,cand141749,matched,Presidential campaign record; the record of other offices is cand42611 (-0.47)
+2020D,John Hickenlooper,H000273,cand159094,matched,Presidential campaign record; the record of other offices is cand150542 (-0.957)
+2020D,Julian Castro,,cand158952,matched,
+2020D,Kamala Harris,H001075,cand143446,matched,
+2020D,Kirsten Gillibrand,G000555,cand158972,matched,Presidential campaign record; the record of other offices is cand999 (-0.958)
+2020D,Michael Bennet,B001267,cand149048,matched,Presidential campaign record; the record of other offices is cand1598 (-0.89)
+2020D,Michael Bloomberg,,cand154193,matched,Self-funded; 128 donors
+2020D,Pete Buttigieg,,cand170761,matched,
+2020D,Steve Bullock,E00195,cand149119,matched,Presidential campaign record; the record of other offices is cand154543 (-1.003)
+2020D,Tom Steyer,,cand150116,matched,
+2020R,Donald Trump,,cand100270nominee,matched,"Primary and general election donors together, 2016 to 2024; most other nominees' records leave out the general election"
+2024D,Joe Biden,B000444,cand221nominee,matched,"2020 campaign record, primary and general election together; earlier races are cand221 (-0.588); DIME has no record of the 2024 campaign"
+2024D,Kamala Harris,H001075,cand143446,matched,Record of 2002 to 2022; DIME has no record of the 2024 campaign
+2024R,Donald Trump,,cand100270nominee,matched,"Primary and general election donors together, 2016 to 2024; most other nominees' records leave out the general election"
+2024R,Doug Burgum,E00209,cand221888,matched,Presidential campaign record; the record of other offices is cand188224 (1.069)
+2024R,Mike Pence,P000587,cand221881,matched,Presidential campaign record; the record of other offices is cand837 (1.323)
+2024R,Nikki Haley,E00304,cand108459,matched,
+2024R,Ron DeSantis,D000621,cand221844,matched,Presidential campaign record; the record of other offices is cand41326 (1.34)
+2024R,Tim Scott,S001184,cand221761,matched,Presidential campaign record; the record of other offices is cand1161 (1.311); 98 donors
+2024R,Vivek Ramaswamy,,cand221665,matched,

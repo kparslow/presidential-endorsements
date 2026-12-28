@@ -27,7 +27,7 @@ endorsements) is entered in the schema's formats and joins at final clean:
 | Match | `data/07_matched/` | `endorser_id`, `endorser_type`, and the working field `match_method` (`"auto"` or `"review"`); a row recording several unnamed endorsers is split into one row per `U#####` ID |
 | Final clean | `data/08_source_final/` | `endorser` set to the roster's standardized name (source name in `src_endorser_raw`); `district` from the roster term; blank `endorser_state` and `endorser_description` filled from it; `endorser_region` and `home_state_endorsement` from the reference tables (a source's own values kept as `src_` columns); roster delegates' `endorser_description` set to "Delegate to Congress"; one row per endorsement within a source (Sources 2 and 4; dropped rows listed in `src_duplicate_rows`); `previous_endorsee` and `switch_type` coded; `match_method` dropped. Source 5: entered values checked against the roster |
 | Merge | `data/09_merged/` | `also_in_sources` and `notes`; blank `endorsement_evidence`, `weight`, `endorser_ideology` and `ideological_distance` filled from the rows not kept; `previous_endorsee` and `switch_type` recoded from the merged rows; `src_` columns dropped |
-| Merged final clean | `data/10_final/` | `weight` and `weight_category` (Appendix B, the same rule for every source); `post_primary`; `endorser_party`; `endorser_nominate` and `endorser_nokken_poole` (Voteview); `endorser_cfscore` (DIME); `endorsement_id`; columns in the schema's order; `data/lookups/reference/endorser_ids.csv` written |
+| Merged final clean | `data/10_final/` | `weight` and `weight_category` (Appendix B, the same rule for every source); `post_primary`; `endorser_party`; `endorser_nominate` and `endorser_nokken_poole` (Voteview); `endorser_cfscore` (DIME); `endorsee_cfscore` and `endorsee_nominate`; `endorsement_id`; columns in the schema's order; `data/lookups/reference/endorser_ids.csv` written |
 
 Intermediate files carry only the fields their stage has filled, not empty
 placeholders for later ones. Columns prefixed `src_` keep source-specific
@@ -85,6 +85,8 @@ means the dataset doesn't force other sources to fabricate values they don't hav
 | `endorser_nominate` | numeric | DW-NOMINATE first dimension of the endorser, one score per career | Set at the merged final clean from Voteview's `nominate_dim1`, joined on `endorser_id` (Bioguide), chamber and Congress. Senators, representatives and delegates only; `NA` for governors, including those who served in Congress at another time |
 | `endorser_nokken_poole` | numeric | Nokken–Poole first dimension of the endorser, for the Congress of the endorsement | Set with `endorser_nominate`, from `nokken_poole_dim1` |
 | `endorser_cfscore` | numeric | Career CFscore of the endorser, from campaign donations | Set at the merged final clean from `dime_cfscores.csv`, joined on `endorser_id`. One score per person, for governors and members of Congress; `NA` when DIME has no usable record |
+| `endorsee_cfscore` | numeric | Career CFscore of the endorsee, from campaign donations | Set at the merged final clean from `candidate_scores.csv`, joined on `contest_id` and `endorsee`. Same scale as `endorser_cfscore`; `NA` when DIME has no usable record |
+| `endorsee_nominate` | numeric | DW-NOMINATE first dimension of the endorsee | Set with `endorsee_cfscore`. Same scale as `endorser_nominate`; `NA` for candidates who never served in Congress, including presidents |
 | `home_state_endorsement` | boolean | Whether endorser is from endorsee's home state | `TRUE` when `endorser_state` is the endorsee's `home_state` in `candidates.csv`; set at final clean for every source; Source 1's own value is kept in `src_home_state_endorsement` |
 | `date_raw` | string | Date as written in the source, before parsing | Real dates as `YYYY-MM-DD`; text kept as written (e.g. Source 1 "pre-October 22nd") |
 | `notes` | string, nullable | Details from other sources that the merged row does not otherwise keep | Set at the merge; parts separated by `" \| "`: source footnotes from `data/lookups/crosswalks/merge_notes.csv` (`"<source> footnote: ..."`, or a comment on how the endorsement was coded), then, for each overlapping row not kept, its date and evidence where they differ from the kept row's (`"<source> (<source_row_key>): date YYYY-MM-DD; evidence <link>"`). `NA` when neither applies |
@@ -102,6 +104,7 @@ final dataset and documented in this section.
 | --- | --- | --- | --- | --- |
 | `contests.csv` | contest | `contest_id` | `contest_id`, `nominee`, `first_contest_date`, `first_contest`, `delegate_majority_date`, `last_rival`, `last_rival_exit_date`, `settlement_date`, `convention_start`, `convention_end`, `first_contest_source`, `delegate_majority_source`, `rivals_source`, `notes` | done (21 contests) |
 | `candidates.csv` | candidate × contest | `contest_id` + `candidate` | `contest_id`, `candidate`, `entry_date`, `exit_date`, `home_state`, `declared`, `date_source`, `notes` | done (173 rows: 156 declared candidates, 17 who never entered) |
+| `candidate_scores.csv` | candidate × contest | `contest_id` + `candidate` | `contest_id`, `candidate`, `endorser_id` (the roster's ID, where they have one), `bonica_rid` (DIME's ID), `dime_name`, `cfscore`, `num_donors`, `first_cycle`, `last_cycle`, `nominate` | done (173 rows: 161 with a CFscore, 116 with a NOMINATE score); written by `scripts/lookups/make_candidate_scores.R` |
 | `congressional_leaders.csv` | person × leadership post × term | `endorser_id` + `post` + `start_date` | `endorser_id`, `name`, `chamber`, `post`, `start_date`, `end_date`, `source` | done (148 rows, 112 people) |
 | `dime_cfscores.csv` | endorser with a CFscore | `endorser_id` | `endorser_id`, `endorser`, `bonica_rid` (DIME's ID), `dime_name`, `matched_by` (`"crosswalk"` or `"icpsr"`), `cfscore`, `num_donors`, `first_cycle`, `last_cycle` | done (1,824 of 1,950 named endorsers); written by `scripts/lookups/make_dime_cfscores.R` |
 | `endorser_ids.csv` | endorser | `endorser_id` | `endorser_id`, `endorser` (standardized name), `endorser_state`, `id_source` (`"bioguide"`, `"generated"` or `"unattributed"`) | done (1,953: 1,713 Bioguide, 237 generated, 3 unattributed); written by the merged final clean |
@@ -203,7 +206,7 @@ postal codes (50 states, DC and five territories) with their names, plus the
 other ways sources write a state (e.g. `GUAM`, `USVI`). Cleaning scripts check
 every source's states against it and stop on a value it does not list.
 
-The pipeline's working lookups (`candidate_names.csv`, `dime_ids.csv`, `nicknames.csv`, `tpd_weights.csv`,
+The pipeline's working lookups (`candidate_ids.csv`, `candidate_names.csv`, `dime_ids.csv`, `nicknames.csv`, `tpd_weights.csv`,
 `corrections_<source>.csv`, and the review files `scope_<source>_*_review.csv` and
 `match_<source>_review.csv`) are stored in `data/lookups/crosswalks/`. They translate
 source values into standard ones, and are not reference tables.

@@ -36,7 +36,8 @@ terms:
 - DIME recipient file, version 4.0 (not included in this repository): Adam
   Bonica, Stanford University Libraries, under the Open Data Commons
   Attribution License (ODC-BY 1.0). The scores in
-  `data/lookups/reference/dime_cfscores.csv` and the `endorser_cfscore` column come from it.
+  `data/lookups/reference/dime_cfscores.csv` and `candidate_scores.csv`, and the
+  `endorser_cfscore` and `endorsee_cfscore` columns, come from it.
 
 Users of the final dataset should cite it and, where they rely on a source's
 rows (`source_dataset`), that source as well.

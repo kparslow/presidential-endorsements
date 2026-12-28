@@ -4,7 +4,7 @@
 # Purpose: Final clean of the merged file: the fields the schema assigns after
 #          the merge (weight, weight_category, post_primary, endorser_party,
 #          endorser_nominate, endorser_nokken_poole, endorser_cfscore,
-#          endorsement_id), the schema's column order, and the endorser ID table.
+#          endorsee_cfscore, endorsee_nominate, endorsement_id), the schema's column order, and the endorser ID table.
 #
 # Input:  data/09_merged/merged_endorsements.csv
 #         data/08_source_final/source1_party_decides_final.csv (Source 1's
@@ -19,6 +19,8 @@
 #         data/00_raw/voteview/HSall_members.csv (NOMINATE scores)
 #         data/lookups/reference/dime_cfscores.csv (CFscores; built by
 #           scripts/lookups/make_dime_cfscores.R)
+#         data/lookups/reference/candidate_scores.csv (the candidates' scores;
+#           built by scripts/lookups/make_candidate_scores.R)
 # Output: data/10_final/endorsements.csv
 #         data/lookups/reference/endorser_ids.csv
 #
@@ -83,6 +85,11 @@
 #      score per person, for governors and members of Congress alike. Empty
 #      when DIME has no usable record; the reasons are in dime_ids.csv
 #      (decision 2026-12-28).
+#   2e. endorsee_cfscore and endorsee_nominate: the candidate's career CFscore
+#      and DW-NOMINATE first dimension, joined on contest_id and endorsee, on
+#      the same scales as endorser_cfscore and endorser_nominate.
+#      endorsee_nominate is empty for candidates who never served in
+#      Congress, including presidents (decision 2026-12-28).
 #   3. endorsement_id: 1, 2, ... after sorting by contest_id, date (undated
 #      last), endorsee, endorser and source_row_key, so the IDs are the same
 #      on every run while the data do not change.
@@ -118,6 +125,9 @@ unattributed <- read_text(file.path(dir_reference,
 candidates   <- read_text(file.path(dir_reference, "candidates.csv"))
 cfscores     <- read_text(file.path(dir_reference, "dime_cfscores.csv")) |>
   select(endorser_id, endorser_cfscore = cfscore)
+cand_scores  <- read_text(file.path(dir_reference, "candidate_scores.csv")) |>
+  select(contest_id, endorsee = candidate, endorsee_cfscore = cfscore,
+         endorsee_nominate = nominate)
 s1_desc      <- read_text(file.path(dir_source_final,
                                     "source1_party_decides_final.csv")) |>
   select(source_row_key, src_endorser_description)
@@ -442,6 +452,26 @@ final |>
             .groups = "drop") |>
   print(n = Inf)
 
+# ---- 2e. Candidates' scores -------------------------------------------------
+missing_cand <- anti_join(final, cand_scores, by = c("contest_id", "endorsee"))
+if (nrow(missing_cand) > 0) {
+  print(distinct(missing_cand, contest_id, endorsee), n = Inf)
+  stop("Endorsees not in candidate_scores.csv (above); rerun ",
+       "scripts/lookups/make_candidate_scores.R")
+}
+
+final <- final |>
+  left_join(cand_scores, by = c("contest_id", "endorsee"),
+            relationship = "many-to-one")
+
+cat("\n=== Endorsee CFscores:", sum(!is.na(final$endorsee_cfscore)),
+    "| with both CFscores:",
+    sum(!is.na(final$endorsee_cfscore) & !is.na(final$endorser_cfscore)),
+    "| endorsee NOMINATE:", sum(!is.na(final$endorsee_nominate)),
+    "| with both NOMINATE scores:",
+    sum(!is.na(final$endorsee_nominate) & !is.na(final$endorser_nominate)),
+    "===\n")
+
 # ---- 3. endorsement_id ------------------------------------------------------
 final <- final |>
   arrange(contest_id, is.na(date), date, endorsee, endorser, source_row_key) |>
@@ -457,7 +487,8 @@ final <- final |>
          source_dataset, source_row_key, also_in_sources,
          endorsement_evidence, count, endorser_region, endorser_ideology,
          ideological_distance, endorser_nominate, endorser_nokken_poole,
-         endorser_cfscore, home_state_endorsement, date_raw, notes)
+         endorser_cfscore, endorsee_cfscore, endorsee_nominate,
+         home_state_endorsement, date_raw, notes)
 
 stopifnot(nrow(final) == 4371, !anyDuplicated(final$endorsement_id),
           !anyNA(select(final, endorsement_id, contest_id, year, party,

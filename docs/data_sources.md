@@ -1076,6 +1076,54 @@ rows checked, 154 had a score for that cycle.
 
 ---
 
+## Candidate Scores
+
+**File:** `data/lookups/reference/candidate_scores.csv`, written by
+`scripts/lookups/make_candidate_scores.R` from the DIME and Voteview files above.
+**Purpose:** Scores for the endorsees, on the endorsers' two scales, so that the two
+can be compared.
+
+**Match.** `data/lookups/crosswalks/candidate_ids.csv` has one row per candidate and
+contest, with the roster's ID and DIME's `bonica.rid`, matched on name and checked by hand.
+
+**CFscore** (161 of 173 candidate-contest rows). DIME's career score on one record:
+- The record of the presidential campaign, where DIME keeps one apart from the
+  person's other offices. This applies to 17 candidates, such as John
+  Hickenlooper (−0.603, against −0.957 as an endorser). `note` gives the other
+  record, and the script lists the candidates with a different score as an endorser.
+- Otherwise the person's one record, which can combine presidential and other races.
+- Joe Biden has two: −0.588 (races of 1980 to 2016) for 1988D and 2008D, and −1.006
+  (2020 campaign) for 2020D and 2024D. DIME has no record of the 2024 campaign, for
+  him or for Kamala Harris, whose record ends in 2022.
+- **Donald Trump's score is built differently.** For eight nominees (both Bushes,
+  both Clintons, Dole, Kerry, McCain and Romney) DIME separates primary and
+  general-election donors, and the primary record is used. Trump has one record
+  (1.563) with the donors of both, from 2016 to 2024, and it is used for 2016R, 2020R and
+  2024R. For all eight, the general-election score is farther from 0 than the primary
+  one, by 0.11 to 0.50, so Trump's score is probably farther from 0 than a primary-only
+  score would be. Take care when comparing his distance from endorsers with that
+  of his rivals. The same holds for Biden's 2020 record. Other nominees with one record, such as
+  Obama and Reagan, may be affected too.
+- No score: Muskie, Mills, Fred Harris, Humphrey, Bentsen, Ford, Kirkpatrick,
+  Powell and Morry Taylor have no record; Mario Cuomo has 1 donor.
+- Michael Bloomberg's score rests on 128 donors, because he paid for his own campaign.
+
+**NOMINATE** (116 rows). DW-NOMINATE first dimension for candidates who served in
+Congress, before or after the contest. Phil Gramm and Arlen Specter, who served in both
+parties, have their Republican scores. Voteview's scores for presidents are not used:
+they come from positions a president took on bills, not from votes cast. This leaves 801 rows
+empty for five presidents who were never in Congress (Carter, Reagan, Clinton,
+George W. Bush and Trump).
+
+**Comparing endorser and endorsee.** Subtract scores on the same scale only.
+- 4,162 rows have both CFscores; 2,902 have both NOMINATE scores.
+- The two measures give different answers. Over the 2,817 rows with all four
+  scores, the absolute CFscore distance and the absolute NOMINATE distance correlate at 0.15.
+- Career scores use donations and votes from after the endorsement. A candidate's
+  CFscore also draws on donors to the presidential campaign itself.
+
+---
+
 ## Endorser Matching
 
 **Scripts:** `scripts/06_match/match_<source>.R`, one per source, each calling
@@ -1307,7 +1355,7 @@ withdrawal), 1,953 endorsers, 21 contests.
 gives the steps).
 **Output:** `data/10_final/endorsements.csv` (the final dataset) and
 `data/lookups/reference/endorser_ids.csv`.
-**Status:** complete (2026-12-28): 4,371 rows, 34 columns in the schema's
+**Status:** complete (2026-12-28): 4,371 rows, 36 columns in the schema's
 order.
 
 - **Weights** (Appendix B, the same rule for every source): Members of
@@ -1338,6 +1386,8 @@ order.
 - **endorser_cfscore** (added 2026-12-28): DIME career CFscores for 4,198 rows
   (347 of 441 by governors, 3,851 of 3,930 by members of Congress); see DIME
   CFscores.
+- **endorsee_cfscore**, **endorsee_nominate** (added 2026-12-28): candidates'
+  scores for 4,292 and 3,209 rows; see Candidate Scores.
 - **endorser_ids.csv**: 1,953 endorsers (1,713 Bioguide IDs, 237 generated,
   3 unattributed).
 
