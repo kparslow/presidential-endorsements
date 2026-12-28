@@ -17,7 +17,7 @@ understanding who they endorse and when they endorse.
 unattributed endorsers, removes one misidentified endorser and one
 endorsement recorded in error, adds or corrects dates for 2016 and 2024
 endorsements, and adds a fifth source of hand-collected endorsements.
-The final dataset is `data/10_final/endorsements.csv`: 4,333 rows (4,332
+The final dataset is `data/10_final/endorsements.csv`: 4,334 rows (4,333
 endorsements and 1 withdrawal) by governors, U.S. senators, U.S.
 representatives and non-voting delegates in 21 Democratic and Republican
 nomination contests, 1972–2024, with 1,946 endorsers listed in
@@ -175,7 +175,7 @@ issues, and cleaning steps for each):
 4.  **Ballotpedia** — presidential endorsement pages; 2012–2024 contests
 5.  **Hand-collected endorsements** — endorsements missing from the
     other sources, entered from news reports and press releases; 2008R,
-    2016D and 2016R (5 rows)
+    2016D and 2016R (6 rows)
 
 The FiveThirtyEight raw file was shared through personal correspondence
 and is not included in this repository. Its intermediate files
