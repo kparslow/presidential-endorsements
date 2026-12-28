@@ -98,7 +98,7 @@ final dataset and documented in this section.
 | Table | One row per | Key | Fields | Status |
 | --- | --- | --- | --- | --- |
 | `contests.csv` | contest | `contest_id` | `contest_id`, `nominee`, `first_contest_date`, `first_contest`, `delegate_majority_date`, `last_rival`, `last_rival_exit_date`, `settlement_date`, `convention_start`, `convention_end`, `first_contest_source`, `delegate_majority_source`, `rivals_source`, `notes` | done (21 contests) |
-| `candidates.csv` | candidate × contest | `contest_id` + `candidate` | `contest_id`, `candidate`, `entry_date`, `exit_date`, `home_state`, `declared`, `date_source`, `notes` | in progress (173 rows; entry dates missing for 45 declared candidates) |
+| `candidates.csv` | candidate × contest | `contest_id` + `candidate` | `contest_id`, `candidate`, `entry_date`, `exit_date`, `home_state`, `declared`, `date_source`, `notes` | done (173 rows: 156 declared candidates, 17 who never entered) |
 | `congressional_leaders.csv` | person × leadership post × term | `endorser_id` + `post` + `start_date` | `endorser_id`, `name`, `chamber`, `post`, `start_date`, `end_date`, `source` | done (148 rows, 112 people) |
 | `endorser_ids.csv` | endorser | `endorser_id` | `endorser_id`, `endorser` (standardized name), `endorser_state`, `id_source` (`"bioguide"`, `"generated"` or `"unattributed"`) | done (1,953: 1,713 Bioguide, 237 generated, 3 unattributed); written by the merged final clean |
 | `officeholders.csv` | person × office × term | `endorser_id` + `office` + `start_date` | see `officeholders.csv` columns below | done (14,676 rows: Congress and governors, 1969–2024, and six territorial governors) |
@@ -124,11 +124,12 @@ roster's convention (`start_date <= date < end_date`).
 - `declared`: TRUE if the person formally entered the race; FALSE if sources
   record endorsements of someone who never ran (e.g. Mario Cuomo, 1988D).
 - `entry_date`: date of the formal announcement of candidacy (YYYY-MM-DD).
-  Exploratory committees and FEC filings are not used. Blank if `declared`
-  is FALSE.
+  When a candidate campaigned through an exploratory committee and never made
+  a separate formal announcement, the date the committee was announced or
+  filed, with a note in `notes`. Blank if `declared` is FALSE.
 - `exit_date`: date the candidate withdrew or suspended the campaign. For a
   candidate who stayed in until the convention, the date of withdrawal or
-  concession there. Blank for the nominee.
+  concession there. Blank for the nominee, and if `declared` is FALSE.
 - `home_state`: postal code of the state the candidate represented or lived
   in during the campaign.
 - `date_source`: citation or URL for `entry_date` and `exit_date`.
