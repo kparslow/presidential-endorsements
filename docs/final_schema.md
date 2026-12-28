@@ -78,7 +78,6 @@ means the dataset doesn't force other sources to fabricate values they don't hav
 
 | Field | Type | Description | Notes |
 | --- | --- | --- | --- |
-| `count` | numeric | Raw count measure | Source 1 (`Count`/`Adjusted count`), Source 2 (`count`) |
 | `endorser_region` | string | Region of endorser's state | From the `region` column of `state_codes.csv`, set at final clean for every source; Source 1's own `Region` is kept in `src_endorser_region` |
 | `endorser_ideology` | numeric | Ideological extremity of the endorser within their party (Cohen et al.) | Source 1 only, carried over as given. Party-relative (1 = strong ideologue, 0 = party mainstream, −1 = moderate), so not comparable with `endorser_nominate`; difficult to measure for non-elected officials |
 | `ideological_distance` | numeric | Distance between endorser and endorsee ideology (Cohen et al.) | Source 1 only: absolute difference between its endorser and candidate ratings |
@@ -206,7 +205,7 @@ postal codes (50 states, DC and five territories) with their names, plus the
 other ways sources write a state (e.g. `GUAM`, `USVI`). Cleaning scripts check
 every source's states against it and stop on a value it does not list.
 
-The pipeline's working lookups (`candidate_ids.csv`, `candidate_names.csv`, `dime_ids.csv`, `nicknames.csv`, `tpd_weights.csv`,
+The pipeline's working lookups (`candidate_ids.csv`, `candidate_names.csv`, `dime_ids.csv`, `nicknames.csv`,
 `corrections_<source>.csv`, and the review files `scope_<source>_*_review.csv` and
 `match_<source>_review.csv`) are stored in `data/lookups/crosswalks/`. They translate
 source values into standard ones, and are not reference tables.
@@ -292,10 +291,12 @@ tracked here so they don't get lost:
         Appendix B), applied to every source. Source 1's `Weight` is used as
         given; Source 2's `points` are dropped, and Sources 2–4 are weighted
         by the Appendix B rules. `Adjusted weight` is not carried over;
-        `count` is kept, so it can be recomputed if needed.
+        `count` is kept in the source files, so it can be recomputed if
+        needed; it is left out of the final dataset (2026-12-28), because
+        `record_type` says the same.
 - [x] **Applying Appendix B to Sources 2–4**: write the rules for assigning
-      weights where Appendix B is silent or ambiguous, in a lookup table
-      (e.g. `data/lookups/crosswalks/tpd_weights.csv`, transcribed from Appendix B).
+      weights where Appendix B is silent or ambiguous (done in
+      `scripts/09_final_clean/final_clean_merged.R`, step 1).
       Cases to cover for version 1: the weight for non-voting delegates to
       the U.S. House; whether leadership weights (Senate leader 0.8, House
       leader 0.6) apply by position at the time of endorsement; and whether

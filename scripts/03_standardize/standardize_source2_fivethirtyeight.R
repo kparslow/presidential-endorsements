@@ -178,7 +178,7 @@ if (explore) {
 #     1996R; the same row is in Source 1).
 #   - points dropped: it is a weight by office (rep 1, senator 5, governor 10)
 #     and carries no information beyond description. weight comes from
-#     Appendix B later (tpd_weights.csv).
+#     Appendix B, at the merged final clean.
 #   - description kept as endorser_description (3 values: U.S.
 #     Representative, U.S. Senator, Governor).
 #   - source (the citation Source 2 gives, e.g. a news outlet or "Marty

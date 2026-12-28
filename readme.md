@@ -16,16 +16,17 @@ understanding who they endorse and when they endorse.
 *In development, after version 1.1.1*: codes the party of three
 unattributed endorsers, removes one misidentified endorser and two
 endorsements recorded in error, adds or corrects dates for 2008, 2012,
-2016 and 2024 endorsements, adds a fifth source of hand-collected
-endorsements, and adds NOMINATE ideology scores for members of Congress
-and CFscores for governors and members of Congress, with both scores for
-the candidates. The final dataset is `data/10_final/endorsements.csv`:
-4,371 rows (4,370 endorsements and 1 withdrawal) by governors, U.S.
-senators, U.S. representatives and non-voting delegates in 21 Democratic
-and Republican nomination contests, 1972–2024, with 1,953 endorsers
-listed in `data/lookups/reference/endorser_ids.csv`. Its variables and
-coverage are described in `docs/codebook.md`; how it was built from the
-five sources is documented in `docs/data_sources.md` and
+2016 and 2024 endorsements, adds endorsements missing from 2016, 2020
+and 2024, adds a fifth source of hand-collected endorsements, and adds
+NOMINATE ideology scores for members of Congress and CFscores for
+governors and members of Congress, with both scores for the candidates.
+The final dataset is `data/10_final/endorsements.csv`: 4,382 rows (4,381
+endorsements and 1 withdrawal) by governors, U.S. senators, U.S.
+representatives and non-voting delegates in 21 Democratic and Republican
+nomination contests, 1972–2024, with 1,953 endorsers listed in
+`data/lookups/reference/endorser_ids.csv`. Its variables and coverage
+are described in `docs/codebook.md`; how it was built from the five
+sources is documented in `docs/data_sources.md` and
 `docs/final_schema.md`.
 
 ## Overview
@@ -178,7 +179,7 @@ issues, and cleaning steps for each):
 4.  **Ballotpedia** — presidential endorsement pages; 2012–2024 contests
 5.  **Hand-collected endorsements** — endorsements missing from the
     other sources, entered from news reports and press releases; 2008R,
-    2016D and 2016R (44 rows)
+    2016D, 2016R, 2020D and 2024D (55 rows)
 
 The FiveThirtyEight raw file was shared through personal correspondence
 and is not included in this repository. Its intermediate files

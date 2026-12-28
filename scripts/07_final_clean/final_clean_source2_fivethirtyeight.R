@@ -73,6 +73,11 @@
 #      writes every endorser with more than one endorsement in a contest,
 #      with the coding, to data/scratch/switches_source2_fivethirtyeight.csv
 #      (gitignored) for checking.
+#   8. List dates. Rows dated 2008-07-10 whose evidence is The Hill's 2008 list
+#      of endorsements carry the day the page was archived, not the day of
+#      the endorsement, so their date_precision becomes "source" (decision
+#      2026-12-28). At the merge, a row from another source with an exact
+#      date is then kept over them.
 # =============================================================================
 
 library(readr)
@@ -393,6 +398,16 @@ cat("\n=== Endorsers with more than one endorsement in a contest:",
     n_distinct(paste(switch_list$endorser, switch_list$contest_id)),
     "endorser-contests,", nrow(switch_list), "rows, written to",
     switch_list_path, "===\n")
+
+# ---- 8. List dates ----------------------------------------------------------
+hill_list <- final$date %in% "2008-07-10" &
+  str_detect(coalesce(final$endorsement_evidence, ""),
+             fixed("thehill.com/endorsements-2008"))
+stopifnot(all(final$date_precision[hill_list] == "day"))
+final <- final |>
+  mutate(date_precision = if_else(hill_list, "source", date_precision))
+cat("\n=== Rows dated from The Hill's 2008 list (now \"source\"):",
+    sum(hill_list), "===\n")
 
 # ---- Write ------------------------------------------------------------------
 write_csv(final, out_path, na = "")

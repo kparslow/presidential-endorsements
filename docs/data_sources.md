@@ -22,8 +22,8 @@ cleaning. Each source below notes what its scope means for version 1.
 `scripts/07_final_clean/final_clean_source1_party_decides.R` →
 `data/08_source_final/source1_party_decides_final.csv`): standardized, scoped,
 corrected, matched to the officeholder roster (`endorser_id` and `endorser_type`
-assigned at Match) and switches coded. Treatment of the 18 text dates and fields
-derived after merging pending.
+assigned at Match) and switches coded; merged. No row with a
+text date is undated in the final dataset (see `final_schema.md`).
 
 **Format:** .xls (Excel 97-2003 format)
 **File name(s):** 
@@ -91,16 +91,14 @@ states ("IN, KY"; "NJ, PA, DE, MD") and get `endorser_state = NA`, with the orig
 - [x] Drop the trailing blank row (7,325 rows kept)
 - [x] Convert space-only cells and `"unknown"` (`Count`) to `NA`
 - [x] Parse `DATE` from Excel day counts to ISO dates
-- [ ] Decide the treatment of the 18 text dates (now `date = NA`,
-      `date_precision = "none"`, text kept in `date_raw`); check Source 2
-      for matches first
+- [x] Treat the 18 text dates (`date = NA` at standardizing, text kept in
+      `date_raw`; dated later, see `final_schema.md`)
 - [x] Standardize `Endorsee` via `data/lookups/crosswalks/candidate_names.csv`
 - [x] Recode states to postal codes (see Known Issue 7)
 - [x] Map columns to the final schema; `source_dataset = "Cohen et al. 2008"`
 - [x] "Extra variables" sheet not joined: undocumented and not in the schema;
       can be joined on `Endorsement number` if an analysis needs it
-- [ ] Decide on treatment of the ~61-62% missingness in ideology-related
-      columns (analysis decision; values are carried over as given)
+- [x] Ideology-related columns (~61-62% missing) carried over as given
 - [x] Keep only in-scope rows for version 1 (`scripts/04_scope/`): 1,377 rows
       kept, including four set by `scope_overrides.csv` whose description
       gives another office (Hodges and Barnes, "Former governor" after their
@@ -148,8 +146,8 @@ states ("IN, KY"; "NJ, PA, DE, MD") and get `endorser_state = NA`, with the orig
 `data/08_source_final/source2_fivethirtyeight_final.csv`, not in the public repo,
 like the raw file): standardized, scoped, corrected, matched to the officeholder
 roster (`endorser_id` and `endorser_type` assigned at Match), withdrawals
-classified and switches coded. Weights (Appendix B) and fields derived after
-merging pending.
+classified and switches coded; merged, with weights (Appendix B) and the other
+derived fields assigned at the merged final clean.
 
 **Format:** .xlsx
 **File name(s):** `data/00_raw/fivethirtyeight/prez_primary_endorsements_1972-2012.xlsx` (received as `Prez primary endorsements 1972-2012.xlsx`)
@@ -256,19 +254,19 @@ contests from 1972 to 2012
       first; "Northern Marina Islands" and `CNMI` → `MP` are listed there)
 - [X] Code rows with negative `points` or `count` as `record_type = "withdrawal"` (classified at final clean)
 - [X] Drop `points` after coding retractions (not carried into the final dataset)
-- [ ] Assign `weight` and `weight_category` from the Party Decides weighting system
-    (codebook Appendix B, via `data/lookups/crosswalks/tpd_weights.csv`), using `description`
+- [x] Assign `weight` and `weight_category` from the Party Decides weighting system
+    (codebook Appendix B; done at the merged final clean)
 - [X] Drop empty `url` column
 - [X] Rename columns to match final schema naming convention
 - [x] Keep only in-scope rows for version 1 (`scripts/04_scope/`): 3,422 rows kept (all rows)
-- [x] Apply source corrections (`corrections_source2_fivethirtyeight.csv`, 60 rows): 3,403 rows
+- [x] Apply source corrections (`corrections_source2_fivethirtyeight.csv`, 68 rows): 3,403 rows
 - [x] Match endorsers to the officeholder roster (`scripts/06_match/`): 3,405
       rows with `endorser_id` and `endorser_type` (see Endorser Matching)
 - [x] Final clean (`scripts/07_final_clean/`): 3,003 rows (3,002
       endorsements, 1 withdrawal) in `data/08_source_final/` (gitignored);
       398 switch-record withdrawals, 1 lapse and 3 repeated endorsements
       dropped; 403 switches coded (see Final Clean)
-- [ ] **Merge with Source 1 for 1980-2004** using the Source Precedence rule in
+- [x] **Merge with Source 1 for 1980-2004** using the Source Precedence rule in
     `docs/final_schema.md`: match on a composite key (see Join Keys); for matched pairs keep
     the more detailed row and list the other source in `also_in_sources`; keep Source 2 rows
     with no Source 1 match, after checking them by hand for name-matching misses
@@ -325,8 +323,8 @@ row carries `endorser_id`, so the merge compares `endorser_id` + `endorsee` + `c
 `scripts/07_final_clean/final_clean_source3_dia.R` →
 `data/08_source_final/source3_dia_final.csv`): standardized, scoped, corrected,
 matched to the officeholder roster (`endorser_id` and `endorser_type` assigned at
-Match), 21 undated rows dated and switches coded. Weights (Appendix B) and fields
-derived after merging pending.
+Match), 21 undated rows dated and switches coded; merged, with weights (Appendix B)
+and the other derived fields assigned at the merged final clean.
  
 **Format:** .html (one saved web page per election cycle and endorser type)
 **File name(s):** `data/00_raw/dia/dia_<year>_<type>.html` (11 files;
@@ -498,7 +496,7 @@ Extracted row counts include rows flagged for review (`parsed_ok = FALSE`, e.g.
 - [x] Resolve relative evidence links at final clean against each year's
       site (p2012.org, p2016.org, democracyinaction.us/2020), taken from the
       source's own absolute links (62 rows)
-- [ ] Post-primary indicator from dates and `contests.csv` after merging; the
+- [x] Post-primary indicator from dates and `contests.csv` after merging; the
       page flags are kept as `src_post_primary`
 - [x] Keep only in-scope rows for version 1 (`scripts/04_scope/`): the officials
       files, governors, U.S. senators and U.S. representatives only; 758 rows kept
@@ -748,8 +746,8 @@ All four pages are UTF-8. No rows are flagged `parsed_ok = FALSE`.
       endorsement of Rubio (2016-02-05, after he left office on 2016-01-11),
       and the master table's Chris Murphy endorsement of Perry (a South Carolina
       state representative, not the Connecticut congressman)
-- [x] Apply source corrections (`corrections_source4_ballotpedia.csv`, 433 lines for
-      205 rows, including states for five master-table rows, Labrador's 2016
+- [x] Apply source corrections (`corrections_source4_ballotpedia.csv`, 555 lines for
+      266 rows, including states for five master-table rows, Labrador's 2016
       page row naming Kasich, Frelinghuysen's naming Cruz, Wagner's date, two endorsees the master
       table exchanged (Bilirakis and Mike Bishop, 2016R), and dates added or made exact on
       2026-12-27 and 2026-12-28; see Source Corrections, Dates): 2,772 rows
@@ -795,8 +793,11 @@ All four pages are UTF-8. No rows are flagged `parsed_ok = FALSE`.
 **File name(s):** `data/03_reviewed/hand_collected/hand_collected_endorsements.csv`
 **Compiled by:** Katherine Parslow, from news reports and campaign press
 releases; each row gives its evidence
-**Contests covered:** 2008R (1 row: Walden endorsing McCain), 2016D (2 rows:
-Grijalva endorsing Clinton in January 2014, Kaptur in October 2016) and 2016R (41 rows: Bryant and Pence
+**Contests covered:** 2008R (1 row: Walden endorsing McCain), 2016D (4 rows:
+Grijalva endorsing Clinton in January 2014, Kaptur in October 2016, Brady and
+Boyle by April 2016), 2020D (6 rows endorsing Biden: Kate Brown, Warren, Pelosi,
+Jayapal, Newsom and Evers), 2024D (3 rows endorsing Biden: Omar, Tina Smith and
+Hickenlooper) and 2016R (41 rows: Bryant and Pence
 endorsing Cruz, Peter King endorsing Rubio, and 38 from the 2016R check below)
 **Purpose:** Adds in-scope endorsements that Sources 1–4 do not list.
 
@@ -843,9 +844,20 @@ endorsing Cruz, Peter King endorsing Rubio, and 38 from the 2016R check below)
   this was not an official endorsement. Risch for Cruz is left out: he said on
   CNN on 2016-04-06 that he preferred Cruz, but two days later that he had not
   endorsed him (Spokesman-Review, 2016-04-10).
-- **Other contests** have not been checked this way. The 2008R and 2016D rows
-  (Walden, Grijalva and Kaptur) were found while checking the same endorsers'
-  other rows.
+- **2020D check (2026-12-28, in progress).** Ballotpedia stopped covering the
+  Democratic contest on 2020-04-08, when Biden became the presumptive nominee, so
+  later endorsements are missing from every source. Six with a campaign press
+  release or news report are added. More are listed on Wikipedia and are not added until
+  their evidence is checked.
+- **2016D check (2026-12-28, in progress).** Brady and Boyle are on PoliticsPA's list of
+  2016-04-28, which already dates Doyle. Other Clinton endorsers on Wikipedia's
+  list have no date there and are not added yet.
+- **2024D.** Omar, Smith and Hickenlooper are named in articles already cited for
+  other rows. Smith and Hickenlooper repeated the campaign's slogan and praised Biden
+  without using the word endorse. The article on Omar and Smith gives no
+  day, so they take the date of the campaign launch (2023-04-25), the earliest possible one.
+- **Other contests** have not been checked this way. The rows for Walden (2008R),
+  Grijalva and Kaptur (2016D) were found while checking the same endorsers' other rows.
 
 ---
 
@@ -969,12 +981,12 @@ not a source of endorsements.
 **Scores used.** `nominate_dim1` (in the dataset as `endorser_nominate`) gives each
 member one position for their whole career, on the assumption that it does not
 change. `nokken_poole_dim1` (`endorser_nokken_poole`) is estimated for each
-Congress separately, on the same scale. Over the 3,910 rows with both, the two
+Congress separately, on the same scale. Over the 3,918 rows with both, the two
 correlate at 0.99; the median absolute difference is 0.03 and the largest 0.73.
 
 **Join** (`scripts/09_final_clean/final_clean_merged.R`, step 2c). By Bioguide ID,
 chamber (from `endorser_type`) and the Congress sitting on the endorsement date.
-- 3,905 rows match directly.
+- 3,913 rows match directly.
 - 5 representatives-elect (2024R, November 2022) have no row for the 117th
   Congress and take the 118th, their first.
 - A member who changed party during a Congress has two rows and two scores; the
@@ -1045,7 +1057,7 @@ rows checked, 154 had a score for that cycle.
 
 **Rows without a score (173).**
 - 130 rows: no record. DIME starts with the 1980 election, and its governor
-  races in effect with 1990. From 1996 on, 284 of 293 governor rows have a score;
+  races in effect with 1990. From 1996 on, 287 of 296 governor rows have a score;
   before, 63 of 148.
 - 27 rows: the record combines two relatives, with over 10% of the donors
   belonging to the other person: Mac and Mike Collins, John Duncan Sr. and
@@ -1065,7 +1077,7 @@ rows checked, 154 had a score for that cycle.
   races for governor score 0.40 to 0.45. Edwin Edwards's 0.409 is from one 2014 House race.
 - 101 rows have a score on the other party's side of zero, mostly conservative
   Democrats, moderate Republicans and members who changed party.
-- CFscores come from donations and NOMINATE from votes. Over the 3,836 rows with
+- CFscores come from donations and NOMINATE from votes. Over the 3,844 rows with
   both they correlate at 0.94, but within a party (one row per person) at 0.40 for
   Democrats and 0.72 for Republicans.
 
@@ -1116,8 +1128,8 @@ empty for five presidents who were never in Congress (Carter, Reagan, Clinton,
 George W. Bush and Trump).
 
 **Comparing endorser and endorsee.** Subtract scores on the same scale only.
-- 4,162 rows have both CFscores; 2,902 have both NOMINATE scores.
-- The two measures give different answers. Over the 2,817 rows with all four
+- 4,173 rows have both CFscores; 2,910 have both NOMINATE scores.
+- The two measures give different answers. Over the 2,825 rows with all four
   scores, the absolute CFscore distance and the absolute NOMINATE distance correlate at 0.15.
 - Career scores use donations and votes from after the endorsement. A candidate's
   CFscore also draws on donors to the presidential campaign itself.
@@ -1283,7 +1295,7 @@ Sources 1–4; see Source 5 for its own.
 **Script:** `scripts/08_merge/merge_sources.R` (its header comment gives the
 steps).
 **Output:** `data/09_merged/merged_endorsements.csv`.
-**Status:** complete (2026-12-28): 4,371 rows (4,370 endorsements, 1
+**Status:** complete (2026-12-28): 4,382 rows (4,381 endorsements, 1
 withdrawal), 1,953 endorsers, 21 contests.
 
 **How rows are merged.**
@@ -1312,7 +1324,7 @@ withdrawal), 1,953 endorsers, 21 contests.
   record; Peltola, who in July 2024 denied having endorsed Biden; DeFazio, who
   supported Clinton but declined to endorse her as a superdelegate; Haley
   and Sasse, whose support for Cruz stopped short of an endorsement).
-- Switches are recoded from the merged rows: 587 (519 `after_exit`, 67
+- Switches are recoded from the merged rows: 592 (524 `after_exit`, 67
   `defection`, 1 `after_withdrawal`), including switches split across
   sources. A month-only date in the month the previous endorsee left is
   `after_exit`, as at final clean. Two source codings are replaced: Johanns's Bush endorsement becomes
@@ -1325,9 +1337,9 @@ withdrawal), 1,953 endorsers, 21 contests.
 | 2. FiveThirtyEight | 3,003 | 1,633 |
 | 3. Democracy in Action | 757 | 228 |
 | 4. Ballotpedia | 1,348 | 1,091 |
-| 5. Hand-collected | 44 | 44 |
+| 5. Hand-collected | 55 | 55 |
 
-2,276 rows are in one source, 2,034 in two and 61 in three.
+2,287 rows are in one source, 2,034 in two and 61 in three.
 
 **Checks run (2026-12-23; dates and offices rechecked 2026-12-27).**
 - Every endorsee is in `candidates.csv` for its contest; each `endorser_id`
@@ -1355,39 +1367,39 @@ withdrawal), 1,953 endorsers, 21 contests.
 gives the steps).
 **Output:** `data/10_final/endorsements.csv` (the final dataset) and
 `data/lookups/reference/endorser_ids.csv`.
-**Status:** complete (2026-12-28): 4,371 rows, 36 columns in the schema's
+**Status:** complete (2026-12-28): 4,382 rows, 35 columns in the schema's
 order.
 
 - **Weights** (Appendix B, the same rule for every source): Members of
-  Congress 0.4 (3,080 rows), Senator 0.6 (735), Governor 0.8 (441), House
-  leader 0.6 (65), Senate leader 0.8 (26), Non-voting delegate to Congress
+  Congress 0.4 (3,084 rows), Senator 0.6 (738), Governor 0.8 (444), House
+  leader 0.6 (66), Senate leader 0.8 (26), Non-voting delegate to Congress
   0.2 (24). Leader posts come from `congressional_leaders.csv` by date. Where
   Source 1's own weight differs, it and Source 1's description are added to
   `notes` (22 rows).
-- **post_primary** (`settlement_date` in `contests.csv`): TRUE 494, FALSE
-  3,877, no blanks. 1 row from the
+- **post_primary** (`settlement_date` in `contests.csv`): TRUE 497, FALSE
+  3,885, no blanks. 1 row from the
   2016 page has a month-only date in the settlement month (May 2016 for
   2016R, June 2016 for 2016D), set from the page's general-election label. An
   undated row with no label is FALSE when the endorsee left the race by the
   settlement date; no row now needs this rule.
-- **endorsement_id**: 1 to 4,371 after sorting by `contest_id`, `date`
+- **endorsement_id**: 1 to 4,382 after sorting by `contest_id`, `date`
   (undated last), `endorsee`, `endorser` and `source_row_key`.
 - **endorser_party** (added 2026-12-23): the party of the roster term on the
   endorsement date (the term won for officeholders-elect; for undated rows,
   the evidence link's date or the term during the endorsee's candidacy).
-  Democrat 2,415, Republican 1,945, Independent 11, including 3 unattributed endorsers coded by inference. Four
+  Democrat 2,426, Republican 1,945, Independent 11, including 3 unattributed endorsers coded by inference. Four
   rows are recoded to Democrat: Puerto Rico's Popular Democrat and New
   Progressive delegates (Acevedo Vilá, Corrada del Río) and Scheuer's
   Democrat-Liberal term (New York).
 - **endorser_nominate**, **endorser_nokken_poole** (added 2026-12-28): Voteview
-  scores for 3,912 of the 3,930 rows by members of Congress (3,910 for
+  scores for 3,920 of the 3,938 rows by members of Congress (3,918 for
   `endorser_nokken_poole`; see Voteview
   Ideology Scores).
-- **endorser_cfscore** (added 2026-12-28): DIME career CFscores for 4,198 rows
-  (347 of 441 by governors, 3,851 of 3,930 by members of Congress); see DIME
+- **endorser_cfscore** (added 2026-12-28): DIME career CFscores for 4,209 rows
+  (350 of 444 by governors, 3,859 of 3,938 by members of Congress); see DIME
   CFscores.
 - **endorsee_cfscore**, **endorsee_nominate** (added 2026-12-28): candidates'
-  scores for 4,292 and 3,209 rows; see Candidate Scores.
+  scores for 4,303 and 3,220 rows; see Candidate Scores.
 - **endorser_ids.csv**: 1,953 endorsers (1,713 Bioguide IDs, 237 generated,
   3 unattributed).
 
@@ -1450,6 +1462,18 @@ for Bush takes the day of his announcement (2015-11-13), although the campaign h
 named him on a list of 2015-10-15. Whitfield for Paul (2015-04-01) takes
 the date of the Politico article that reports his support. One row keeps the month:
 Bridenstine for Trump (May 2016; the report is undated, but follows Cruz's exit).
+
+**List dates and 2016D dates (2026-12-28).** 169 Source 2 rows dated 2008-07-10 cite
+The Hill's list of congressional endorsements, archived that day. Their `date_precision` is
+`"source"` (final clean, step 8). Cohen et al. dates are kept as `"day"`, although
+many in 1980R, 1988D and 1988R fall on a few Saturdays (149 rows on 1988-01-30), which
+suggests that they are publication dates. In 2016D, 59 rows with a month-only date were
+dated from their own evidence: 57 to the date of the article or list, read from its link, and
+2 to the day of the endorser's own post (Beyer, Wolf). Of these, 25 take the day The
+Hill's list of 2016 endorsements was archived (2015-05-05) and three the day its Clinton
+list was published (2015-04-15). 82 rows in 2016D keep a month. Dates were also corrected for Dodd
+(2008-02-26, the source had 2007), Glenn Thompson (2012-04-23), Steve King
+(2012-05-14) and Sanders (2008-06-05).
 
 **Limits.** This was a targeted check, not an audit. Source 1 errors were
 found only where a Source 2 anomaly pointed to them; rows that look ordinary

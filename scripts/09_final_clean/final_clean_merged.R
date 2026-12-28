@@ -94,6 +94,8 @@
 #      last), endorsee, endorser and source_row_key, so the IDs are the same
 #      on every run while the data do not change.
 #   4. Columns in the schema's order (core fields, then supplementary).
+#      count (Sources 1 and 2 only) is left out: record_type says the same
+#      (decision 2026-12-28).
 #   5. endorser_ids.csv: one row per endorser_id with the standardized name,
 #      state and id_source ("bioguide", "generated" or "unattributed").
 # =============================================================================
@@ -138,7 +140,7 @@ s4_labels    <- read_text(file.path(dir_source_final,
                                     "source4_ballotpedia_final.csv")) |>
   select(source_row_key, src_stage, src_page_section)
 
-stopifnot(nrow(merged) == 4371, !anyDuplicated(merged$source_row_key),
+stopifnot(nrow(merged) == 4382, !anyDuplicated(merged$source_row_key),
           all(merged$contest_id %in% contests$contest_id))
 
 # ---- 1. Weights -------------------------------------------------------------
@@ -485,12 +487,12 @@ final <- final |>
          district, date, date_precision, post_primary, weight,
          weight_category, record_type, previous_endorsee, switch_type,
          source_dataset, source_row_key, also_in_sources,
-         endorsement_evidence, count, endorser_region, endorser_ideology,
+         endorsement_evidence, endorser_region, endorser_ideology,
          ideological_distance, endorser_nominate, endorser_nokken_poole,
          endorser_cfscore, endorsee_cfscore, endorsee_nominate,
          home_state_endorsement, date_raw, notes)
 
-stopifnot(nrow(final) == 4371, !anyDuplicated(final$endorsement_id),
+stopifnot(nrow(final) == 4382, !anyDuplicated(final$endorsement_id),
           !anyNA(select(final, endorsement_id, contest_id, year, party,
                         endorsee, endorser, endorser_id, endorser_description,
                         endorser_type, endorser_state, date_precision,
